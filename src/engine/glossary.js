@@ -166,9 +166,11 @@ export const GLOSSARY = Object.freeze({
     '"Prime: Choose both." At Prime, a choose-one card does every mode.'] },
   sameMoment: { term: 'Triggers at the same moment', section: '12.3', names: ['at the same moment'], quotes: [
     "they resolve in a fixed order: the player with initiative first, then the other player; each player's in lane order, left to right."] },
-  affiliation: { term: 'Affiliations', section: '7', names: ['affiliations', 'affiliation', 'home group'], quotes: [
-    "Affiliations (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and home group.",
+  affiliation: { term: 'Affiliations', section: '7', names: ['affiliations', 'affiliation'], quotes: [
+    "Affiliations (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and Realm.",
     'A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.'] },
+  realm: { term: 'Realm', section: '7', names: ['Realm', 'Realms'], quotes: [
+    'every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm.'], see: ['affiliation'] },
   campaignLength: { term: 'Campaign length', section: '8.4', names: ['Side-Quest', 'mid-length'], quotes: [
     "Its Campaign Creature's Level follows its length: Level 4 for a Side-Quest, Level 6 for a mid-length Campaign, Level 8 for a long one. Campaign Creatures always arrive at their Prime."], see: ['campaignCreature'] },
   returnToHand: { term: 'Return to hand', section: '12', names: ["owner's hand"], quotes: [

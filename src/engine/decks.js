@@ -72,13 +72,14 @@ export function deckSummary(list) {
 }
 
 // --- Affiliations ------------------------------------------------------------------------------------------------
-// A card's affiliations, from its traits: ancestry (stored as race), class, Monster kind and home group (stored as
-// home), plus any other trait a card carries. Shown on the card and in the Library, and filtered on.
+// A card's affiliations, from its traits: ancestry (stored as race), class, Monster kind and Realm (stage U, replacing
+// the home group: the region of the world it comes from), plus any other trait a card carries. Shown on the card and
+// in the Library, and filtered on.
 export const AFFILIATION_GROUPS = Object.freeze([
   { key: 'race', group: 'ancestry', label: 'Ancestry' },
   { key: 'class', group: 'class', label: 'Class' },
   { key: 'kind', group: 'kind', label: 'Monster kind' },
-  { key: 'home', group: 'home', label: 'Home group' },
+  { key: 'realm', group: 'realm', label: 'Realm' },
 ]);
 const GROUP_OF = Object.fromEntries(AFFILIATION_GROUPS.map((g) => [g.key, g.group]));
 export const groupLabel = (group) => AFFILIATION_GROUPS.find((g) => g.group === group)?.label ?? group.replace(/^./, (c) => c.toUpperCase());

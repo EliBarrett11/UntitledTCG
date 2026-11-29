@@ -110,7 +110,9 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 - **On the battlefield,** a summoned card is a snapshot at the Level it was summoned and doesn't develop further.
 - **Cost:** `ceil(Level / 2)` Energy. Level 1–2 costs 1, 3–4 costs 2, 5–6 costs 3, 7–8 costs 4. **Legendary** cards cost 5 and are Level 8 from the start. **Campaign Creatures** are at their Campaign's Level (8.4) and arrive free.
 - **Traits:** every Character has a Class and a Race. Traits carry no rules of their own until a keyword, trigger or effect refers to them.
-- **Affiliations** (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and home group. Every Character series has a home group (Oathsworn, Hollowfoot, Ashen Spire, Deepforge, Thornwood, Ironhide, Cinderwick, Duskmere, Lanternhall, Stonewatch, Nightglass, Hearthmoor, Redmaw, Cogwright). A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.
+- **Affiliations** (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and Realm. A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.
+- **Realm replaces Home Group** (decided by Elliott, 29 November 2026): every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm. Realm is the category Characters and Monsters share. Realms never limit a new Monster's design: a Monster is designed first, on its own merits, and then given the Realm it fits best.
+  - **The Realms** (approved by Elliott for V1, 29 November 2026; docs/41 section 3): The Crownlands, The Hearthvales, The Thornwood, The Mistveil, The Highpeaks, The Red Steppe, The Barrowmoor, The Emberwastes, The Frostmarch and The Sunken Coast. Campaign Creatures have a Realm too.
 - **Stats:**
   - **Attack:** the damage it deals.
   - **Health:** the damage it can take.

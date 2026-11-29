@@ -141,10 +141,10 @@ const triggerLines = (c) => creatureLines(c).filter((l) => l.startsWith('**'));
 function typeText(c) {
   if (isCreature(c)) {
     const t = c.traits ?? {};
-    // (Stage L: a home group, once a card has one, joins its affiliations.)
-    if (c.campaignCreature) return `Campaign Creature · ${[t.race, t.class].filter(Boolean).join(' ')}${t.home ? ` · ${t.home}` : ''}`;
-    if (t.kind) return [c.legendary ? 'Legendary' : 'Monster', t.kind, t.home].filter(Boolean).join(' · ');
-    return [t.race, t.class, t.home].filter(Boolean).join(' · ');
+    // (Stage L: affiliations; stage U: the Realm, where the home group was.)
+    if (c.campaignCreature) return `Campaign Creature · ${[t.race, t.class].filter(Boolean).join(' ')}${t.realm ? ` · ${t.realm}` : ''}`;
+    if (t.kind) return [c.legendary ? 'Legendary' : 'Monster', t.kind, t.realm].filter(Boolean).join(' · ');
+    return [t.race, t.class, t.realm].filter(Boolean).join(' · ');
   }
   switch (c.cardType) {
     case 'Action': return ['Action', c.traits?.class].filter(Boolean).join(' · ');
@@ -305,7 +305,7 @@ function fullRules(c, opts, dense = false) {
 // class; none for other cards.
 function miniAffiliations(c) {
   const t = c.traits ?? {};
-  if (isCreature(c)) return c.legendary ? ['Legendary', t.kind, t.home].filter(Boolean).join(' · ') : [t.race, t.class, t.kind, t.home].filter(Boolean).join(' · ');
+  if (isCreature(c)) return c.legendary ? ['Legendary', t.kind, t.realm].filter(Boolean).join(' · ') : [t.race, t.class, t.kind, t.realm].filter(Boolean).join(' · ');
   if (c.cardType === 'Action' && t.class) return `Action · ${t.class}`;
   return '';
 }
@@ -467,7 +467,8 @@ export function renderCard(c, opts = {}) {
     // name sits a little higher and the rules a little smaller to make room.)
     const aff = miniAffiliations(c);
     h += `<div class="cv-name nowrap" data-z="text" style="left:16px;right:16px;top:${panel + (aff ? 10 : 22)}px;font-size:${npx}px${foil ? ';color:#ffe9b0' : ''}">${esc(np.first)}</div>`;
-    // (Stage N: with home groups the line runs longer, "HALFLING · ROGUE · HOLLOWFOOT": it shrinks to fit its width.)
+    // (Stage N: with home groups the line runs longer; stage U: with Realms, "HALFLING · ROGUE · THE HEARTHVALES": it
+    // shrinks to fit its width.)
     const apx = Math.max(12, Math.min(17, Math.floor(296 / (aff.length * (aff.length > 22 ? 0.82 : 0.9)))));
     if (aff) h += `<div class="cv-type cv-type-mini nowrap" data-z="text" style="top:${panel + 52}px;color:${acc};font-size:${apx}px${aff.length > 22 ? ';letter-spacing:1px' : ''}">${esc(aff.toUpperCase())}</div>`;
     const line = miniLine(c);

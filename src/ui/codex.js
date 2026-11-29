@@ -281,7 +281,7 @@ export function createCodex(viewport, { state, viewer: seatOf, lowMotion, librar
       <h4>QUEST</h4><div class="cx-ab">${line(c.quest.text)} ${c.quest.progress != null ? `<b>${c.quest.complete ? 'Complete' : `${c.quest.progress} of ${c.quest.need}`}</b>` : ''}</div>${segs}
       <h4>CAMPAIGN CREATURE</h4><div class="cx-forms"><button type="button" class="cx-fm" data-open-lc="${esc(c.campaignCreature.id)}"><span class="cx-fw">${renderCard(c.campaignCreature.card, { size: 'full' })}</span>${esc(c.campaignCreature.name)}</button></div>`;
   }
-  // Stage L: a card's affiliations (ancestry, class, Monster kind, home group...) and the ones it rewards. In the
+  // Stage L: a card's affiliations (ancestry, class, Monster kind, Realm...) and the ones it rewards. In the
   // Card Library each links to its filter.
   function affLink(a, text = a.value) {
     return inLibrary() ? `<a href="#" class="cx-aff" data-aff="${esc(`${a.group}:${a.value}`)}" title="Show every ${esc(a.value)} card">${esc(text)}</a>` : `<b>${esc(text)}</b>`;

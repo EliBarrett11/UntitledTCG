@@ -1475,12 +1475,14 @@ function beginLastBattle(s, round) {
   log(s, `The Last Battle begins (${reason}).`);
 }
 
-// 8.3: a Favour condition: { cardType }, { class }, { race }, { kind } or { series }.
+// 8.3: a Favour condition: { cardType }, { class }, { race }, { kind }, { realm } or { series }.
 export function meetsCondition(card, cond) {
   if (cond.cardType && card.cardType !== cond.cardType) return false;
   if (cond.class && card.traits?.class !== cond.class) return false;
   if (cond.race && card.traits?.race !== cond.race) return false;
   if (cond.kind && card.traits?.kind !== cond.kind) return false;
+  // (Stage U: a Realm, which Characters and Monsters share.)
+  if (cond.realm && card.traits?.realm !== cond.realm) return false;
   if (cond.series && card.series !== cond.series) return false;
   return true;
 }

@@ -142,9 +142,9 @@ test('the summary: types, creature curve by starting Level, Actions by cost, aff
   assert.equal(s.creatureCurve[8], 1, 'the Wyrm starts at Level 8');
   assert.deepEqual(s.campaigns, ["Lady Corwen's Commission"]);
   assert.ok(s.affiliations.some((a) => a.group === 'class' && a.value === 'Fighter'));
-  // (Stage N: every Character has a home group too.)
-  assert.deepEqual(affiliationsOf(cardDef('ironhide-brawler')), [{ group: 'class', value: 'Fighter' }, { group: 'ancestry', value: 'Orc' }, { group: 'home', value: 'Ironhide' }]);
-  assert.deepEqual(affiliationsOf(cardDef('gloomfang-wolf')), [{ group: 'kind', value: 'Beast' }]);
+  // (Stage N: every Character has a home group too; stage U: a Realm instead.)
+  assert.deepEqual(affiliationsOf(cardDef('ironhide-brawler')), [{ group: 'class', value: 'Fighter' }, { group: 'ancestry', value: 'Orc' }, { group: 'realm', value: 'The Red Steppe' }]);
+  assert.deepEqual(affiliationsOf(cardDef('gloomfang-wolf')), [{ group: 'kind', value: 'Beast' }, { group: 'realm', value: 'The Thornwood' }]);
   assert.deepEqual(rewardsOf(cardDef('call-to-arms')), [{ group: 'class', value: 'Fighter' }]);
   assert.deepEqual(rewardsOf(cardDef('firebolt')), []);
 });

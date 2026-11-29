@@ -66,11 +66,18 @@ test('Campaigns: each has a length, and its Campaign Creature arrives at that le
     { 'the-bounty-board': ['defeat', 3], 'the-smugglers-run': ['itemsBought', 2], 'the-siege-of-greywater': ['warlordDamage', 6], 'the-grove-accord': ['dominate', 3], 'the-ember-crown': ['defeat', 8] });
 });
 
-test('home groups: every Character series has one; Campaign Creatures and Monsters have none', () => {
-  const homes = Object.fromEntries(CARDS.filter((d) => d.cardType === 'Character').map((d) => [d.firstName, d.traits.home]));
-  assert.deepEqual(homes, { Garrick: 'Oathsworn', Fennick: 'Hollowfoot', Corvin: 'Ashen Spire', Brenna: 'Deepforge', Ilyra: 'Thornwood', Gorran: 'Ironhide', Tilda: 'Cinderwick', Elowen: 'Duskmere',
-    Maren: 'Lanternhall', Hilde: 'Stonewatch', Vessa: 'Nightglass', Tamsin: 'Hearthmoor', Grusha: 'Redmaw', Pell: 'Cogwright' });
-  assert.ok(CARDS.filter((d) => d.cardType === 'Monster').every((d) => !d.traits.home));
+test('Realms (stage U, approved by Elliott, 29 November 2026): every creature has one, Campaign Creatures too; no home groups', () => {
+  const REALMS = ['The Crownlands', 'The Hearthvales', 'The Thornwood', 'The Mistveil', 'The Highpeaks', 'The Red Steppe', 'The Barrowmoor', 'The Emberwastes', 'The Frostmarch', 'The Sunken Coast'];
+  const realm = Object.fromEntries(CARDS.filter((d) => d.cardType === 'Character' || d.cardType === 'Monster').map((d) => [d.firstName ?? d.id, d.traits.realm]));
+  assert.deepEqual(realm, { Garrick: 'The Crownlands', Fennick: 'The Hearthvales', Corvin: 'The Crownlands', Brenna: 'The Highpeaks', Ilyra: 'The Thornwood', Gorran: 'The Red Steppe',
+    'gloomfang-wolf': 'The Thornwood', 'barrow-shade': 'The Barrowmoor', 'stonehide-basilisk': 'The Highpeaks', Tilda: 'The Hearthvales', Elowen: 'The Mistveil', 'mossback-ancient': 'The Thornwood',
+    'the-ashen-wyrm': 'The Emberwastes', Maren: 'The Crownlands', Hilde: 'The Highpeaks', 'mirefang-stalker': 'The Mistveil', Vessa: 'The Thornwood', Tamsin: 'The Hearthvales',
+    'cairn-revenant': 'The Barrowmoor', 'skyreach-wyvern': 'The Highpeaks', Grusha: 'The Red Steppe', Pell: 'The Hearthvales', 'rime-elemental': 'The Frostmarch', 'ironclaw-bear': 'The Red Steppe',
+    'the-deepmaw': 'The Sunken Coast' });
+  const lc = Object.fromEntries(CARDS.filter((d) => d.cardType === 'Campaign').map((d) => [d.campaignCreature.name.split(',')[0].split(' the ')[0], d.campaignCreature.traits.realm]));
+  assert.deepEqual(lc, { Aldric: 'The Crownlands', Rook: 'The Crownlands', Wren: 'The Sunken Coast', Brannoc: 'The Red Steppe', Oakheart: 'The Thornwood', Ysolde: 'The Emberwastes' });
+  for (const r of [...Object.values(realm), ...Object.values(lc)]) assert.ok(REALMS.includes(r), r);
+  assert.ok(CARDS.every((d) => !d.traits?.home && !d.campaignCreature?.traits?.home), 'no home groups left');
 });
 
 // --- Rally, Venom, Choose one ------------------------------------------------------------------------------------

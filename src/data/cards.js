@@ -14,7 +14,7 @@ export const CARDS = [
     "traits": {
       "class": "Fighter",
       "race": "Human",
-      "home": "Oathsworn"
+      "realm": "The Crownlands"
     },
     "forms": [
       {
@@ -101,7 +101,7 @@ export const CARDS = [
     "traits": {
       "class": "Rogue",
       "race": "Halfling",
-      "home": "Hollowfoot"
+      "realm": "The Hearthvales"
     },
     "forms": [
       {
@@ -203,7 +203,7 @@ export const CARDS = [
     "traits": {
       "class": "Wizard",
       "race": "Human",
-      "home": "Ashen Spire"
+      "realm": "The Crownlands"
     },
     "forms": [
       {
@@ -319,7 +319,7 @@ export const CARDS = [
     "traits": {
       "class": "Cleric",
       "race": "Dwarf",
-      "home": "Deepforge"
+      "realm": "The Highpeaks"
     },
     "forms": [
       {
@@ -437,7 +437,7 @@ export const CARDS = [
     "traits": {
       "class": "Ranger",
       "race": "Elf",
-      "home": "Thornwood"
+      "realm": "The Thornwood"
     },
     "forms": [
       {
@@ -553,7 +553,7 @@ export const CARDS = [
     "traits": {
       "class": "Fighter",
       "race": "Orc",
-      "home": "Ironhide"
+      "realm": "The Red Steppe"
     },
     "forms": [
       {
@@ -645,7 +645,8 @@ export const CARDS = [
     "guard": null,
     "prime": 3,
     "traits": {
-      "kind": "Beast"
+      "kind": "Beast",
+      "realm": "The Thornwood"
     },
     "forms": [
       {
@@ -723,7 +724,8 @@ export const CARDS = [
     "guard": null,
     "prime": 6,
     "traits": {
-      "kind": "Undead"
+      "kind": "Undead",
+      "realm": "The Barrowmoor"
     },
     "forms": [
       {
@@ -833,7 +835,8 @@ export const CARDS = [
     "guard": null,
     "prime": 6,
     "traits": {
-      "kind": "Beast"
+      "kind": "Beast",
+      "realm": "The Highpeaks"
     },
     "forms": [
       {
@@ -918,7 +921,7 @@ export const CARDS = [
     "traits": {
       "class": "Wizard",
       "race": "Gnome",
-      "home": "Cinderwick"
+      "realm": "The Hearthvales"
     },
     "forms": [
       {
@@ -1030,7 +1033,7 @@ export const CARDS = [
     "traits": {
       "class": "Seer",
       "race": "Elf",
-      "home": "Duskmere"
+      "realm": "The Mistveil"
     },
     "forms": [
       {
@@ -1137,7 +1140,8 @@ export const CARDS = [
     "guard": "Shield",
     "prime": 8,
     "traits": {
-      "kind": "Treant"
+      "kind": "Treant",
+      "realm": "The Thornwood"
     },
     "forms": [
       {
@@ -1232,7 +1236,8 @@ export const CARDS = [
     "guard": null,
     "location": "the-ashfall",
     "traits": {
-      "kind": "Dragon"
+      "kind": "Dragon",
+      "realm": "The Emberwastes"
     },
     "forms": [
       {
@@ -1750,7 +1755,8 @@ export const CARDS = [
       "cardX": 760,
       "traits": {
         "class": "Fighter",
-        "race": "Human"
+        "race": "Human",
+        "realm": "The Crownlands"
       },
       "speed": "Steady",
       "attackKind": "Martial",
@@ -1780,7 +1786,7 @@ export const CARDS = [
     "traits": {
       "race": "Human",
       "class": "Bard",
-      "home": "Lanternhall"
+      "realm": "The Crownlands"
     },
     "forms": [
       {
@@ -1942,7 +1948,7 @@ export const CARDS = [
     "traits": {
       "race": "Dwarf",
       "class": "Fighter",
-      "home": "Stonewatch"
+      "realm": "The Highpeaks"
     },
     "forms": [
       {
@@ -2087,7 +2093,8 @@ export const CARDS = [
     "guard": null,
     "prime": 3,
     "traits": {
-      "kind": "Beast"
+      "kind": "Beast",
+      "realm": "The Mistveil"
     },
     "forms": [
       {
@@ -2337,7 +2344,8 @@ export const CARDS = [
       "cardX": 770,
       "traits": {
         "race": "Human",
-        "class": "Rogue"
+        "class": "Rogue",
+        "realm": "The Crownlands"
       },
       "speed": "Swift",
       "attackKind": "Martial",
@@ -2366,7 +2374,7 @@ export const CARDS = [
     "traits": {
       "race": "Elf",
       "class": "Rogue",
-      "home": "Nightglass"
+      "realm": "The Thornwood"
     },
     "forms": [
       {
@@ -2500,7 +2508,7 @@ export const CARDS = [
     "traits": {
       "race": "Halfling",
       "class": "Cleric",
-      "home": "Hearthmoor"
+      "realm": "The Hearthvales"
     },
     "forms": [
       {
@@ -2632,7 +2640,8 @@ export const CARDS = [
     "guard": "Shield",
     "prime": 6,
     "traits": {
-      "kind": "Undead"
+      "kind": "Undead",
+      "realm": "The Barrowmoor"
     },
     "forms": [
       {
@@ -2729,7 +2738,8 @@ export const CARDS = [
     "guard": null,
     "prime": 4,
     "traits": {
-      "kind": "Dragon"
+      "kind": "Dragon",
+      "realm": "The Highpeaks"
     },
     "forms": [
       {
@@ -3005,7 +3015,8 @@ export const CARDS = [
       "cardX": 680,
       "traits": {
         "race": "Halfling",
-        "class": "Rogue"
+        "class": "Rogue",
+        "realm": "The Sunken Coast"
       },
       "speed": "Swift",
       "attackKind": "Martial",
@@ -3063,7 +3074,8 @@ export const CARDS = [
       "cardX": 720,
       "traits": {
         "race": "Orc",
-        "class": "Fighter"
+        "class": "Fighter",
+        "realm": "The Red Steppe"
       },
       "speed": "Steady",
       "attackKind": "Martial",
@@ -3120,7 +3132,8 @@ export const CARDS = [
       "artFull": "assets/cards-v3/oakheart-the-grove-guardian.jpg",
       "cardX": 760,
       "traits": {
-        "kind": "Treant"
+        "kind": "Treant",
+        "realm": "The Thornwood"
       },
       "speed": "Slow",
       "attackKind": "Martial",
@@ -3178,7 +3191,8 @@ export const CARDS = [
       "cardX": 760,
       "traits": {
         "race": "Human",
-        "class": "Wizard"
+        "class": "Wizard",
+        "realm": "The Emberwastes"
       },
       "speed": "Swift",
       "attackKind": "Arcane",
@@ -3305,7 +3319,7 @@ export const CARDS = [
     "traits": {
       "race": "Orc",
       "class": "Seer",
-      "home": "Redmaw"
+      "realm": "The Red Steppe"
     },
     "forms": [
       {
@@ -3444,7 +3458,7 @@ export const CARDS = [
     "traits": {
       "race": "Gnome",
       "class": "Artificer",
-      "home": "Cogwright"
+      "realm": "The Hearthvales"
     },
     "forms": [
       {
@@ -3562,7 +3576,8 @@ export const CARDS = [
     "guard": "Ward",
     "prime": 7,
     "traits": {
-      "kind": "Elemental"
+      "kind": "Elemental",
+      "realm": "The Frostmarch"
     },
     "forms": [
       {
@@ -3668,7 +3683,8 @@ export const CARDS = [
     "guard": null,
     "prime": 6,
     "traits": {
-      "kind": "Beast"
+      "kind": "Beast",
+      "realm": "The Red Steppe"
     },
     "forms": [
       {
@@ -3889,7 +3905,8 @@ export const CARDS = [
     "guard": null,
     "location": "the-drowned-reach",
     "traits": {
-      "kind": "Beast"
+      "kind": "Beast",
+      "realm": "The Sunken Coast"
     },
     "forms": [
       {

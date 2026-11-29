@@ -129,7 +129,7 @@ const SCENES = [
   }, need: '.menu .menu-title' },
   { name: 'n-undying', query: '?seed=10&scene=n-undying&pace=100000', need: '[data-cell="p2:3"] .cv-undying' },
   { name: 'n-library', query: '?screen=library', steps: async (p) => {
-    for (const v of ['class:Bard', 'class:Artificer', 'kind:Elemental', 'home:Redmaw', 'home:Nightglass']) await scrollClick(p, `[data-lib="chip"][data-g="affiliation"][data-v="${v}"]`, 0);
+    for (const v of ['class:Bard', 'class:Artificer', 'kind:Elemental', 'realm:The Red Steppe', 'realm:The Thornwood']) await scrollClick(p, `[data-lib="chip"][data-g="affiliation"][data-v="${v}"]`, 0);
   }, need: '.lf-chip.on[data-v="kind:Elemental"]' },
   { name: 'n-library-length', query: '?screen=library', steps: async (p) => { await scrollClick(p, '[data-lib="chip"][data-g="length"][data-v="Side-Quest"]'); await scrollClick(p, '[data-lib="chip"][data-g="length"][data-v="Long"]'); }, need: '.lf-chip.on[data-g="length"]' },
   { name: 'n-page', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Maren'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="lanternhall-minstrel"]', 0); await clickTop(p, '[data-lib-card="lanternhall-minstrel"] .lib-page', 0); await p.waitForSelector('#codex:not([hidden]) .cx-elv', { timeout: 5000 }).catch(() => {}); }, need: '#codex:not([hidden]) .cx-elv' },

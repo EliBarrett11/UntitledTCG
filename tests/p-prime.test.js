@@ -161,10 +161,10 @@ test('the first deck: 40 cards, 18 creatures, the three new series once each', (
   assert.equal(FIRST_DECK.filter((id) => isCreature(cardDef(id))).length, 18);
   const copies = Object.fromEntries(DECKS.first.cards.map((x) => [x.id, x.copies]));
   for (const id of ['hollowfoot-cutpurse', 'barrow-shade', 'ironhide-brawler', 'cinderwick-prodigy', 'duskmere-oracle', 'mossback-ancient']) assert.equal(copies[id], 1, id);
-  // (Stage N: every Character has its home group.)
-  assert.deepEqual(cardDef('cinderwick-prodigy').traits, { class: 'Wizard', race: 'Gnome', home: 'Cinderwick' });
-  assert.deepEqual(cardDef('duskmere-oracle').traits, { class: 'Seer', race: 'Elf', home: 'Duskmere' });
-  assert.deepEqual(cardDef('mossback-ancient').traits, { kind: 'Treant' });
+  // (Stage N: every Character has its home group; stage U: its Realm instead.)
+  assert.deepEqual(cardDef('cinderwick-prodigy').traits, { class: 'Wizard', race: 'Gnome', realm: 'The Hearthvales' });
+  assert.deepEqual(cardDef('duskmere-oracle').traits, { class: 'Seer', race: 'Elf', realm: 'The Mistveil' });
+  assert.deepEqual(cardDef('mossback-ancient').traits, { kind: 'Treant', realm: 'The Thornwood' });
 });
 
 // --- The curve ---
