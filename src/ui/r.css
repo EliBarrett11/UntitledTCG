@@ -24,9 +24,9 @@
 .card-wide .wide-lvl { position: absolute; right: 12px; top: 10px; height: 30px; padding: 0 10px 0 8px; display: flex; gap: 4px; align-items: center; border-radius: 15px;
   font: 700 17px/1 Cinzel, serif; color: #1a0f08; background: radial-gradient(circle at 40% 35%, #fff0bf, #e7b552 55%, #9c6a1e); box-shadow: 0 0 0 2px #1a0f08, 0 0 0 3px #fff1c4, 0 0 12px rgba(255,196,80,.6); }
 .card-wide .wide-lvl svg { width: 15px; height: 15px; fill: #fff3c8; stroke: #5a3a0c; stroke-width: 1.4; }
-.card-wide .wide-name { position: absolute; left: 70px; right: 70px; bottom: 58px; text-align: center; font: 700 22px/1.1 Cinzel, serif; color: #ffe9b0; letter-spacing: 1px;
+.card-wide .wide-name { position: static; max-width: 100%; text-align: center; font: 700 22px/1.1 Cinzel, serif; color: #ffe9b0; letter-spacing: 1px;
   text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.8); overflow: hidden; text-overflow: ellipsis; }
-.card-wide .wide-sub { position: absolute; left: 70px; right: 70px; bottom: 40px; text-align: center; font: 700 10.5px/1.2 Cinzel, serif; letter-spacing: 1.6px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95); overflow: hidden; text-overflow: ellipsis; }
+.card-wide .wide-sub { text-transform: uppercase; position: static; max-width: 100%; white-space: normal; letter-spacing: 1.2px !important; text-align: center; font: 700 10.5px/1.2 Cinzel, serif; letter-spacing: 1.6px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95); overflow: hidden; text-overflow: ellipsis; }
 .card-wide .wide-atk, .card-wide .wide-hp { position: absolute; bottom: 8px; width: 54px; height: 40px; border-radius: 10px; background: rgba(10,7,5,.94); box-shadow: inset 0 0 0 1.3px #d9a84a; display: grid; place-items: center; }
 .card-wide .wide-atk { left: 10px; }
 .card-wide .wide-hp { right: 10px; }
@@ -65,3 +65,7 @@
 /* Stage R: the top row's preview badges sit above the cards, so the enemy Warlord's badge moves inside its panel
    (bottom right) instead of hanging below it over the first lane. */
 .warlord-badge { left: 296px; top: 84px; }
+
+/* (Stage U: every Monster uses the wide token. Its name and its type line stack in one box above the stats, clear of the
+   Attack and Health tabs; a long type line wraps to a second line and lifts the name with it.) */
+.card-wide .wide-title { position: absolute; left: 70px; right: 70px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2; }

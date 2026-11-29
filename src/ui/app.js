@@ -331,7 +331,7 @@ export function startApp(params) {
       me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = [];
       me.row[1] = { ...L('ironhide-brawler', 5, 'scene-atk'), spent: false };
       them.row[3] = { ...L('oathsworn-recruit', 5, 'scene-shield'), spent: true };
-      them.row[5] = { ...L('gloomfang-wolf', 4, 'scene-wolf'), spent: true };
+      them.row[4] = { ...L('gloomfang-wolf', 4, 'scene-wolf'), spent: true };
       them.row[6] = { ...L('deepforge-acolyte', 4, 'scene-priest'), spent: true };
       syncBonuses(s);
     },
@@ -352,17 +352,18 @@ export function startApp(params) {
       const place = (id, start, owner) => { const c = cardAtRound(id, s.round, `scene-loc-${id}`); s.locations.push({ uid: `loc-scene-${id}`, owner, card: c, name: c.name, start, width: c.width, roundsLeft: c.rounds, passive: c.passive }); };
       place('gallows-hill', 0, HUMAN);
       place('stormbreak-crags', 4, AI);
+      // (Stage U: a Monster takes 2 lanes, both in one Location or both in the Wilds.)
       me.row[0] = L('stonewatch-bulwark', 6, 'scene-hilde', { health: 7, currentHealth: 7 });
       me.row[1] = L('lanternhall-minstrel', 4, 'scene-maren', { primeSummon: true });
       me.row[2] = L('cairn-revenant', 5, 'scene-cairn');
       me.row[4] = L('ironclaw-bear', 5, 'scene-bear', { spent: false });
-      me.row[5] = L('nightglass-blade', 4, 'scene-vessa', { spent: false });
-      me.row[6] = L('cogwright-inventor', 4, 'scene-pell', { primeSummon: true, attack: 4, health: 5, currentHealth: 5 });
+      me.row[6] = L('nightglass-blade', 4, 'scene-vessa', { spent: false });
+      me.row[7] = L('cogwright-inventor', 4, 'scene-pell', { primeSummon: true, attack: 4, health: 5, currentHealth: 5 });
       them.row[0] = L('redmaw-shaman', 5, 'scene-grusha', { primeSummon: true });
-      them.row[1] = L('rime-elemental', 5, 'scene-rime');
-      them.row[3] = L('hearthmoor-keeper', 4, 'scene-tamsin');
+      them.row[1] = L('hearthmoor-keeper', 4, 'scene-tamsin');
+      them.row[2] = L('rime-elemental', 5, 'scene-rime');
       them.row[4] = L('skyreach-wyvern', 4, 'scene-wyvern', { primeSummon: true });
-      them.row[5] = L('mirefang-stalker', 4, 'scene-mirefang');
+      them.row[6] = L('mirefang-stalker', 4, 'scene-mirefang');
       syncBonuses(s);
       me.row[4].currentHealth = 2;
       syncBonuses(s);
@@ -391,7 +392,7 @@ export function startApp(params) {
       me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
       me.row[3] = { ...L('ironhide-brawler', 5, 'scene-gorran'), spent: false };
       them.row[3] = { ...L('cairn-revenant', 5, 'scene-cairn'), spent: true, currentHealth: 2 };
-      them.row[5] = { ...L('rime-elemental', 4, 'scene-rime'), spent: true };
+      them.row[6] = { ...L('rime-elemental', 4, 'scene-rime'), spent: true };
       them.hand = them.hand.filter((c) => c.cardType !== 'Action');
       syncBonuses(s);
     },
@@ -400,7 +401,7 @@ export function startApp(params) {
     'n2-frozen': () => {
       N_SCENES['n-board']();
       const me = s.players[HUMAN];
-      Object.assign(me.row[5], { spent: true, frozen: true });
+      Object.assign(me.row[6], { spent: true, frozen: true });
     },
     'n2-chill': () => {
       s = structuredClone(s);
@@ -1041,6 +1042,12 @@ export function startApp(params) {
     drawAim(true);
     afterDraw();
     mountPlace();
+    // (Stage U: a redraw while a card is being dragged, a toast's timer for one, keeps the dragged card and its
+    // placement preview.)
+    if (drag?.active) {
+      if (drag.ghost && !drag.ghost.isConnected) stage.appendChild(drag.ghost);
+      if (drag.place) { mountPlace(drag.place, { dragging: true }); if (lastPlaceX != null) placeHover(drag.place, lastPlaceX); }
+    }
     // (Stage R: while you choose an attack's target, what protects each enemy it can't reach.)
     if (ui.sel?.cands?.[0]?.type === 'attack' && ui.sel.field === 'target') showProtect(ui.sel.cands[0].from);
   }
@@ -1067,8 +1074,10 @@ export function startApp(params) {
         lab.className = 'warlord-protect';
         lab.dataset.region = 'protect';
         lab.textContent = text;
-        lab.style.left = `${Math.round(r.x)}px`;
-        lab.style.top = `${Math.round(r.y + r.h + 6)}px`;
+        // (Stage U: inside the Warlord's panel, over its "Damage taken" line, so it never hangs over the board's top
+        // row, where a 2-lane token now reaches.)
+        lab.style.left = `${Math.round(r.x + 112)}px`;
+        lab.style.top = `${Math.round(r.y + r.h - 40)}px`;
         stage.appendChild(lab);
       }
       for (const g of p.by) stage.querySelector(`.slot-card[data-who="${g.who}"][data-space="${g.space}"]`)?.classList.add('guard-hint');
@@ -1785,21 +1794,6 @@ export function startApp(params) {
     ghostHome(drag);
     stage.querySelectorAll('.drop-ok, .drop-hover').forEach((x) => x.classList.remove('drop-ok', 'drop-hover'));
     clearProtect();
-    if (d.place) {
-      // (Stage U: dropped where the preview showed: there if it fits; refused with its reason if not.)
-      const over = keyAt(e.clientX, e.clientY);
-      const at = over && over !== 'warlord' ? placeHover(d.place, e.clientX) : null;
-      placeLayer()?.remove();
-      document.body.dataset.place = '';
-      if (!at) { ghostHome(d); return; }
-      if (!at.ok) { ghostHome(d); refuseCard(d.uid); document.body.dataset.refused = at.reason; return toast(at.reason); }
-      d.ghost?.remove();
-      ui.handSel = d.uid;
-      placedByDrop = true;
-      openHand(d.uid, d.place.legal.get(at.start));
-      placedByDrop = false;
-      return;
-    }
     if (drag.active) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
     drag = null;
   }
@@ -1836,8 +1830,7 @@ export function startApp(params) {
     drag.ghost.style.top = `${p.y}px`;
     drag.ghost.style.setProperty('--lean', `${drag.lean.toFixed(2)}deg`);
     if (drag.place) {
-      const over = keyAt(e.clientX, e.clientY);
-      if (over && over !== 'warlord') placeHover(drag.place, e.clientX); else hideGhost(placeLayer());
+      if (overMap(e)) placeHover(drag.place, e.clientX); else hideGhost(placeLayer());
       return;
     }
     const k = keyAt(e.clientX, e.clientY);
@@ -1853,6 +1846,20 @@ export function startApp(params) {
     setTimeout(() => { suppressClick = false; }, 0);
     stage.querySelectorAll('.drop-ok, .drop-hover').forEach((x) => x.classList.remove('drop-ok', 'drop-hover'));
     clearProtect();
+    if (d.place) {
+      // (Stage U: dropped where the preview showed: there if it fits; refused with its reason if not.)
+      const at = overMap(e) ? placeHover(d.place, e.clientX) : null;
+      placeLayer()?.remove();
+      document.body.dataset.place = '';
+      if (!at) { ghostHome(d); return; }
+      if (!at.ok) { ghostHome(d); refuseCard(d.uid); document.body.dataset.refused = at.reason; return toast(at.reason); }
+      d.ghost?.remove();
+      ui.handSel = d.uid;
+      placedByDrop = true;
+      openHand(d.uid, d.place.legal.get(at.start));
+      placedByDrop = false;
+      return;
+    }
     const k = keyAt(e.clientX, e.clientY);
     const list = d.cands.filter((a) => { const ks = dropKeys(a); return ks.includes(k) || (ks.includes('map') && (k === 'map' || k?.startsWith('cell:'))); });
     // (Stage X1: refused, the card flies home; dropped where it can go, it lands there and the play's own moment follows.)

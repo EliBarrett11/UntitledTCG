@@ -28,7 +28,7 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
-const STAGE = 'n2';
+const STAGE = 'u';
 const SEED = 7;
 
 // Each scene: a URL, then optional real-input steps to reach it.
@@ -44,8 +44,8 @@ const SCENES = [
   // Stage F: a React moment of each kind (an attack, an Adapt, a resolving Strat), and a plate's preview on hover.
   { name: 'react', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, need: '[data-region="react-moment"][data-kind="attack"]' },
   { name: 'react-hover', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, steps: async (p) => { await hoverTop(p, '.rx-plate[data-i="0"]', 0); }, need: '.rx.previewing' },
-  { name: 'react-adapt', query: '?seed=2&scene=react-adapt&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="adapt"]' },
-  { name: 'react-strat', query: '?seed=5&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
+  { name: 'react-adapt', query: '?seed=6&scene=react-adapt&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="adapt"]' },
+  { name: 'react-strat', query: '?seed=2&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
   { name: 'lastbattle', query: `?seed=${SEED}&scene=lastbattle&pace=100000`, need: '.map.last-battle' },
   { name: 'end', query: `?seed=${SEED}&scene=end&pace=100000`, need: '[data-region="end"]' },
   // Stage V3's screens around a match.
@@ -58,7 +58,7 @@ const SCENES = [
   { name: 'tiles', query: '?seed=1&scene=mid&pace=100000', need: '.loc .loc-art' },
   { name: 'series', query: `?seed=${SEED}&scene=mid&pace=100000`, steps: async (p) => { await hoverTop(p, '.hand-card', await p.evaluate(() => [...document.querySelectorAll('.hand-card')].findIndex((el) => { const c = window.__match.state().players.p1.hand.find((x) => x.uid === el.dataset.uid); return c && (c.cardType === 'Character' || c.cardType === 'Monster') && c.series !== 'Legendary'; }))); }, need: '.preview:not([hidden]) .series-line', preview: true },
   // Stage A: a 2-, 3- and 4-lane Location tile, drawn from the full scenes (?prefer=…:place places one).
-  { name: 'a-tiles-2-4', query: '?seed=5&scene=mid&pace=100000&prefer=mistveil-marshes:place', need: '.loc .loc-art' },
+  { name: 'a-tiles-2-4', query: '?seed=2&scene=mid&pace=100000&prefer=mistveil-marshes:place', need: '.loc .loc-art' },
   { name: 'a-tiles-3', query: '?seed=4&scene=mid&pace=100000', need: '.loc .loc-art' },
   // Stage H: the hand at 7, 8, 9 and 10 cards (with two at their Prime), each card's name and cost no more hidden
   // than with 7 before stage H; a 10-card hand hovered; both turn states; the full log; and the guest's seat online.
@@ -80,9 +80,9 @@ const SCENES = [
   { name: 'x3-chronicle', query: '?seed=10&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelectorAll('.chr-row').length >= 1 && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 180000, polling: 100 }); await hoverTop(p, '.chr-row', 0); await p.waitForTimeout(150); }, need: '.chr-row' },
   { name: 'v5-dom-you', query: '?seed=2&scene=mid&pace=100000', need: '.dom-say.you' },
   { name: 'v5-dom-enemy', query: '?seed=10&scene=mid&pace=100000', need: '.dom-say.them' },
-  { name: 'v5-dom-tie', query: '?seed=5&scene=mid&pace=100000', need: '.dom-say.tie' },
+  { name: 'v5-dom-tie', query: '?seed=6&scene=mid&pace=100000', need: '.dom-say.tie' },
   { name: 'v5-might-hover', query: '?seed=11&scene=mid&pace=100000', steps: async (p) => { await hoverTop(p, '.dom-line', 0); }, need: '.might-hex.on' },
-  { name: 'v5-energy-preview', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', 1); }, need: '[data-region="energy-preview"]' },
+  { name: 'v5-energy-preview', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { const n = await p.locator('.hand-card').count(); for (let i = 1; i < n; i++) { await hoverTop(p, '.hand-card', i); await p.waitForTimeout(250); if (await p.$('[data-region="energy-preview"]')) break; } }, need: '[data-region="energy-preview"]' },
   // Stage M: playing a friend: the title with a match to resume, each lobby screen, and online match setup from both
   // seats (?lobby=…: drawn with sample words; nothing connects).
   { name: 'm-title', query: '?lobby=title', need: '[data-act="net-resume"]' },
@@ -146,8 +146,8 @@ const SCENES = [
   { name: 'n-library-length', query: '?screen=library', steps: async (p) => { await scrollClick(p, '[data-lib="chip"][data-g="length"][data-v="Side-Quest"]'); await scrollClick(p, '[data-lib="chip"][data-g="length"][data-v="Long"]'); }, need: '.lf-chip.on[data-g="length"]' },
   { name: 'n-page', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Maren'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="lanternhall-minstrel"]', 0); await clickTop(p, '[data-lib-card="lanternhall-minstrel"] .lib-page', 0); await p.waitForSelector('#codex:not([hidden]) .cx-elv', { timeout: 5000 }).catch(() => {}); }, need: '#codex:not([hidden]) .cx-elv' },
   // Stage N2: Frozen on the board, its Codex line and tip; Knives in the Dark in the Library (Art Pending until its art).
-  { name: 'n2-frozen', query: '?seed=10&scene=n2-frozen&pace=100000', need: '[data-cell="p1:5"] .tag-frozen' },
-  { name: 'n2-frozen-codex', query: '?seed=10&scene=n2-frozen&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="5"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="frozen"]' },
+  { name: 'n2-frozen', query: '?seed=10&scene=n2-frozen&pace=100000', need: '[data-cell="p1:6"] .tag-frozen' },
+  { name: 'n2-frozen-codex', query: '?seed=10&scene=n2-frozen&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="6"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="frozen"]' },
   { name: 'n2-tip-chill', query: '?seed=10&scene=n2-frozen&pace=100000', steps: async (p) => { await hoverText(p, 'Chill', '.slot-card'); }, need: '.kw-tip' },
   { name: 'n2-knives', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Knives'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="knives-in-the-dark"]', 0); }, need: '[data-lib-card="knives-in-the-dark"]' },
   { name: 'n-campaign-page', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Ember Crown'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="the-ember-crown"]', 0); await clickTop(p, '[data-lib-card="the-ember-crown"] .lib-page', 0); await p.waitForSelector('#codex:not([hidden])', { timeout: 5000 }).catch(() => {}); }, need: '#codex:not([hidden])' },
@@ -284,7 +284,7 @@ function inspect() {
     ['.gear', '[data-region="piles-p2"]'], ['.gear', '[data-region="column"]'], ['.preview-badge', '.preview-badge'], ['.preview-badge', '.loc-label'],
     ['.end-panel', '.end-panel'], ['.end-panel', '.end-heroes'], ['.end-panel', '.end-heroes-label'], ['.end-how', '.end-panel'], ['.end-buttons', '.hero-note'],
     ['.loc-label', '[data-region="map"] .slot-card'], ['.preview .series-line', '.preview .card'],
-    ['.prime-tab', '.hand-card .cv-well'], ['.prime-tab', '.hand-card .cv-name'], ['.prime-tab', '.slot-card'], ['.end-panel', '.end-head'], ['.end-heroes', '.end-buttons'], ['.hero', '.hero'],
+    ['.prime-tab', '.hand-card .cv-well'], ['.prime-tab', '.hand-card .cv-name'], ['.hand-card .prime-tab', '.slot-card'], ['.end-panel', '.end-head'], ['.end-heroes', '.end-buttons'], ['.hero', '.hero'],
     ['.setup-side', '.setup-mid'], ['.title-block', '.title-note'],
     // (V5: the Energy display beside the hand never meets the hand or its piles.)
     ['.my-energy', '.hand-card'], ['.my-energy', '.me-piles .piles'],

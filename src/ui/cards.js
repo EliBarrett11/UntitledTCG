@@ -520,9 +520,10 @@ export function renderWideToken(c, w, h, opts = {}) {
   const kw = keywordsOf(c);
   const trig = triggerLines(c)[0]?.match(/^\*\*(.+?):\*\*/)?.[1];
   // (Stage U: what it is: a Legendary, a Campaign Creature or a Monster.)
-  const what = c.legendary ? 'LEGENDARY' : c.campaignCreature ? 'CAMPAIGN CREATURE' : 'MONSTER';
+  // (Written in its own case, set in capitals by CSS, so its keywords' tips find them.)
+  const what = c.legendary ? 'Legendary' : c.campaignCreature ? 'Campaign Creature' : 'Monster';
   const special = !!(c.legendary || c.campaignCreature || c.stage === 'prime');
-  const sub = [what, c.traits?.kind?.toUpperCase(), ...kw.map((x) => x.toUpperCase()), trig?.toUpperCase()].filter(Boolean).join(' · ');
+  const sub = [what, c.traits?.kind, ...kw, trig].filter(Boolean).join(' · ');
   const sn = SPEEDN[c.speed] ?? 2;
   const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   const cw = 9 * (sn - 1) + 8;
@@ -530,11 +531,12 @@ export function renderWideToken(c, w, h, opts = {}) {
   return `<div class="card card-wide${special ? ' foil' : ''}${c.legendary ? ' legendary' : ''} ${opts.classes ?? ''}" style="--accent:${acc};width:${w}px;height:${h}px" data-card="${esc(c.id)}">
     <div class="wide-clip">${art}<div class="wide-shade"></div><div class="holo"></div></div>
     <div class="wide-rim" aria-hidden="true"></div>
-    <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'LEGENDARY' ? 'Legendary' : 'Level'}, Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
-    <div class="wide-name nowrap" data-z="text">${esc(nameParts(c).first)}</div>
-    <div class="wide-sub nowrap" data-z="text" style="color:${acc}">${esc(sub)}</div>
+    <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'Legendary' ? 'Legendary, ' : ''}Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
+    <div class="wide-title"><div class="wide-name nowrap" data-z="text">${esc(nameParts(c).first)}</div>
+    <div class="wide-sub" data-z="text" style="color:${acc}">${esc(sub)}</div></div>
     <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
     <div class="wide-hp">${num('tab-h', v.hp, v.ht, v.hTitle, `Health ${v.hp}`)}</div>
+    ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}
     <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg><span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>
   </div>`;
 }
