@@ -1,0 +1,14 @@
+  25 matches played
+  50 matches played
+  75 matches played
+  100 matches played
+  125 matches played
+  150 matches played
+  175 matches played
+  200 matches played
+  225 matches played
+  250 matches played
+  275 matches played
+  300 matches played
+300 matches with random legal decks from the 60-card pool: no crash, no illegal state, no stall (173 s; 7.7 Rounds on average).
+Cards played in at least one match: 59 of 60 (never: the-smugglers-run).

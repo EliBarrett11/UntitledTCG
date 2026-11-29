@@ -18,10 +18,10 @@ export const GLOSSARY = Object.freeze({
   releasedPile: { term: 'The Released Pile', section: '3', names: ['Released Pile'], quotes: [
     "The Released Pile: where defeated Characters and Monsters go, and cards Released by Events. It's never reshuffled."] },
   drawPile: { term: 'The Draw Pile', section: '5.1', names: ['Draw Pile'], quotes: [
-    'Each player draws 7 cards, less one per card they Retained.',
+    'Each player draws 7 cards, less one per card they Retained (a Campaign reward in hand never counts: 8.4).',
     'When a player must draw from an empty Draw Pile, their Discard Pile is shuffled to make a new one; if both are empty, they draw nothing. (The Released Pile is never used.)'] },
   discardPile: { term: 'The Discard Pile', section: '5.3', names: ['Discard Pile'], quotes: [
-    'Each player discards their hand, except Retained cards.',
+    'Each player discards their hand, except Retained cards and Campaign rewards (8.4).',
     'When a player must draw from an empty Draw Pile, their Discard Pile is shuffled to make a new one; if both are empty, they draw nothing.'] },
   round: { term: 'Round', section: '5', names: ['Round'], quotes: ['Each Round has three phases: Dawn, the Battle Phase and Dusk.'] },
   dawn: { term: 'Dawn', section: '5.1', names: ['Dawn'], quotes: [
@@ -50,7 +50,7 @@ export const GLOSSARY = Object.freeze({
   form: { term: 'Forms', section: '7.1', names: ['forms', 'form'], quotes: [
     "Three forms per series, two Levels each: young (the series' first two Levels), grown (the next two) and elder (the last two). The Prime can fall in any form."] },
   cost: { term: 'Cost', section: '7', names: ['cost'], quotes: [
-    "Cost: ceil(Level / 2) Energy. Level 1–2 costs 1, 3–4 costs 2, 5–6 costs 3, 7–8 costs 4. Legendary cards cost 5 and are Level 8 from the start. Campaign Creatures are at their Campaign's Level (8.4) and arrive free."] },
+    "Cost: ceil(Level / 2) Energy. Level 1–2 costs 1, 3–4 costs 2, 5–6 costs 3, 7–8 costs 4. Legendary cards cost 5 and are Level 8 from the start. Campaign Creatures are at their Campaign's Level (8.4) and cost 0."] },
   prime: { term: 'Prime', section: '7.1', names: ['Prime', 'Rising', 'Waning'], quotes: [
     'Prime: each Character and Monster series names one Prime Level. A card is Rising below it, Prime at it and Waning above it.',
     'At the Prime Level a card has +1 Attack and +1 Health on top of the curve.',
@@ -63,7 +63,8 @@ export const GLOSSARY = Object.freeze({
   traits: { term: 'Traits', section: '7', names: ['Traits', 'Class', 'Race'], quotes: [
     'Traits: every Character has a Class and a Race. Traits carry no rules of their own until a keyword, trigger or effect refers to them.'] },
   creature: { term: 'Creature', section: '12', names: ['creatures', 'creature', 'Characters', 'Character', 'Monsters', 'Monster'], quotes: [
-    '"Creature" in card text means a Character or Monster.', 'Monsters follow every rule in this section exactly as Characters do, for now.'] },
+    '"Creature" in card text means a Character or Monster.', 'Monsters follow every rule in this section exactly as Characters do, except that every Monster is 2 lanes wide (7.3).',
+    'Every Monster takes 2 adjacent spaces on its owner\'s side, at every Level and in every form: Legendaries (7.2) and Monster Campaign Creatures (Oakheart) too. A Character takes one space.'] },
   attack: { term: 'Attack', section: '7, 8.1', names: ['Attack'], quotes: [
     'Attack: the damage it deals.',
     "Trades: the attacker deals its Attack to the target. If the target is Ready, it hits back with its Attack (whether it's Ready is checked when the attack resolves, after any React). Afterwards the attacker is Spent."] },
@@ -80,7 +81,7 @@ export const GLOSSARY = Object.freeze({
     'A Ward does the same against Arcane attacks.',
     "A guard also protects its Warlord, but only against attackers of the matching kind standing in the guard's own Location.", 'Action cards ignore guards.'] },
   summon: { term: 'Summon', section: '7', names: ['Summoning', 'Summon', 'summoned'], quotes: [
-    'Summoning (an action): pay the cost and place it in an empty space on your side (a Legendary takes 3: section 7.2). It arrives Spent. Summoned at its Prime Level, it gives its player +1 Renown (7.1).'] },
+    'Summoning (an action): pay the cost and place it in an empty space on your side (a Monster takes 2 side by side: sections 7.2 and 7.3). It arrives Spent. Summoned at its Prime Level, it gives its player +1 Renown (7.1).'] },
   active: { term: 'Active', section: '7', names: ['Active'], quotes: ['Active cards can act this Round.'] },
   ready: { term: 'Ready', section: '7', names: ['Ready'], quotes: ['A Ready card is one of the fastest Active cards on both sides: the highest Speed among all Active cards. Only Ready cards can attack.'] },
   spent: { term: 'Spent', section: '7', names: ['Spent'], quotes: ["A Spent card can't attack or hit back until the next Dawn."] },
@@ -110,15 +111,18 @@ export const GLOSSARY = Object.freeze({
     'Quests the engine can count: defeats, Locations dominated (each Location at a Dusk is 1; the Last Battle is 1), damage to the enemy Warlord, and Items bought from the Market.',
     'The Quest stays ticked and makes no further progress.'] },
   campaignCreature: { term: 'Campaign Creature', section: '8.4', names: ['Campaign Creature'], quotes: [
-    'Its Campaign Creature arrives Spent, in the empty space its player chooses. It takes one space. If there\'s no empty space, it waits, and the choice is offered as soon as a space frees up (at the Round step where waiting creatures arrive).',
+    "Its Campaign Creature card is put straight into its player's hand, the Campaign reward.",
+    'it costs nothing to play (0 Energy) and is played with the normal Summon action, whenever its player chooses, following the summoning rules (a Monster one takes 2 spaces: 7.3);',
+    'it has permanent Retain: it stays in hand through every Dusk at no cost and doesn\'t take up a slot in the hand: it never reduces the Dawn draw and never counts against a hand size;',
+    'both players see it: it\'s face up in its owner\'s hand, marked as the Campaign reward;',
     'A defeated Campaign Creature goes to the Released Pile.', 'Legendary cards and Campaign Creatures are always Prime.'] },
   legendary: { term: 'Legendary', section: '4, 7, 7.2', names: ['Legendary'], quotes: [
     'A Legendary card: at most 1 copy (any number of different Legendaries).', 'Legendary cards cost 5 and are Level 8 from the start.',
-    'Summoning: a Legendary needs 3 adjacent empty spaces on its owner\'s side, in lanes with no Location (for example the Wilds 1–3). Its player chooses where. It takes all 3 spaces. If no such place exists, it can\'t be summoned.',
+    'Summoning: a Legendary needs 2 adjacent empty spaces on its owner\'s side, in lanes with no Location (the Wilds). Its player chooses where (with the placement preview). It takes both spaces. If no such place exists, it can\'t be summoned.',
     'it has no countdown: it\'s removed as soon as its Legendary is defeated or leaves play, and those lanes become the Wilds again;',
     'its passive is always negative, and it applies to every creature there except the Legendary;'], see: ['location'] },
   location: { term: 'Location', section: '9', names: ['Locations', 'Location'], quotes: [
-    'Placing one is an action that costs no Energy. It covers the lane you choose and the lanes to its right (2, 3 or 4 lanes, set per card) on both sides.',
+    'Placing one is an action that costs no Energy. It covers the lanes you choose (2, 3 or 4 side by side, set per card) on both sides: you choose where, with the placement preview (stage U).',
     'Duration: a Location stays for a set number of Rounds, counting down at Dusk after scoring.',
     'Passive: each Location has one rule that applies to both players\' cards in it, immediately and while they stay. Losing a Health bonus never defeats a card: at least 1 Health is left.'], see: ['dominance'] },
   dominance: { term: 'Dominance', section: '9', names: ['dominance', 'Dominate', 'dominated', 'dominates', 'DOMINATES', 'DOMINATE'], quotes: [

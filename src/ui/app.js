@@ -503,6 +503,15 @@ export function startApp(params) {
       s.lastBattle = null;
       syncBonuses(s);
     },
+    // u-market: the Market in one phase (?phase=fresh|market|clearance), a 2-Gold Item on sale with 6 Stock.
+    'u-market': () => {
+      s = structuredClone(s);
+      const m = s.market;
+      const item = cardAtRound('healers-salve', s.round, 'scene-market-item');
+      m.onSale = { ...item, price: 2, stock: 6 }; m.full = 6; m.soldOut = null;
+      m.stock = { fresh: 6, market: 4, clearance: 1 }[params.get('phase') ?? 'market'] ?? 4;
+      s.players[HUMAN].gold = Math.max(s.players[HUMAN].gold, 4);
+    },
   };
   Object.assign(R_SCENES, U_SCENES);
 
@@ -1697,8 +1706,11 @@ export function startApp(params) {
     if (!e.target.closest?.('[data-region="place"]')) { hideGhost(placeLayer()); return; }
     placeHover(ui.place, e.clientX);
   });
+  // (Judged by where the pointer is over the map, not by the click's target: a redraw between press and release, a
+  // toast or a tip, can leave the click on the stage itself.)
+  const overMap = (e) => { const m = stage.querySelector('[data-region="map"]')?.getBoundingClientRect(); return !!m && e.clientX >= m.left && e.clientX <= m.right && e.clientY >= m.top && e.clientY <= m.bottom; };
   stage.addEventListener('click', (e) => {
-    if (!ui?.place || !e.target.closest?.('[data-region="place"]')) return;
+    if (!ui?.place || !overMap(e)) return;
     e.stopPropagation();
     placeCommit(placeHover(ui.place, e.clientX));
   }, true);

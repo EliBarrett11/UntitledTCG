@@ -101,6 +101,18 @@ const SCENES = [
   // "Prime next Round" hand card (and its preview), and the protection labels while targeting an attack.
   { name: 'r-wyrm', query: '?seed=10&scene=wyrm&pace=100000', need: '.slot-card.wide .card-wide' },
   { name: 'u-reward', query: '?seed=10&scene=reward&pace=100000', need: '.hand-card.reward' },
+  // Stage U: the Quest Log with 3 Campaigns (and a row hovered), the placement preview by real input (a Location where
+  // it fits, a refused straddle, a Monster refused, a Legendary), the Market in each phase.
+  { name: 'u-quests', query: '?seed=10&scene=u-quests&pace=100000', need: '[data-region="you-panel"] .ql-row:nth-child(3)' },
+  { name: 'u-quests-hover', query: '?seed=10&scene=u-quests&pace=100000', steps: async (p) => { await hoverTop(p, '[data-region="you-panel"] .ql-row', 1); }, need: '#preview:not([hidden])', preview: true },
+  { name: 'u-place-loc', query: '?seed=10&scene=u-place&pace=100000', steps: async (p) => { await placeStart(p, 'scene-pass', 'Place'); await stageMove(p, 24 + 4 * 191.5, 450); }, need: '.place-ghost.ok' },
+  { name: 'u-place-loc-refused', query: '?seed=10&scene=u-place&pace=100000', steps: async (p) => { await placeStart(p, 'scene-pass', 'Place'); await stageMove(p, 24 + 3 * 191.5 + 20, 450); await stageClick(p, 24 + 3 * 191.5 + 20, 450); }, need: '.place-ghost.bad' },
+  { name: 'u-place-monster-refused', query: '?seed=10&scene=u-place&pace=100000', steps: async (p) => { await placeStart(p, 'scene-wolf', 'Summon'); await stageMove(p, 24 + 5 * 191.5 - 20, 650); await stageClick(p, 24 + 5 * 191.5 - 20, 650); }, need: '.place-ghost.bad' },
+  { name: 'u-place-legendary', query: '?seed=10&scene=u-place&pace=100000', steps: async (p) => { await placeStart(p, 'scene-deepmaw', 'Summon'); await stageMove(p, 24 + 2 * 191.5, 650); }, need: '.place-ghost.ok' },
+  { name: 'u-wide-monster', query: '?seed=10&scene=u-place&pace=100000', need: '.slot-card.wide .card-wide' },
+  { name: 'u-market-fresh', query: '?seed=10&scene=u-market&phase=fresh&pace=100000', need: '.market-phase' },
+  { name: 'u-market-market', query: '?seed=10&scene=u-market&phase=market&pace=100000', need: '.market-phase' },
+  { name: 'u-market-clearance', query: '?seed=10&scene=u-market&phase=clearance&pace=100000', need: '.market-phase' },
   { name: 'r-prime-next', query: '?seed=10&scene=prime-next&pace=100000', need: '.hand-card .prime-tab.next' },
   { name: 'r-prime-next-hover', query: '?seed=10&scene=prime-next&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', await p.evaluate(() => [...document.querySelectorAll('.hand-card')].findIndex((el) => el.querySelector('.prime-tab.next')))); }, need: '#preview:not([hidden]) .prime-tab.next', preview: true },
   { name: 'r-protect', query: '?seed=10&scene=protect&pace=100000', steps: async (p) => { await clickTop(p, '[data-act="attacker"]', 0); }, need: '.protect-label' },
@@ -142,7 +154,7 @@ const SCENES = [
 ];
 // The labels on the painted map, checked for contrast in these scenes.
 const CONTRAST = new Set(['opening-board', 'mid', 'lastbattle', 'tiles', 'a-tiles-2-4', 'a-tiles-3', 'r-wyrm', 'n-board', 'n-deepmaw', 'n2-frozen']);
-const SHOT_ALL_SIZES = new Set(['n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
+const SHOT_ALL_SIZES = new Set(['u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
 
 async function topPoint(p, sel, i) {
   return p.evaluate(([s, k]) => {
@@ -182,6 +194,11 @@ async function hoverText(p, word, within) {
   }, [word, within]);
   if (pt) { await p.mouse.move(pt.x - 30, pt.y - 30); await p.mouse.move(pt.x, pt.y, { steps: 4 }); await p.waitForTimeout(800); }
 }
+// (Stage U: a point on the 1920×1080 stage, at whatever size the window is: for the placement preview.)
+async function stageXY(p, x, y) { return p.evaluate(([sx, sy]) => { const r = document.getElementById('stage').getBoundingClientRect(); const k = r.width / 1920; return { x: r.left + sx * k, y: r.top + sy * k }; }, [x, y]); }
+async function stageMove(p, x, y) { const pt = await stageXY(p, x, y); await p.mouse.move(pt.x, pt.y, { steps: 4 }); await p.waitForTimeout(300); }
+async function stageClick(p, x, y) { const pt = await stageXY(p, x, y); await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(250); }
+async function placeStart(p, uid, item) { await clickTop(p, `.hand-card[data-uid="${uid}"]`, 0); const it = p.locator('.menu-item', { hasText: item }).first(); const b = await it.boundingBox(); if (b) { await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(350); } }
 async function clickTop(p, sel, i) { const pt = await topPoint(p, sel, i); if (pt) { await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(250); } }
 // (Stage N: a Library chip or card may be below the fold: brought into view first, then clicked where it's on top.)
 async function seen(p, sel, i = 0) { await p.evaluate(([s, k]) => document.querySelectorAll(s)[k]?.scrollIntoView({ block: 'center' }), [sel, i]); await p.waitForTimeout(150); }

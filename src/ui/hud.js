@@ -164,7 +164,7 @@ function phaseStrip(s) {
   const step = (k, label) => `<i class="mp-step ${k}${ph.phase === k ? ' on' : ''}">${label}</i>`;
   const delta = ph.price === ph.base ? `${ph.price} Gold` : `${ph.price} Gold <s>${ph.base}</s>`;
   return `<div class="market-phase ${ph.phase}" data-region="market-phase" data-codex="term" data-term="marketPhase" title="${esc(`${ph.name}${ph.change ? ` (${ph.change})` : ''}: ${ph.turnsLeft} turn${ph.turnsLeft === 1 ? '' : 's'} left in it`)}">
-      <div class="mp-head"><b class="mp-name">${ph.name.toUpperCase()}</b>${ph.change ? `<span class="mp-change">${ph.change}</span>` : ''}<span class="mp-price">${delta}</span><span class="mp-left">${ph.turnsLeft} TURN${ph.turnsLeft === 1 ? '' : 'S'} LEFT IN IT</span></div>
+      <div class="mp-head"><b class="mp-name">${ph.name.toUpperCase()}</b>${ph.change ? `<span class="mp-change">${ph.change}</span>` : ''}<span class="mp-price">${delta}</span><span class="mp-left">FOR ${ph.turnsLeft} TURN${ph.turnsLeft === 1 ? '' : 'S'}</span></div>
       <div class="mp-steps">${step('fresh', 'FRESH +50%')}${step('market', 'MARKET')}${step('clearance', 'CLEARANCE −50%')}</div>
     </div>`;
 }
