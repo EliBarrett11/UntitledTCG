@@ -1,6 +1,7 @@
 // The match against the AI, in the browser. Every action goes through legalActions and applyAction; the
 // UI never edits the state. A choice is narrowed one click at a time: the legal actions for what you
 // clicked, then (one field at a time) the space, the leftmost lane, the cards to Release, the target.
+import { placementFor, placeLayerHtml, showGhost, hideGhost, startAt, refusalAt, lanesWord } from './placement.js';
 import { RULES } from '../engine/rules.js';
 import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel } from '../engine/cards.js';
 import { CARDS, FIRST_DECK } from '../data/cards.js';
@@ -485,6 +486,23 @@ export function startApp(params) {
       const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 7 && x.target?.kind === 'creature' && x.target.space === 7);
       if (a) setTimeout(() => act(a), 600);
     },
+    // u-place: for the placement preview's checks. Your hand: Ironroot Pass (a Location, 2 lanes), the Gloomfang Wolf (a
+    // Monster, 2 lanes) and The Deepmaw (a Legendary, 2 lanes, with The Drowned Reach); Emberfall Ruins over lanes 6–8
+    // and the enemy's Wolf in lanes 2–3 (so a Location over lanes 1–2 or 3–4 would split it).
+    'u-place': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      const emb = cardAtRound('emberfall-ruins', s.round, 'scene-emb');
+      s.locations = [{ uid: 'loc-scene-emb', owner: AI, card: emb, name: emb.name, start: 5, width: emb.width, roundsLeft: 2, passive: emb.passive }];
+      them.row[1] = L('gloomfang-wolf', s.round, 'scene-foe-wolf', { spent: true });
+      me.row[6] = L('oathsworn-recruit', s.round, 'scene-mine', { spent: true });
+      me.hand = [cardAtRound('ironroot-pass', s.round, 'scene-pass'), cardAtRound('gloomfang-wolf', s.round, 'scene-wolf'), cardAtRound('the-deepmaw', Math.max(s.round, 6), 'scene-deepmaw'), ...me.hand.filter((c) => c.cardType === 'Action').slice(0, 2)];
+      me.baseEnergy = Math.max(me.baseEnergy, 8);
+      s.lastBattle = null;
+      syncBonuses(s);
+    },
   };
   Object.assign(R_SCENES, U_SCENES);
 
@@ -716,40 +734,50 @@ export function startApp(params) {
   }
 
   // Begin narrowing a set of legal actions (one card's, one attacker's, the Market's...).
+  let placedByDrop = false;   // (stage U: a drop has already chosen where the card goes)
   function choose(cands, label) {
     ui.menu = null;
-    ui.sel = { cands, label, release: [] };
+    ui.sel = { cands, label, release: [], placed: placedByDrop && cands.every((a) => (a.space ?? a.start) === (cands[0].space ?? cands[0].start)) };
+    placedByDrop = false;
     step();
   }
   function step() {
     const sel = ui.sel;
     ui.picks = basePicks();
+    ui.place = null;
     if (!sel) return draw();
     const keys = new Set(sel.cands.map(actionKey));
     if (!sel.cands.length) return cancel();
     // (Stage R: an attack whose other targets are protected still shows its targeting, with the protection labels, so
     // you see why the guard is the one to hit; with nothing protected, a single target is attacked at once.)
     const showGuarded = sel.cands[0].type === 'attack' && !sel.targetPicked && protections(s, HUMAN, sel.cands[0].from).length > 0;
-    if (keys.size === 1 && !showGuarded) return act(sel.cands[0]);
+    // (Stage U: a Location, or a creature wider than one lane, always shows the placement preview, even with one place
+    // it fits: you see where it lands and confirm it.)
+    const t0 = sel.cands[0];
+    const placing = !sel.placed && (t0.type === 'placeLocation' || (t0.type === 'summon' && (s.players[HUMAN].hand.find((c) => c.uid === t0.uid)?.width ?? 1) > 1));
+    if (keys.size === 1 && !showGuarded && !placing) return act(sel.cands[0]);
     const differs = (f) => new Set(sel.cands.map((a) => (f === 'release' ? [...(a.release ?? [])].sort().join() : f === 'target' ? tkey(a.target) : String(a[f])))).size > 1;
-    const field = ['space', 'start', 'mode', 'release', 'target'].find(differs) ?? (showGuarded ? 'target' : undefined);
+    const field = ['space', 'start', 'mode', 'release', 'target'].find(differs) ?? (showGuarded ? 'target' : placing ? (t0.type === 'placeLocation' ? 'start' : 'space') : undefined);
     if (!field) return act(sel.cands[0]);
     sel.field = field;
     const p = ui.picks;
     // Stage N: a choose-one On Summon: a small menu of its modes (then its target, if the mode has one).
     if (field === 'mode') return chooseMode(sel);
     if (field === 'space') {
-      // (Stage R: a Legendary takes 3 spaces: you choose the middle one, and the cell shows all three.)
-      const wide = sel.cands[0].type === 'summon' && (s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid)?.width ?? 1) > 1;
-      const at = (sp) => (wide ? sp + 1 : sp);
-      p.cell = Object.fromEntries([...new Set(sel.cands.map((a) => a.space))].map((sp) => [`${HUMAN}:${at(sp)}`, `space:${sp}`]));
-      if (wide) p.span = Object.fromEntries(Object.keys(p.cell).map((k) => [k, true]));
-      ui.prompt = sel.cands[0].type === 'arrive' ? `${sel.label}: choose the empty space where it arrives`
-        : wide ? `${sel.label}: choose the middle of its 3 spaces, in lanes with no Location · Esc to cancel` : `${sel.label}: choose an empty space on your side · Esc to cancel`;
+      // (Stage U: a creature wider than one lane, a Monster or a Legendary, is placed with the placement preview: a ghost
+      // across its lanes follows the pointer, lit where it fits, refused with a reason where it doesn't.)
+      const card = s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid);
+      const wide = sel.cands[0].type === 'summon' && (card?.width ?? 1) > 1;
+      p.cell = Object.fromEntries([...new Set(sel.cands.map((a) => a.space))].map((sp) => [`${HUMAN}:${sp}`, `space:${sp}`]));
+      if (wide) ui.place = placementFor(s, HUMAN, sel.cands, card);
+      ui.prompt = wide ? `${sel.label}: choose where it goes (${card.width} lanes side by side${card.ownLocation && !s.lastBattle ? ', in the Wilds, where its Location arrives' : ', both in one Location or both in the Wilds'}) · Esc to cancel`
+        : `${sel.label}: choose an empty space on your side · Esc to cancel`;
     } else if (field === 'start') {
+      // (Stage U: you choose where a Location goes, with the placement preview.)
       p.cell = {};
       for (const st of new Set(sel.cands.map((a) => a.start))) for (const who of [HUMAN, AI]) p.cell[`${who}:${st}`] = `start:${st}`;
-      ui.prompt = `${sel.label}: choose the leftmost lane it covers (${cardWidth(sel)} lanes) · Esc to cancel`;
+      ui.place = placementFor(s, HUMAN, sel.cands, s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid));
+      ui.prompt = `${sel.label}: choose where it goes (${cardWidth(sel)} lanes) · Esc to cancel`;
     } else if (field === 'release') {
       const n = sel.cands[0].release.length;
       p.release = {};
@@ -808,6 +836,7 @@ export function startApp(params) {
     step();
   }
   function cancel() {
+    ui.place = null;
     ui.sel = null; ui.menu = null; ui.prompt = ''; ui.chosenRelease = null; ui.favourCards = null; ui.attacker = null; ui.previews = {};
     if (ui.react) ui.react.chosen = null;
     ui.picks = basePicks();
@@ -976,6 +1005,7 @@ export function startApp(params) {
     // 2026; the hint under Pass says it.)
     ui.pace = { speed: settings.speed, pause: settings.pauseAfter, waiting: paceWaiting, canReplay: !!lastShown && lastShown.next === s && !presenting };
     ui.energyPreview = energyPreviewNow();
+    if (!ui.sel) ui.place = null;
     if (!ui.sel && !ui.menu) { ui.picks = basePicks(); ui.handSel = null; ui.chosenRelease = null; ui.favourCards = null; ui.attacker = ui.attacker ?? null; }
     const keep = focusKey();
     // The end screen shows once the match is over and its last beats have played.
@@ -1001,6 +1031,7 @@ export function startApp(params) {
     drawMoment();
     drawAim(true);
     afterDraw();
+    mountPlace();
     // (Stage R: while you choose an attack's target, what protects each enemy it can't reach.)
     if (ui.sel?.cands?.[0]?.type === 'attack' && ui.sel.field === 'target') showProtect(ui.sel.cands[0].from);
   }
@@ -1625,13 +1656,60 @@ export function startApp(params) {
     return null;
   }
 
+  // --- Stage U: the placement preview (src/ui/placement.js) --------------------------------------------------------
+  function mountPlace(place = ui?.place, opts = {}) {
+    stage.querySelector('[data-region="place"]')?.remove();
+    if (!place || screen !== 'match') { lastPlaceX = null; if (document.body.dataset.place) document.body.dataset.place = ''; return null; }
+    const map = stage.querySelector('[data-region="map"]');
+    if (!map) return null;
+    map.insertAdjacentHTML('beforeend', placeLayerHtml(s, place, opts));
+    document.body.dataset.place = place.kind;
+    const layer = map.querySelector('[data-region="place"]');
+    if (lastPlaceX != null && !opts.dragging) showGhost(layer, s, place, startAt(toStage(lastPlaceX, 0).x, place.width));
+    return layer;
+  }
+  const placeLayer = () => stage.querySelector('[data-region="place"]');
+  let lastPlaceX = null;   // (the pointer's last place over the layer: a redraw puts the ghost back there)
+  // Where the pointer puts the card: { start, ok, reason }, and the ghost moved there.
+  function placeHover(place, clientX) {
+    lastPlaceX = clientX;
+    const p = toStage(clientX, 0);
+    return showGhost(placeLayer(), s, place, startAt(p.x, place.width));
+  }
+  // A click on the board while placing: there if it fits; refused with its reason if not.
+  function placeCommit(at) {
+    const place = ui.place;
+    if (!place || !ui.sel) return;
+    if (!at.ok) return refusePlace(at.reason);
+    ui.sel.cands = place.legal.get(at.start);
+    ui.sel.placed = true;
+    ui.place = null;
+    step();
+  }
+  function refusePlace(reason) {
+    const g = placeLayer()?.querySelector('.place-ghost');
+    if (g && !settings.lowMotion) g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }], { duration: 320 });
+    document.body.dataset.refused = reason;
+    toast(reason);
+  }
+  stage.addEventListener('pointermove', (e) => {
+    if (drag || !ui?.place) return;
+    if (!e.target.closest?.('[data-region="place"]')) { hideGhost(placeLayer()); return; }
+    placeHover(ui.place, e.clientX);
+  });
+  stage.addEventListener('click', (e) => {
+    if (!ui?.place || !e.target.closest?.('[data-region="place"]')) return;
+    e.stopPropagation();
+    placeCommit(placeHover(ui.place, e.clientX));
+  }, true);
+
   // --- Drag to play: a hand card onto a space, lane, creature or Warlord; a Ready creature onto a target ---------
   let drag = null;
   const toStage = (x, y) => { const sr = stage.getBoundingClientRect(); const k = sr.width / STAGE_W; return { x: (x - sr.left) / k, y: (y - sr.top) / k }; };
   // Where an action can be dropped: the keys of the board elements that stand for its space, lane or target.
   function dropKeys(a) {
     // (Stage R: a Legendary is dropped on the middle of its 3 spaces.)
-    if (a.type === 'summon') return [`cell:${HUMAN}:${a.space + ((s.players[HUMAN].hand.find((c) => c.uid === a.uid)?.width ?? 1) > 1 ? 1 : 0)}`];
+    if (a.type === 'summon') return [`cell:${HUMAN}:${a.space}`];
     if (a.type === 'placeLocation') return [`cell:${HUMAN}:${a.start}`, `cell:${AI}:${a.start}`];
     const t = a.target;
     if (!t || t.none) return ['map'];
@@ -1690,10 +1768,26 @@ export function startApp(params) {
   }
   // A drag is cancelled by Escape or a cancelled pointer: the card goes back, nothing is played.
   function cancelDrag() {
+    if (drag?.place) { placeLayer()?.remove(); document.body.dataset.place = ''; }
     if (!drag) return;
     ghostHome(drag);
     stage.querySelectorAll('.drop-ok, .drop-hover').forEach((x) => x.classList.remove('drop-ok', 'drop-hover'));
     clearProtect();
+    if (d.place) {
+      // (Stage U: dropped where the preview showed: there if it fits; refused with its reason if not.)
+      const over = keyAt(e.clientX, e.clientY);
+      const at = over && over !== 'warlord' ? placeHover(d.place, e.clientX) : null;
+      placeLayer()?.remove();
+      document.body.dataset.place = '';
+      if (!at) { ghostHome(d); return; }
+      if (!at.ok) { ghostHome(d); refuseCard(d.uid); document.body.dataset.refused = at.reason; return toast(at.reason); }
+      d.ghost?.remove();
+      ui.handSel = d.uid;
+      placedByDrop = true;
+      openHand(d.uid, d.place.legal.get(at.start));
+      placedByDrop = false;
+      return;
+    }
     if (drag.active) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
     drag = null;
   }
@@ -1707,7 +1801,11 @@ export function startApp(params) {
       if (ui.sel || ui.menu) cancel();
       drag.cands = drag.kind === 'hand' ? mine().filter((a) => a.uid === drag.uid && a.type !== 'retain' && !(a.type === 'buyItem' && a.from === 'market')) : mine().filter((a) => a.type === 'attack' && a.from === drag.lane);
       drag.keys = new Set(drag.cands.flatMap(dropKeys));
-      for (const k of drag.keys) elFor(k)?.classList.add('drop-ok');
+      // (Stage U: a card wider than one lane, or a Location, shows the placement preview while it's dragged.)
+      const hc = drag.kind === 'hand' ? s.players[HUMAN].hand.find((c) => c.uid === drag.uid) : null;
+      const placeable = drag.cands.length && (drag.cands.every((a) => a.type === 'placeLocation') || (drag.cands.every((a) => a.type === 'summon') && (hc?.width ?? 1) > 1));
+      if (placeable) { drag.place = placementFor(s, HUMAN, drag.cands, hc); mountPlace(drag.place, { dragging: true }); }
+      else for (const k of drag.keys) elFor(k)?.classList.add('drop-ok');
       if (drag.kind === 'attacker') showProtect(drag.lane);
       const card = drag.kind === 'hand' ? s.players[HUMAN].hand.find((c) => c.uid === drag.uid) : s.players[HUMAN].row[drag.lane];
       const g = document.createElement('div');
@@ -1725,6 +1823,11 @@ export function startApp(params) {
     drag.ghost.style.left = `${p.x}px`;
     drag.ghost.style.top = `${p.y}px`;
     drag.ghost.style.setProperty('--lean', `${drag.lean.toFixed(2)}deg`);
+    if (drag.place) {
+      const over = keyAt(e.clientX, e.clientY);
+      if (over && over !== 'warlord') placeHover(drag.place, e.clientX); else hideGhost(placeLayer());
+      return;
+    }
     const k = keyAt(e.clientX, e.clientY);
     stage.querySelectorAll('.drop-hover').forEach((x) => x.classList.remove('drop-hover'));
     if (k && (drag.keys.has(k) || (drag.keys.has('map') && k.startsWith('cell:')))) elFor(k)?.classList.add('drop-hover');

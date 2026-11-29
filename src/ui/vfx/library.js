@@ -69,6 +69,8 @@ export const BEAT_EFFECTS = {
   event: 'event', item: 'item.bought', location: 'location', locationGone: 'location.gone', card: 'event', quest: 'quest', fizzle: 'quiet',
   pass: 'quiet', retain: 'quiet', decline: 'quiet', dusk: 'dusk', battle: 'battle', gameOver: 'match.victory', dominance: 'dominance.scored', lastBattle: 'cine.last', dawn: 'dawn',
   draw: 'draw', energy: 'energy',
+  // (Stage U: a Campaign reward joining the hand: the seal breaking and the card's flight are drawn in the presenter.)
+  reward: 'quest',
 };
 // The cinematics (5.9): the effect for each, its low-motion version, and its budget.
 export const CINEMATICS = {

@@ -402,3 +402,34 @@ body.low-motion .map .lane-num, body.low-motion .map .lane-line, body.low-motion
   background: linear-gradient(#6a1418, #3e0a0d); box-shadow: 0 0 0 1px #e7b25e, 0 2px 6px rgba(0,0,0,.7); }
 .reward-mark svg { width: 15px; height: 15px; flex: none; }
 #preview .reward-mark { top: 12px; transform: translateX(-50%) scale(1.25); }
+
+/* Stage U (docs/41, interface 2): the placement preview. The lanes where the card fits are lit gold; the others dim.
+   The ghost covers every lane it would take: gold-edged where it can go, red and hatched where it can't, with the
+   reason under it. While a card is dragged the layer lets the pointer through. */
+.place-layer { position: absolute; inset: 0; z-index: 40; cursor: crosshair; }
+.place-layer.dragging { pointer-events: none; }
+.place-lane { position: absolute; box-sizing: border-box; border-radius: 10px; pointer-events: none; transition: background .2s; }
+.place-lane.ok { background: linear-gradient(rgba(255,214,120,.10), rgba(255,214,120,.18)); box-shadow: inset 0 0 0 1px rgba(255,214,120,.45); }
+.place-lane.no { background: rgba(10,6,4,.42); }
+.place-start { position: absolute; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); background: rgba(255,214,120,.55); box-shadow: 0 0 6px rgba(255,200,90,.7); pointer-events: none; }
+.place-start.on { background: #fff1c4; box-shadow: 0 0 10px 2px rgba(255,210,110,.95); }
+.place-ghost { position: absolute; box-sizing: border-box; border-radius: 12px; pointer-events: none; transition: left .09s ease-out; }
+.place-ghost .pg-tile, .place-ghost .pg-token { position: absolute; left: 0; right: 0; border-radius: 11px; overflow: hidden; }
+.place-ghost .pg-tile { top: 0; bottom: 0; }
+.place-ghost .pg-art { position: absolute; inset: 0; background: #1a120c center / cover no-repeat; opacity: .62; }
+.place-ghost .pg-art.pending { background: repeating-linear-gradient(45deg, rgba(90,70,50,.5) 0 10px, rgba(60,45,30,.5) 10px 20px); }
+.place-ghost .pg-token .pg-art { opacity: .78; }
+.place-ghost .pg-name { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 700 15px/1.2 Cinzel, serif; letter-spacing: 1.5px; color: #fff3d6; text-shadow: 0 1px 3px #000, 0 0 8px #000; white-space: nowrap; }
+.place-ghost .pg-name.big { top: 180px; bottom: auto; font-size: 22px; letter-spacing: 3px; }
+.place-ghost.ok { box-shadow: 0 0 0 3px #ffd88a, 0 0 26px 6px rgba(255,200,90,.55); }
+.place-ghost.bad { box-shadow: 0 0 0 3px #ff6b5a, 0 0 22px 4px rgba(255,70,50,.5); }
+.place-ghost.bad .pg-art { opacity: .38; filter: grayscale(.6); }
+.place-ghost.bad::after { content: ''; position: absolute; inset: 0; border-radius: 12px; background: repeating-linear-gradient(-45deg, rgba(255,80,60,.16) 0 12px, transparent 12px 24px); }
+.place-ghost .pg-say { position: absolute; z-index: 2; left: 50%; bottom: -36px; transform: translateX(-50%); max-width: 420px; width: max-content; box-sizing: border-box;
+  padding: 5px 12px; border-radius: 8px; font: 600 14px/1.25 'Alegreya Sans', serif; text-align: center; white-space: normal; background: rgba(16,10,6,.92); box-shadow: 0 0 0 1px rgba(226,190,120,.5), 0 4px 12px rgba(0,0,0,.6); }
+.place-ghost.ok .pg-say { color: #ffe3a0; }
+.place-ghost.bad .pg-say { color: #ffb3a8; box-shadow: 0 0 0 1px rgba(255,107,90,.7), 0 4px 12px rgba(0,0,0,.6); }
+/* (A Location's or Legendary's ghost spans the whole map: its reason sits inside its lower edge.) */
+.place-layer.kind-location .pg-say, .place-layer.kind-legendary .pg-say { bottom: auto; top: 232px; }
+.place-layer.kind-summon .pg-say { bottom: auto; top: -40px; }
+body[data-place="location"] .prompt, body[data-place="legendary"] .prompt, body[data-place="summon"] .prompt { z-index: 60; }

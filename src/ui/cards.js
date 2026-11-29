@@ -500,7 +500,7 @@ export function renderCard(c, opts = {}) {
 export const TOKEN_W = 180;
 export const TOKEN_H = 252;
 
-// Stage R: a Legendary on the board: one wide token across its 3 spaces, drawn like a Location tile (its full-art
+// Stage R: a Legendary on the board: one wide token across its spaces (stage U: every Monster is 2 lanes and uses it too), drawn like a Location tile (its full-art
 // scene placed around its focus point, a gold rim), with its name, what it is, its stats and its Speed in the same
 // places as on a token. Without its scene, the Art Pending panel.
 export function renderWideToken(c, w, h, opts = {}) {
@@ -519,15 +519,18 @@ export function renderWideToken(c, w, h, opts = {}) {
   const v = statValues(c, opts.live);
   const kw = keywordsOf(c);
   const trig = triggerLines(c)[0]?.match(/^\*\*(.+?):\*\*/)?.[1];
-  const sub = ['LEGENDARY', c.traits?.kind?.toUpperCase(), ...kw.map((x) => x.toUpperCase()), trig?.toUpperCase()].filter(Boolean).join(' · ');
+  // (Stage U: what it is: a Legendary, a Campaign Creature or a Monster.)
+  const what = c.legendary ? 'LEGENDARY' : c.campaignCreature ? 'CAMPAIGN CREATURE' : 'MONSTER';
+  const special = !!(c.legendary || c.campaignCreature || c.stage === 'prime');
+  const sub = [what, c.traits?.kind?.toUpperCase(), ...kw.map((x) => x.toUpperCase()), trig?.toUpperCase()].filter(Boolean).join(' · ');
   const sn = SPEEDN[c.speed] ?? 2;
   const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   const cw = 9 * (sn - 1) + 8;
   const num = (cls, n, trend, title, label) => `<div class="tab ${cls} cv-num nowrap" data-z="badge" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${trend === 'up' ? '<span class="mark">▲</span>' : trend === 'down' ? '<span class="mark">▼</span>' : ''}</span></div>`;
-  return `<div class="card card-wide foil ${opts.classes ?? ''}" style="--accent:${acc};width:${w}px;height:${h}px" data-card="${esc(c.id)}">
+  return `<div class="card card-wide${special ? ' foil' : ''}${c.legendary ? ' legendary' : ''} ${opts.classes ?? ''}" style="--accent:${acc};width:${w}px;height:${h}px" data-card="${esc(c.id)}">
     <div class="wide-clip">${art}<div class="wide-shade"></div><div class="holo"></div></div>
     <div class="wide-rim" aria-hidden="true"></div>
-    <div class="wide-lvl nowrap" data-z="badge" aria-label="Legendary, Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
+    <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'LEGENDARY' ? 'Legendary' : 'Level'}, Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
     <div class="wide-name nowrap" data-z="text">${esc(nameParts(c).first)}</div>
     <div class="wide-sub nowrap" data-z="text" style="color:${acc}">${esc(sub)}</div>
     <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
