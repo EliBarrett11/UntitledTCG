@@ -238,7 +238,15 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - **Consumed Items:** resolve, then leave play.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).
 - **The Market:** one shared pool, starting with one copy of each Item that appears in either deck, and **one Item on sale**, always shown with its **Stock**:
-  - **Stock** is the number of turns it stays on sale: $1 → 8, $2 → 6, $3 → 4, $4 → 3.
+  - **Every Item has an equal chance** to come up, however many copies of it the pool holds. (Decided by Elliott, 29 November 2026.)
+  - **Rarity sets only how long it stays:** each Item has a rarity, separate from its price. Its **Stock** is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3. To start, each Item's rarity follows its price: 1 Gold Common, 2 Uncommon, 3 Rare, 4 Epic.
+  - **Three phases while in Stock:**
+    - **Fresh Stock** (the first 2 turns): price +50%, rounded down.
+    - **Market Price** (the middle turns): the standard price.
+    - **Clearance** (the last 2 turns): price −50%, rounded down.
+  - **Short Stock:** with 3 or 4 turns, Fresh Stock and Clearance are 1 turn each, with Market Price between.
+  - **Minimum price 1:** no Item is ever free. So a 1-Gold Item costs 1 in every phase; a 2-Gold Item 3, 2, then 1; a 3-Gold Item 4, 3, then 1; a 4-Gold Item 6, 4, then 2. (Decided by Elliott, 29 November 2026.)
+  - An Item bought from your hand is always at its own price: the phases are the Market's.
   - Each turn taken by either player in the Battle Phase uses 1 Stock. React decisions and resolving Strats aren't turns; the Pass that ends the Battle Phase is.
   - At 0 Stock it returns to the pool, and a different random Item replaces it with full Stock.
   - Stock carries over between Rounds.

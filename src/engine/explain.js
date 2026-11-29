@@ -12,7 +12,7 @@
 import { cardDef, cardAtRound, creatureAtLevel, formAt, levelsOf, isCreature, campaignCreatureOf, allDefs, primeRoundOf, nameOf } from './cards.js';
 import { levelFor, RULES, SPEED_ORDER, dominanceRenown } from './rules.js';
 import { availableExert } from './energy.js';
-import { opponentOf, locationAt, lanesOf, passiveOps, isReady, topSpeed, keywordAmount, mightIn, dominantIn, guardsOf } from './game.js';
+import { opponentOf, locationAt, lanesOf, passiveOps, isReady, topSpeed, keywordAmount, mightIn, dominantIn, guardsOf, marketPhase } from './game.js';
 import { KEYWORDS } from './abilities.js';
 import { chosenTargetWords } from './wording.js';
 
@@ -318,7 +318,11 @@ function otherNow(s, found, viewer) {
   if (found.generic) return lines;
   if (card.cardType === 'Item' && !who) {
     lines.push(`On sale in the Market: **${plural(s.market.stock, 'turn')}** of Stock left.`);
-    lines.push(`Price **${card.price} Gold**. You have ${p.gold}${p.gold >= card.price ? '.' : `: ${card.price - p.gold} more needed.`}`);
+    // (Stage U: the price of the Market's phase.)
+    const ph = marketPhase(s);
+    const price = ph?.price ?? card.price;
+    if (ph) lines.push(`**${ph.name}**${ph.change ? ` (${ph.change})` : ''}: ${plural(ph.turnsLeft, 'turn')} left in it.`);
+    lines.push(`Price **${price} Gold**${price !== card.price ? ` (its own price is ${card.price})` : ''}. You have ${p.gold}${p.gold >= price ? '.' : `: ${price - p.gold} more needed.`}`);
     return lines;
   }
   // In the viewer's hand.

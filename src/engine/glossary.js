@@ -130,10 +130,13 @@ export const GLOSSARY = Object.freeze({
     'Buying an Item is an action. Buy one Item from your hand or the Market and use it at once, with its target.'], see: ['held', 'consumed'] },
   held: { term: 'Held Items', section: '10', names: ['Held'], quotes: ['Held Items: one per card. Lost when that card is defeated.'] },
   consumed: { term: 'Consumed Items', section: '10', names: ['Consumed'], quotes: ['Consumed Items: resolve, then leave play.'] },
+  marketPhase: { term: 'The Market\'s phases', section: '10', names: ['Fresh Stock', 'Market Price', 'Clearance'], quotes: [
+    'Fresh Stock (the first 2 turns): price +50%, rounded down.', 'Market Price (the middle turns): the standard price.', 'Clearance (the last 2 turns): price −50%, rounded down.',
+    'Short Stock: with 3 or 4 turns, Fresh Stock and Clearance are 1 turn each, with Market Price between.', 'Minimum price 1: no Item is ever free.'], see: ['market', 'stock'] },
   market: { term: 'The Market', section: '10', names: ['Market'], quotes: [
     'The Market: one shared pool, starting with one copy of each Item that appears in either deck, and one Item on sale, always shown with its Stock'], see: ['stock'] },
   stock: { term: 'Stock', section: '10', names: ['Stock'], quotes: [
-    'Stock is the number of turns it stays on sale: $1 → 8, $2 → 6, $3 → 4, $4 → 3.', 'Each turn taken by either player in the Battle Phase uses 1 Stock.'] },
+    'Its Stock is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3.', 'Each turn taken by either player in the Battle Phase uses 1 Stock.'] },
   lastBattle: { term: 'The Last Battle', section: '11', names: ['Last Battle'], quotes: [
     'Trigger: at Dawn of Round 10, or at the first Dawn where either player has 70 or more Renown, whichever comes first.',
     'Passive: all Renown earned is increased by half, rounded up.'] },

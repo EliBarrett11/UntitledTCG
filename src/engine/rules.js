@@ -43,6 +43,26 @@ export const levelFor = (series, round) => Math.min(SERIES_RANGE[series][0] + ro
 // 7: cost = ceil(Level / 2); Legendary cards cost 5.
 export const costFor = (level, legendary = false) => (legendary ? RULES.legendaryCost : Math.ceil(level / 2));
 
-// 10: Stock (turns on sale) by price.
+// 10: Stock (turns on sale) by price (until stage U).
 export const STOCK_BY_PRICE = Object.freeze({ 1: 8, 2: 6, 3: 4, 4: 3 });
 export const stockFor = (price) => STOCK_BY_PRICE[price] ?? 3;
+// 10 (stage U, decided by Elliott, 29 November 2026): an Item's rarity sets only how long it stays (its Stock).
+export const RARITIES = Object.freeze(['Common', 'Uncommon', 'Rare', 'Epic']);
+export const STOCK_BY_RARITY = Object.freeze({ Common: 8, Uncommon: 6, Rare: 4, Epic: 3 });
+// The three phases while in Stock: Fresh Stock (the first 2 turns; 1 with Short Stock, 3 or 4 turns) at +50%, Market
+// Price between, Clearance (the last 2 turns; 1 with Short Stock) at −50%. Prices round down, and never below 1.
+export const MARKET_PHASES = Object.freeze({
+  fresh: { name: 'Fresh Stock', change: '+50%' },
+  market: { name: 'Market Price', change: '' },
+  clearance: { name: 'Clearance', change: '−50%' },
+});
+export const phaseTurns = (full) => (full <= 4 ? 1 : 2);
+// The phase with `left` turns of a `full` Stock to go (left counts this turn), and the turns left in it.
+export function marketPhaseAt(full, left) {
+  const edge = phaseTurns(full);
+  const used = full - left;
+  if (used < edge) return { phase: 'fresh', turnsLeft: edge - used };
+  if (left <= edge) return { phase: 'clearance', turnsLeft: left };
+  return { phase: 'market', turnsLeft: left - edge };
+}
+export const phasePrice = (price, phase) => Math.max(1, phase === 'fresh' ? Math.floor(price * 1.5) : phase === 'clearance' ? Math.floor(price * 0.5) : price);

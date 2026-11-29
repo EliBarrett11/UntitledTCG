@@ -1,8 +1,11 @@
 // Rulebook section 10: Items, Gold and the Market.
 import { test, run, assert, blank, put, give, act, has, types, endPhase } from './helpers.js';
-import { legalActions } from '../src/engine/game.js';
-import { cardAtRound } from '../src/engine/cards.js';
-import { STOCK_BY_PRICE } from '../src/engine/rules.js';
+import { legalActions, marketPhase, stockMarket } from '../src/engine/game.js';
+import { cardAtRound, defineCards } from '../src/engine/cards.js';
+import { STOCK_BY_PRICE, RARITIES, STOCK_BY_RARITY, marketPhaseAt, phasePrice } from '../src/engine/rules.js';
+import { CARDS } from '../src/data/cards.js';
+
+defineCards(CARDS);
 
 const sell = (s, id) => {
   s.market.onSale = cardAtRound(id, s.round, `market-${id}`);
@@ -134,6 +137,70 @@ test('10: unbought Items in hand are discarded at Dusk', () => {
   const uid = give(s, 'p1', 'ti1');
   s = endPhase(s);
   assert.ok(s.players.p1.discard.some((c) => c.uid === uid));
+});
+
+// --- Stage U, rule 3: rarity, equal chances, the three phases and the minimum price ---------------------------
+test('10 (stage U): every Item has a rarity, and its rarity sets its Stock: Common 8, Uncommon 6, Rare 4, Epic 3', () => {
+  const items = CARDS.filter((d) => d.cardType === 'Item');
+  assert.ok(items.length && items.every((d) => RARITIES.includes(d.rarity)), 'every Item has a rarity');
+  for (const d of items) assert.equal(cardAtRound(d.id, 1, 'x').stock, STOCK_BY_RARITY[d.rarity]);
+  // (To start, each rarity follows the price: 1 Common, 2 Uncommon, 3 Rare, 4 Epic.)
+  for (const d of items) assert.equal(d.rarity, ['Common', 'Uncommon', 'Rare', 'Epic'][d.price - 1]);
+});
+test('10 (stage U): the phases: Fresh Stock the first 2 turns, Clearance the last 2; Short Stock (3 or 4) has 1 each', () => {
+  const seq = (full) => Array.from({ length: full }, (_, i) => marketPhaseAt(full, full - i).phase[0]).join('');
+  assert.equal(seq(8), 'ffmmmmcc');
+  assert.equal(seq(6), 'ffmmcc');
+  assert.equal(seq(4), 'fmmc');
+  assert.equal(seq(3), 'fmc');
+  assert.deepEqual(marketPhaseAt(8, 8), { phase: 'fresh', turnsLeft: 2 });
+  assert.deepEqual(marketPhaseAt(8, 5), { phase: 'market', turnsLeft: 3 });
+  assert.deepEqual(marketPhaseAt(8, 2), { phase: 'clearance', turnsLeft: 2 });
+});
+test('10 (stage U): prices: +50% and −50% rounded down, never below 1: 1→1/1/1, 2→3/2/1, 3→4/3/1, 4→6/4/2', () => {
+  const row = (p) => ['fresh', 'market', 'clearance'].map((ph) => phasePrice(p, ph));
+  assert.deepEqual([1, 2, 3, 4].map(row), [[1, 1, 1], [3, 2, 1], [4, 3, 1], [6, 4, 2]]);
+});
+test('10 (stage U): buying from the Market pays its phase\'s price; from your hand, the Item\'s own price', () => {
+  let s = blank();
+  put(s, 'p1', 0, 'x-slow', { spent: true, currentHealth: 1 });
+  const item = cardAtRound('flask-of-wildfire', 1, 'm-test');   // 2 Gold, Uncommon: Stock 6
+  put(s, 'p2', 3, 'x-slow', { spent: true });
+  s.market.onSale = item; s.market.stock = 6; s.market.full = 6; s.market.soldOut = null;
+  assert.equal(marketPhase(s).name, 'Fresh Stock');
+  assert.equal(marketPhase(s).price, 3);
+  s.players.p1.gold = 2;
+  assert.ok(!legalActions(s, 'p1').some((a) => a.type === 'buyItem' && a.from === 'market'), '2 Gold isn\'t enough in Fresh Stock');
+  s.players.p1.gold = 3;
+  const buy = legalActions(s, 'p1').find((a) => a.type === 'buyItem' && a.from === 'market');
+  s = act(s, buy);
+  assert.equal(s.players.p1.gold, 0);
+  assert.equal(s.events.find((e) => e.type === 'itemBought').price, 3);
+  // Clearance: half, rounded down, at least 1.
+  let t = blank();
+  put(t, 'p2', 3, 'x-slow', { spent: true });
+  t.market.onSale = cardAtRound('flask-of-wildfire', 1, 'm-test2'); t.market.stock = 2; t.market.full = 6; t.market.soldOut = null;
+  assert.deepEqual([marketPhase(t).name, marketPhase(t).price, marketPhase(t).turnsLeft], ['Clearance', 1, 2]);
+  // From hand: its own price, whatever the Market's phase.
+  let h = blank();
+  put(h, 'p1', 0, 'x-slow', { spent: true, currentHealth: 1 });
+  h.players.p1.gold = 1;
+  h.market.onSale = cardAtRound('flask-of-wildfire', 1, 'm-test3'); h.market.stock = 6; h.market.full = 6;
+  const salve = give(h, 'p1', 'healers-salve');
+  h = act(h, { type: 'buyItem', who: 'p1', from: 'hand', uid: salve, target: { who: 'p1', space: 0 } });
+  assert.equal(h.players.p1.gold, 0);
+});
+test('10 (stage U): every Item has an equal chance to come up, however many copies the pool holds', () => {
+  const counts = {};
+  for (let seed = 1; seed <= 400; seed++) {
+    const s = blank(seed);
+    s.rng = seed * 7919;
+    s.market.pool = [...Array(9)].map((_, i) => cardAtRound('healers-salve', 1, `a${i}`)).concat([cardAtRound('runed-blade', 1, 'b')]);
+    s.market.onSale = null; s.market.soldOut = null;
+    stockMarket(s, 'stock');
+    counts[s.market.onSale.id] = (counts[s.market.onSale.id] ?? 0) + 1;
+  }
+  assert.ok(counts['runed-blade'] > 140 && counts['healers-salve'] > 140, `about half each: ${JSON.stringify(counts)}`);
 });
 
 run('rules-10-market');

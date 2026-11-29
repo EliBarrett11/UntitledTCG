@@ -6,7 +6,7 @@
 // the same list. The match is deterministic from its seed (state.rng).
 //
 // Reused from the old game's engine (read as a reference only), rewritten in the new vocabulary.
-import { RULES, SPEED_ORDER, levelFor, dominanceRenown } from './rules.js';
+import { RULES, SPEED_ORDER, levelFor, dominanceRenown, marketPhaseAt, phasePrice, MARKET_PHASES } from './rules.js';
 import { nextRandom, shuffle } from './random.js';
 import { newEnergy, refreshEnergy, canPay, payCost, energyLeft } from './energy.js';
 import { cardDef, cardAtRound, isCreature, campaignCreatureOf } from './cards.js';
@@ -360,10 +360,20 @@ export function summonOptions(s, who, card) {
   }
   return t.choose.flatMap((m, i) => targetsFor(s, who, m.target).map((target) => ({ mode: i, target })));
 }
+// 10 (stage U): the Market's phase now (Fresh Stock, Market Price or Clearance), its price and the turns left in it;
+// null with nothing on sale. An Item in hand is always at its own price.
+export function marketPhase(s) {
+  const m = s.market;
+  if (!m.onSale) return null;
+  const full = m.full ?? m.onSale.stock;
+  const at = marketPhaseAt(full, Math.max(1, m.stock));
+  return { ...at, ...MARKET_PHASES[at.phase], base: m.onSale.price, price: phasePrice(m.onSale.price, at.phase) };
+}
+export const priceOf = (s, item, from) => (from === 'market' ? marketPhase(s)?.price ?? item.price : item.price);
 export const itemTargets = (s, who, item) => specTargets(s, who, item.kind === 'Held' ? 'ownNoHeld' : item.target ?? 'none');
 function buyOptions(s, who, item, src) {
   const p = s.players[who];
-  if (p.gold < item.price) return [];
+  if (p.gold < priceOf(s, item, src.from)) return [];
   // (Stage U, rule 1: no Bag. An Item is used as soon as it's bought, with its target; with no legal target it can't
   // be bought.)
   return itemTargets(s, who, item).map((target) => ({ type: 'buyItem', who, ...src, target }));
@@ -520,13 +530,15 @@ const ACTIONS = {
   buyItem(s, { who, from, uid, target }) {
     const p = s.players[who];
     let item;
+    // (Stage U: from the Market, the price of its phase: Fresh Stock, Market Price or Clearance.)
+    const price = priceOf(s, from === 'market' ? s.market.onSale : s.players[who].hand.find((c) => c.uid === uid), from);
     if (from === 'market') {
       item = s.market.onSale;
       s.market.onSale = null;
       s.market.stock = 0;
       s.market.soldOut = { by: who, armed: false };
     } else item = removeFromHand(p, uid);
-    p.gold -= item.price;
+    p.gold -= price;
     // 12.1 Tinker (stage N): each of the buyer's creatures with Tinker gets +1 Attack and +1 Health for good.
     for (const { card, space } of creaturesOf(s, who)) {
       if (!hasKeyword(card, 'tinker')) continue;
@@ -536,8 +548,8 @@ const ACTIONS = {
       log(s, `${card.name} Tinkers: +1 Attack and +1 Health.`);
     }
     progressQuests(s, who, 'itemsBought');
-    emit(s, 'itemBought', { who, uid: item.uid, name: item.name, from });
-    log(s, `${NAME[who]} bought ${item.name} from ${from === 'market' ? 'the Market' : 'their hand'} for ${item.price} Gold.`);
+    emit(s, 'itemBought', { who, uid: item.uid, name: item.name, from, price });
+    log(s, `${NAME[who]} bought ${item.name} from ${from === 'market' ? 'the Market' : 'their hand'} for ${price} Gold.`);
     useItem(s, who, item, target);
     finishTurn(s, who);
   },
@@ -1065,16 +1077,20 @@ function useItem(s, who, item, target) {
   s.market.pool.push(item);
 }
 
-function stockMarket(s, why, not = null) {
+export function stockMarket(s, why, not = null) {
   const pool = s.market.pool;
   const choices = pool.filter((c) => c.id !== not);
   const from = choices.length ? choices : pool;
   s.market.soldOut = null;
   if (!from.length) { s.market.onSale = null; s.market.stock = 0; return; }
-  const pick = from[Math.floor(nextRandom(s) * from.length)];
+  // (Stage U: every Item has an equal chance to come up, however many copies of it the pool holds.)
+  const ids = [...new Set(from.map((c) => c.id))];
+  const id = ids[Math.floor(nextRandom(s) * ids.length)];
+  const pick = from.find((c) => c.id === id);
   s.market.pool = pool.filter((c) => c !== pick);
   s.market.onSale = pick;
   s.market.stock = pick.stock;
+  s.market.full = pick.stock;
   emit(s, 'marketStocked', { uid: pick.uid, name: pick.name, stock: pick.stock, why });
   if (why !== 'start') log(s, `The Market now sells ${pick.name} (${pick.price} Gold) for ${pick.stock} turns.`);
 }

@@ -1562,6 +1562,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/healers-salve.jpg",
     "cardX": 800,
     "price": 1,
+    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -1580,6 +1581,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/draught-of-vigour.jpg",
     "cardX": 720,
     "price": 1,
+    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -1597,6 +1599,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/flask-of-wildfire.jpg",
     "cardX": 800,
     "price": 2,
+    "rarity": "Uncommon",
     "kind": "Consumed",
     "target": "enemy",
     "ops": [
@@ -1615,6 +1618,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/tower-shield.jpg",
     "cardX": 740,
     "price": 2,
+    "rarity": "Uncommon",
     "kind": "Held",
     "ops": [
       {
@@ -1636,6 +1640,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/runed-blade.jpg",
     "cardX": 900,
     "price": 3,
+    "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {
@@ -2931,6 +2936,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/venomglass-dagger.jpg",
     "cardX": 960,
     "price": 2,
+    "rarity": "Uncommon",
     "kind": "Held",
     "ops": [
       {
@@ -3208,6 +3214,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/warhorn-of-the-vanguard.jpg",
     "cardX": 880,
     "price": 2,
+    "rarity": "Uncommon",
     "kind": "Consumed",
     "target": "ownLocation",
     "ops": [
@@ -3226,6 +3233,7 @@ export const CARDS = [
     "artFull": "assets/cards-v3/cinderfeather-amulet.jpg",
     "cardX": 740,
     "price": 3,
+    "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {

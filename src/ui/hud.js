@@ -5,7 +5,7 @@
 // kept (warlord-…, quest-…, piles-…, energy-…, your-gold, enemy-hand, turn-plaque, column).
 import { chronicleHtml } from './chronicle.js';
 import { RULES } from '../engine/rules.js';
-import { actor } from '../engine/game.js';
+import { actor, marketPhase } from '../engine/game.js';
 import { cardDef, campaignCreatureOf } from '../engine/cards.js';
 import { renderCard, cardBack, chipFor } from './cards.js';
 import { energyDisplay, turnPlaque } from './turn.js';
@@ -163,23 +163,38 @@ function marketPanel(s, ui) {
   return `<div class="hud market-panel" data-region="market">
     <div class="market-head"><span class="cap" data-codex="term" data-term="market">THE MARKET</span>${stock}</div>
     <div class="your-gold" data-region="your-gold" data-codex="term" data-term="gold"><span class="cap">YOUR GOLD</span><span class="gold-n"><i class="coin-i" aria-hidden="true"></i>${me.gold}</span></div>
+    ${phaseStrip(s)}
     ${body}
   </div>`;
+}
+
+// Stage U: the Market's phase, clearly: its name and price change, the turns left in it, and the three phases with
+// this one lit (Fresh Stock +50%, Market Price, Clearance −50%; never below 1 Gold).
+function phaseStrip(s) {
+  const ph = marketPhase(s);
+  if (!ph) return '';
+  const step = (k, label) => `<i class="mp-step ${k}${ph.phase === k ? ' on' : ''}">${label}</i>`;
+  const delta = ph.price === ph.base ? `${ph.price} Gold` : `${ph.price} Gold <s>${ph.base}</s>`;
+  return `<div class="market-phase ${ph.phase}" data-region="market-phase" data-codex="term" data-term="marketPhase" title="${esc(`${ph.name}${ph.change ? ` (${ph.change})` : ''}: ${ph.turnsLeft} turn${ph.turnsLeft === 1 ? '' : 's'} left in it`)}">
+      <div class="mp-head"><b class="mp-name">${ph.name.toUpperCase()}</b>${ph.change ? `<span class="mp-change">${ph.change}</span>` : ''}<span class="mp-price">${delta}</span><span class="mp-left">${ph.turnsLeft} TURN${ph.turnsLeft === 1 ? '' : 'S'} LEFT IN IT</span></div>
+      <div class="mp-steps">${step('fresh', 'FRESH +50%')}${step('market', 'MARKET')}${step('clearance', 'CLEARANCE −50%')}</div>
+    </div>`;
 }
 
 // Stage G's Buy button, in this panel's words: bright gold when you can afford the Item; dimmed, saying why, when not.
 function buyButton(s, ui, item) {
   const me = s.players[HUMAN];
-  const price = `Buy · ${item.price} Gold`;
+  const cost = marketPhase(s)?.price ?? item.price;
+  const price = `Buy · ${cost} Gold`;
   if (ui.picks?.marketBuy) return `<button type="button" class="btn buy ok" data-act="buy-market">${price}</button>`;
   let why;
   if (s.phase !== 'battle') why = s.phase === 'mulligan' ? 'Buy after the mulligan' : 'Buy in the Battle Phase';
   else if (s.reactWindow) why = 'Not during a React';
   else if (actor(s) !== HUMAN) why = 'Buy on your turn';
-  else if (me.gold < item.price) why = `${price} · need ${item.price - me.gold} more`;
+  else if (me.gold < cost) why = `${price} · need ${cost - me.gold} more`;
   else if (ui.locked) why = 'Wait for the action';
   else why = 'No target for it now';
-  return `<button type="button" class="btn buy${me.gold < item.price ? ' short' : ''}" disabled>${why}</button>`;
+  return `<button type="button" class="btn buy${me.gold < cost ? ' short' : ''}" disabled>${why}</button>`;
 }
 
 // Stage G: what a log chip opens in the Codex (a series at the Level the line names, a card, or a Campaign Creature).

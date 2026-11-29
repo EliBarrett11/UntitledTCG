@@ -4,7 +4,7 @@
 //
 // A Character or Monster definition: { id, cardType, series, speed, attackKind, guard, prime, traits, forms },
 // each form { id, name, art, levels: { Level: { attack, health, trigger?, text? } }, keywords, trigger, text }.
-import { levelFor, costFor, stockFor, RULES, SERIES_RANGE } from './rules.js';
+import { levelFor, costFor, stockFor, STOCK_BY_RARITY, RULES, SERIES_RANGE } from './rules.js';
 
 const LIBRARY = new Map();
 
@@ -77,7 +77,8 @@ export function cardAtRound(id, round, uid) {
   if (isCreature(def)) return creatureAtLevel(def, def.series === 'Legendary' ? RULES.legendaryLevel : levelFor(def.series, round), uid);
   const { text, ...rest } = structuredClone(def);
   const c = { ...rest, uid };
-  if (c.cardType === 'Item') c.stock = stockFor(c.price);
+  // (Stage U: its Stock comes from its rarity.)
+  if (c.cardType === 'Item') c.stock = STOCK_BY_RARITY[c.rarity] ?? stockFor(c.price);
   return c;
 }
 

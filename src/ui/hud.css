@@ -301,3 +301,18 @@ body.low-motion .hand-card { transition: top .15s; }
 .ico-attack { color: #ff9a7a; } .ico-defeat { color: #c9b8a8; } .ico-renown { color: #ffd166; } .ico-gold { color: #f0c04a; } .ico-play { color: #a8c8ff; } .ico-pass { color: #c8b89a; }
 .chr-text { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chr-empty { font-size: 12.5px; color: rgba(239,228,200,.5); }
+
+/* Stage U: the Market's phase: its name, price change and price, the turns left in it, and the three phases. */
+.market-phase { display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 7px; border-radius: 8px; background: rgba(30,20,10,.55); box-shadow: inset 0 0 0 1px rgba(199,161,90,.35); }
+.mp-head { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.mp-name { font: 700 11px/1.2 Cinzel, serif; letter-spacing: 1.6px; color: #f1d9a0; }
+.mp-change { font: 700 11px/1.2 'Alegreya Sans', sans-serif; padding: 0 5px; border-radius: 4px; }
+.market-phase.fresh .mp-change { color: #2a1206; background: #f0b25a; }
+.market-phase.clearance .mp-change { color: #06221a; background: #7fd8a8; }
+.mp-price { font: 700 12.5px/1.2 'Alegreya Sans', sans-serif; color: #ffe2a0; }
+.mp-price s { color: rgba(239,228,200,.5); font-weight: 400; margin-left: 2px; }
+.mp-left { margin-left: auto; font: 700 9.5px/1.2 Cinzel, serif; letter-spacing: 1px; color: rgba(239,228,200,.7); }
+.mp-steps { display: flex; gap: 3px; }
+.mp-step { flex: 1; text-align: center; font: 700 8.5px/15px Cinzel, serif; letter-spacing: .8px; font-style: normal; color: rgba(239,228,200,.45); border-radius: 3px; background: rgba(239,228,200,.06); white-space: nowrap; }
+.mp-step.on { color: #1a0f08; }
+.mp-step.fresh.on { background: #f0b25a; } .mp-step.market.on { background: #e8cf8f; } .mp-step.clearance.on { background: #7fd8a8; }
