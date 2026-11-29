@@ -107,6 +107,12 @@ export function chronicleOf(prev, next, events = [], actor = null) {
       case 'gold':
         if (e.amount > 0) add({ side: e.who, icon: 'gold', text: `${who0(e.who)} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} Gold${e.source ? ` for ${e.source}` : ''}`, card: null, marks: [] });
         break;
+      case 'questProgress': {
+        // (Stage U: a point of progress: the subtitle says it, "The Ember Crown: 4 of 8".)
+        const name = [next, prev].map((st) => st.players[e.who]?.quests?.find((x) => x.uid === e.uid)?.name).find(Boolean) ?? 'Quest';
+        add({ side: e.who, icon: 'quest', text: `${name}: ${Math.min(e.progress, e.need)} of ${e.need}`, card: null, marks: [], say: true });
+        break;
+      }
       case 'questComplete':
         // (Stage U: its gold line is the reward's, "X complete: Y joins your hand", just after.)
         add({ side: e.who, icon: 'renown', text: `${poss(e.who)} Quest is complete: ${e.name}`, card: null, marks: [lord(e.who)] });
@@ -130,6 +136,7 @@ const ICON = {
   defeat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.2-8 7.4 0 2.4 1.2 4.4 3 5.6V20h3v-2h4v2h3v-4c1.8-1.2 3-3.2 3-5.6C20 6.2 16.4 3 12 3zM9 9.5a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zm6 0a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z" fill="currentColor"/></svg>',
   renown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/></svg>',
   gold: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="currentColor"/><circle cx="12" cy="12" r="5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/></svg>',
+  quest: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2 1.5 2.5-.3 1 2.3 2.3 1-.3 2.5 1.5 2-1.5 2 .3 2.5-2.3 1-1 2.3-2.5-.3-2 1.5-2-1.5-2.5.3-1-2.3-2.3-1 .3-2.5L2.5 12 4 10l-.3-2.5 2.3-1 1-2.3 2.5.3z" fill="currentColor"/></svg>',
   pass: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 export const CHRONICLE_ROWS = 4;   // (what fits the panel; the full log has the rest)

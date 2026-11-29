@@ -457,6 +457,37 @@ export function startApp(params) {
   };
   Object.assign(R_SCENES, X3_SCENES);
 
+  // Stage U's scenes (dev aids for the screenshots and checks; never part of play):
+  //   u-quests    both sides hold 3 Campaigns at different progress; your Bounty Board is one defeat from complete,
+  //               your Ready Ironhide Brawler faces a wounded enemy (attack it to complete the Quest by real input);
+  //   u-complete  u-quests, and that attack is made: the Quest's completion moment plays.
+  const U_SCENES = {
+    'u-quests': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
+      const camp = (who, id, progress, complete = false) => {
+        const c = cardAtRound(id, s.round, `scene-camp-${who}-${id}`);
+        return { uid: `quest-scene-${who}-${id}`, cardUid: c.uid, id, name: c.name, quest: c.quest, progress, complete, completedRound: complete ? s.round - 1 : undefined };
+      };
+      me.quests = [camp(HUMAN, 'the-bounty-board', 2), camp(HUMAN, 'the-ember-crown', 3), camp(HUMAN, 'lady-corwens-commission', 1)];
+      them.quests = [camp(AI, 'the-siege-of-greywater', 4), camp(AI, 'the-grove-accord', 3, true), camp(AI, 'the-smugglers-run', 1)];
+      if (!them.hand.some((c) => c.reward)) them.hand.push({ ...campaignCreatureOf(cardDef('the-grove-accord'), 'scene-oak'), reward: true, campaignId: 'the-grove-accord' });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      s.locations = s.locations.filter((l) => !l.legendaryUid);
+      me.row[7] = L('ironhide-brawler', 5, 'scene-gorran', { spent: false });
+      them.row[7] = L('oathsworn-recruit', 4, 'scene-foe', { spent: true, currentHealth: 1 });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');   // (no React to turn the attack aside)
+      syncBonuses(s);
+    },
+    'u-complete': () => {
+      U_SCENES['u-quests']();
+      const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 7 && x.target?.kind === 'creature' && x.target.space === 7);
+      if (a) setTimeout(() => act(a), 600);
+    },
+  };
+  Object.assign(R_SCENES, U_SCENES);
+
   function apply(a) {
     const before = s.log.length;
     const prev = s;
@@ -494,6 +525,8 @@ export function startApp(params) {
     for (const x of goldWaiting) x.gold = true;
     const lead = ents.find((x) => x.lead);
     if (lead && !goldWaiting.includes(lead)) subs.say({ text: lead.text, marks: lead.marks });
+    // (Stage U: a Quest's progress is said too, after the action's own line.)
+    for (const x of ents) if (x.say && x !== lead && !goldWaiting.includes(x)) subs.say({ text: x.text, marks: x.marks });
   }
   // Replay the last action (against the AI or online): the same beats again, the state unchanged.
   function replay() {
@@ -1579,13 +1612,14 @@ export function startApp(params) {
     const one = (card, opts = {}) => (card ? { card, opts } : null);
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
+    if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
     if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: {}, strip: true } : null;
     if (k === 'location') {
       const l = s.locations.find((x) => x.uid === el.dataset.loc);
       return l ? one(l.card, { lanes: lanesOf(l), roundsLeft: l.roundsLeft }) : null;
     }
     if (k === 'quest') {
-      const q = s.players[el.dataset.who].quests[0];
+      const q = s.players[el.dataset.who].quests.find((x) => x.uid === el.dataset.quid) ?? s.players[el.dataset.who].quests[0];
       return one(cardAtRound(el.dataset.id, s.round, 'preview'), { quest: q });
     }
     return null;

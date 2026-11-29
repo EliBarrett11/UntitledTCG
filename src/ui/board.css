@@ -392,3 +392,13 @@ body.low-motion .map .lane-num, body.low-motion .map .lane-line, body.low-motion
 .banner.battle .banner-title { color: #e6ecf6; text-shadow: 0 0 18px rgba(170,200,255,0.55); }
 .banner.victory .banner-title { color: #ffd98a; text-shadow: 0 0 26px rgba(255,190,90,0.9); }
 .banner.defeat .banner-title { color: #c8d0e0; text-shadow: 0 0 20px rgba(80,100,160,0.8); }
+
+/* Stage U (rule 6, reading e): a Campaign reward in hand: a crimson ribbon with its wax seal, inside the card's top
+   edge (the Prime tab stands above it); the card's rim glows the Quest Log's violet-gold. */
+.hand-card.reward::after { content: ''; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; z-index: 2;
+  box-shadow: 0 0 0 2px rgba(231,178,94,.9), 0 0 16px 3px rgba(170,130,255,.55); }
+.reward-mark { position: absolute; z-index: 31; left: 50%; top: 9px; transform: translateX(-50%); height: 19px; box-sizing: border-box; display: flex; align-items: center; gap: 5px;
+  padding: 0 10px 0 4px; border-radius: 10px; pointer-events: none; white-space: nowrap; font: 700 9.5px/1 Cinzel, serif; letter-spacing: 1.3px; color: #ffe6b0;
+  background: linear-gradient(#6a1418, #3e0a0d); box-shadow: 0 0 0 1px #e7b25e, 0 2px 6px rgba(0,0,0,.7); }
+.reward-mark svg { width: 15px; height: 15px; flex: none; }
+#preview .reward-mark { top: 12px; transform: translateX(-50%) scale(1.25); }

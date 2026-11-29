@@ -1160,7 +1160,7 @@ function completeQuest(s, who, q) {
   // through every Dusk and never reduces the Dawn draw), can't leave the hand any other way, and both players see it.
   const lc = { ...campaignCreatureOf(cardDef(q.id), `lc-${q.uid}`), reward: true, campaignId: q.id };
   p.hand.push(lc);
-  emit(s, 'campaignReward', { who, uid: lc.uid, name: lc.name, campaign: q.name });
+  emit(s, 'campaignReward', { who, uid: lc.uid, name: lc.name, campaign: q.name, quest: q.uid });
   log(s, `${lc.name} joins ${who === 'p1' ? 'Player 1' : 'Player 2'}'s hand, to be summoned for free.`);
   // 3. +2 Renown.
   gainRenown(s, who, RULES.perQuest, 'quest', `${q.name}'s Quest`);

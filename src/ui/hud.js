@@ -4,6 +4,7 @@
 // They only draw: every action goes through src/ui/app.js. Every region name the presenter and the checks aim at is
 // kept (warlord-…, quest-…, piles-…, energy-…, your-gold, enemy-hand, turn-plaque, column).
 import { chronicleHtml } from './chronicle.js';
+import { questLogHtml } from './questlog.js';
 import { RULES } from '../engine/rules.js';
 import { actor, marketPhase } from '../engine/game.js';
 import { cardDef, campaignCreatureOf } from '../engine/cards.js';
@@ -64,14 +65,13 @@ function piles(s, who) {
 export function enemyBand(s, ui) {
   const p = s.players[AI];
   const pick = ui.picks?.warlord;
-  const q = p.quests[0];
-  const quest = q ? `<div class="hc hc-quest" data-region="quest-${AI}" data-hover="quest" data-id="${esc(q.id)}" data-who="${AI}">
-      <span class="cap">QUEST</span>
-      <div class="hv"><span class="quest-name">${esc(q.name)}</span>${chipFor(campaignCreatureOf(cardDef(q.id), `chip-${q.uid}`), 26)}</div>
-      <div class="hv-sub">${pips(q)}<span class="sub">${q.complete ? `Complete · ${esc(cardDef(q.id).campaignCreature.name)} has arrived` : `${Math.min(q.progress, q.quest.need)} of ${q.quest.need}`}</span></div>
-    </div>` : '<div class="hc hc-quest"><span class="cap">QUEST</span><span class="sub">No Campaign in this deck</span></div>';
+  // (Stage U: the Quest Log, all of their Campaigns, compact.)
+  const quest = `<div class="hc hc-quest">${questLogHtml(s, AI, { compact: true })}</div>`;
   const n = p.hand.length;
-  const backs = Array.from({ length: Math.min(n, 8) }, () => '<i></i>').join('');
+  // (Stage U, reading e: their Campaign reward is face up: shown beside the backs, with its seal; hover for the card.)
+  const rewards = p.hand.filter((c) => c.reward);
+  const backs = Array.from({ length: Math.min(n - rewards.length, 8) }, () => '<i></i>').join('') +
+    rewards.map((c) => `<span class="foe-reward" data-hover="foe-reward" data-uid="${esc(c.uid)}" title="${esc(`${c.name}: their Campaign reward, face up`)}">${chipFor(c, 30)}</span>`).join('');
   return `<div class="hud band them${active(s, AI) ? ' active' : ''}${ui.react ? ' reacting' : ''}" data-region="topbar">
     <div class="hc hc-warlord warlord warlord-enemy${pick ? ' target' : ''}" ${pick ? `data-pick="${esc(pick)}"` : ''} data-region="warlord-${AI}" data-codex="term" data-term="warlord">
       ${ring(p.renown, AI, 76)}
@@ -96,23 +96,11 @@ export function enemyBand(s, ui) {
 // --- Yours: the Warlord and Quest left of the hand ------------------------------------------------------------------
 export function youPanel(s, ui) {
   const p = s.players[HUMAN];
-  const q = p.quests[0];
-  let quest = '<div class="quest" data-region="quest-' + HUMAN + '"><span class="cap">QUEST</span><span class="sub">No Campaign in this deck</span></div>';
-  if (q) {
-    const def = cardDef(q.id);
-    const lc = def.campaignCreature.name;
-    const need = q.quest.need;
-    const k = Math.min(q.progress, need);
-    const line = q.complete ? `Complete · ${lc} has arrived` : `${q.quest.kind === 'dominate' ? 'Dominate at Dusk' : 'Progress'}: ${k} of ${need} · then ${lc}`;
-    quest = `<div class="quest" data-region="quest-${HUMAN}" data-hover="quest" data-id="${esc(q.id)}" data-who="${HUMAN}">
-      <span class="cap">QUEST</span><div class="quest-name">${esc(q.name)}</div>
-      <div class="quest-row">${pips(q)}${chipFor(campaignCreatureOf(def, `chip-${q.uid}`), 30)}</div>
-      <div class="quest-line">${esc(line)}</div>
-    </div>`;
-  }
+  // (Stage U: the Quest Log, all of your Campaigns, up to 3.)
+  const quest = questLogHtml(s, HUMAN);
   return `<div class="hud you-panel you${active(s, HUMAN) ? ' active' : ''}" data-region="you-panel">
     <div class="warlord warlord-you" data-region="warlord-${HUMAN}" data-codex="term" data-term="warlord">
-      ${ring(p.renown, HUMAN, 96)}
+      ${ring(p.renown, HUMAN, 78)}
       <div class="wl-text"><span class="warlord-title">YOUR<br>WARLORD</span><span class="sub">Damage taken · ${p.warlordDamage}</span>${sealedStrats(s, HUMAN)}</div>
     </div>
     <div class="hr"></div>

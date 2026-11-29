@@ -189,11 +189,15 @@ function hand(s, ui) {
     const atPrime = c.stage === 'prime' && (c.cardType === 'Character' || c.cardType === 'Monster');
     // (Stage R: a creature whose Prime is next Round says so, in the same family as the Prime tab.)
     const nextPrime = primeNextRound(s, c);
-    return `<div class="hand-card${playable ? ' playable' : ''}${sel ? ' selected' : ''}${pick ? ' target' : ''}${chosen ? ' chosen' : ''}${atPrime ? ' at-prime' : ''}" style="left:${pos[i].x}px;top:${HAND.y}px;--r:${pos[i].rot.toFixed(2)}deg;--k:${pos[i].k};z-index:${10 + i}" ${attrs}>
-      ${renderCard(c, { size: 'mini' })}${favour ? '<div class="favour-tag">FAVOUR</div>' : ''}${atPrime ? `<div class="prime-tab" aria-label="At its Prime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>PRIME</div>` : ''}${nextPrime ? primeNextTab() : ''}
+    return `<div class="hand-card${playable ? ' playable' : ''}${sel ? ' selected' : ''}${pick ? ' target' : ''}${chosen ? ' chosen' : ''}${atPrime ? ' at-prime' : ''}${c.reward ? ' reward' : ''}" style="left:${pos[i].x}px;top:${HAND.y}px;--r:${pos[i].rot.toFixed(2)}deg;--k:${pos[i].k};z-index:${10 + i}" ${attrs}>
+      ${renderCard(c, { size: 'mini' })}${favour ? '<div class="favour-tag">FAVOUR</div>' : ''}${atPrime ? `<div class="prime-tab" aria-label="At its Prime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>PRIME</div>` : ''}${nextPrime ? primeNextTab() : ''}${c.reward ? rewardMark() : ''}
     </div>`;
   }).join('')}</div>`;
 }
+
+// Stage U (rule 6, reading e): a Campaign reward in hand: a wax seal and ribbon, "Campaign reward · always kept"
+// (permanent Retain). Both players see the card; this mark says why.
+export const rewardMark = () => `<div class="reward-mark" data-region="reward-mark" title="A Campaign reward: free to summon, and it stays in your hand until you do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.2 1.6 2.7-.3 1.1 2.5 2.5 1.1-.3 2.7 1.6 2.2-1.6 2.2.3 2.7-2.5 1.1-1.1 2.5-2.7-.3L12 22.2l-2.2-1.6-2.7.3-1.1-2.5-2.5-1.1.3-2.7L2.2 12l1.6-2.2-.3-2.7 2.5-1.1 1.1-2.5 2.7.3z" fill="#8e1f22"/><path d="M12 6.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#e7b25e"/></svg><span>REWARD · ALWAYS KEPT</span></div>`;
 
 // Stage R: the "Prime next Round" tab (on a hand card and on its preview).
 export const primeNextTab = () => `<div class="prime-tab next" aria-label="Prime next Round" data-region="prime-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>PRIME NEXT ROUND</div>`;

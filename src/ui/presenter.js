@@ -285,7 +285,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     const z = n ? Number.parseInt(getComputedStyle(n).zIndex, 10) : 0;
     return Number.isFinite(z) ? z : 0;
   };
-  const TARGETS = '.slot-card, .hand-card, #fx-cards .fx, .loc, .loc-label, .warlord, .pile, .rx-lift, .market-card, .quest, .gold-n';
+  const TARGETS = '.slot-card, .hand-card, #fx-cards .fx, .loc, .loc-label, .warlord, .pile, .rx-lift, .market-card, .quest-log, .ql-row, .gold-n';
   function recordLayering(id, env) {
     const layer = vfx?.on ? 88 : 89;
     const boxes = [env.anchors?.dst, ...(env.targets ?? []).map((t) => t.box)].filter((b) => b && Number.isFinite(b.cx));
@@ -468,7 +468,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     // (A beat may belong to a cinematic: cine names it; the first and last beats open and close it.)
     let activeCine = null;
     // (Stage X3: a big moment's beat is gold: its line is said, in gold, once its effect has landed.)
-    const GOLD = (kind, caption, extra) => ['prime', 'legendary', 'lastBattle'].includes(kind) || (kind === 'quest' && /is complete!$/.test(caption)) || (kind === 'summon' && !!extra.cineFirst);
+    // (Stage U: a Quest's gold line is its reward's: "X complete: Y joins your hand", once the card has landed.)
+    const GOLD = (kind, caption, extra) => ['prime', 'legendary', 'lastBattle', 'reward'].includes(kind) || (kind === 'summon' && !!extra.cineFirst);
     const B = (kind, caption, run, gl, extra = {}) => beats.push({ kind, caption, run, gl, gold: GOLD(kind, caption, extra), ...(activeCine && !extra.cine ? { cine: activeCine } : {}), ...extra });
     const where = (who, space) => { const el = cell(who, space); return el ? box(el) : centre; };
     const whereCell = where;
@@ -1197,23 +1198,45 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           });
           break;
         }
-        case 'questProgress':
-          B('quest', `${NAME[e.who]}: Quest ${Math.min(e.progress, e.need)} of ${e.need}.`, async (ctx) => { await pulse(ctx, q(`[data-region="quest-${e.who}"]`), '#a283dc'); }, async (ctx) => {
-            // 5.8: each step stamps the tracker.
-            const qe = q(`[data-region="quest-${e.who}"]`);
-            const segs = q(`[data-region="quest-${e.who}"] .segs`);
-            const sb = segs ? box(segs) : (qe ? box(qe) : centre);
-            const k = Math.min(e.progress, e.need);
-            const stamp = { ...sb, cx: sb.x + ((k - 0.5) / e.need) * sb.w, w: 40, h: 40 };
-            const qname = [next, prev].map((st) => st.players[e.who].quests?.find((x) => x.uid === e.uid)?.name).find(Boolean);
-            await fxRun(ctx, signatureFor(qname, 'step') ?? 'quest', { anchors: anchors({ dst: qe ? box(qe) : centre, stamp }), hooks: { pulse: () => pulse(ctx, qe, '#a283dc') } });
+        case 'questProgress': {
+          // Stage U (docs/41, interface 1): a point of progress. A small violet mote flies from where it happened to its
+          // Campaign's row in the Quest Log, and the bar fills to the new mark; the subtitle says "The Ember Crown: 4 of 8".
+          const pq = prev.players[e.who].quests.find((x) => x.uid === e.uid);
+          const qname = [next, prev].map((st) => st.players[e.who].quests?.find((x) => x.uid === e.uid)?.name).find(Boolean);
+          const need = e.need;
+          const k1 = Math.min(e.progress, need);
+          const k0 = Math.min(pq?.progress ?? e.progress - 1, need);
+          const src = castFrom ?? focus ?? centre;
+          const toBar = async (ctx) => {
+            const row = q(`.ql-row[data-quid="${CSS.escape(e.uid)}"]`);
+            const bar = row?.querySelector('.ql-bar');
+            const fill = bar?.querySelector('i');
+            if (fill) fill.style.width = `${(k0 / need) * 100}%`;
+            const bb = bar ? box(bar) : (row ? box(row) : centre);
+            const to = { ...bb, cx: (bb.x ?? bb.cx) + (bb.w ?? 0) * (k1 / need), cy: bb.cy };
+            if (!settings().lowMotion) {
+              const mote = add('', src.cx - 9, src.cy - 9, 'quest-mote');
+              await fly(ctx, mote, src, to, { weight: 'light', land: false, shadow: false, lowMotion: false });
+              mote.remove();
+            }
+            if (fill) { await ctx.anim(fill, [{ width: `${(k0 / need) * 100}%` }, { width: `${(k1 / need) * 100}%` }], { duration: 380, easing: 'ease-out', fill: 'none' }); fill.style.width = `${(k1 / need) * 100}%`; }
+            await pulse(ctx, row, '#a283dc');
+            return to;
+          };
+          B('quest', `${qname ?? 'Quest'}: ${k1} of ${need}.`, async (ctx) => { await toBar(ctx); }, async (ctx) => {
+            const to = await toBar(ctx);
+            const row = q(`.ql-row[data-quid="${CSS.escape(e.uid)}"]`);
+            // 5.8: each step stamps the bar.
+            await fxRun(ctx, signatureFor(qname, 'step') ?? 'quest', { anchors: anchors({ dst: row ? box(row) : centre, stamp: { ...to, w: 40, h: 40 } }), hooks: { pulse: () => null } });
           });
           break;
+        }
         case 'questComplete': {
           // Does Aldric (or another Campaign Creature with a cinematic) arrive in this same action?
           const aldricNext = !!vfx?.on && false /* (stage U: it joins the hand; it's summoned later) */;
-          B('quest', `${POSS[e.who]} Quest for ${e.name} is complete!`, async (ctx) => { await Promise.all([pulse(ctx, q(`[data-region="quest-${e.who}"]`), '#c2a6ee'), banner(ctx, 'QUEST COMPLETE', e.name)]); }, async (ctx) => {
-            const qe = q(`[data-region="quest-${e.who}"]`);
+          const rowOf = () => q(`.ql-row[data-quid="${CSS.escape(e.uid)}"]`) ?? q(`[data-region="quest-${e.who}"]`);
+          B('quest', `${POSS[e.who]} Quest for ${e.name} is complete!`, async (ctx) => { await Promise.all([pulse(ctx, rowOf(), '#c2a6ee'), banner(ctx, 'QUEST COMPLETE', e.name)]); }, async (ctx) => {
+            const qe = rowOf();
             const qb = qe ? box(qe) : centre;
             if (aldricNext) {
               // 5.8 and 5.9: the tracker's final mark opens Aldric's cinematic.
@@ -1224,6 +1247,72 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             await fxRun(ctx, signatureFor(e.name, 'complete') ?? 'quest', { anchors: anchors({ dst: qb }), flags: { complete: true }, hooks: { pulse: () => Promise.all([pulse(ctx, qe, '#c2a6ee'), banner(ctx, 'QUEST COMPLETE', e.name)]) } });
           }, aldricNext ? { cine: 'aldric', cineFirst: true } : {});
           if (aldricNext) activeCine = 'aldric';
+          break;
+        }
+        case 'campaignReward': {
+          // Stage U (rule 6; docs/41, interface 1): the completion's own moment. The row's wax seal breaks, the Campaign
+          // Creature's card lifts out of the row and flies into its owner's hand with its permanent-Retain mark; then
+          // the gold line: "The Ember Crown complete: Ysolde joins your hand".
+          const lc = next.players[e.who].hand.find((c) => c.uid === e.uid);
+          const run = async (ctx) => {
+            const low = settings().lowMotion;
+            const row = q(`.ql-row[data-quid="${CSS.escape(e.quest)}"]`);
+            const seal = row?.querySelector('.ql-seal');
+            const face = row?.querySelector('.ql-face') ?? row;
+            const sb = seal ? box(seal) : null;
+            if (sb) {
+              const svg = seal.innerHTML;
+              const halves = ['l', 'r'].map((side) => add(`<span class="seal-half ${side}">${svg}</span>`, sb.x - 4, sb.y - 4, `seal-break ${e.who === HUMAN ? '' : 'small'}`));
+              const flash = add('', sb.cx - 30, sb.cy - 30, 'seal-flash');
+              await Promise.all([
+                ...halves.map((h, i) => ctx.anim(h, low ? [{ opacity: 1 }, { opacity: 0 }] : [
+                  { transform: 'translate(0,0) rotate(0deg) scale(1.6)', opacity: 1 },
+                  { transform: `translate(${i ? 3 : -3}px, -2px) rotate(${i ? 8 : -8}deg) scale(1.75)`, opacity: 1, offset: 0.25 },
+                  { transform: `translate(${i ? 26 : -26}px, 30px) rotate(${i ? 70 : -70}deg) scale(1.3)`, opacity: 0 },
+                ], { duration: low ? 300 : 700, easing: 'cubic-bezier(.3,.6,.4,1)' })),
+                ctx.anim(flash, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)', offset: 0.3 }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 650 }),
+              ]);
+              halves.forEach((h) => h.remove()); flash.remove();
+            }
+            const fb = face ? box(face) : centre;
+            if (e.who === HUMAN) {
+              const el = q(`.hand-card[data-uid="${CSS.escape(e.uid)}"]`);
+              const to = el ? box(el) : { cx: 800, cy: 940 };
+              if (lc && !low) {
+                // (It lifts out of the row first, growing, a beat in the air with a gold glow, then flies to its place.)
+                const up = { cx: fb.cx + 120, cy: fb.cy - 150 };
+                const g = add(renderCard(lc, { size: 'mini' }), fb.cx - 100, fb.cy - 140, 'ghost reward-flight');
+                await ctx.anim(g, [
+                  { transform: 'translate(0,0) scale(.17)', opacity: 0, filter: 'brightness(2.2)' },
+                  { transform: `translate(${up.cx - fb.cx}px, ${up.cy - fb.cy}px) scale(.62)`, opacity: 1, filter: 'brightness(1.4) drop-shadow(0 0 22px rgba(255,205,110,.9))', offset: 0.7 },
+                  { transform: `translate(${up.cx - fb.cx}px, ${up.cy - fb.cy}px) scale(.62)`, opacity: 1, filter: 'brightness(1.1) drop-shadow(0 0 16px rgba(255,205,110,.8))' },
+                ], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+                g.remove();
+                const g2 = add(renderCard(lc, { size: 'mini' }), up.cx - 100, up.cy - 140, 'ghost reward-flight');
+                await fly(ctx, g2, up, to, { weight: 'heavy', scale0: 0.62, scale1: 1, lowMotion: false, fill: 'forwards' });
+                g2.remove();
+              }
+              if (el) {
+                el.style.opacity = '';
+                const mark = el.querySelector('.reward-mark');
+                await Promise.all([
+                  ctx.anim(el, [{ filter: 'brightness(1.8) drop-shadow(0 0 18px rgba(255,210,120,.95))' }, { filter: 'brightness(1)' }], { duration: 600, fill: 'none' }),
+                  mark ? ctx.anim(mark, [{ transform: 'translateX(-50%) scale(1.6)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)', fill: 'none' }) : null,
+                ]);
+              }
+            } else {
+              const chip = q(`.foe-reward[data-uid="${CSS.escape(e.uid)}"]`);
+              const to = chip ? box(chip) : foeHand();
+              if (chip) chip.style.opacity = '0';
+              if (lc && !low) {
+                const g = add(renderCard(lc, { size: 'mini' }), fb.cx - 100, fb.cy - 140, 'ghost reward-flight');
+                await fly(ctx, g, fb, to, { weight: 'medium', scale0: 0.2, scale1: 0.16, lowMotion: false, fill: 'forwards' });
+                g.remove();
+              }
+              if (chip) { chip.style.opacity = ''; await pulse(ctx, chip, '#e7b25e'); }
+            }
+          };
+          B('reward', `${e.campaign} complete: ${String(e.name).split(',')[0]} joins ${e.who === HUMAN ? 'your' : `${foe()}’s`} hand.`, run, run);
           break;
         }
         // Cards drawn (by an Event, an Order, a trigger, or at Dawn) fly from the Draw Pile.
@@ -1643,6 +1732,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     if (!prev.lastBattle && next.lastBattle) { const sc = q('.map-scorch'); if (sc) sc.style.opacity = '0'; }
     // Cards drawn in this action wait in the Draw Pile until their 'draw' beat (with the effects layer).
     if (vfx?.on) for (const e of events) if (e.type === 'drew' && e.who === HUMAN) for (const u of e.uids) { const el = q(`.hand-card[data-uid="${u}"]`); if (el) el.style.opacity = '0'; }
+    // (Stage U: a Campaign reward lands in the hand in its own beat.)
+    for (const e of events) if (e.type === 'campaignReward') { const el = q(e.who === HUMAN ? `.hand-card[data-uid="${CSS.escape(e.uid)}"]` : `.foe-reward[data-uid="${CSS.escape(e.uid)}"]`); if (el) el.style.opacity = '0'; }
     for (const who of [HUMAN, AI]) {
       const d = dialEl(who);
       if (d) d.textContent = String(prev.players[who].renown);
