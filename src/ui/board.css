@@ -277,7 +277,7 @@ body.low-motion .slot-card.ready::after { animation: none; }
 .slot-card { transition: transform 0.34s cubic-bezier(.3, 1.45, .55, 1); }
 body.low-motion .slot-card { transition: none; }
 .drop-ok .empty-slot, .drop-ok .slot-card { box-shadow: 0 0 0 2px rgba(240,200,110,0.7); }
-.drop-hover .empty-slot, .drop-hover .slot-card, .warlord.drop-hover, .bag.drop-hover { box-shadow: 0 0 0 3px #fff2c4, 0 0 22px 6px rgba(255,230,150,0.85); }
+.drop-hover .empty-slot, .drop-hover .slot-card, .warlord.drop-hover { box-shadow: 0 0 0 3px #fff2c4, 0 0 22px 6px rgba(255,230,150,0.85); }
 
 /* --- Low motion: no tilt, sheen, embers or ribbons --- */
 .low-motion .sheen, .low-motion .embers, .low-motion .ribbon, .low-motion .spark { display: none !important; }

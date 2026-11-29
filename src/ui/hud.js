@@ -51,20 +51,12 @@ function sealedStrats(s, who) {
   return n ? `<span class="sealed-note" data-codex="term" data-term="strat" title="A sealed Strat with no target">${cardBack('back-chip')} ${n} sealed Strat${n === 1 ? '' : 's'}</span>` : '';
 }
 
-// The four piles: Draw, Discard, Released (a number each) and the Bag (its slots: an Item in it can be previewed,
-// and used from it when it's yours).
-function piles(s, who, ui) {
+// The three piles: Draw, Discard and Released (a number each). (Stage U: no Bag.)
+function piles(s, who) {
   const p = s.players[who];
   const pile = (n, label) => `<div class="pile" data-codex="pile" data-who="${who}" data-pile="${label.toLowerCase()}"><b class="pile-n">${n}</b><span class="cap">${label}</span></div>`;
-  const bag = Array.from({ length: RULES.bagSize }, (_, i) => {
-    const c = p.bag[i];
-    if (!c) return '<i class="bag-slot"></i>';
-    const pick = who === HUMAN ? ui.picks?.bag?.[c.uid] : null;
-    return `<i class="bag-slot full${pick ? ' usable' : ''}" data-hover="bag" data-who="${who}" data-uid="${esc(c.uid)}" ${pick ? `data-pick="${esc(pick)}"` : ''} title="${esc(c.name)}"></i>`;
-  }).join('');
   return `<div class="piles" data-region="piles-${who}">
     ${pile(p.drawPile.length, 'DRAW')}${pile(p.discard.length, 'DISCARD')}${pile(p.released.length, 'RELEASED')}
-    <div class="bag" data-codex="term" data-term="bag"><div class="bag-grid">${bag}</div><span class="cap">BAG ${p.bag.length}/${RULES.bagSize}</span></div>
   </div>`;
 }
 
@@ -186,7 +178,7 @@ function buyButton(s, ui, item) {
   else if (actor(s) !== HUMAN) why = 'Buy on your turn';
   else if (me.gold < item.price) why = `${price} · need ${item.price - me.gold} more`;
   else if (ui.locked) why = 'Wait for the action';
-  else why = me.bag.length >= RULES.bagSize ? 'No target · Bag full' : 'Not now';
+  else why = 'No target for it now';
   return `<button type="button" class="btn buy${me.gold < item.price ? ' short' : ''}" disabled>${why}</button>`;
 }
 

@@ -5,7 +5,7 @@
 // It never reveals hidden information: the other player's hand, a face-down Strat's card, or a Draw
 // Pile's order. A reference to one of those returns a `hidden` explanation that says only what's public.
 //
-// A ref: { zone: 'hand' | 'board' | 'bag' | 'market' | 'location' | 'quest' | 'series' | 'card' | 'lc' |
+// A ref: { zone: 'hand' | 'board' | 'market' | 'location' | 'quest' | 'series' | 'card' | 'lc' |
 //          'strat' | 'pile' | 'enemyHand', ...where } (see locate()).
 //
 // Text in the result marks bold with **…**; the interface links glossary terms and draws Energy crystals.
@@ -32,7 +32,6 @@ export function locate(s, ref, viewer = 'p1') {
   }
   if (z === 'enemyHand') return { hidden: 'enemyHand' };
   if (z === 'board') { const card = s.players[ref.who].row[ref.space]; return card ? { card, who: ref.who, space: ref.space } : null; }
-  if (z === 'bag') { const card = s.players[ref.who].bag.find((c) => c.uid === ref.uid); return card ? { card, who: ref.who } : null; }
   if (z === 'market') return s.market.onSale ? { card: s.market.onSale } : null;
   if (z === 'location') {
     const l = s.locations.find((x) => x.uid === ref.loc);
@@ -166,7 +165,7 @@ export function typeLine(card) {
 }
 
 const PLACE = {
-  hand: (v, who) => (who === v ? 'YOUR HAND' : "THE ENEMY'S HAND"), board: () => 'THE BATTLEFIELD', bag: (v, who) => (who === v ? 'YOUR BAG' : "THE ENEMY'S BAG"),
+  hand: (v, who) => (who === v ? 'YOUR HAND' : "THE ENEMY'S HAND"), board: () => 'THE BATTLEFIELD',
   market: () => 'THE MARKET', location: () => 'LOCATIONS', quest: (v, who) => (who === v ? 'YOUR CAMPAIGN' : "THE ENEMY'S CAMPAIGN"), series: () => 'THE SERIES',
   card: () => 'THE LOG', lc: () => 'CAMPAIGN', strat: () => 'SEALED STRATS', pile: () => 'PILES', enemyHand: () => "THE ENEMY'S HAND",
 };
@@ -322,15 +321,11 @@ function otherNow(s, found, viewer) {
     lines.push(`Price **${card.price} Gold**. You have ${p.gold}${p.gold >= card.price ? '.' : `: ${card.price - p.gold} more needed.`}`);
     return lines;
   }
-  if (found.who && s.players[found.who].bag.some((c) => c.uid === card.uid)) {
-    lines.push(found.who === viewer ? 'In your Bag, bought and stored: use it on one of your turns.' : "In the enemy's Bag.");
-    return lines;
-  }
   // In the viewer's hand.
   lines.push('In your hand.');
   if (card.cardType === 'Action') lines.push(`Play one mode: as a React outside your turn, or as an Adapt or a Strat on your turn. ${energyNow(p)}`);
   if (card.cardType === 'Event') lines.push(`Costs no Energy. Release ${plural(card.release, 'other card')} from your hand to play it${card.favour ? `; if one of them is ${card.favour.conditionText}, its Favour gives the stronger effect and +${RULES.perFavour} Renown` : ''}.`);
-  if (card.cardType === 'Item') lines.push(`Buy it for **${card.price} Gold** (you have ${p.gold}), then use it or store it in your Bag.`);
+  if (card.cardType === 'Item') lines.push(`Buy it for **${card.price} Gold** (you have ${p.gold}), and use it at once, with its target.`);
   if (card.cardType === 'Location') lines.push(`Place it for no Energy over ${plural(card.width, 'lane')}, for ${plural(card.rounds, 'Round')}.${s.lastBattle ? ' (No Location can be placed in the Last Battle.)' : ''}`);
   if (card.cardType === 'Campaign') lines.push(`Play it as its Campaign Order for **${card.order.cost} Energy**. ${energyNow(p)}`);
   if (card.retained) lines.push('**Retained:** it stays in hand through Dusk.');

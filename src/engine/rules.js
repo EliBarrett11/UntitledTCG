@@ -17,7 +17,6 @@ export const RULES = Object.freeze({
   retainCost: 1,            // 8
   goldPerDawn: 1,           // 5.1 step 5, 10
   goldPerDefeat: 1,         // 8.1, 10
-  bagSize: 6,               // 10
   legendaryCost: 5,         // 7
   legendaryLevel: 8,        // 7
   legendaryWidth: 3,        // 7.2 (stage R): a Legendary takes 3 spaces, with its own 3-lane Location

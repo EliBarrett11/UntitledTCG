@@ -100,7 +100,7 @@ const where = (s, lane) => {
 // before and after. Returns { verb, name, to, line, art, back, lane } or null.
 export function announcement(prev, next, events, who) {
   const by = (t) => events.find((e) => e.type === t && e.who === who);
-  const card = (uid) => [...prev.players[who].hand, ...prev.players[who].bag, ...next.players[who].row.filter(Boolean)].find((c) => c?.uid === uid && !isHidden(c)) ?? null;
+  const card = (uid) => [...prev.players[who].hand, ...next.players[who].row.filter(Boolean)].find((c) => c?.uid === uid && !isHidden(c)) ?? null;
   let e;
   if ((e = by('summoned'))) {
     const c = next.players[who].row[e.space];
@@ -136,11 +136,7 @@ export function announcement(prev, next, events, who) {
   }
   if ((e = by('itemBought'))) {
     const c = prev.market.onSale?.uid === e.uid ? prev.market.onSale : prev.players[who].hand.find((x) => x.uid === e.uid);
-    return { verb: 'BUYS', name: e.name, to: e.then === 'store' ? 'and stores it in their Bag' : `from ${e.from === 'market' ? 'the Market' : 'their hand'}`, line: plain(c ? defText(c) : ''), card: c, lane: null };
-  }
-  if ((e = by('itemUsed'))) {
-    const c = prev.players[who].bag.find((x) => x.uid === e.uid);
-    return { verb: 'USES', name: e.name, to: 'from their Bag', line: plain(c ? defText(c) : ''), card: c, lane: e.target && !e.target.none ? e.target.space : null };
+    return { verb: 'BUYS', name: e.name, to: `from ${e.from === 'market' ? 'the Market' : 'their hand'}`, line: plain(c ? defText(c) : ''), card: c, lane: null };
   }
   if ((e = by('campaignOrder'))) {
     const c = prev.players[who].hand.find((x) => x.uid === e.uid);

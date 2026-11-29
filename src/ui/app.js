@@ -635,8 +635,8 @@ export function startApp(params) {
   function preferred(who) {
     if (!prefer.length) return null;
     const hand = s.players[who].hand;
-    // (V5: an Item too: from the hand, the Bag or the Market, used now: ?prefer=flask-of-wildfire:use.)
-    const idOf = (uid) => [...hand, ...s.players[who].bag, s.market.onSale].find((c) => c?.uid === uid)?.id;
+    // (V5: an Item too: from the hand or the Market, used now: ?prefer=flask-of-wildfire:use.)
+    const idOf = (uid) => [...hand, s.market.onSale].find((c) => c?.uid === uid)?.id;
     for (const a of legalActions(s, who)) {
       for (const [id, how] of prefer) {
         if (idOf(a.uid) !== id) continue;
@@ -644,7 +644,7 @@ export function startApp(params) {
         if (a.type === 'react' && how === 'react') return a;
         // (Stage A: a Location placed, for the tile screenshots: ?prefer=mistveil-marshes:place.)
         if (a.type === 'placeLocation' && how === 'place') return a;
-        if ((a.type === 'buyItem' && a.then === 'use' && how === 'use') || (a.type === 'useItem' && how === 'use')) return a;
+        if (a.type === 'buyItem' && how === 'use') return a;
         if (a.type === 'event' && how === 'favour') {
           const card = hand.find((c) => c.uid === a.uid);
           if (card?.favour && a.release.some((u) => meetsCondition(hand.find((c) => c.uid === u), card.favour.condition))) return a;
@@ -795,8 +795,6 @@ export function startApp(params) {
     for (const a of acts) if (a.type === 'attack') p.attacker[a.from] = true;
     p.pass = acts.some((a) => a.type === 'pass');
     p.marketBuy = acts.some((a) => a.type === 'buyItem' && a.from === 'market');
-    p.bag = {};
-    for (const a of acts) if (a.type === 'useItem') p.bag[a.uid] = `bag:${a.uid}`;
     ui.passNote = !p.pass && actor(s) === HUMAN && s.phase === 'battle' && passBlockers(s, HUMAN).length ? 'You can\'t Pass yet: a Ready creature of yours is faster than anything the enemy has. Attack first.' : null;
     return p;
   }
@@ -810,8 +808,7 @@ export function startApp(params) {
     add('Summon', `${card.cost} Energy`, (a) => a.type === 'summon');
     for (const m of ['adapt', 'strat']) if (card.modes?.[m]) add(MODE[m], `${card.modes[m].cost} Energy · ${card.modes[m].text}`, (a) => a.type === 'action' && a.mode === m);
     add('Play', `Release ${card.release} · ${card.text ?? cardDef(card.id).text}`, (a) => a.type === 'event');
-    add('Buy and use now', `${card.price} Gold`, (a) => a.type === 'buyItem' && a.then === 'use');
-    add('Buy and store in your Bag', `${card.price} Gold`, (a) => a.type === 'buyItem' && a.then === 'store');
+    add('Buy and use', `${card.price} Gold`, (a) => a.type === 'buyItem');
     add('Place', `over ${card.width} lanes for ${card.rounds} Rounds`, (a) => a.type === 'placeLocation');
     add('Campaign Order', `${card.order?.cost} Energy · ${card.order?.text}`, (a) => a.type === 'campaignOrder');
     // Stage P: a creature whose Prime is next Round says so on its Retain choice.
@@ -1169,7 +1166,7 @@ export function startApp(params) {
   }
 
   // Stage F: the targeting arrow while you choose a target. It draws out from the source (the attacker, the card,
-  // the Bag Item or the React plate) in about 0.15 s and follows the pointer; over a legal target its reticle
+  // or the React plate) in about 0.15 s and follows the pointer; over a legal target its reticle
   // tightens on it. Once a target is chosen, it's gone.
   let pointer = null;
   let aimEl = null;
@@ -1177,7 +1174,6 @@ export function startApp(params) {
     if (!ui.sel || ui.sel.field !== 'target' || presenting) return null;
     if (ui.react && ui.react.chosen !== null) return stage.querySelector('.rx-plate.selected');
     if (ui.attacker !== null && ui.attacker !== undefined) return stage.querySelector(`[data-cell="${HUMAN}:${ui.attacker}"] .slot-card`);
-    if (ui.sel.bagUid) return stage.querySelector(`.bag-slot[data-uid="${ui.sel.bagUid}"]`);
     if (ui.handSel) return stage.querySelector(`.hand-card[data-uid="${ui.handSel}"]`);
     if (ui.sel.cands[0]?.type === 'buyItem' && ui.sel.cands[0].from === 'market') return stage.querySelector('.market-card');
     return null;
@@ -1205,7 +1201,7 @@ export function startApp(params) {
   const pickAt = (x, y) => {
     for (const el of document.elementsFromPoint(x, y)) {
       const p = el.closest?.('[data-pick]');
-      if (p && stage.contains(p) && !p.closest('.hand') && !p.closest('.bag-slot')) return p.closest('.rx-lift.pick') ?? p;
+      if (p && stage.contains(p) && !p.closest('.hand')) return p.closest('.rx-lift.pick') ?? p;
     }
     return null;
   };
@@ -1285,13 +1281,6 @@ export function startApp(params) {
     if (!el) { if (ui.sel || ui.menu) cancel(); return; }
     if (el.dataset.pick) {
       const k = el.dataset.pick;
-      if (k.startsWith('bag:')) {
-        // Clicking the Bag Item whose target is being chosen cancels it (it would only start the same choice again).
-        if (ui.sel?.bagUid === k.slice(4)) return cancel();
-        choose(mine().filter((a) => a.type === 'useItem' && a.uid === k.slice(4)), 'Use the Item');
-        if (ui.sel) ui.sel.bagUid = k.slice(4);
-        return undefined;
-      }
       return pick(k);
     }
     switch (el.dataset.act) {
@@ -1308,11 +1297,7 @@ export function startApp(params) {
       case 'buy-market': {
         const list = mine().filter((a) => a.type === 'buyItem' && a.from === 'market');
         const item = s.market.onSale;
-        const groups = [['Buy and use now', (a) => a.then === 'use'], ['Buy and store in your Bag', (a) => a.then === 'store']].map(([label, f]) => ({ label, sub: `${item.price} Gold`, list: list.filter(f), name: `${label}: ${item.name}` })).filter((g) => g.list.length);
-        if (groups.length === 1) return choose(groups[0].list, groups[0].name);
-        ui.menu = { title: item.name, x: 1300, items: groups };
-        ui.prompt = `${item.name}: use it now or store it · Esc to cancel`;
-        return draw();
+        return choose(list, `Buy and use: ${item.name}`);
       }
       case 'decline': return act({ type: 'decline', who: HUMAN });
       case 'react': {
@@ -1398,7 +1383,6 @@ export function startApp(params) {
     if (d.codex === 'term') return { term: d.term };
     if (d.hover === 'hand' || d.hover === 'react') return { zone: 'hand', who: HUMAN, uid: d.uid };
     if (d.hover === 'board') return { zone: 'board', who: d.who, space: Number(d.space) };
-    if (d.hover === 'bag') return { zone: 'bag', who: d.who, uid: d.uid };
     if (d.hover === 'market') return { zone: 'market' };
     if (d.hover === 'location') return { zone: 'location', loc: d.loc, id: d.id };
     if (d.hover === 'quest') return { zone: 'quest', who: d.who, id: d.id };
@@ -1602,7 +1586,6 @@ export function startApp(params) {
     const one = (card, opts = {}) => (card ? { card, opts } : null);
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
-    if (k === 'bag') return one(s.players[el.dataset.who].bag.find((c) => c.uid === uid));
     if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: {}, strip: true } : null;
     if (k === 'location') {
       const l = s.locations.find((x) => x.uid === el.dataset.loc);
@@ -1624,7 +1607,6 @@ export function startApp(params) {
     if (a.type === 'summon') return [`cell:${HUMAN}:${a.space + ((s.players[HUMAN].hand.find((c) => c.uid === a.uid)?.width ?? 1) > 1 ? 1 : 0)}`];
     if (a.type === 'placeLocation') return [`cell:${HUMAN}:${a.start}`, `cell:${AI}:${a.start}`];
     const t = a.target;
-    if (a.type === 'buyItem' && a.then === 'store') return ['bag'];
     if (!t || t.none) return ['map'];
     if (t.kind === 'warlord' || t.warlord) return ['warlord'];
     if (t.kind === 'creature') return [`cell:${AI}:${t.space}`];
@@ -1637,11 +1619,10 @@ export function startApp(params) {
     const c = hit.closest('[data-cell]');
     if (c) return `cell:${c.dataset.cell}`;
     if (hit.closest(`[data-region="warlord-${AI}"]`)) return 'warlord';
-    if (hit.closest(`[data-region="piles-${HUMAN}"] .bag`)) return 'bag';
     if (hit.closest('[data-region="map"]')) return 'map';
     return null;
   }
-  const elFor = (k) => (k === 'warlord' ? stage.querySelector(`[data-region="warlord-${AI}"]`) : k === 'bag' ? stage.querySelector(`[data-region="piles-${HUMAN}"] .bag`) : k === 'map' ? null : stage.querySelector(`[data-cell="${k.slice(5)}"]`));
+  const elFor = (k) => (k === 'warlord' ? stage.querySelector(`[data-region="warlord-${AI}"]`) : k === 'map' ? null : stage.querySelector(`[data-cell="${k.slice(5)}"]`));
   stage.addEventListener('pointerdown', (e) => {
     if (presenting || ui.locked || e.button !== 0) return;
     const el = e.target.closest('[data-act="hand"],[data-act="attacker"]');

@@ -121,7 +121,6 @@ async function move(p) {
   if (attackers && (r < 0.6 || !hand)) { await click(p, '[data-act="attacker"]', Math.floor(pick() * attackers), 'attacker'); await finishSelection(p); return true; }
   if (hand && r < 0.8) { await click(p, '[data-act="hand"]', Math.floor(pick() * hand), 'hand card'); await finishSelection(p); return true; }
   if (await count(p, '[data-act="buy-market"]') && pick() < 0.5) { await click(p, '[data-act="buy-market"]', 0, 'Buy'); await finishSelection(p); return true; }
-  if (await count(p, '.bag-slot.usable') && pick() < 0.5) { await click(p, '.bag-slot.usable', 0, 'Bag'); await finishSelection(p); return true; }
   if (await count(p, '[data-act="pass"]')) { await click(p, '[data-act="pass"]', 0, 'Pass'); return true; }
   if (attackers) { await click(p, '[data-act="attacker"]', 0, 'attacker'); await finishSelection(p); return true; }
   if (hand) { await click(p, '[data-act="hand"]', 0, 'hand card'); await finishSelection(p); return true; }

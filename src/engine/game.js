@@ -31,7 +31,7 @@ export function createGame(seed, { decks }) {
     const drawPile = shuffle(s, decks[who].map((id, i) => cardAtRound(id, 1, `${who}-${i}`)));
     const p = {
       drawPile, hand: [], discard: [], released: [], row: Array(RULES.lanes).fill(null),
-      ...newEnergy(), renown: 0, gold: 0, bag: [], quests: [], waiting: [], retainedNext: 0,
+      ...newEnergy(), renown: 0, gold: 0, quests: [], waiting: [], retainedNext: 0,
       mulliganed: false, warlordDamage: 0, renownLog: [],
     };
     // Step 2: one Quest tracker per Campaign card, active from Round 1, free, at progress 0.
@@ -327,7 +327,6 @@ export function legalActions(s, who, only = null) {
     if (want('retain') && !c.retained && canPay(p, RULES.retainCost)) out.push({ type: 'retain', who, uid: c.uid });
   }
   if (want('buyItem') && s.market.onSale) out.push(...buyOptions(s, who, s.market.onSale, { from: 'market', uid: s.market.onSale.uid }));
-  if (want('useItem')) for (const c of p.bag) for (const target of itemTargets(s, who, c)) out.push({ type: 'useItem', who, uid: c.uid, target });
   if (want('attack')) for (const from of readySpaces(s, who)) for (const target of attackTargets(s, who, from)) out.push({ type: 'attack', who, from, target });
   return out;
 }
@@ -365,10 +364,9 @@ export const itemTargets = (s, who, item) => specTargets(s, who, item.kind === '
 function buyOptions(s, who, item, src) {
   const p = s.players[who];
   if (p.gold < item.price) return [];
-  const out = [];
-  if (p.bag.length < RULES.bagSize) out.push({ type: 'buyItem', who, ...src, then: 'store' });
-  for (const target of itemTargets(s, who, item)) out.push({ type: 'buyItem', who, ...src, then: 'use', target });
-  return out;
+  // (Stage U, rule 1: no Bag. An Item is used as soon as it's bought, with its target; with no legal target it can't
+  // be bought.)
+  return itemTargets(s, who, item).map((target) => ({ type: 'buyItem', who, ...src, target }));
 }
 
 // A stable key for an action, so a submitted action can be matched against the legal list.
@@ -379,7 +377,7 @@ export function actionKey(a) {
     case 'mulligan': return `mulligan|${a.who}|${sorted(a.cards)}`;
     case 'event': return `event|${a.who}|${a.uid}|${sorted(a.release)}|${tkey(a.target)}`;
     case 'attack': return `attack|${a.who}|${a.from}|${tkey(a.target)}`;
-    default: return [a.type, a.who, a.uid ?? '', a.mode ?? '', a.space ?? '', a.start ?? '', a.from ?? '', a.then ?? '', tkey(a.target)].join('|');
+    default: return [a.type, a.who, a.uid ?? '', a.mode ?? '', a.space ?? '', a.start ?? '', a.from ?? '', tkey(a.target)].join('|');
   }
 }
 export const isLegal = (s, a) => legalActions(s, a.who, a.type).some((x) => actionKey(x) === actionKey(a));
@@ -518,8 +516,8 @@ const ACTIONS = {
     finishTurn(s, who);
   },
 
-  // 10: buy an Item from your hand or the Market, then use it now or store it in your Bag.
-  buyItem(s, { who, from, uid, then, target }) {
+  // 10: buy an Item from your hand or the Market, and use it at once, with its target (stage U: there's no Bag).
+  buyItem(s, { who, from, uid, target }) {
     const p = s.players[who];
     let item;
     if (from === 'market') {
@@ -538,19 +536,8 @@ const ACTIONS = {
       log(s, `${card.name} Tinkers: +1 Attack and +1 Health.`);
     }
     progressQuests(s, who, 'itemsBought');
-    emit(s, 'itemBought', { who, uid: item.uid, name: item.name, from, then });
+    emit(s, 'itemBought', { who, uid: item.uid, name: item.name, from });
     log(s, `${NAME[who]} bought ${item.name} from ${from === 'market' ? 'the Market' : 'their hand'} for ${item.price} Gold.`);
-    if (then === 'store') {
-      p.bag.push(item);   // usable from your next turn (buying it used this one)
-      log(s, `${NAME[who]} stored ${item.name} in their Bag.`);
-    } else useItem(s, who, item, target);
-    finishTurn(s, who);
-  },
-
-  useItem(s, { who, uid, target }) {
-    const p = s.players[who];
-    const item = p.bag.find((c) => c.uid === uid);
-    p.bag = p.bag.filter((c) => c !== item);
     useItem(s, who, item, target);
     finishTurn(s, who);
   },

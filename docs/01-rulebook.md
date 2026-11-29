@@ -86,7 +86,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 
 - **Base Energy** is the Round number, up to 10. Passing adds 1 (section 5.2), which can go past 10. Unspent Base Energy is lost at the end of the Round.
 - **Exert:** extra points beyond Base Energy.
-  - The Exert maximum is 1 in Round 1, 2 in Round 2, and 3 from Round 3 on.
+  - The Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7 and 3 from Round 8. (Decided by Elliott, 29 November 2026; it was 1, 2, then 3.)
   - Exert can only cover a shortfall: Base Energy is spent first.
 - **Exhaust:** each Exert point spent becomes Exhausted and recovers at a later Dawn, by the fastest free **Recovery Position**:
 
@@ -233,7 +233,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 ## 10. Items, Gold and the Market
 
 - **Gold:** +1 at each Dawn, +1 for each enemy card defeated.
-- **Buying an Item** is an action. Buy one Item from your hand or the Market, then use it now (with its target) or store it in your **Bag** (6 spaces). A stored Item can be used from your next turn.
+- **Buying an Item** is an action. Buy one Item from your hand or the Market and use it at once, with its target. If it has no legal target, it can't be bought. (There's no Bag: decided by Elliott, 29 November 2026.)
 - **Held Items:** one per card. Lost when that card is defeated.
 - **Consumed Items:** resolve, then leave play.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).

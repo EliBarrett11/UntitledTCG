@@ -47,7 +47,7 @@ function evaluateNow(s, who) {
     v += p.hand.reduce((n, c) => n + (c.cardType === 'Item' ? 0.2 : c.cardType === 'Hidden' ? 0.45 : isCreature(c) ? 0.5 + 0.03 * c.level : 0.5), 0);
     // Stage P: a card Retained for its Prime next Round (Prime is public: every card's Prime is on its face).
     v += p.hand.reduce((n, c) => n + (c.retained && primeNext(s, c) ? PRIME_HOLD : 0), 0);
-    v += p.gold * 0.3 + p.bag.reduce((n, c) => n + 0.25 + c.price * 0.4, 0);
+    v += p.gold * 0.3;
     if (s.market.soldOut?.by === w) v += 0.4;
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
     v += p.waiting.length * 3;
@@ -126,7 +126,7 @@ export function summonSpaces(s, who) {
 export function candidates(s, who) {
   const p = s.players[who];
   const spaces = summonSpaces(s, who);
-  const byUid = Object.fromEntries([...p.hand, ...p.bag].map((c) => [c.uid, c]));
+  const byUid = Object.fromEntries(p.hand.map((c) => [c.uid, c]));
   const seen = new Set();
   const out = [];
   const events = {};

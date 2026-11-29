@@ -10,7 +10,7 @@
 //     (rulebook 8.2);
 //   - where a Campaign card is, while it's hidden (a Quest tracker shows, without its link to a hidden card);
 //   - the random-number state and the seed (a view can't say what a shuffle or the Market will bring).
-// Everything else on the table is public: the board, the Locations, both Bags, both Discard and Released Piles,
+// Everything else on the table is public: the board, the Locations, both Discard and Released Piles,
 // the Market and its pool, Energy, Gold, Renown, Quests, the log.
 //
 // A view is a plain JSON object shaped like the state, so the interface (and the AI's look-ahead) can read it with

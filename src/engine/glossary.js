@@ -37,7 +37,7 @@ export const GLOSSARY = Object.freeze({
     'Base Energy is the Round number, up to 10. Passing adds 1 (section 5.2), which can go past 10. Unspent Base Energy is lost at the end of the Round.',
     "An action can't be taken if Base Energy plus available Exert is less than its cost."], see: ['exert'] },
   exert: { term: 'Exert', section: '6', names: ['Exert'], quotes: [
-    'Exert: extra points beyond Base Energy.', 'The Exert maximum is 1 in Round 1, 2 in Round 2, and 3 from Round 3 on.', 'Exert can only cover a shortfall: Base Energy is spent first.'], see: ['exhaust'] },
+    'Exert: extra points beyond Base Energy.', 'The Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7 and 3 from Round 8.', 'Exert can only cover a shortfall: Base Energy is spent first.'], see: ['exhaust'] },
   exhaust: { term: 'Exhaust', section: '6', names: ['Exhausted', 'Exhaust'], quotes: [
     'each Exert point spent becomes Exhausted and recovers at a later Dawn, by the fastest free Recovery Position',
     'A position is free again once its point has recovered. Points never move up a position.'] },
@@ -127,10 +127,9 @@ export const GLOSSARY = Object.freeze({
     'Might: a creature\'s Might is its current Attack plus its current Health. Damage, buffs, Prime, Items and Location passives all count, because Might uses current stats.'], see: ['dominance'] },
   gold: { term: 'Gold', section: '10', names: ['Gold'], quotes: ['Gold: +1 at each Dawn, +1 for each enemy card defeated.'] },
   item: { term: 'Item', section: '10', names: ['Items', 'Item'], quotes: [
-    'Buying an Item is an action. Buy one Item from your hand or the Market, then use it now (with its target) or store it in your Bag (6 spaces). A stored Item can be used from your next turn.'], see: ['held', 'consumed'] },
+    'Buying an Item is an action. Buy one Item from your hand or the Market and use it at once, with its target.'], see: ['held', 'consumed'] },
   held: { term: 'Held Items', section: '10', names: ['Held'], quotes: ['Held Items: one per card. Lost when that card is defeated.'] },
   consumed: { term: 'Consumed Items', section: '10', names: ['Consumed'], quotes: ['Consumed Items: resolve, then leave play.'] },
-  bag: { term: 'Bag', section: '10', names: ['Bag'], quotes: ['store it in your Bag (6 spaces). A stored Item can be used from your next turn.'] },
   market: { term: 'The Market', section: '10', names: ['Market'], quotes: [
     'The Market: one shared pool, starting with one copy of each Item that appears in either deck, and one Item on sale, always shown with its Stock'], see: ['stock'] },
   stock: { term: 'Stock', section: '10', names: ['Stock'], quotes: [

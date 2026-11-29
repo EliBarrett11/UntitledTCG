@@ -54,7 +54,7 @@ test('5.1: Dawn: Exhaust recovers, Energy is set, Spent cards become Active, +1 
   assert.equal(s.round, 5);
   assert.equal(q.exhaust.length, 1, 'the point due at Round 5 recovered');
   assert.equal(q.baseEnergy, 5);
-  assert.equal(q.exertMax, 3);
+  assert.equal(q.exertMax, 2, 'Round 5: the Exert maximum is 2 (stage U)');
   assert.equal(q.row[0].spent, false);
   assert.equal(q.row[0].currentHealth, 4, 'healed 2 at Dawn by the Location');
   assert.equal(q.gold, gold + 1);

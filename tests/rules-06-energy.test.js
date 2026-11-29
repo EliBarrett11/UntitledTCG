@@ -20,8 +20,8 @@ test('6: unspent Base Energy is lost at the end of the Round', () => {
   assert.equal(s.players.p1.baseEnergy, 4);
 });
 
-test('6: the Exert maximum is 1 in Round 1, 2 in Round 2, 3 from Round 3 on', () => {
-  assert.deepEqual([1, 2, 3, 4, 10].map(exertMaxFor), [1, 2, 3, 3, 3]);
+test('6 (stage U): the Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7, 3 from Round 8', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12].map(exertMaxFor), [0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3]);
 });
 
 test('6: Exert only covers a shortfall: Base Energy is spent first', () => {

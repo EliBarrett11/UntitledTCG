@@ -78,7 +78,7 @@ export function chronicleOf(prev, next, events = [], actor = null) {
         add({ side: e.who, icon: 'play', text: `${who0(e.who)} played ${e.name}${e.favour ? ' (Favour)' : ''}${e.released?.length ? `, Releasing ${plural(e.released.length, 'card')}` : ''}`, card: handCard(prev, e.who, e.uid), marks: [], lead: true });
         break;
       case 'itemBought':
-        add({ side: e.who, icon: 'gold', text: `${who0(e.who)} bought ${e.name}${e.then === 'store' ? ' for the Bag' : ''}`, card: cardOf(prev, next, e.uid) ?? handCard(prev, e.who, e.uid), marks: [], lead: true });
+        add({ side: e.who, icon: 'gold', text: `${who0(e.who)} bought ${e.name}`, card: cardOf(prev, next, e.uid) ?? handCard(prev, e.who, e.uid), marks: [], lead: true });
         break;
       case 'itemUsed': {
         const t = e.target && !e.target.none && e.target.space != null ? rowUid(prev, e.target.who ?? e.who, e.target.space) : null;

@@ -42,7 +42,7 @@ async function pointOf(page, selector, index = 0) {
 const sig = (page) => page.evaluate(() => {
   const b = document.body.dataset;
   // (The prompt too: a new selection can have the same step and number of choices as the last, e.g. a target
-  // for a Bag Item chosen in the middle of choosing a target for something else.)
+  // for an Item chosen in the middle of choosing a target for something else.)
   return `${b.screen}|${b.version}|${b.step}|${b.phase}|${b.react}|${b.skips}|${b.beatsDone}|${document.querySelectorAll('.menu').length}|${document.querySelectorAll('.mull-card.chosen').length}|${document.querySelectorAll('.react-opt.selected').length}|${document.querySelector('[data-region="prompt"]')?.textContent ?? ''}`;
 });
 
@@ -254,7 +254,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
       else await click('[data-act="decline"]', 0, 'Let it happen');
       continue;
     }
-    // My turn: attack, play a card, buy, use the Bag, or Pass.
+    // My turn: attack, play a card, buy, or Pass.
     const attackers = await count('[data-act="attacker"]');
     const hand = await count('[data-act="hand"]');
     const r = pick();
@@ -264,7 +264,6 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     if (hand && pick() < 0.1) await hoverSweep('on my turn', 3);
     if (pick() < 0.06) await codexCheck('on my turn');
     if (await count('[data-act="buy-market"]') && pick() < 0.5) { await click('[data-act="buy-market"]', 0, 'Buy'); await finishSelection(); continue; }
-    if (await count('.bag-slot.usable') && pick() < 0.5) { await click('.bag-slot.usable', 0, 'Bag'); await finishSelection(); continue; }
     if (await count('[data-act="pass"]')) { await click('[data-act="pass"]', 0, 'Pass'); continue; }
     if (attackers) { await click('[data-act="attacker"]', 0, 'attacker'); await finishSelection(); continue; }
     if (hand) { await click('[data-act="hand"]', 0, 'hand card'); await finishSelection(); continue; }

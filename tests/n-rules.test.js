@@ -260,10 +260,11 @@ test('Tinker: whenever its owner buys an Item, +1 Attack and +1 Health for good'
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'cogwright-inventor', { spent: true });   // the Apprentice 1/1
   s.players.p1.gold = 9;
-  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), then: 'store' });
+  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), target: { who: 'p1', space: 0 } });
   assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [2, 2, 2]);
   s.turn = 'p2'; s.players.p2.gold = 9;
-  s = act(s, { type: 'buyItem', who: 'p2', from: 'hand', uid: give(s, 'p2', 'healers-salve'), then: 'store' });
+  put(s, 'p2', 3, 'x-slow', { spent: true });
+  s = act(s, { type: 'buyItem', who: 'p2', from: 'hand', uid: give(s, 'p2', 'healers-salve'), target: { who: 'p2', space: 3 } });
   assert.equal(s.players.p1.row[0].attack, 2, 'not when the other player buys');
   s = endPhase(s);
   assert.equal(s.players.p1.row[0].attack, 2, 'for good');
@@ -449,9 +450,10 @@ test('Quests count what the engine tracks: Items bought (The Smuggler\'s Run) an
     s.players.p1.quests.push({ uid: `quest-${id}`, cardUid: id, id, name: c.name, quest: c.quest, progress: 0, complete: false });
   }
   s.players.p1.gold = 9;
-  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), then: 'store' });
+  put(s, 'p1', 7, 'x-slow', { spent: true });
+  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), target: { who: 'p1', space: 7 } });
   s.turn = 'p1';
-  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), then: 'store' });
+  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), target: { who: 'p1', space: 7 } });
   const quest = (id) => s.players.p1.quests.find((q) => q.id === id);
   assert.equal(quest('the-smugglers-run').complete, true);
   assert.equal(s.players.p1.waiting[0].name, 'Wren, the Smuggler');

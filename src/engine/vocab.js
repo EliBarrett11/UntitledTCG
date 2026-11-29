@@ -124,7 +124,6 @@ export const PLACES = freeze({
   releasedPile: 'Released Pile',
   drawPile: 'Draw Pile',
   discardPile: 'Discard Pile',
-  bag: 'Bag',
 });
 
 export const MARKET_TERMS = freeze({

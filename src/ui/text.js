@@ -173,7 +173,7 @@ export function displayLine(raw) {
   const out = line
     .replace(/Player 1's/g, 'Your').replace(/Player 2's/g, 'The enemy\'s')
     .replace(/Player 1 has/g, 'You have').replace(/Player 1 kept their hand/g, 'You kept your hand')
-    .replace(/Player 1 shuffled their/g, 'You shuffled your').replace(/Player 1 stored (.+?) in their Bag/g, 'You stored $1 in your Bag')
+    .replace(/Player 1 shuffled their/g, 'You shuffled your')
     .replace(/Player 1 bought (.+?) from their hand/g, 'You bought $1 from your hand')
     .replace(/(Your [^.]*?) returns to their hand/g, '$1 returns to your hand')
     .replace(/Player 1 wins/g, 'You win')

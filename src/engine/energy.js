@@ -8,7 +8,9 @@ export const EXERT_LIMIT = 3;
 export const RECOVERY_DELAYS = Object.freeze([2, 3, 4]);
 
 export const baseEnergyFor = (round) => Math.min(round, BASE_ENERGY_LIMIT);
-export const exertMaxFor = (round) => Math.min(round, EXERT_LIMIT);
+// (Stage U, decided by Elliott, 29 November 2026: Exert unlocks gradually: 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds
+// 5–7, 3 from Round 8.)
+export const exertMaxFor = (round) => (round <= 1 ? 0 : round <= 4 ? 1 : round <= 7 ? 2 : EXERT_LIMIT);
 
 export function newEnergy() {
   return { baseEnergy: 0, exertMax: 0, exhaust: [] };

@@ -31,7 +31,7 @@ test('an effect preview: damage, healing and stat changes', () => {
   assert.equal(badgeFor(s, fb, diff(s, outcome(s, fb))), '−3');
   const salve = give(s, 'p1', 'healers-salve');
   s.players.p1.gold = 3;
-  const heal = legalActions(s, 'p1', 'buyItem').find((x) => x.uid === salve && x.then === 'use');
+  const heal = legalActions(s, 'p1', 'buyItem').find((x) => x.uid === salve);
   assert.equal(badgeFor(s, heal, diff(s, outcome(s, heal))), '+4');
 });
 

@@ -13,7 +13,7 @@ const N = Number(process.argv[2] ?? 20);
 // Every card's id by uid, from anywhere in the state.
 function ids(s) {
   const m = new Map();
-  for (const p of Object.values(s.players)) for (const c of [...p.hand, ...p.drawPile, ...p.discard, ...p.released, ...p.bag, ...p.row.filter(Boolean)]) m.set(c.uid, c.id);
+  for (const p of Object.values(s.players)) for (const c of [...p.hand, ...p.drawPile, ...p.discard, ...p.released, ...p.row.filter(Boolean)]) m.set(c.uid, c.id);
   for (const x of s.strats) m.set(x.card.uid, x.card.id);
   if (s.market.onSale) m.set(s.market.onSale.uid, s.market.onSale.id);
   return m;

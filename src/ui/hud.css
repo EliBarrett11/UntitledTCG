@@ -44,16 +44,11 @@ body.low-motion .hud { transition: none; }
 .pips .seg { width: 10px; height: 10px; transform: rotate(45deg); box-sizing: border-box; border: 1px solid rgba(190,150,255,.8); }
 .pips .seg.on { background: linear-gradient(135deg, #d8c4ff, #8a62e0); box-shadow: 0 0 6px rgba(170,130,255,.7); }
 
-/* The piles: a number over its caption; the Bag's slots. */
+/* The piles: a number over its caption. */
 .hud .piles { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
 .hud .pile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .hud .pile-n { font: 700 22px/1.45 Cinzel, serif; color: #f4ead2; }
-.hud .bag { display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 6px; }
-.hud .bag-grid { display: grid; grid-template-columns: repeat(3, 15px); gap: 3px; }
-.hud .bag-slot { display: block; width: 15px; height: 15px; box-sizing: border-box; border-radius: 3px; border: 1px solid rgba(199,161,90,.55); background: rgba(232,220,192,.05); }
-.hud .bag-slot.full { background: linear-gradient(160deg, #c99a5a, #7a4f22); border-color: #e6c88a; }
-.hud .bag-slot.usable { box-shadow: 0 0 0 2px var(--target), 0 0 10px var(--target); cursor: pointer; }
-.bag.drop-ok, .warlord.drop-ok { box-shadow: 0 0 0 2px rgba(240,200,110,.7); }
+.warlord.drop-ok { box-shadow: 0 0 0 2px rgba(240,200,110,.7); }
 
 /* Gold: a coin and its number. */
 .hud .gold-n { display: flex; align-items: center; gap: 9px; font: 700 28px/1.45 Cinzel, serif; color: #ffd77a; text-shadow: 0 0 10px rgba(255,200,90,.45); }
@@ -89,8 +84,6 @@ body.low-motion .hud { transition: none; }
 .band .hc-gold { flex: .6; }
 .band .hc-piles { flex: 1.8; padding: 0 12px; }
 .band .hc-piles .cap { font-size: 9px; letter-spacing: 1.6px; }
-.band .hc-piles .bag-grid { grid-template-columns: repeat(3, 12px); gap: 3px; }
-.band .hc-piles .bag-slot { width: 12px; height: 12px; }
 .band .hc-gear { flex: none; padding: 0 16px; }
 
 /* --- Yours: the Warlord and Quest ------------------------------------------------------------------------------- */

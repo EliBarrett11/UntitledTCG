@@ -42,7 +42,6 @@ function refsFor(s) {
   for (const who of ['p1', 'p2']) {
     const p = s.players[who];
     p.row.forEach((c, space) => { if (c) refs.push({ zone: 'board', who, space }); });
-    for (const c of p.bag) refs.push({ zone: 'bag', who, uid: c.uid });
     for (const q of p.quests) refs.push({ zone: 'quest', who, id: q.id });
     for (const pile of ['draw', 'discard', 'released']) refs.push({ zone: 'pile', who, pile });
   }
@@ -59,7 +58,7 @@ function refsFor(s) {
 // Things player 1 can't know, as strings that mustn't appear in any explanation.
 function secrets(s) {
   const out = [];
-  const visible = new Set([...s.players.p1.hand, ...s.players.p1.row.filter(Boolean), ...s.players.p2.row.filter(Boolean), ...s.players.p1.bag, ...s.players.p2.bag, ...s.locations.map((l) => l.card)].map((c) => c.name));
+  const visible = new Set([...s.players.p1.hand, ...s.players.p1.row.filter(Boolean), ...s.players.p2.row.filter(Boolean), ...s.locations.map((l) => l.card)].map((c) => c.name));
   if (s.market.onSale) visible.add(s.market.onSale.name);
   // (Both players' Campaigns are public: their Quest trackers are on the table from Round 1.)
   for (const who of ['p1', 'p2']) for (const q of s.players[who].quests) visible.add(q.name);

@@ -1,5 +1,6 @@
 // Rulebook section 10: Items, Gold and the Market.
 import { test, run, assert, blank, put, give, act, has, types, endPhase } from './helpers.js';
+import { legalActions } from '../src/engine/game.js';
 import { cardAtRound } from '../src/engine/cards.js';
 import { STOCK_BY_PRICE } from '../src/engine/rules.js';
 
@@ -37,19 +38,20 @@ test('10: not without enough Gold', () => {
   assert.ok(!types(s, 'p1').includes('buyItem') || !has(s, { type: 'buyItem', who: 'p1', from: 'hand', uid, then: 'store' }));
 });
 
-test('10: store it in your Bag (6 spaces); a stored Item can be used from your next turn', () => {
+test('10 (stage U, rule 1): no Bag: an Item is used as soon as it\'s bought, with its target; with none, it can\'t be bought', () => {
   let s = blank();
   s.players.p1.gold = 20;
-  put(s, 'p1', 0, 'x-slow', { spent: true, currentHealth: 1 });
   const uid = give(s, 'p1', 'ti1');
-  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid, then: 'store' });
-  assert.equal(s.players.p1.bag.length, 1);
+  // (No creature of yours to use it on: it can't be bought.)
+  assert.ok(!legalActions(s, 'p1').some((a) => a.type === 'buyItem' && a.uid === uid), 'no target, no purchase');
+  put(s, 'p1', 0, 'x-slow', { spent: true, currentHealth: 1 });
+  const buys = legalActions(s, 'p1').filter((a) => a.type === 'buyItem' && a.uid === uid);
+  assert.ok(buys.length && buys.every((a) => a.target && !a.then), 'every purchase names its target; there\'s no "store"');
+  assert.ok(!legalActions(s, 'p1').some((a) => a.type === 'useItem'), 'no Bag to use an Item from');
+  s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid, target: { who: 'p1', space: 0 } });
+  assert.equal(s.players.p1.bag, undefined, 'players have no Bag');
+  assert.ok(s.events.some((e) => e.type === 'itemUsed' && e.uid === uid), 'used at once');
   assert.equal(s.turn, 'p2', 'buying used the turn');
-  s = act(s, { type: 'pass', who: 'p2' });
-  assert.ok(has(s, { type: 'useItem', who: 'p1', uid, target: { who: 'p1', space: 0 } }));
-  s.players.p1.bag = Array.from({ length: 6 }, (_, i) => ({ ...s.players.p1.bag[0], uid: `bag-${i}` }));
-  const another = give(s, 'p1', 'ti1');
-  assert.ok(!has(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: another, then: 'store' }), 'the Bag is full');
 });
 
 test('10: Held Items: one per card; lost (to the Market\'s pool) when that card is defeated', () => {

@@ -285,7 +285,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     const z = n ? Number.parseInt(getComputedStyle(n).zIndex, 10) : 0;
     return Number.isFinite(z) ? z : 0;
   };
-  const TARGETS = '.slot-card, .hand-card, #fx-cards .fx, .loc, .loc-label, .warlord, .pile, .bag, .rx-lift, .market-card, .quest, .gold-n';
+  const TARGETS = '.slot-card, .hand-card, #fx-cards .fx, .loc, .loc-label, .warlord, .pile, .rx-lift, .market-card, .quest, .gold-n';
   function recordLayering(id, env) {
     const layer = vfx?.on ? 88 : 89;
     const boxes = [env.anchors?.dst, ...(env.targets ?? []).map((t) => t.box)].filter((b) => b && Number.isFinite(b.cx));
@@ -1112,19 +1112,18 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         }
         case 'itemBought': {
           const c = e.from === 'market' ? prev.market.onSale : cardIn(prev, e.uid);
-          B('item', `${NAME[e.who]} bought ${e.name}${e.then === 'store' ? ' and stored it in the Bag' : ''}.`, async (ctx) => {
+          B('item', `${NAME[e.who]} bought ${e.name}.`, async (ctx) => {
             const from = e.from === 'market' ? (q('.market-card') ? box(q('.market-card')) : { cx: 1750, cy: 700 }) : handPos(e.who, e.uid);
-            const to = e.then === 'store' ? (q(`[data-region="piles-${e.who}"] .bag`) ? box(q(`[data-region="piles-${e.who}"] .bag`)) : centre) : centre;
-            if (c) await slide(ctx, renderCard(c, { size: 'mini' }), from, to, { scaleTo: e.then === 'store' ? 0.3 : 1, hold: e.then === 'store' ? 0 : 300 });
+            if (c) await slide(ctx, renderCard(c, { size: 'mini' }), from, centre, { hold: 300 });
           }, async (ctx) => {
             const from = e.from === 'market' ? (q('.market-card') ? box(q('.market-card')) : { cx: 1750, cy: 700 }) : handPos(e.who, e.uid);
-            // 5.5: then the Item flies to your Bag, or to the creature it's used on.
+            // 5.5: then the Item flies to the creature it's used on (stage U: it's always used at once).
             const used = events.slice(ei + 1).find((x) => x.type === 'itemUsed' && x.uid === e.uid);
             const onCreature = used?.target && !used.target.none && used.target.who ? where(used.target.who, used.target.space) : null;
-            const to = e.then === 'store' ? (q(`[data-region="piles-${e.who}"] .bag`) ? box(q(`[data-region="piles-${e.who}"] .bag`)) : centre) : onCreature ?? centre;
-            if (e.then !== 'store') castFrom = to;
+            const to = onCreature ?? centre;
+            castFrom = to;
             const g = goldEl(e.who);
-            const price = c?.price ?? 0;
+            const price = e.price ?? c?.price ?? 0;
             const before = held.gold[e.who];
             held.gold[e.who] -= price;
             const after = held.gold[e.who];
@@ -1134,24 +1133,13 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
               hooks: {
                 tick: () => { if (g) { g.lastChild.textContent = String(after); if (price) ink(ctx, `−${price} Gold`, box(g), 'gold'); } },
                 // (V5: an Item used on a creature is thrown at it; at the enemy, spinning hard, with a trail.)
-                slide: () => (!c ? null : onCreature ? throwCard(ctx, renderCard(c, { size: 'mini' }), from, to, used.target.who === e.who ? { spin: 0, trail: '#ffe1a0', dur: 560 } : {}) : slide(ctx, renderCard(c, { size: 'mini' }), from, to, { scaleTo: e.then === 'store' ? 0.35 : 1, hold: e.then === 'store' ? 0 : 300 })),
+                slide: () => (!c ? null : onCreature ? throwCard(ctx, renderCard(c, { size: 'mini' }), from, to, used.target.who === e.who ? { spin: 0, trail: '#ffe1a0', dur: 560 } : {}) : slide(ctx, renderCard(c, { size: 'mini' }), from, to, { hold: 300 })),
               },
             });
           });
           break;
         }
         case 'itemUsed':
-          // V5: a Consumed Item used from the Bag on a creature is thrown at it from the Bag (bought and used at once,
-          // the purchase's beat already threw it).
-          if (e.kind !== 'Held' && e.target && !e.target.none && e.target.who && !events.slice(0, ei).some((x) => x.type === 'itemBought' && x.uid === e.uid)) {
-            const c = prev.players[e.who].bag.find((x) => x.uid === e.uid) ?? cardIn(prev, e.uid);
-            B('item', `${NAME[e.who]} used ${e.name}.`, async (ctx) => { castFrom = where(e.target.who, e.target.space); }, async (ctx) => {
-              const bag = q(`[data-region="piles-${e.who}"] .bag`);
-              const to = where(e.target.who, e.target.space);
-              castFrom = to;
-              if (c && bag) await throwCard(ctx, renderCard(c, { size: 'mini' }), box(bag), to, e.target.who === e.who ? { spin: 0, trail: '#ffe1a0', dur: 560 } : {});
-            });
-          }
           if (e.kind === 'Held') B('item', `${e.name} is now held.`, async (ctx) => { if (e.target && !e.target.none) await tag(ctx, e.name.toUpperCase(), where(e.who, e.target.space)); }, async (ctx) => {
             if (!e.target || e.target.none) return;
             const at = where(e.who, e.target.space);

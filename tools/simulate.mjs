@@ -29,7 +29,6 @@ export function stateProblems(s) {
     if (p.baseEnergy < 0) out.push(`${who}: negative Base Energy`);
     if (p.exhaust.length > p.exertMax) out.push(`${who}: more Exhaust than the Exert maximum`);
     if (p.gold < 0) out.push(`${who}: negative Gold`);
-    if (p.bag.length > RULES.bagSize) out.push(`${who}: Bag over ${RULES.bagSize}`);
     // Every deck card is somewhere exactly once (a completed Campaign card has left the deck for good).
     const uids = [...p.drawPile, ...p.hand, ...p.discard, ...p.released, ...p.row.filter(Boolean).filter((c) => !c.campaignCreature),
       ...s.locations.filter((l) => l.owner === who).map((l) => l.card), ...s.strats.filter((x) => x.owner === who).map((x) => x.card),
@@ -43,7 +42,7 @@ export function stateProblems(s) {
   return out;
 }
 
-// The card an action plays from hand (or the Bag, or the Market), and how: { id, how } or null.
+// The card an action plays from hand (or the Market), and how: { id, how } or null.
 function played(s, a) {
   const p = s.players[a.who];
   if (a.type === 'buyItem' && a.from === 'market') return { id: s.market.onSale.id, how: 'bought from the Market' };
