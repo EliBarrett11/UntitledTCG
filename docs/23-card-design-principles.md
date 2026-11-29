@@ -17,7 +17,7 @@ The standards every new card is designed against. This is built up from the card
    - **Fun examples:** the Spire Magus defeating an enemy on summon; the Deepforge healer's On Summon heal; Actions whose React turns the opponent's turn at the perfect moment, and whose Strat makes the opponent predict and counter.
    - **Fell flat:** Prime On Summon effects that aren't strong enough to repay saving the card for its Prime.
 6. **No limit on what one card does,** as long as it pays for extra things with its core stats. Explore multiple keywords, triggers and effects, and modes the player chooses between. Be very creative, and make the most of the game's features.
-7. **All affiliations are fair game:** ancestries, classes, Monster kinds and home groups. They must be clear on the card and in the Card Library, so players can see what synergises.
+7. **All affiliations are fair game:** ancestries, classes, Monster kinds and Realms (Realm replaced Home Group, 29 November 2026). **Realms never limit a new Monster's design:** design the Monster first, then give it the Realm it fits best. They must be clear on the card and in the Card Library, so players can see what synergises.
 8. **New mechanics are welcome.** Elliott approves every new card.
 9. **Campaigns.**
    - **More Campaign cards are needed.** A deck may hold up to 3 Campaigns.
