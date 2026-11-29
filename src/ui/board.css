@@ -411,7 +411,8 @@ body.low-motion .map .lane-num, body.low-motion .map .lane-line, body.low-motion
 .place-lane { position: absolute; box-sizing: border-box; border-radius: 10px; pointer-events: none; transition: background .2s; }
 .place-lane.ok { background: linear-gradient(rgba(255,214,120,.10), rgba(255,214,120,.18)); box-shadow: inset 0 0 0 1px rgba(255,214,120,.45); }
 .place-lane.no { background: rgba(10,6,4,.42); }
-.place-start { position: absolute; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); background: rgba(255,214,120,.55); box-shadow: 0 0 6px rgba(255,200,90,.7); pointer-events: none; }
+.place-start { position: absolute; width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg); background: rgba(255,214,120,.6); box-shadow: 0 0 0 1px rgba(40,25,10,.8), 0 0 8px rgba(255,200,90,.75); cursor: pointer; }
+.place-layer.dragging .place-start { pointer-events: none; }
 .place-start.on { background: #fff1c4; box-shadow: 0 0 10px 2px rgba(255,210,110,.95); }
 .place-ghost { position: absolute; box-sizing: border-box; border-radius: 12px; pointer-events: none; transition: left .09s ease-out; }
 .place-ghost .pg-tile, .place-ghost .pg-token { position: absolute; left: 0; right: 0; border-radius: 11px; overflow: hidden; }

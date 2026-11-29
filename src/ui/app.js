@@ -778,14 +778,14 @@ export function startApp(params) {
       // across its lanes follows the pointer, lit where it fits, refused with a reason where it doesn't.)
       const card = s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid);
       const wide = sel.cands[0].type === 'summon' && (card?.width ?? 1) > 1;
-      p.cell = Object.fromEntries([...new Set(sel.cands.map((a) => a.space))].map((sp) => [`${HUMAN}:${sp}`, `space:${sp}`]));
+      // (Placing it, the preview's diamonds are the click targets, not the cells.)
       if (wide) ui.place = placementFor(s, HUMAN, sel.cands, card);
+      else p.cell = Object.fromEntries([...new Set(sel.cands.map((a) => a.space))].map((sp) => [`${HUMAN}:${sp}`, `space:${sp}`]));
       ui.prompt = wide ? `${sel.label}: choose where it goes (${card.width} lanes side by side${card.ownLocation && !s.lastBattle ? ', in the Wilds, where its Location arrives' : ', both in one Location or both in the Wilds'}) · Esc to cancel`
         : `${sel.label}: choose an empty space on your side · Esc to cancel`;
     } else if (field === 'start') {
       // (Stage U: you choose where a Location goes, with the placement preview.)
       p.cell = {};
-      for (const st of new Set(sel.cands.map((a) => a.start))) for (const who of [HUMAN, AI]) p.cell[`${who}:${st}`] = `start:${st}`;
       ui.place = placementFor(s, HUMAN, sel.cands, s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid));
       ui.prompt = `${sel.label}: choose where it goes (${cardWidth(sel)} lanes) · Esc to cancel`;
     } else if (field === 'release') {

@@ -49,7 +49,9 @@ export function placeLayerHtml(s, place, { dragging = false } = {}) {
   const h = tall ? TILE_H : CELL_H;
   const lanes = Array.from({ length: RULES.lanes }, (_, i) => `<div class="place-lane ${ok.has(i) ? 'ok' : 'no'}" style="left:${(i * LANE_W).toFixed(1)}px;top:${top}px;width:${LANE_W.toFixed(1)}px;height:${h}px"></div>`).join('');
   const starts = [...place.legal.keys()].sort((a, b) => a - b);
-  const marks = starts.map((st) => `<i class="place-start" data-start="${st}" style="left:${((st + place.width / 2) * LANE_W).toFixed(1)}px;top:${top + h - 14}px"></i>`).join('');
+  // (Each legal position's centre carries a diamond, the click target for it: the ghost is centred on the pointer, so
+  // a click on the diamond is always exactly that position.)
+  const marks = starts.map((st) => `<i class="place-start" data-pick="place:${st}" data-start="${st}" title="${lanesWord(st, place.width)}" style="left:${((st + place.width / 2) * LANE_W).toFixed(1)}px;top:${top + h - 22}px"></i>`).join('');
   const art = artOf(place.card);
   const tileArt = place.kind === 'location' ? art : place.ownLocation ? artOf({ id: place.ownLocation, cardType: 'Location' }) : null;
   const token = place.kind !== 'location' ? `<div class="pg-token" style="top:${ROW_Y[place.who] - (tall ? TILE_TOP : top)}px;height:${TOKEN_H}px">${art ? `<span class="pg-art" style="background-image:url('${esc(art)}')"></span>` : '<span class="pg-art pending"></span>'}<span class="pg-name">${esc(place.name.split(',')[0])}</span></div>` : '';
