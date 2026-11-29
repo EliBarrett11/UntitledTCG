@@ -930,3 +930,4 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
 7. **The preview always shows,** even when only one position fits, so you see where the card lands and confirm it (until now a Location with one legal place was placed at once).
 8. **A 2-lane Monster's token** is the wide token Legendaries use, labelled MONSTER (or CAMPAIGN CREATURE) instead of LEGENDARY; its foil is kept for Legendaries, Campaign Creatures and cards summoned at their Prime.
 9. **The Market panel** shows its phase strip: the phase's name and price change ("Fresh Stock +50%", "Market Price", "Clearance −50%"), the price now in Gold, the turns left in the phase, and the three phases with the current one lit.
+10. **A Campaign Creature's card type line** reads "Campaign Creature · Human Wizard" without its Realm: with the Realm it doesn't fit the card. Its Realm shows in the Codex and the Library, like every creature's.

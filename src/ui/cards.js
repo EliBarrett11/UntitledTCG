@@ -142,7 +142,8 @@ function typeText(c) {
   if (isCreature(c)) {
     const t = c.traits ?? {};
     // (Stage L: affiliations; stage U: the Realm, where the home group was.)
-    if (c.campaignCreature) return `Campaign Creature · ${[t.race, t.class].filter(Boolean).join(' ')}${t.realm ? ` · ${t.realm}` : ''}`;
+    // (A Campaign Creature's Realm isn't on its type line: with "Campaign Creature" it doesn't fit; the Codex shows it.)
+    if (c.campaignCreature) return `Campaign Creature · ${[t.race, t.class, t.kind].filter(Boolean).join(' ')}`;
     if (t.kind) return [c.legendary ? 'Legendary' : 'Monster', t.kind, t.realm].filter(Boolean).join(' · ');
     return [t.race, t.class, t.realm].filter(Boolean).join(' · ');
   }
