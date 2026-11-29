@@ -854,3 +854,62 @@ Built from `docs/38-stage-x-prompts.md` (X2), on X1b's recipe, starting with the
   - the clips play each moment on a live board through a dev showcase (`fxdemo.js`), not in a staged match;
   - there are no separate low-motion clips this stage.
 - **Readings for Elliott's approval:** `docs/03-look-and-feel.md` section 24.
+
+### X3: The Round, the match and the screens (29 November 2026)
+Built from `docs/38-stage-x-prompts.md` (X3), starting with the fixes from Elliott's play-test of X2.
+- **A Location leaving the board is one smooth moment** (`src/ui/presenter.js`):
+  - Until its own beat, what leaves stays exactly as it was drawn: the tile, its label and dominance line, and the cells on its lanes with their bonus stats.
+  - At its beat, the tile burns away along painted noise from its edges inward, over the Wilds' map art already beneath it. Its label and line fade with it.
+  - The lanes then settle: the Wilds' labels fade in, and the creatures' stats cross-fade to their new values.
+  - The same holds when a Location expires, goes with its Legendary, or is swept away by the Last Battle. The Last Battle's own look (the class, label, line and embers) also waits for its beat.
+- **A Legendary keeps its 3-lane size through its defeat:**
+  - A defeated creature's ghost is now its slot card as drawn, so a Legendary stays wide, and a Spent card stays tilted and dimmed.
+  - A new `defeat.legendary` effect burns at the legendary weight.
+  - Its Location's burn starts as the token finishes.
+- **Event text out of the way:**
+  - The caption pill over the map and the centred announcement are gone.
+  - A subtitle line sits in the band under the board (`src/ui/subtitle.js`): each line is queued and stays at least 2.5 s plus 60 ms a word. Big moments are in gold once they land, and the cards a line names are outlined.
+  - The Chronicle replaces "Last actions" (`src/ui/chronicle.js`): the last 4 events with a thumbnail, an icon and the side's colour; hovering a row outlines its cards, and clicking opens the full log.
+  - The opponent's announcement sits in the turn plaque.
+  - A new setting, Event text: Both, Chronicle only, or Off.
+  - The layout check now proves the line and the announcement never cover the battlefield, a card or a panel.
+- **The Armour glint is gone:** Armour played twice on every hit, once inside it and again in its own beat. It now plays once, at the card's top edge.
+- **The Round** (`src/ui/vfx/x3.js`):
+  - Dawn's light sweeps the map. The creatures that ready stay Spent until the beat turns them upright. The Round's number lights, and a ribbon of initiative runs between the Warlords if it passed.
+  - The Battle Phase opens with a banner and crossed steel. Dusk's light falls from amber to violet.
+  - A ribbon of light marks each change of turn.
+- **The match's end:** victory and defeat play as cinematics over the battlefield before the end screen.
+- **The screens** (`src/ui/screenfx.js`, `src/ui/motion.css`):
+  - Panels unfold open and settle closed. Buttons lift on hover and settle on press.
+  - A change of screen wipes a band of light across.
+  - The title rises; setup's sides swing in, and the VS moment plays before the match.
+  - The Codex's pages turn. The Library's filtered cards settle in, and the deck builder's rows flare as cards are added or taken out.
+  - The lobby's room code glows, and the loading bar's embers drift.
+- **Dev scenes:** `x3-expire`, `x3-legend`, `x3-lastbattle`, `x3-win` and `x3-lose`, with `__match.actWhere` and `act`.
+- **Clips** (local in `tools/clips/x3/`):
+  - The leaving moments, before and after, with frame logs: `tools/x3leave.mjs` (no flash, snap or resize after; the old version shows all three).
+  - Dusk into Dawn, the Last Battle, victory, defeat, the enemy's turn (subtitle, Chronicle, plaque), an Armour hit and the screens: `tools/x3clips.mjs`.
+  - Each of these is before and after with a strip, and in low motion, with a contact video per group.
+- **A complete match, every moment together** (`tools/x3match.mjs`, seed 21, AI against AI with every action presented):
+  - recorded at Normal speed and in low motion: 316 beats, won by Renown in Round 7;
+  - frame times per moment are in `x3-match-frames.txt`.
+- **Frame times** (SwiftShader software WebGL, 1920×1080, the top quality step):
+  - **The core moments** (`tools/x1perf.mjs`): 329–417 ms a frame on average (worst 583 ms), against X2's 403–501 ms.
+  - **In the full match:** most moments average 400–600 ms, among them Dawn 515, Dusk 248, Battle 434, a Location burning away 543 and victory 522 ms.
+  - **In low motion:** Dawn 320, Dusk 190 and Battle 274 ms.
+  - **Automatic quality** settled on the top step, both after the core moments and at the end of each match.
+  - A 60 fps verdict needs a real GPU (`?fps=1`).
+- **Results:**
+  - all 52 test files pass;
+  - neat text and card contrast pass;
+  - layout passes at 1920×1080, 1366×768 and 1280×720, with the X3 scenes;
+  - realinput, libinput, presenter, online2 (with the local PeerJS server) and vfxcheck pass;
+  - 60 first-deck AI matches and 300 random-deck matches finish with no crash, illegal state or stall.
+- **Site size:** 216.2 MB of tracked files (the effects kit is 15.0 MB).
+- **Differences from the prompt:**
+  - **The band is very tight.** There's only about 17 px between the board and the hand, so a "★ PRIME" tab steps aside while a line shows over it.
+  - **The Chronicle shows 4 rows**, which is what fits its panel, against "five or so".
+  - **"Off" leaves the Chronicle in the column**: it turns off the subtitle line and its outlines.
+  - **The VS moment plays only against the AI.** Online, the host starts the match.
+  - **The full match was recorded in real time on software WebGL**, so it's choppy where the effects are heavy; the frame times say how heavy.
+- **Readings for Elliott's approval:** `docs/03-look-and-feel.md` section 25.

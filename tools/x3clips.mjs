@@ -100,7 +100,8 @@ async function record(c, which, low = false) {
   const t0 = Date.now(); const sec = () => (Date.now() - t0) / 1000;
   const slow = await slowMo(ctx, page, 1);
   const base = which === 'old' ? OLD.base : NEW.base;
-  const q = [c.query, 'seed=10', /pace=/.test(c.query) ? '' : 'pace=100000', 'timer=off', 'speed=normal', `lowmotion=${low ? 1 : 0}`, 'vfxquality=0', c.act === 'screens' ? 'vs' : ''].filter(Boolean).join('&');
+  const fromTitle = c.act === 'screens' || c.act === 'library';   // (no seed: it would start a match at once)
+  const q = [c.query, fromTitle ? '' : 'seed=10', /pace=/.test(c.query) ? '' : 'pace=100000', 'timer=off', 'speed=normal', `lowmotion=${low ? 1 : 0}`, 'vfxquality=0', c.act === 'screens' ? 'vs' : ''].filter(Boolean).join('&');
   await page.goto(withDev(`${base}?${q}`), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => { const v = window.__match?.vfx?.(); return !v || (v.standIns.length === 0 && v.ready >= 60); }, null, { timeout: 180000, polling: 250 }).catch(() => {});
