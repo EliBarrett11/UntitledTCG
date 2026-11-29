@@ -29,7 +29,8 @@ function play(seed, each) {
 function secrets(s, seat) {
   const foe = opponentOf(seat);
   const out = [`"rng":${s.rng}`];
-  for (const c of s.players[foe].hand) out.push(`"uid":"${c.uid}"`);
+  // (Stage U, reading e: a Campaign reward in hand is public.)
+  for (const c of s.players[foe].hand) if (!c.reward) out.push(`"uid":"${c.uid}"`);
   for (const who of ['p1', 'p2']) for (const c of s.players[who].drawPile) out.push(`"uid":"${c.uid}"`);
   for (const x of s.strats.filter((y) => y.owner === foe)) out.push(`"uid":"${x.card.uid}"`);
   return out;
@@ -44,7 +45,7 @@ test('a view never holds the other hand, a Draw Pile card, a face-down Strat or 
         for (const x of secrets(s, seat)) assert.ok(!json.includes(x), `seed ${seed}, Round ${s.round}: the view for ${seat} holds ${x}`);
         const foe = opponentOf(seat);
         assert.equal(v.players[foe].hand.length, s.players[foe].hand.length);
-        assert.ok(v.players[foe].hand.every(isHidden));
+        assert.ok(v.players[foe].hand.every((c, i) => (s.players[foe].hand[i].reward ? c.uid === s.players[foe].hand[i].uid : isHidden(c))), 'hidden, except a Campaign reward');
         for (const who of ['p1', 'p2']) { assert.equal(v.players[who].drawPile.length, s.players[who].drawPile.length); assert.ok(v.players[who].drawPile.every(isHidden)); }
         assert.ok(v.strats.filter((x) => x.owner === foe).every((x) => isHidden(x.card)));
         assert.deepEqual(v.players[seat].hand, s.players[seat].hand);
@@ -81,7 +82,7 @@ test('events: the other player\'s draws and Retains are redacted', () => {
         if (e.type === 'retained') assert.equal(e.uid, null);
       }
       const json = JSON.stringify(viewFor(s, seat).events);
-      for (const c of s.players[foe].hand) assert.ok(!json.includes(`"${c.uid}"`));
+      for (const c of s.players[foe].hand) if (!c.reward) assert.ok(!json.includes(`"${c.uid}"`));
     }
   });
   assert.ok(drew > 5);

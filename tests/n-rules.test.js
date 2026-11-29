@@ -437,15 +437,16 @@ test('the Dusk order: the player with initiative first, then left to right (Grus
 });
 
 // --- Campaigns ---------------------------------------------------------------------------------------------------
-test('The Bounty Board: 3 defeats bring Rook (Level 4, Ambush), who arrives Active where his player chooses', () => {
+const reward = (s, who = 'p1') => s.players[who].hand.find((c) => c.reward);
+const playReward = (s, space, who = 'p1') => { if (s.turn !== who) s = act(s, { type: 'pass', who: s.turn }); return act(s, { type: 'summon', who, uid: reward(s, who).uid, space }); };
+test('The Bounty Board: 3 defeats bring Rook (Level 4, Ambush) to the hand (stage U); summoned, he arrives Active', () => {
   let s = blank(1, { round: 2 });
   const camp = cardAtRound('the-bounty-board', 2, 'bb');
   s.players.p1.quests.push({ uid: 'quest-bb', cardUid: 'bb', id: 'the-bounty-board', name: camp.name, quest: camp.quest, progress: 2, complete: false });
   put(s, 'p1', 0, 'x-swift');
   put(s, 'p2', 0, 'x-steady', { currentHealth: 1, spent: true });
   s = attack(s, 'p1', 0, at(0));
-  assert.equal(s.arrival?.who, 'p1');
-  s = act(s, { type: 'arrive', who: 'p1', uid: s.players.p1.waiting[0].uid, space: 3 });
+  s = playReward(s, 3);
   const rook = s.players.p1.row[3];
   assert.deepEqual([rook.name, rook.level, rook.attack, rook.health, rook.spent], ['Rook, the Bounty Hunter', 4, 4, 3, false]);
 });
@@ -463,13 +464,13 @@ test('Quests count what the engine tracks: Items bought (The Smuggler\'s Run) an
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), target: { who: 'p1', space: 7 } });
   const quest = (id) => s.players.p1.quests.find((q) => q.id === id);
   assert.equal(quest('the-smugglers-run').complete, true);
-  assert.equal(s.players.p1.waiting[0].name, 'Wren, the Smuggler');
-  s = act(s, { type: 'arrive', who: 'p1', uid: s.players.p1.waiting[0].uid, space: 0 });
+  assert.equal(reward(s).name, 'Wren, the Smuggler');
+  s = playReward(s, 0);
   s.turn = 'p1';
   put(s, 'p1', 1, 'x-swift', { attack: 6 });
   s = attack(s, 'p1', 1, { kind: 'warlord' });
   assert.equal(quest('the-siege-of-greywater').complete, true);
-  assert.equal(s.players.p1.waiting[0].level, 6);
+  assert.equal(s.players.p1.hand.filter((c) => c.reward).at(-1).level, 6);
 });
 
 // --- The new Actions, Events and Items ---------------------------------------------------------------------------

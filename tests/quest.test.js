@@ -44,10 +44,10 @@ test('at 8, the Quest completes: +2 Renown and Aldric the Unbroken arrives (Leve
   s = endPhase(s);
   const q = s.players.p1.quests[0];
   assert.equal(q.complete, true);
-  // (Stage R: Dusk pauses for its player to choose the empty space it arrives in.)
-  assert.equal(s.arrival?.who, 'p1');
-  s = act(s, { type: 'arrive', who: 'p1', uid: s.players.p1.waiting[0].uid, space: 3 });
+  // (Stage U: Aldric joins the hand; Dusk and the next Dawn go on, and p1 summons him for free.)
   assert.equal(s.phase, 'battle', 'Dusk and the next Dawn went on');
+  if (s.turn !== 'p1') s = act(s, { type: 'pass', who: s.turn });
+  s = act(s, { type: 'summon', who: 'p1', uid: s.players.p1.hand.find((c) => c.reward).uid, space: 3 });
   const aldric = s.players.p1.row[3];
   assert.equal(aldric.name, 'Aldric the Unbroken');
   assert.deepEqual([aldric.level, aldric.attack, aldric.health, aldric.speed, aldric.attackKind], [8, 6, 6, 'Steady', 'Martial']);

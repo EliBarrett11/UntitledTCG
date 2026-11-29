@@ -50,7 +50,6 @@ function evaluateNow(s, who) {
     v += p.gold * 0.3;
     if (s.market.soldOut?.by === w) v += 0.4;
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
-    v += p.waiting.length * 3;
     for (const { card } of creaturesOf(s, w)) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
       v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + (card.trigger?.on === 'defeat' ? 0.5 : 0);
@@ -133,9 +132,8 @@ export function candidates(s, who) {
   for (const a of legalActions(s, who)) {
     if (a.type === 'event') { (events[a.uid] ??= []).push(a); continue; }
     if (a.type === 'retain') continue;
-    // (Stage R: a Legendary's few 3-lane positions are all tried; a Campaign Creature's arrival like a summon.)
+    // (A wide creature's few positions are all tried: Monsters and Legendaries, 2 lanes since stage U.)
     if (a.type === 'summon' && (byUid[a.uid]?.width ?? 1) === 1 && !spaces.has(a.space)) continue;
-    if (a.type === 'arrive' && !spaces.has(a.space)) continue;
     const card = byUid[a.uid];
     const key = actionKey({ ...a, uid: card ? `${card.id}:${card.level ?? ''}` : a.uid });
     if (seen.has(key)) continue;
@@ -164,7 +162,7 @@ const meets = (c, cond) => (!cond.cardType || c.cardType === cond.cardType) && (
 
 // The action the AI plays now. rng: a seeded generator (default: one seeded from the state).
 export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
-  if (real.phase === 'mulligan' && !real.arrival) {
+  if (real.phase === 'mulligan') {
     // Put back creatures that cost more than 1 now, keeping the rest.
     const back = real.players[who].hand.filter((c) => isCreature(c) && c.cost > 1).map((c) => c.uid);
     return legalActions(real, who, 'mulligan').find((a) => actionKey(a) === actionKey({ type: 'mulligan', who, cards: back }));

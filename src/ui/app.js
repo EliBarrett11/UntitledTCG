@@ -296,7 +296,7 @@ export function startApp(params) {
 
   // Stage R's scenes (dev aids for the screenshots and checks, from the mid-match position; never part of play):
   //   wyrm       you summon The Ashen Wyrm (a real Summon action), its Location arriving with it;
-  //   arrival    your Campaign Creature's Quest is complete: you choose its space;
+  //   reward     your Quest is complete: its Campaign Creature card is in your hand (stage U), face up for both;
   //   prime-next a creature in your hand whose Prime is next Round;
   //   protect    your Martial creature is Ready and an enemy Shield guards another enemy (click it to target).
   const R_SCENES = {
@@ -308,13 +308,11 @@ export function startApp(params) {
       const list = legalActions(s, HUMAN, 'summon').filter((a) => a.uid === 'scene-wyrm');
       if (list.length) apply(list[Math.floor(list.length / 2)]);
     },
-    arrival: () => {
+    reward: () => {
       s = structuredClone(s);
       const me = s.players[HUMAN];
-      const camp = CARDS.find((d) => d.cardType === 'Campaign');
-      if (!camp || !me.row.some((c, i) => !c)) return;
-      me.waiting.push(campaignCreatureOf(cardDef(camp.id), 'scene-lc'));
-      s.arrival = { who: HUMAN, resume: null };
+      const camp = CARDS.find((d) => d.id === (params.get('camp') ?? 'the-grove-accord')) ?? CARDS.find((d) => d.cardType === 'Campaign');
+      me.hand.push({ ...campaignCreatureOf(cardDef(camp.id), 'scene-lc'), reward: true, campaignId: camp.id });
     },
     'prime-next': () => {
       s = structuredClone(s);
@@ -945,11 +943,6 @@ export function startApp(params) {
     // 2026; the hint under Pass says it.)
     ui.pace = { speed: settings.speed, pause: settings.pauseAfter, waiting: paceWaiting, canReplay: !!lastShown && lastShown.next === s && !presenting };
     ui.energyPreview = energyPreviewNow();
-    // (Stage R: a Campaign Creature's arrival: its player chooses its space before anything else.)
-    if (s.arrival?.who === HUMAN && actor(s) === HUMAN && !ui.locked && !presenting && !ui.sel) {
-      const list = legalActions(s, HUMAN, 'arrive');
-      if (list.length) { ui.menu = null; ui.sel = { cands: list, label: `${s.players[HUMAN].waiting[0]?.name ?? 'Your Campaign Creature'}'s Quest is complete`, release: [] }; return step(); }
-    }
     if (!ui.sel && !ui.menu) { ui.picks = basePicks(); ui.handSel = null; ui.chosenRelease = null; ui.favourCards = null; ui.attacker = ui.attacker ?? null; }
     const keep = focusKey();
     // The end screen shows once the match is over and its last beats have played.

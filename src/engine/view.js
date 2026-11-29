@@ -37,7 +37,8 @@ export function viewFor(s, seat) {
     const p = s.players[who];
     players[who] = {
       ...p,
-      hand: who === foe ? p.hand.map((c, i) => hiddenCard(handUid(who, i))) : p.hand,
+      // (Stage U, reading e: a Campaign reward in hand is face up for both players.)
+      hand: who === foe ? p.hand.map((c, i) => (c.reward ? c : hiddenCard(handUid(who, i)))) : p.hand,
       drawPile: p.drawPile.map((c, i) => hiddenCard(pileUid(who, i))),
       // (A Quest tracker is public, but its link to the Campaign card would say where that card is: it's kept only
       // while the card is where this seat can see it.)

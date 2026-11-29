@@ -43,13 +43,14 @@ export function chronicleOf(prev, next, events = [], actor = null) {
     switch (e.type) {
       case 'summoned': {
         const c = next.players[e.who].row[e.space];
-        const big = (c?.width ?? 1) > 1;
+        if (c?.campaignCreature) { add({ side: e.who, icon: 'play', text: `${who0(e.who)} summoned ${short(e.name)}, a Campaign Creature`, card: c, marks: [ref(e.uid)], lead: true, gold: true, big: 'legendary' }); break; }
+        const big = !!c?.ownLocation;
         add({ side: e.who, icon: 'play', text: `${who0(e.who)} summoned ${short(e.name)}${e.prime ? ' at its Prime' : ` (Level ${e.level})`}`, card: c, marks: [ref(e.uid)], lead: true });
         if (big) add({ side: e.who, icon: 'renown', text: `${short(e.name)}, a Legendary, has arrived`, card: c, marks: [ref(e.uid)], gold: true, big: 'legendary' });
         break;
       }
-      case 'campaignArrived':
-        add({ side: e.who, icon: 'play', text: `${short(e.name)}, a Campaign Creature, arrives`, card: next.players[e.who].row[e.space], marks: [ref(e.uid)], lead: true, gold: true, big: 'legendary' });
+      case 'campaignReward':
+        add({ side: e.who, icon: 'renown', text: `${e.campaign} complete: ${short(e.name)} joins ${e.who === HUMAN ? 'your' : `${foe()}’s`} hand`, card: handCard(next, e.who, e.uid), marks: [], gold: true, big: 'reward' });
         break;
       case 'attack': {
         const a = prev.players[e.who].row[e.from];
@@ -107,7 +108,8 @@ export function chronicleOf(prev, next, events = [], actor = null) {
         if (e.amount > 0) add({ side: e.who, icon: 'gold', text: `${who0(e.who)} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} Gold${e.source ? ` for ${e.source}` : ''}`, card: null, marks: [] });
         break;
       case 'questComplete':
-        add({ side: e.who, icon: 'renown', text: `${poss(e.who)} Quest is complete: ${e.name}`, card: null, marks: [lord(e.who)], gold: true, big: 'quest' });
+        // (Stage U: its gold line is the reward's, "X complete: Y joins your hand", just after.)
+        add({ side: e.who, icon: 'renown', text: `${poss(e.who)} Quest is complete: ${e.name}`, card: null, marks: [lord(e.who)] });
         break;
       case 'lastBattle':
         add({ side: null, icon: 'renown', text: 'The Last Battle begins: all Renown +50%', card: null, marks: [], gold: true, big: 'last' });

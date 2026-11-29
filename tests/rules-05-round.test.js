@@ -24,7 +24,7 @@ test('5.1: no mulligan after Round 1', () => {
   assert.ok(!types(s, s.turn).includes('mulligan'));
 });
 
-test('5.1: Dawn: Exhaust recovers, Energy is set, Spent cards become Active, +1 Gold, Dawn healing, Levels, draw 7 less Retained, waiting Campaign Creatures arrive', () => {
+test('5.1: Dawn: Exhaust recovers, Energy is set, Spent cards become Active, +1 Gold, Dawn healing, Levels, draw 7 less Retained (a Campaign reward stays and doesn\'t count)', () => {
   let s = blank(1, { round: 4 });
   const p = s.players.p1;
   p.exhaust = [{ position: 1, spentRound: 3, recoversRound: 5 }, { position: 2, spentRound: 3, recoversRound: 6 }];
@@ -41,14 +41,10 @@ test('5.1: Dawn: Exhaust recovers, Energy is set, Spent cards become Active, +1 
   s.players.p1.row[7] = null;
   const gold = s.players.p1.gold;
   // (Waiting since the Battle Phase's last turn.)
+  // (Stage U: a Campaign reward in hand: it stays through Dusk and doesn't reduce the Dawn draw.)
+  s.players.p1.hand.push({ uid: 'lc-test', id: 'lc', cardType: 'Character', name: 'Reward', level: 8, prime: 8, stage: 'prime', cost: 0, campaignCreature: true, reward: true, width: 1, attack: 1, health: 1, speed: 'Slow', attackKind: 'Martial', guard: null, traits: {}, keywords: {}, trigger: null });
   s = act(s, { type: 'pass', who: s.turn });
-  s.players.p1.waiting.push({ uid: 'lc-test', id: 'lc', cardType: 'Character', name: 'Waiting', level: 8, cost: 0, campaignCreature: true, attack: 1, health: 1, speed: 'Slow', attackKind: 'Martial', guard: null, traits: {}, keywords: {}, trigger: null });
   s = act(s, { type: 'pass', who: s.turn });
-  // (Stage R: the round's flow pauses for the waiting Campaign Creature's player to choose its space: here at Dusk,
-  // where a space is already free; otherwise at Dawn step 9.)
-  assert.equal(s.phase, 'dusk');
-  assert.equal(s.arrival?.who, 'p1');
-  s = act(s, { type: 'arrive', who: 'p1', uid: 'lc-test', space: 7 });
   assert.equal(s.phase, 'battle');
   const q = s.players.p1;
   assert.equal(s.round, 5);
@@ -58,10 +54,10 @@ test('5.1: Dawn: Exhaust recovers, Energy is set, Spent cards become Active, +1 
   assert.equal(q.row[0].spent, false);
   assert.equal(q.row[0].currentHealth, 4, 'healed 2 at Dawn by the Location');
   assert.equal(q.gold, gold + 1);
-  assert.equal(q.hand.length, 7, '1 Retained + 6 drawn');
+  assert.equal(q.hand.length, 8, '1 Retained + 6 drawn + the reward');
   assert.ok(q.hand.find((x) => x.uid === keep), 'the Retained card stayed');
   assert.equal(q.hand.find((x) => x.uid === keep).level, 5, 'cards in hand take this Round\'s Level');
-  assert.equal(q.row[7]?.uid, 'lc-test', 'the waiting Campaign Creature arrived in the chosen space');
+  assert.equal(q.hand.find((x) => x.uid === 'lc-test')?.level, 8, 'the reward keeps its Campaign\'s Level');
 });
 
 test('5.2: initiative alternates each Round; players alternate one action per turn', () => {

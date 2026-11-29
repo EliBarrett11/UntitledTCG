@@ -508,7 +508,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     // A dominance's Renown is shown with it (the banner, then the ribbon): that renown event is merged in.
     const mergedRenown = new Set();
 
-    for (const [ei, e] of events.entries()) {
+    for (const [ei, e0] of events.entries()) {
+      // (Stage U: a Campaign reward is summoned from the hand; its arrival keeps the Campaign Creature's moment.)
+      const e = e0.type === 'summoned' && next.players[e0.who].row[e0.space]?.campaignCreature ? { ...e0, type: 'campaignArrived' } : e0;
       switch (e.type) {
         case 'summoned': {
           const card = next.players[e.who].row[e.space] ?? cardIn(prev, e.uid);
@@ -1209,7 +1211,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           break;
         case 'questComplete': {
           // Does Aldric (or another Campaign Creature with a cinematic) arrive in this same action?
-          const aldricNext = !!vfx?.on && events.slice(ei + 1).some((x) => x.type === 'campaignArrived' && x.who === e.who && cinematicFor(next.players[x.who].row[x.space]) === 'aldric');
+          const aldricNext = !!vfx?.on && false /* (stage U: it joins the hand; it's summoned later) */;
           B('quest', `${POSS[e.who]} Quest for ${e.name} is complete!`, async (ctx) => { await Promise.all([pulse(ctx, q(`[data-region="quest-${e.who}"]`), '#c2a6ee'), banner(ctx, 'QUEST COMPLETE', e.name)]); }, async (ctx) => {
             const qe = q(`[data-region="quest-${e.who}"]`);
             const qb = qe ? box(qe) : centre;

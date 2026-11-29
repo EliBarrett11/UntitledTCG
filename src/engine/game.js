@@ -24,14 +24,14 @@ export function createGame(seed, { decks }) {
     seed, rng: seed >>> 0, round: 0, phase: 'setup', turn: null, initiative: null, passesInARow: 0,
     players: {}, locations: [], strats: [], reactWindow: null, triggers: [],
     market: { pool: [], onSale: null, stock: 0, soldOut: null },
-    lastBattle: null, arrival: null, winner: null, result: null, log: [], events: [], actionsThisRound: 0, turnCount: 0,
+    lastBattle: null, winner: null, result: null, log: [], events: [], actionsThisRound: 0, turnCount: 0,
   };
   for (const who of PLAYERS) {
     // Step 1: the deck is shuffled into the Draw Pile, Campaign cards included.
     const drawPile = shuffle(s, decks[who].map((id, i) => cardAtRound(id, 1, `${who}-${i}`)));
     const p = {
       drawPile, hand: [], discard: [], released: [], row: Array(RULES.lanes).fill(null),
-      ...newEnergy(), renown: 0, gold: 0, quests: [], waiting: [], retainedNext: 0,
+      ...newEnergy(), renown: 0, gold: 0, quests: [], retainedNext: 0,
       mulliganed: false, warlordDamage: 0, renownLog: [],
     };
     // Step 2: one Quest tracker per Campaign card, active from Round 1, free, at progress 0.
@@ -303,7 +303,6 @@ const subsetsOf = (arr) => arr.reduce((acc, x) => [...acc, ...acc.map((c) => [..
 
 // Who must act now: the mulliganing player, the React window's reactor, or the player whose turn it is.
 export function actor(s) {
-  if (s.arrival) return s.arrival.who;   // stage R: a Campaign Creature's player chooses its space first
   if (s.phase === 'mulligan') return PLAYERS.find((w) => !s.players[w].mulliganed) ?? null;
   if (s.reactWindow) return s.reactWindow.reactor;
   return s.phase === 'battle' ? s.turn : null;
@@ -318,11 +317,6 @@ export function legalActions(s, who, only = null) {
   const p = s.players[who];
   const out = [];
   const want = (type) => !only || only === type;
-  // 8.4 (stage R): a Campaign Creature arrives in the empty space its player chooses.
-  if (s.arrival) {
-    if (want('arrive')) for (const space of emptySpaces(s, who)) out.push({ type: 'arrive', who, uid: p.waiting[0].uid, space });
-    return out;
-  }
   if (s.phase === 'mulligan') {
     // 5.1: once, in Round 1: put any number of cards back (to the Discard Pile) and draw as many.
     if (want('mulligan')) for (const cards of subsetsOf(p.hand.map((c) => c.uid))) out.push({ type: 'mulligan', who, cards });
@@ -347,14 +341,16 @@ export function legalActions(s, who, only = null) {
       for (const mode of ['adapt', 'strat']) if (modeUsable(s, who, c, mode)) for (const target of specTargets(s, who, c.modes[mode].target)) out.push({ type: 'action', who, uid: c.uid, mode, target });
     }
     if (c.cardType === 'Event' && want('event')) {
-      const others = p.hand.filter((x) => x !== c).map((x) => x.uid);
+      // (Stage U, reading d: a Campaign reward in hand can't be Released.)
+      const others = p.hand.filter((x) => x !== c && !x.reward).map((x) => x.uid);
       const targets = specTargets(s, who, c.target);
       for (const release of comboOf(others, c.release)) for (const target of targets) out.push({ type: 'event', who, uid: c.uid, release, target });
     }
     if (c.cardType === 'Item' && want('buyItem')) out.push(...buyOptions(s, who, c, { from: 'hand', uid: c.uid }));
     if (c.cardType === 'Location' && want('placeLocation')) for (const start of locationStarts(s, c)) out.push({ type: 'placeLocation', who, uid: c.uid, start });
     if (c.cardType === 'Campaign' && want('campaignOrder') && canPay(p, c.order.cost)) for (const target of specTargets(s, who, c.order.target)) out.push({ type: 'campaignOrder', who, uid: c.uid, target });
-    if (want('retain') && !c.retained && canPay(p, RULES.retainCost)) out.push({ type: 'retain', who, uid: c.uid });
+    // (Stage U, reading d: a Campaign reward has permanent Retain: it's never Retained by choice.)
+    if (want('retain') && !c.retained && !c.reward && canPay(p, RULES.retainCost)) out.push({ type: 'retain', who, uid: c.uid });
   }
   if (want('buyItem') && s.market.onSale) out.push(...buyOptions(s, who, s.market.onSale, { from: 'market', uid: s.market.onSale.uid }));
   if (want('attack')) for (const from of readySpaces(s, who)) for (const target of attackTargets(s, who, from)) out.push({ type: 'attack', who, from, target });
@@ -428,10 +424,9 @@ export function applyAction(state, action) {
   if (!isLegal(state, action)) throw new Error(`Illegal action: ${actionKey(action)}`);
   const s = structuredClone(state);
   s.events = [];
-  if (action.type !== 'arrive') s.actionsThisRound += 1;
+  s.actionsThisRound += 1;
   ACTIONS[action.type](s, action);
   drainTriggers(s);
-  offerArrival(s, null);
   syncBonuses(s);
   return s;
 }
@@ -471,6 +466,8 @@ const ACTIONS = {
     p.row[space].primeSummon = atPrime;
     emit(s, 'summoned', { who, space, uid, name: card.name, level: card.level, active: !p.row[space].spent, prime: atPrime });
     log(s, `${NAME[who]} summoned ${card.name} (Level ${card.level}${atPrime ? ', at its Prime' : ''}) into ${laneWords(space, card)} for ${card.cost} Energy${p.row[space].spent ? '' : ' (Ambush: it arrives Active)'}.`);
+    // (Stage U: a Campaign reward played from the hand; the line the match stats read.)
+    if (card.campaignCreature) log(s, `${card.name}, a Campaign Creature, arrives in lane ${space + 1}.`);
     syncBonuses(s);
     if (atPrime) {
       emit(s, 'primeSummon', { who, space, uid, name: card.name });
@@ -618,18 +615,6 @@ const ACTIONS = {
     // Stage P: an On Retain trigger resolves now, from the hand.
     if (card.trigger?.on === 'retain') s.triggers.push({ who, space: null, uid, trig: card.trigger, card: structuredClone(card), point: 'retain', ctx: {}, depth: s.triggerDepth ?? 0 });
     finishTurn(s, who);
-  },
-
-  // 8.4 (stage R): a waiting Campaign Creature arrives in the chosen empty space. Not a turn: no Stock, the turn stays.
-  arrive(s, { who, space }) {
-    const p = s.players[who];
-    const resume = s.arrival.resume;
-    s.arrival = null;
-    creatureArrives(s, who, p.waiting.shift(), space);
-    drainTriggers(s);
-    if (s.phase === 'gameOver' || offerArrival(s, resume)) return;
-    if (resume === 'dusk') duskAfterArrivals(s);
-    else if (resume === 'dawn') dawnAfterArrivals(s);
   },
 
   // 5.2: +1 Base Energy, except the Pass that ends the phase. Unmatched Ready cards become Spent.
@@ -1170,37 +1155,16 @@ function completeQuest(s, who, q) {
   for (const pile of ['drawPile', 'hand', 'discard']) {
     if (p[pile].some((c) => c.uid === q.cardUid)) { p[pile] = p[pile].filter((c) => c.uid !== q.cardUid); emit(s, 'campaignTaken', { who, uid: q.cardUid, from: pile }); }
   }
-  // 2. Its Campaign Creature arrives Spent in the empty space its player chooses (stage R): it waits until the choice
-  // is offered (offerArrival), as soon as the action, the Dusk step or the Dawn step that completed it is done.
-  const lc = campaignCreatureOf(cardDef(q.id), `lc-${q.uid}`);
-  p.waiting.push(lc);
-  emit(s, 'campaignWaiting', { who, uid: lc.uid, name: lc.name });
-  log(s, emptySpaces(s, who).length ? `${lc.name} is ready to arrive.` : `${lc.name} waits for a free space.`);
+  // 2. (Stage U, rule 6, decided by Elliott, 29 November 2026.) Its Campaign Creature card is put straight into its
+  // player's hand: it costs nothing to play (the Summon action, whenever they choose), has permanent Retain (it stays
+  // through every Dusk and never reduces the Dawn draw), can't leave the hand any other way, and both players see it.
+  const lc = { ...campaignCreatureOf(cardDef(q.id), `lc-${q.uid}`), reward: true, campaignId: q.id };
+  p.hand.push(lc);
+  emit(s, 'campaignReward', { who, uid: lc.uid, name: lc.name, campaign: q.name });
+  log(s, `${lc.name} joins ${who === 'p1' ? 'Player 1' : 'Player 2'}'s hand, to be summoned for free.`);
   // 3. +2 Renown.
   gainRenown(s, who, RULES.perQuest, 'quest', `${q.name}'s Quest`);
 }
-function creatureArrives(s, who, card, space) {
-  s.players[who].row[space] = onBoard(s, card);
-  emit(s, 'campaignArrived', { who, space, uid: card.uid, name: card.name });
-  log(s, `${NAME[who]}'s ${card.name}, a Campaign Creature, arrives in lane ${space + 1}.`);
-  syncBonuses(s);
-  queueTrigger(s, who, space, s.players[who].row[space], 'summon');
-}
-// Stage R: a waiting Campaign Creature's player is offered the choice of space as soon as one is free: after every
-// action, at Dusk just after Quest progress, and at Dawn step 9. One at a time, the player with initiative first.
-// `resume` says what continues once the choices are made ('dusk', 'dawn', or nothing). True if a choice is open.
-function offerArrival(s, resume) {
-  if (s.arrival) return true;
-  if (s.phase === 'gameOver') return false;
-  for (const who of [s.initiative, opponentOf(s.initiative)]) {
-    if (!s.players[who].waiting.length || !emptySpaces(s, who).length) continue;
-    s.arrival = { who, resume };
-    emit(s, 'arrivalChoice', { who, uid: s.players[who].waiting[0].uid, name: s.players[who].waiting[0].name });
-    return true;
-  }
-  return false;
-}
-
 // --- Location passives and Held Items --------------------------------------------------------------------
 
 // Stat bonuses from a card's Location passive and its Held Item, kept in step with the board after every
@@ -1256,11 +1220,12 @@ function endMatch(s, winner, how) {
 }
 
 // 1: out of creatures: neither player has a Character or Monster left in play, in hand or in their
-// Draw Pile (or Discard Pile, which reshuffles into it; or waiting to arrive). Unknown (hidden) cards count.
+// Draw Pile (or Discard Pile, which reshuffles into it). A Campaign reward in hand counts (stage U, reading g).
+// Unknown (hidden) cards count.
 const creatureCard = (c) => isCreature(c) || c.cardType === 'Hidden';
 export const hasCreaturesLeft = (s, who) => {
   const p = s.players[who];
-  return p.row.some(Boolean) || p.waiting.length > 0 || [...p.hand, ...p.drawPile, ...p.discard].some(creatureCard);
+  return p.row.some(Boolean) || [...p.hand, ...p.drawPile, ...p.discard].some(creatureCard);
 };
 function checkOutOfCreatures(s) {
   if (PLAYERS.some((w) => hasCreaturesLeft(s, w))) return;
@@ -1336,13 +1301,13 @@ function dawn(s, round) {
   for (const who of PLAYERS) {
     const p = s.players[who];
     for (const pile of ['hand', 'drawPile', 'discard']) {                  // 7
-      p[pile] = p[pile].map((c) => (isCreature(c) ? cardAtRound(c.id, round, c.uid) : c));
+      // (Stage U, reading b: a Campaign reward keeps its Campaign's Level.)
+      p[pile] = p[pile].map((c) => (isCreature(c) && !c.reward ? cardAtRound(c.id, round, c.uid) : c));
     }
     for (const c of p.hand) delete c.retained;
     draw(s, who, Math.max(0, RULES.handDraw - p.retainedNext));            // 8
     p.retainedNext = 0;
   }
-  if (offerArrival(s, 'dawn')) return;                                     // 9
   dawnAfterArrivals(s);
 }
 function dawnAfterArrivals(s) {
@@ -1414,8 +1379,6 @@ function duskAfterStrats(s) {
   for (const who of PLAYERS) if (dominated[who]) progressQuests(s, who, 'dominate', dominated[who]);
   drainTriggers(s);
   if (s.phase === 'gameOver') return;
-  // (Stage R: a Campaign Creature whose Quest completed arrives now, in the space its player chooses.)
-  if (offerArrival(s, 'dusk')) return;
   duskAfterArrivals(s);
 }
 // Stage N: what happens at Dusk before dominance, in a fixed order: the player with initiative first, then the other;
@@ -1482,11 +1445,12 @@ function duskAfterArrivals(s) {
   // 6. Each player discards their hand, except Retained cards.
   for (const who of PLAYERS) {
     const p = s.players[who];
-    const kept = p.hand.filter((c) => c.retained);
-    p.discard.push(...p.hand.filter((c) => !c.retained));
+    // (Stage U, reading d: a Campaign reward stays, and never reduces the next draw.)
+    const kept = p.hand.filter((c) => c.retained || c.reward);
+    p.discard.push(...p.hand.filter((c) => !c.retained && !c.reward));
     p.hand = kept;
     // Stage P: a Patient card doesn't reduce the next draw.
-    p.retainedNext = kept.filter((c) => !hasKeyword(c, 'patient')).length;
+    p.retainedNext = kept.filter((c) => !c.reward && !hasKeyword(c, 'patient')).length;
   }
   checkOutOfCreatures(s);
   if (s.phase === 'gameOver') return;

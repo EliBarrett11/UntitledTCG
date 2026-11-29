@@ -204,7 +204,7 @@ test('dominance Renown by width: 2 lanes 4, 3 lanes 5, 4 lanes 6; the Last Battl
   assert.equal(RULES.perLastBattleDominance, 5);
 });
 
-test('the AI summons the Wyrm and chooses where Campaign Creatures arrive, through legalActions', () => {
+test('the AI summons the Wyrm and its Campaign rewards from hand (stage U), through legalActions', () => {
   let wyrm = 0;
   let arrivals = 0;
   for (const seed of [3, 9]) {
@@ -212,14 +212,14 @@ test('the AI summons the Wyrm and chooses where Campaign Creatures arrive, throu
     const rng = makeRng(seed);
     for (let n = 0; n < 4000 && s.phase !== 'gameOver'; n++) {
       const a = chooseAction(s, actor(s), rng);
-      if (a.type === 'arrive') arrivals += 1;
+      if (a.type === 'summon' && s.players[a.who].hand.find((c) => c.uid === a.uid)?.reward) arrivals += 1;
       if (a.type === 'summon' && s.players[a.who].hand.find((c) => c.uid === a.uid)?.id === WYRM) wyrm += 1;
       s = applyAction(s, a);
     }
     assert.equal(s.phase, 'gameOver');
   }
   assert.ok(wyrm >= 1, `the Wyrm was summoned (${wyrm})`);
-  console.log(`  AI: the Wyrm summoned ${wyrm} times, ${arrivals} Campaign Creature arrivals chosen.`);
+  console.log(`  AI: the Wyrm summoned ${wyrm} times, ${arrivals} Campaign rewards summoned.`);
 });
 
 test('"Prime next Round": a creature in hand that will be at its Prime next Round; not at or past it, not for other cards, not once the match is over', () => {
