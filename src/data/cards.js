@@ -657,12 +657,12 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "1": {
-            "attack": 2,
-            "health": 1
+            "attack": 3,
+            "health": 3
           },
           "2": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 4
           }
         },
         "keywords": {},
@@ -677,12 +677,12 @@ export const CARDS = [
         "cardX": 900,
         "levels": {
           "3": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 5
           },
           "4": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 5
           }
         },
         "keywords": {},
@@ -697,12 +697,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 5
           },
           "6": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 5
           }
         },
         "keywords": {
@@ -736,12 +736,12 @@ export const CARDS = [
         "cardX": 640,
         "levels": {
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 4
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 4
           }
         },
         "keywords": {},
@@ -768,12 +768,12 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "4": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 5
           },
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 5
           }
         },
         "keywords": {},
@@ -800,12 +800,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 7
           },
           "7": {
-            "attack": 4,
-            "health": 4
+            "attack": 5,
+            "health": 6
           }
         },
         "keywords": {},
@@ -847,12 +847,12 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 5
           },
           "4": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           }
         },
         "keywords": {},
@@ -867,12 +867,12 @@ export const CARDS = [
         "cardX": 800,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           },
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 7
           }
         },
         "keywords": {
@@ -891,12 +891,12 @@ export const CARDS = [
         "cardX": 860,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           },
           "8": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 7
           }
         },
         "keywords": {
@@ -1152,12 +1152,12 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 5
           },
           "4": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           }
         },
         "keywords": {},
@@ -1172,12 +1172,12 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 6
           },
           "6": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           }
         },
         "keywords": {},
@@ -1192,12 +1192,12 @@ export const CARDS = [
         "cardX": 860,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           },
           "8": {
-            "attack": 5,
-            "health": 6
+            "attack": 6,
+            "health": 8
           }
         },
         "keywords": {
@@ -1248,8 +1248,8 @@ export const CARDS = [
         "cardX": 740,
         "levels": {
           "8": {
-            "attack": 6,
-            "health": 6
+            "attack": 7,
+            "health": 8
           }
         },
         "keywords": {},
@@ -1280,7 +1280,7 @@ export const CARDS = [
     "tileX": 840,
     "tileY": 440,
     "legendaryOf": "the-ashen-wyrm",
-    "width": 3,
+    "width": 2,
     "rounds": null,
     "passive": {
       "ops": [
@@ -2105,12 +2105,12 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 3
           },
           "2": {
-            "attack": 2,
-            "health": 1
+            "attack": 3,
+            "health": 3
           }
         },
         "keywords": {
@@ -2129,8 +2129,8 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 4,
-            "health": 2,
+            "attack": 5,
+            "health": 4,
             "prime": {
               "keywords": {
                 "ambush": true
@@ -2142,8 +2142,8 @@ export const CARDS = [
             ]
           },
           "4": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 4
           }
         },
         "keywords": {
@@ -2162,12 +2162,12 @@ export const CARDS = [
         "cardX": 770,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 4
           },
           "6": {
-            "attack": 4,
-            "health": 2
+            "attack": 5,
+            "health": 4
           }
         },
         "keywords": {
@@ -2652,12 +2652,12 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 5
           },
           "4": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 5
           }
         },
         "keywords": {
@@ -2676,12 +2676,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           },
           "6": {
-            "attack": 4,
-            "health": 5,
+            "attack": 5,
+            "health": 7,
             "prime": {
               "keywords": {
                 "armour": 1
@@ -2709,12 +2709,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 6
           },
           "8": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           }
         },
         "keywords": {
@@ -2750,12 +2750,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 1
+            "attack": 3,
+            "health": 3
           },
           "3": {
-            "attack": 3,
-            "health": 1
+            "attack": 4,
+            "health": 3
           }
         },
         "keywords": {
@@ -2774,8 +2774,8 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "4": {
-            "attack": 4,
-            "health": 3,
+            "attack": 5,
+            "health": 5,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -2794,8 +2794,8 @@ export const CARDS = [
             ]
           },
           "5": {
-            "attack": 4,
-            "health": 2
+            "attack": 5,
+            "health": 4
           }
         },
         "keywords": {
@@ -2814,12 +2814,12 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 2
+            "attack": 5,
+            "health": 4
           },
           "7": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 5
           }
         },
         "keywords": {
@@ -3139,8 +3139,8 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": "Shield",
       "level": 6,
-      "attack": 3,
-      "health": 6,
+      "attack": 4,
+      "health": 8,
       "keywords": {},
       "trigger": {
         "on": "dawn",
@@ -3588,12 +3588,12 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 5
           },
           "4": {
-            "attack": 1,
-            "health": 4
+            "attack": 2,
+            "health": 6
           }
         },
         "keywords": {
@@ -3612,12 +3612,12 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           },
           "6": {
-            "attack": 2,
-            "health": 5
+            "attack": 3,
+            "health": 7
           }
         },
         "keywords": {
@@ -3636,8 +3636,8 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 6,
+            "attack": 4,
+            "health": 8,
             "prime": {
               "keywords": {
                 "armour": 1
@@ -3650,8 +3650,8 @@ export const CARDS = [
             ]
           },
           "8": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           }
         },
         "keywords": {
@@ -3695,12 +3695,12 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 4
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 4
           }
         },
         "keywords": {
@@ -3719,12 +3719,12 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "4": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 5
           },
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 6
           }
         },
         "keywords": {
@@ -3743,8 +3743,8 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 5,
+            "attack": 5,
+            "health": 7,
             "prime": {
               "keywords": {
                 "riposte": 2
@@ -3756,8 +3756,8 @@ export const CARDS = [
             ]
           },
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7
           }
         },
         "keywords": {
@@ -3917,8 +3917,8 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "8": {
-            "attack": 4,
-            "health": 8
+            "attack": 5,
+            "health": 10
           }
         },
         "keywords": {},
@@ -3948,7 +3948,7 @@ export const CARDS = [
     "tileX": 800,
     "tileY": 420,
     "legendaryOf": "the-deepmaw",
-    "width": 3,
+    "width": 2,
     "rounds": null,
     "passive": {
       "ops": [

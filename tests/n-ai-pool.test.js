@@ -53,7 +53,7 @@ test('stage N2: the AI values Frozen: its own Frozen creature is worth less, and
     const t = blank(seed, { round: 2 });
     put(t, 'p1', 0, 'x-steady');
     put(t, 'p2', 0, 'rime-elemental', { spent: true });                                   // 1/3, Chill
-    put(t, 'p2', 1, 'rime-elemental', { spent: true, keywords: {}, text: [] });            // 1/3, no Chill
+    put(t, 'p2', 2, 'rime-elemental', { spent: true, keywords: {}, text: [] });            // 1/3, no Chill (Monsters: 2 lanes each)
     const a = chooseAction(t, 'p1', makeRng(seed));
     assert.ok(!(a.type === 'attack' && a.target.kind === 'creature' && a.target.space === 0), `seed ${seed}: ${JSON.stringify(a)}`);
   }

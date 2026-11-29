@@ -4,7 +4,7 @@ import { RULES } from '../src/engine/rules.js';
 import assert from 'node:assert/strict';
 import { defineCards, cardAtRound, creatureAtLevel, cardDef, levelsOf } from '../src/engine/cards.js';
 import { PLACEHOLDER_CARDS, PLACEHOLDER_DECK, series } from './fixtures/placeholder.js';
-import { createGame, applyAction, legalActions, onBoard, syncBonuses, actionKey } from '../src/engine/game.js';
+import { createGame, applyAction, legalActions, onBoard, syncBonuses, actionKey, occupantAt } from '../src/engine/game.js';
 
 defineCards(PLACEHOLDER_CARDS);
 
@@ -12,7 +12,7 @@ defineCards(PLACEHOLDER_CARDS);
 defineCards([
   { id: 'x-swift', cardType: 'Character', name: 'X Swift Martial', series: 'Light', speed: 'Swift', attackKind: 'Martial', traits: { class: 'Fighter', race: 'Human' }, stats: { 1: [3, 4] } },
   { id: 'x-swift-arcane', cardType: 'Character', name: 'X Swift Arcane', series: 'Light', speed: 'Swift', attackKind: 'Arcane', traits: { class: 'Wizard', race: 'Elf' }, stats: { 1: [3, 4] } },
-  { id: 'x-steady', cardType: 'Monster', name: 'X Steady Martial', series: 'Light', speed: 'Steady', attackKind: 'Martial', stats: { 1: [2, 5] } },
+  { id: 'x-steady', cardType: 'Character', name: 'X Steady Martial', series: 'Light', speed: 'Steady', attackKind: 'Martial', stats: { 1: [2, 5] } },
   { id: 'x-slow', cardType: 'Character', name: 'X Slow Martial', series: 'Light', speed: 'Slow', attackKind: 'Martial', traits: { class: 'Fighter', race: 'Orc' }, stats: { 1: [2, 6] } },
   { id: 'x-shield', cardType: 'Character', name: 'X Steady Shield', series: 'Light', speed: 'Steady', attackKind: 'Martial', guard: 'Shield', traits: { class: 'Cleric', race: 'Dwarf' }, stats: { 1: [1, 6] } },
   { id: 'x-ward', cardType: 'Character', name: 'X Steady Ward', series: 'Light', speed: 'Steady', attackKind: 'Arcane', guard: 'Ward', traits: { class: 'Wizard', race: 'Human' }, stats: { 1: [1, 6] } },
@@ -74,6 +74,14 @@ export function put(s, who, space, id, { level = null, spent = false, ...over } 
   const c = onBoard(s, creatureAtLevel(def, level ?? levelsOf(def)[0], `${who}-t${n++}`));
   Object.assign(c, { spent }, over);
   if (over.health && over.currentHealth === undefined) c.currentHealth = over.health;
+  // (Stage U: a Monster takes 2 spaces. A setup that overlaps another creature is a mistake in the test.)
+  const row = s.players[who].row;
+  for (let l = space; l < space + (c.width ?? 1); l++) {
+    if (l >= row.length) throw new Error(`put: ${id} at ${space} runs off the board`);
+    const o = occupantAt(s, who, l);
+    if (o && o.space !== space) throw new Error(`put: ${id} at ${space} overlaps ${o.card.id} at ${o.space}`);
+  }
+  for (let l = space + 1; l < space + (c.width ?? 1); l++) if (row[l]) throw new Error(`put: ${id} at ${space} overlaps ${row[l].id} at ${l}`);
   s.players[who].row[space] = c;
   syncBonuses(s);
   return c;

@@ -1355,7 +1355,7 @@
       "tileX": 840,
       "tileY": 440,
       "legendaryOf": "the-ashen-wyrm",
-      "width": 3,
+      "width": 2,
       "rounds": null,
       "passive": {
         "ops": [
@@ -3987,7 +3987,7 @@
       "tileX": 800,
       "tileY": 420,
       "legendaryOf": "the-deepmaw",
-      "width": 3,
+      "width": 2,
       "rounds": null,
       "passive": {
         "ops": [

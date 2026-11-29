@@ -103,16 +103,16 @@ test('Rally (Fighter): Hilde gets +1 Health for good when another Fighter is sum
 test('Hilde\'s Prime: On Summon, her other Fighters get +1 Health for good', () => {
   let s = blank(1, { round: 5 });   // Heavy Level 7: her Prime
   put(s, 'p1', 0, 'oathsworn-recruit');
-  put(s, 'p1', 1, 'gloomfang-wolf');
+  put(s, 'p1', 3, 'gloomfang-wolf');   // (a Monster: lanes 4–5)
   s = summon(s, 'p1', 'stonewatch-bulwark', 2);
   assert.equal(s.players.p1.row[2].name, 'Hilde, the Stonewatch Thane');
   assert.equal(s.players.p1.row[0].health, 3);   // Garrick 2/2 → 2/3
-  assert.equal(s.players.p1.row[1].health, cardAtRound('gloomfang-wolf', 1, 'w').health);
+  assert.equal(s.players.p1.row[3].health, cardAtRound('gloomfang-wolf', 1, 'w').health);
 });
 
 test('Venom: after it deals damage to a creature, that creature becomes Spent (attacks, and its Held dagger)', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'mirefang-stalker');                 // Mirefang Spiderling 1/1, Swift, Venom
+  put(s, 'p1', 0, 'mirefang-stalker', { attack: 1, health: 1 });   // Mirefang Spiderling 1/1 (stats set: stage U adds +1/+2), Swift, Venom
   put(s, 'p2', 0, 'x-steady');                         // Active, but not Ready (Steady)
   s = attack(s, 'p1', 0, at(0));
   assert.equal(s.players.p2.row[0].currentHealth, 4);
@@ -216,7 +216,7 @@ test('On Dusk resolves before dominance: Grusha\'s damage changes who dominates'
   let s = blank(1, { round: 1 });
   placeAt(s, 'gallows-hill', 0);   // 2 lanes
   put(s, 'p1', 0, 'redmaw-shaman', { spent: true });   // the Bonecaster 1/2: Might 3
-  put(s, 'p2', 1, 'mirefang-stalker', { spent: true });   // 1/1 (Riposte 1 here): Might 2... and 1 damage defeats it
+  put(s, 'p2', 1, 'x-steady', { spent: true, attack: 1, health: 1, currentHealth: 1 });   // 1/1 (Riposte 1 here): Might 2... and 1 damage defeats it
   put(s, 'p2', 0, 'x-steady', { attack: 0, health: 1, currentHealth: 1, spent: true });
   s = endPhase(s);
   assert.equal(s.players.p2.row[0], null);
@@ -228,7 +228,7 @@ test('On Dusk resolves before dominance: Grusha\'s damage changes who dominates'
 test('Undying: the first time it would be defeated it\'s left at 1 Health; the second time it goes', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'x-swift');                    // 3 Attack
-  put(s, 'p2', 0, 'cairn-revenant', { spent: true });   // Cairn Risen 1/3, Undying
+  put(s, 'p2', 0, 'cairn-revenant', { spent: true, attack: 1, health: 3 });   // Cairn Risen 1/3 (stats set), Undying
   assert.equal(s.players.p2.row[0].undyingUsed, undefined);
   s = attack(s, 'p1', 0, at(0));
   assert.deepEqual([s.players.p2.row[0].currentHealth, s.players.p2.row[0].undyingUsed], [1, true]);
@@ -250,12 +250,12 @@ test('Undying: the first time it would be defeated it\'s left at 1 Health; the s
 
 test('Soaring: Shields can\'t guard against its attacks; a Ward still does against an Arcane one', () => {
   const s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'skyreach-wyvern');   // Wyvernling, Martial, Soaring
-  put(s, 'p1', 1, 'x-swift');
+  put(s, 'p1', 0, 'skyreach-wyvern');   // Wyvernling, Martial, Soaring (a Monster: lanes 1–2)
+  put(s, 'p1', 2, 'x-swift');
   put(s, 'p2', 0, 'x-shield');
   put(s, 'p2', 1, 'x-steady');
   assert.deepEqual(attackTargets(s, 'p1', 0).map((t) => t.space ?? 'W'), [0, 1, 'W']);
-  assert.deepEqual(attackTargets(s, 'p1', 1).map((t) => t.space ?? 'W'), [0]);
+  assert.deepEqual(attackTargets(s, 'p1', 2).map((t) => t.space ?? 'W'), [0]);
   const t = blank(1, { round: 1 });
   put(t, 'p1', 0, 'x-swift-arcane', { keywords: { soaring: true } });
   put(t, 'p2', 0, 'x-ward');
@@ -279,7 +279,7 @@ test('Tinker: whenever its owner buys an Item, +1 Attack and +1 Health for good'
 
 test('Chill: a creature that damages it becomes Frozen (Tilda\'s Prime On Summon, arriving Active with Ambush)', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p2', 0, 'rime-elemental');   // Rime Sprite 1/3, Ward, Chill
+  put(s, 'p2', 0, 'rime-elemental', { attack: 1, health: 3 });   // Rime Sprite 1/3 (stats set), Ward, Chill
   s = summon(s, 'p1', 'cinderwick-prodigy', 0, { target: { who: 'p2', space: 0 } });
   assert.equal(s.players.p2.row[0].currentHealth, 1);
   assert.deepEqual([s.players.p1.row[0].spent, s.players.p1.row[0].frozen], [true, true], 'her own trigger damage counts (reading 29)');
@@ -366,8 +366,8 @@ test('Frozen again while still Frozen: it still skips just one Dawn', () => {
 
 test('Frenzy: while damaged it has +2 Attack; healed, it loses it', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'mirefang-stalker');                        // 1 Attack, Swift
-  put(s, 'p2', 0, 'ironclaw-bear', { level: 4, spent: true }); // Ironclaw Bear 2/3, Frenzy
+  put(s, 'p1', 0, 'mirefang-stalker', { attack: 1, health: 1 });   // 1 Attack, Swift
+  put(s, 'p2', 0, 'ironclaw-bear', { level: 4, spent: true, attack: 2, health: 3 }); // Ironclaw Bear 2/3 (stats set), Frenzy
   s = attack(s, 'p1', 0, at(0));
   assert.deepEqual([s.players.p2.row[0].currentHealth, s.players.p2.row[0].attack], [2, 4]);
   s = act(s, { type: 'action', who: 'p2', uid: give(s, 'p2', 'mending-prayer'), mode: 'adapt', target: { who: 'p2', space: 0, area: true } });
@@ -393,7 +393,7 @@ test('Location passives: The Sunlit Shrine heals 2 at Dawn (both sides); Gallows
 
 test('Stormbreak Crags: +1 Attack and −1 Health, never below 1 Health; leaving it gives the Health back', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'mirefang-stalker');   // 1/1
+  put(s, 'p1', 0, 'x-swift', { attack: 1, health: 1 });   // 1/1
   put(s, 'p1', 1, 'x-steady');           // 2/5
   s = act(s, { type: 'placeLocation', who: 'p1', uid: give(s, 'p1', 'stormbreak-crags'), start: 0 });
   assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [2, 1, 1]);
@@ -403,19 +403,19 @@ test('Stormbreak Crags: +1 Attack and −1 Health, never below 1 Health; leaving
   assert.deepEqual([s.players.p1.row[1].attack, s.players.p1.row[1].health], [2, 5]);
 });
 
-test('The Deepmaw: 3 lanes with The Drowned Reach; its On Summon makes the enemies there Spent; at Dusk each creature there takes 1, but not it', () => {
+test('The Deepmaw: 2 lanes (stage U) with The Drowned Reach; its On Summon makes the enemies there Spent; at Dusk each creature there takes 1, but not it', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p2', 1, 'x-steady');
   put(s, 'p2', 5, 'x-steady', { spent: true });
   s = summon(s, 'p1', 'the-deepmaw', 0);
-  assert.equal(s.players.p1.row[0].width, 3);
-  assert.deepEqual(s.locations.map((l) => [l.name, l.start, l.width, l.roundsLeft]), [['The Drowned Reach', 0, 3, null]]);
+  assert.equal(s.players.p1.row[0].width, 2);
+  assert.deepEqual(s.locations.map((l) => [l.name, l.start, l.width, l.roundsLeft]), [['The Drowned Reach', 0, 2, null]]);
   assert.equal(s.players.p2.row[1].spent, true, 'made Spent');
   assert.ok(!s.events.some((e) => e.type === 'effect' && e.op === 'spend' && e.targets.some((t) => t.space === 5)), 'only there');
   s = endPhase(s);
   assert.equal(s.players.p2.row[1].currentHealth, 4);
   assert.equal(s.players.p2.row[5].currentHealth, 5);
-  assert.equal(s.players.p1.row[0].currentHealth, 8);
+  assert.equal(s.players.p1.row[0].currentHealth, s.players.p1.row[0].health, 'not it');
 });
 
 test('the Dusk order: the player with initiative first, then left to right (Grusha and The Drowned Reach)', () => {

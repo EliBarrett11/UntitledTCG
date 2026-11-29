@@ -129,7 +129,7 @@ test('a Campaign Creature shows ★ for cost and Level; a board creature shows i
   const t = renderCard(wolf, { size: 'token', live: true });
   assert.ok(t.includes('4<span class="mark">▲</span>'));
   assert.ok(t.includes('1<span class="mark">▼</span>'));
-  assert.ok(/title="Attack 4 = 2 printed/.test(t));   // Gloomfang Whelp, Level 1: 2 printed
+  assert.ok(/title="Attack 4 = 3 printed/.test(t));   // Gloomfang Whelp, Level 1: 3 printed (2 and a Monster's +1, stage U)
 });
 
 run('cards-render');

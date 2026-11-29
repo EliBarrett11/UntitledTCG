@@ -38,19 +38,19 @@ test('Ambush with the Pass rule: matched by an Active enemy of the same Speed, i
 test('Armour X: an attack deals X less (minimum 0)', () => {
   let s = blank();
   put(s, 'p1', 0, 'gloomfang-wolf', { level: 1, attack: 3 });   // 3 Attack
-  put(s, 'p2', 0, 'stonehide-basilisk', { level: 5 });       // Stonehide Basilisk 2/4, Armour 1, Slow: not Ready
+  put(s, 'p2', 0, 'stonehide-basilisk', { level: 5, attack: 2, health: 4 });   // Stonehide Basilisk 2/4 (stats set: stage U adds +1/+2), Armour 1, Slow: not Ready
   s = act(s, { type: 'attack', who: 'p1', from: 0, target: { kind: 'creature', space: 0 } });
   assert.equal(s.players.p2.row[0].currentHealth, 2);
   let t = blank();
   put(t, 'p1', 0, 'gloomfang-wolf', { level: 1, attack: 1 });
-  put(t, 'p2', 0, 'stonehide-basilisk', { level: 5 });
+  put(t, 'p2', 0, 'stonehide-basilisk', { level: 5, attack: 2, health: 4 });
   t = act(t, { type: 'attack', who: 'p1', from: 0, target: { kind: 'creature', space: 0 } });
   assert.equal(t.players.p2.row[0].currentHealth, 4, 'minimum 0');
 });
 
 test('Armour X works against Action damage (any source)', () => {
   let s = blank();
-  put(s, 'p2', 0, 'stonehide-basilisk', { level: 8 });       // Elder Stonehide: 4/5, Armour 1
+  put(s, 'p2', 0, 'stonehide-basilisk', { level: 8, attack: 4, health: 5 });   // Elder Stonehide 4/5 (stats set), Armour 1
   s = act(s, { type: 'action', who: 'p1', uid: give(s, 'p1', 'firebolt'), mode: 'adapt', target: { who: 'p2', space: 0 } });
   assert.equal(s.players.p2.row[0].currentHealth, 3, 'Firebolt 3 − Armour 1');
 });
@@ -58,7 +58,7 @@ test('Armour X works against Action damage (any source)', () => {
 test('Armour from different sources adds up (Runed Blade: Armour 1)', () => {
   let s = blank();
   s.players.p1.gold = 5;
-  put(s, 'p1', 0, 'stonehide-basilisk', { level: 5, spent: true });   // 2/4, Armour 1
+  put(s, 'p1', 0, 'stonehide-basilisk', { level: 5, spent: true, attack: 2, health: 4 });   // 2/4 (stats set), Armour 1
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'runed-blade'), then: 'use', target: { who: 'p1', space: 0 } });
   assert.equal(keywordAmount(s.players.p1.row[0], 'armour'), 2);
   assert.equal(s.players.p1.row[0].attack, 4, 'and +2 Attack');
@@ -113,7 +113,7 @@ test('Riposte can defeat the attacker: the Riposte\'s player gains the defeat\'s
 
 test('Armour reduces Riposte damage too', () => {
   let s = blank();
-  put(s, 'p1', 0, 'stonehide-basilisk', { level: 5 });       // Armour 1 attacker, 2/4 (Slow, the only Active... )
+  put(s, 'p1', 0, 'stonehide-basilisk', { level: 5, attack: 2, health: 4 });   // Armour 1 attacker, 2/4 (stats set; Slow, the only Active... )
   put(s, 'p2', 0, 'ironhide-brawler', { level: 3, spent: true });
   s = act(s, { type: 'attack', who: 'p1', from: 0, target: { kind: 'creature', space: 0 } });
   assert.equal(s.players.p1.row[0].currentHealth, 4, 'Riposte 1 − Armour 1 = 0');
@@ -172,15 +172,15 @@ test('On Summon: heal 3 to each of your creatures in its Location (Deepforge Pri
   assert.equal(s.players.p1.row[5].currentHealth, 1, 'not outside it');
 });
 
-test('On Summon: 2 damage to each enemy creature in its Location (The Ashen Wyrm: its own 3-lane Location, stage R)', () => {
+test('On Summon: 2 damage to each enemy creature in its Location (The Ashen Wyrm: its own 2-lane Location, stage U)', () => {
   let s = blank(1, { round: 6 });
-  put(s, 'p2', 2, 'gloomfang-wolf', { level: 1, spent: true, health: 3 });
-  put(s, 'p2', 3, 'gloomfang-wolf', { level: 1, spent: true, health: 3 });
-  put(s, 'p2', 4, 'gloomfang-wolf', { level: 1, spent: true, health: 3 });
-  s = summon(s, 'p1', 'the-ashen-wyrm', 1);   // lanes 2–4: The Ashfall covers them
+  put(s, 'p2', 1, 'x-slow', { spent: true, health: 3 });
+  put(s, 'p2', 2, 'x-slow', { spent: true, health: 3 });
+  put(s, 'p2', 3, 'x-slow', { spent: true, health: 3 });
+  s = summon(s, 'p1', 'the-ashen-wyrm', 1);   // lanes 2–3: The Ashfall covers them
+  assert.equal(s.players.p2.row[1].currentHealth, 1);
   assert.equal(s.players.p2.row[2].currentHealth, 1);
-  assert.equal(s.players.p2.row[3].currentHealth, 1);
-  assert.equal(s.players.p2.row[4].currentHealth, 3, 'lane 5 is outside its Location');
+  assert.equal(s.players.p2.row[3].currentHealth, 3, 'lane 4 is outside its Location');
 });
 
 test('On Summon: draw 1 card (Thornwood Scout)', () => {
@@ -241,17 +241,17 @@ test('Parry\'s React is only offered against an attack', () => {
 test('Night Raid (Strat): make each enemy creature in a Location Spent', () => {
   let s = blank();
   s = act(s, { type: 'placeLocation', who: 'p1', uid: give(s, 'p1', 'emberfall-ruins'), start: 0 });
-  put(s, 'p2', 1, 'gloomfang-wolf', { spent: true });
-  put(s, 'p2', 2, 'gloomfang-wolf', { spent: true });
-  put(s, 'p2', 6, 'gloomfang-wolf', { spent: true });
+  put(s, 'p2', 1, 'x-slow', { spent: true });
+  put(s, 'p2', 2, 'x-slow', { spent: true });
+  put(s, 'p2', 6, 'x-slow', { spent: true });
   s = act(s, { type: 'pass', who: 'p2' });
   s = act(s, { type: 'action', who: 'p1', uid: give(s, 'p1', 'night-raid'), mode: 'strat', target: { who: 'p2', space: 0, area: true } });
   s = endPhase(s);   // Dawn: all Active
   assert.ok(s.players.p2.row.filter(Boolean).every((c) => !c.spent));
   let t = blank();
   t = act(t, { type: 'placeLocation', who: 'p1', uid: give(t, 'p1', 'emberfall-ruins'), start: 0 });
-  put(t, 'p2', 1, 'gloomfang-wolf', { spent: true });
-  put(t, 'p2', 6, 'gloomfang-wolf', { spent: true });
+  put(t, 'p2', 1, 'x-slow', { spent: true });
+  put(t, 'p2', 6, 'x-slow', { spent: true });
   t = act(t, { type: 'retain', who: 'p2', uid: give(t, 'p2', 'parry') });
   t = act(t, { type: 'action', who: 'p1', uid: give(t, 'p1', 'night-raid'), mode: 'strat', target: { who: 'p2', space: 0, area: true } });
   t.players.p2.row[1].spent = false;
@@ -286,13 +286,13 @@ test('Desperate Gambit: Energy this Round (lost at the end of the Round)', () =>
 test('Tower Shield: +2 Health and its holder has a Shield', () => {
   let s = blank();
   s.players.p1.gold = 5;
-  put(s, 'p1', 3, 'gloomfang-wolf', { spent: true, health: 3 });
-  put(s, 'p1', 4, 'thornwood-scout', { spent: true });
+  put(s, 'p1', 3, 'gloomfang-wolf', { spent: true, health: 3 });   // (a Monster: lanes 4–5)
+  put(s, 'p1', 5, 'thornwood-scout', { spent: true });
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'tower-shield'), then: 'use', target: { who: 'p1', space: 3 } });
   assert.equal(s.players.p1.row[3].health, 5);
   put(s, 'p2', 0, 'gloomfang-wolf');
   const t = attackTargets(s, 'p2', 0);
-  assert.ok(!t.some((x) => x.space === 4), 'it guards the others in its Location (the Wilds)');
+  assert.ok(!t.some((x) => x.space === 5), 'it guards the others in its Location (the Wilds)');
   assert.ok(!t.some((x) => x.kind === 'warlord') || true);
 });
 

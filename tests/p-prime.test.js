@@ -82,6 +82,7 @@ test('"Prime:" On Summon: Duskmere Sibyl draws 3 and gains 1 Energy only at its 
 test('"Prime:" On Summon: Mossback Ancient hits each enemy in its Location (2) and heals its own there (2), only at Level 8', () => {
   let s = blank(1, { round: 5 });   // Level 7: Rising
   put(s, 'p2', 0, 'x-steady', { spent: true });
+  s.players.p1.row[1] = null;   // (a Monster takes 2 spaces: lanes 1–2)
   s = summon(s, 'p1', 'mossback-ancient', 0);
   assert.equal(s.players.p2.row[0].currentHealth, 5);
   let t = blank(1, { round: 6 });   // Level 8: Prime
@@ -89,14 +90,14 @@ test('"Prime:" On Summon: Mossback Ancient hits each enemy in its Location (2) a
   t.players.p1.row[1] = null;
   t = summon(t, 'p1', 'mossback-ancient', 0);
   assert.equal(t.players.p2.row[0].currentHealth, 3);
-  // (Its heal and its damage reach its whole Location: here Ironroot Pass over lanes 1–2.)
+  // (Its heal and its damage reach its whole Location: here a 4-lane Location over lanes 1–4, the Mossback in 1–2.)
   let u = blank(1, { round: 6 });
-  u.locations.push({ uid: 'loc-x', owner: 'p1', card: cardAtRound('ironroot-pass', 6, 'ip'), name: 'Ironroot Pass', start: 0, width: 2, roundsLeft: 2, passive: { ops: [] } });
-  put(u, 'p1', 1, 'x-steady', { spent: true, currentHealth: 1 });
-  put(u, 'p2', 1, 'x-steady', { spent: true });
+  u.locations.push({ uid: 'loc-x', owner: 'p1', card: cardAtRound('ironroot-pass', 6, 'ip'), name: 'Ironroot Pass', start: 0, width: 4, roundsLeft: 2, passive: { ops: [] } });
+  put(u, 'p1', 2, 'x-steady', { spent: true, currentHealth: 1 });
+  put(u, 'p2', 3, 'x-steady', { spent: true });
   u = summon(u, 'p1', 'mossback-ancient', 0);
-  assert.equal(u.players.p1.row[1].currentHealth, 3);
-  assert.equal(u.players.p2.row[1].currentHealth, 3);
+  assert.equal(u.players.p1.row[2].currentHealth, 3);
+  assert.equal(u.players.p2.row[3].currentHealth, 3);
 });
 
 // --- On Retain, Patient and the draw ---
@@ -133,9 +134,9 @@ test('a summon at Prime gives +1 Renown, its own Renown source; other summons gi
   assert.deepEqual(primeLog(s, 'p1').map((r) => [r.amount, r.base]), [[1, 1]]);
   assert.equal(s.players.p1.row[0].primeSummon, true);
   s = act(s, { type: 'pass', who: 'p2' });
-  s = summon(s, 'p1', 'oathsworn-recruit', 1);   // Round 3: Rising
+  s = summon(s, 'p1', 'oathsworn-recruit', 2);   // Round 3: Rising (lanes 1–2 are the Gloomfang's)
   assert.equal(s.players.p1.renown, 1);
-  assert.equal(s.players.p1.row[1].primeSummon, false);
+  assert.equal(s.players.p1.row[2].primeSummon, false);
 });
 
 test('the Prime summon\'s Renown is increased by half in the Last Battle (1 → 2), like all Renown', () => {
@@ -151,7 +152,7 @@ test('a Legendary card is always Prime: summoning The Ashen Wyrm gives +1 Renown
   let s = blank(1, { round: 2 });
   s = summon(s, 'p1', 'the-ashen-wyrm', 0);
   assert.equal(primeLog(s, 'p1').length, 1);
-  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health], [6, 6]);
+  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health], [7, 8]);   // (6/6 and a Monster's +1/+2)
 });
 
 // --- The deck ---
@@ -176,7 +177,8 @@ test('the curve: every non-Prime Level\'s Attack + Health = Level + 2 − 1 per 
   for (const def of SERIES) {
     for (const level of levelsOf(def)) {
       const c = creatureAtLevel(def, level, 'x');
-      const curve = level + 2 - abilities(c);
+      // (Stage U: a Monster has +1 Attack and +2 Health over the curve, added by tools/buildcards.mjs.)
+      const curve = level + 2 - abilities(c) + (def.cardType === 'Monster' ? 3 : 0);
       assert.equal(c.attack + c.health, level === def.prime ? curve + 2 : curve, `${c.name}, Level ${level}`);
     }
     assert.equal(def.forms.length, 3, `${def.id}: three forms`);
@@ -184,9 +186,9 @@ test('the curve: every non-Prime Level\'s Attack + Health = Level + 2 − 1 per 
   }
 });
 
-test('the Legendaries: The Ashen Wyrm 6/6, Aldric the Unbroken 6/6 with Shield and Armour 1', () => {
+test('the Legendaries: The Ashen Wyrm 7/8 (6/6 and a Monster\'s +1/+2), Aldric the Unbroken 6/6 with Shield and Armour 1', () => {
   const w = cardAtRound('the-ashen-wyrm', 1, 'w');
-  assert.deepEqual([w.attack, w.health, w.cost], [6, 6, 5]);
+  assert.deepEqual([w.attack, w.health, w.cost, w.width], [7, 8, 5, 2]);
   const a = campaignCreatureOf(cardDef('lady-corwens-commission'), 'a');
   assert.deepEqual([a.attack, a.health, a.guard, a.keywords], [6, 6, 'Shield', { armour: 1 }]);
 });

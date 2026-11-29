@@ -60,8 +60,9 @@ export function creatureAtLevel(def, level, uid) {
     uid, id: def.id, form: form.id, cardType: def.cardType, name: form.name, art: form.art ?? null, series: def.series, level,
     prime: def.series === 'Legendary' ? level : def.prime ?? null, primeRound: primeRoundOf(def), stage: stageAt(def, level),
     cost: costFor(level, def.series === 'Legendary'), legendary: def.series === 'Legendary',
-    // Stage R (7.2): a Legendary takes 3 spaces and brings its own Location; every other creature takes one space.
-    width: def.series === 'Legendary' ? RULES.legendaryWidth : 1, ownLocation: def.series === 'Legendary' ? def.location ?? null : null,
+    // Stage R (7.2): a Legendary brings its own Location. Stage U (7.3): every Monster (Legendaries included) takes 2
+    // spaces; a Character takes one.
+    width: def.cardType === 'Monster' ? RULES.monsterWidth : 1, ownLocation: def.series === 'Legendary' ? def.location ?? null : null,
     attack: entry.attack, health: entry.health, speed: def.speed, attackKind: def.attackKind, guard: def.guard ?? null,
     traits: structuredClone(def.traits ?? {}), keywords: keywordsAt(form.keywords, prime, stage),
     // (Stage N: the keywords that come from its "Prime:" lines, since it's at its Prime.)
@@ -89,7 +90,7 @@ export function campaignCreatureOf(campaignDef, uid) {
   const level = lc.level ?? RULES.legendaryLevel;
   return {
     uid, id: lc.id ?? `${campaignDef.id}:lc`, form: lc.id ?? null, cardType: lc.cardType, name: lc.name, art: lc.art ?? null, series: 'Campaign Creature',
-    level, prime: level, primeRound: null, stage: 'prime', cost: 0, campaignCreature: true, width: 1, ownLocation: null, attack: lc.attack, health: lc.health, speed: lc.speed, attackKind: lc.attackKind,
+    level, prime: level, primeRound: null, stage: 'prime', cost: 0, campaignCreature: true, width: lc.cardType === 'Monster' ? RULES.monsterWidth : 1, ownLocation: null, attack: lc.attack, health: lc.health, speed: lc.speed, attackKind: lc.attackKind,
     guard: lc.guard ?? null, traits: structuredClone(lc.traits ?? {}), keywords: structuredClone(lc.keywords ?? {}),
     trigger: lc.trigger ? structuredClone(lc.trigger) : null, triggers: triggersOf(lc.trigger, null), chooseBoth: false,
   };

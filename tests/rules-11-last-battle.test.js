@@ -81,7 +81,7 @@ test('11: guards: every lane is one Location, so a guard protects its whole side
   const s = blank();
   s.lastBattle = { startedRound: 3, reason: 'test' };
   put(s, 'p1', 0, 'x-swift');
-  put(s, 'p2', 8, 'x-shield');
+  put(s, 'p2', 7, 'x-shield');
   put(s, 'p2', 1, 'x-slow');
   const t = attackTargets(s, 'p1', 0);
   assert.ok(!t.some((x) => x.space === 1));

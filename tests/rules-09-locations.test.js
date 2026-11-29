@@ -72,10 +72,10 @@ test('9: dominance: more total Might there gains 3 Renown; ties and empty Locati
   put(s, 'p2', 1, 'x-slow', { spent: true, currentHealth: 2 });
   put(s, 'p1', 3, 'x-slow', { spent: true });
   put(s, 'p2', 4, 'x-slow', { spent: true });
-  put(s, 'p1', 8, 'x-slow', { spent: true });   // the Wilds: never scored
+  put(s, 'p1', 5, 'x-slow', { spent: true });   // the Wilds: never scored (lane 6)
   s = place(s, 'p1', 'tlo2', 0);                  // p1 3 vs p2 2
   s = place(s, 'p2', 'tlo2', 3);                  // 6 vs 6: a tie
-  s = place(s, 'p1', 'tlo2', 6);                  // p1 alone? lane 8 isn't covered: lanes 6–7 are empty
+  s = place(s, 'p1', 'tlo2', 6);                  // lanes 7–8 are empty: no one scores
   s = endPhase(s);
   assert.equal(s.players.p1.renownLog.filter((r) => r.kind === 'dominance').length, 1);
   assert.equal(s.players.p2.renownLog.filter((r) => r.kind === 'dominance').length, 0);

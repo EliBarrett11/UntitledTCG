@@ -69,19 +69,37 @@ export const laneFree = (s, who, lane) => lane >= 0 && lane < RULES.lanes && !oc
 export const emptySpaces = (s, who) => Array.from({ length: RULES.lanes }, (_, i) => i).filter((i) => laneFree(s, who, i));
 // The lanes a creature stands in.
 export const lanesOfCard = (space, card) => Array.from({ length: card?.width ?? 1 }, (_, i) => space + i);
-// 7.2: where a Legendary can be summoned: the first of 3 adjacent empty spaces on its side, in lanes with no Location
-// (during the Last Battle there are no Locations, so any 3 adjacent empty spaces).
+// 7.2, 7.3 (stage U): where a 2-lane creature can be summoned: the first of 2 adjacent empty spaces on its side, both
+// in the same Location or both in the Wilds, never straddling (in the Last Battle, any 2 adjacent empty spaces). A
+// Legendary needs them in the Wilds, where its own Location arrives.
 export function legendaryStarts(s, who, card) {
-  const w = card.width ?? RULES.legendaryWidth;
+  return wideStarts(s, who, card);
+}
+export function wideStarts(s, who, card) {
+  const w = card.width ?? RULES.monsterWidth;
   const out = [];
   for (let start = 0; start + w <= RULES.lanes; start++) {
     const lanes = lanesOfCard(start, card);
-    if (lanes.every((l) => laneFree(s, who, l) && (s.lastBattle || !locationAt(s, l)))) out.push(start);
+    if (!lanes.every((l) => laneFree(s, who, l))) continue;
+    if (s.lastBattle) { out.push(start); continue; }
+    if (card.legendary ? lanes.some((l) => locationAt(s, l)) : new Set(lanes.map((l) => locationKey(s, l))).size !== 1) continue;
+    out.push(start);
   }
   return out;
 }
+// Why a 2-lane creature can't go with its first lane here (for the placement preview), or null if it can.
+export function wideRefusal(s, who, card, start) {
+  const w = card.width ?? 1;
+  if (start < 0 || start + w > RULES.lanes) return 'Not enough room at the edge';
+  const lanes = lanesOfCard(start, card);
+  if (!lanes.every((l) => laneFree(s, who, l))) return `Needs ${w} empty spaces side by side`;
+  if (s.lastBattle) return null;
+  if (card.legendary && lanes.some((l) => locationAt(s, l))) return 'A Legendary needs the Wilds, where its Location arrives';
+  if (new Set(lanes.map((l) => locationKey(s, l))).size !== 1) return 'It can\'t straddle a Location: both lanes in the same Location, or both in the Wilds';
+  return null;
+}
 // The spaces a creature can be summoned into.
-export const summonSpaces = (s, who, card) => ((card.width ?? 1) > 1 ? legendaryStarts(s, who, card) : emptySpaces(s, who));
+export const summonSpaces = (s, who, card) => ((card.width ?? 1) > 1 ? wideStarts(s, who, card) : emptySpaces(s, who));
 
 // 3, 9: the placed Location covering a lane, or null (the Wilds).
 export const locationAt = (s, lane) => s.locations.find((l) => lane >= l.start && lane < l.start + l.width) ?? null;
@@ -192,14 +210,26 @@ export function dominantIn(s, lanes) {
 export const dominantOf = (s, l) => dominantIn(s, lanesOf(l));
 export const lastBattleDominant = (s) => dominantIn(s, allLanes());
 
-// 9: the lanes a Location of its width could start at (every lane it covers is free of Locations).
+// 9: the lanes a Location of its width could start at: every lane it covers is free of Locations, and (stage U,
+// decided by Elliott, 29 November 2026) it never covers only one lane of a 2-lane Monster, on either side.
 export function locationStarts(s, card) {
   if (s.lastBattle) return [];
   const out = [];
-  for (let start = 0; start + card.width <= RULES.lanes; start++) {
-    if (lanesOf({ start, width: card.width }).every((lane) => !locationAt(s, lane))) out.push(start);
-  }
+  for (let start = 0; start + card.width <= RULES.lanes; start++) if (!locationRefusal(s, card, start)) out.push(start);
   return out;
+}
+// Why a Location can't start here (for the placement preview), or null if it can.
+export function locationRefusal(s, card, start) {
+  if (s.lastBattle) return 'No Location can be placed in the Last Battle';
+  if (start < 0 || start + card.width > RULES.lanes) return 'Not enough room at the edge';
+  const lanes = lanesOf({ start, width: card.width });
+  if (lanes.some((lane) => locationAt(s, lane))) return 'It would overlap another Location';
+  const inside = new Set(lanes);
+  for (const { card: c, space } of allCreatures(s)) {
+    const its = lanesOfCard(space, c);
+    if (its.length > 1 && its.some((l) => inside.has(l)) && !its.every((l) => inside.has(l))) return `It would split ${c.name.split(',')[0]} across two Locations`;
+  }
+  return null;
 }
 
 // 2, 11: during the Last Battle all Renown earned is increased by half, rounded up.
@@ -434,7 +464,7 @@ const ACTIONS = {
     const card = removeFromHand(p, uid);
     payCost(p, card.cost, s.round);
     p.row[space] = onBoard(s, card);
-    // Stage R (7.2): a Legendary's own Location arrives with it on its 3 lanes, on both sides (not in the Last Battle).
+    // Stage R (7.2): a Legendary's own Location arrives with it on its lanes (2, stage U), on both sides (not in the Last Battle).
     if (card.ownLocation && !s.lastBattle) placeOwnLocation(s, who, p.row[space], space);
     // Stage P: summoned at its Prime Level (a Legendary card always is): it keeps that, and its player gains Renown.
     const atPrime = card.stage === 'prime';
@@ -619,7 +649,7 @@ const ACTIONS = {
 // 12.1 Ambush: it arrives Active rather than Spent.
 const laneWords = (space, card) => ((card.width ?? 1) > 1 ? `lanes ${space + 1}–${space + card.width}` : `lane ${space + 1}`);
 
-// 7.2: a Legendary's own Location: on its 3 lanes, no countdown, its passive hitting every creature there but it.
+// 7.2: a Legendary's own Location: on its 2 lanes (stage U), no countdown, its passive hitting every creature there but it.
 function placeOwnLocation(s, who, card, start) {
   const loc = cardAtRound(card.ownLocation, s.round, `loc-of-${card.uid}`);
   const uid = `loc-${card.uid}`;
@@ -1464,7 +1494,7 @@ function duskAfterArrivals(s) {
 }
 
 // 11: the Last Battle begins: every placed Location is removed; it covers all 8 lanes until the end. A Legendary's own
-// Location is removed too (it leaves the match); the Legendary stays 3 lanes wide.
+// Location is removed too (it leaves the match); the Legendary stays 2 lanes wide.
 function beginLastBattle(s, round) {
   const reason = round >= RULES.lastBattleRound ? `Round ${RULES.lastBattleRound}` : `${RULES.lastBattleRenown}+ Renown`;
   for (const l of s.locations) if (!l.legendaryUid) s.players[l.owner].discard.push(l.card);

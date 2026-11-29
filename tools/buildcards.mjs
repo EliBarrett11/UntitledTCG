@@ -10,7 +10,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KEYWORDS, TRIGGERS, EFFECT_OPS, EFFECT_TARGETS, TARGET_SPECS } from '../src/engine/abilities.js';
 import { creatureLines, effectText, heldText, passiveText, questText } from '../src/engine/wording.js';
-import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES } from '../src/engine/rules.js';
+import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, RULES } from '../src/engine/rules.js';
+export const MONSTER_BONUS = Object.freeze({ attack: RULES.monsterAttack, health: RULES.monsterHealth });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'docs', 'cards.json');
@@ -89,11 +90,11 @@ export function validate(data) {
       for (const k of Object.keys(c.campaignCreature.keywords ?? {})) if (!KEYWORDS[k]) out.push(`${c.id}: keyword "${k}" isn't approved`);
       if (c.campaignCreature.trigger) trig(c.id, c.campaignCreature.trigger);
     }
-    // Stage R: a Legendary's own Location: 3 lanes, no countdown, a negative passive; its Legendary names it back.
+    // Stage R: a Legendary's own Location: no countdown, a negative passive; its Legendary names it back. Stage U: 2 lanes.
     if (c.cardType === 'Location' && c.legendaryOf) {
       const owner = data.cards.find((x) => x.id === c.legendaryOf);
       if (owner?.series !== 'Legendary' || owner.location !== c.id) out.push(`${c.id}: its Legendary (${c.legendaryOf}) should name it as its location`);
-      if (c.width !== 3 || c.rounds !== null) out.push(`${c.id}: a Legendary's Location is 3 lanes wide with no countdown`);
+      if (c.width !== 2 || c.rounds !== null) out.push(`${c.id}: a Legendary's Location is 2 lanes wide with no countdown`);
       if (!c.passive.ops.every((o) => o.amount < 0 || o.op === 'duskDamage')) out.push(`${c.id}: a Legendary's Location has a negative passive`);
     }
     if (c.series === 'Legendary' && c.location && !data.cards.some((x) => x.id === c.location && x.legendaryOf === c.id)) out.push(`${c.id}: its Location ${c.location} is missing`);
@@ -144,6 +145,11 @@ export function approvedText(c) {
 function withGeneratedText(c) {
   const g = generateText(c);
   const x = structuredClone(c);
+  // (Stage U, rule 2, decided by Elliott, 29 November 2026: every Monster has +1 Attack and +2 Health over the stat
+  // curve at every Level, Legendaries and Monster Campaign Creatures included. docs/cards.json keeps the curve; the
+  // bonus is added here, never typed by hand.)
+  if (c.cardType === 'Monster') for (const f of x.forms) for (const e of Object.values(f.levels)) { e.attack += MONSTER_BONUS.attack; e.health += MONSTER_BONUS.health; }
+  if (c.cardType === 'Campaign' && x.campaignCreature.cardType === 'Monster') { x.campaignCreature.attack += MONSTER_BONUS.attack; x.campaignCreature.health += MONSTER_BONUS.health; }
   switch (c.cardType) {
     case 'Character': case 'Monster':
       x.forms.forEach((f, i) => {
