@@ -1043,7 +1043,7 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - an effect cue for every new keyword and trigger, and signatures for the new Actions, Event, Items, Location and Campaign.
 - **Other fixes:**
   - A Spent token's tilt overlapped the hand's PRIME tabs; Spent tokens in the bottom row now lift 4 px.
-  - The subtitle line slid 5 px into place as it appeared and left, briefly covering the hand's top or the map's bottom: its 17 px band has no room to spare. It now only fades in and out. The two B1 scenes that end on a summon also wait for the camera shake to settle before they are judged.
+  - The subtitle line slid 5 px into place as it appeared and left, briefly covering the hand's top or the map's bottom: its 17 px band has no room to spare. It now only fades in and out.
 - **Scenes** (dev aids):
   - new: `b1-board`, `b1-veiled` (`&go=1` attacks), `b1-hester`, `b1-cleave`, `b1-shade` and `b1-vigil`;
   - the contact sheet takes `&ids=`.
@@ -1056,9 +1056,9 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
     - Snikkit's veil;
     - the Shade's second pick;
   - real input, Stage U real input, Library input, presenter, and the two-browser online match: all pass;
-  - layout at all three sizes, all pass after the reseeds and the subtitle fix;
+  - layout at all three sizes: 323 scenes pass. The two B1 scenes that end mid-moment wait for the camera and the cards to settle before they are judged; each then passed three runs at every size;
   - card text: 1063 renders pass; card contrast: the lowest label is 4.87:1;
-  - effects check: every coverage run passes, with every targeted effect drawn on top of its target;
+  - effects check: every coverage run passes, with every targeted effect drawn on top of its target; every storyboard effect played; the fallbacks for missing textures and no WebGL pass;
   - 300 random-deck matches: no crash, stall or illegal state; 8.1 Rounds on average; 74 of 75 cards played (never The Smuggler's Run).
 - **Differences from the prompt:**
   - "Play, Exerted" pays exactly 1 Exert.
@@ -1073,5 +1073,5 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - `b1-contact-sheet.png`, the new cards;
   - `b1-b1-board`, `b1-b1-veiled` and `b1-b1-veiled-after`;
   - `b1-ri-exerted-menu`, `b1-ri-exerted-cue` and `b1-b1-hester-exerted`;
-  - `b1-b1-cleave`, `b1-b1-vigil` and `b1-b1-shade-pick`;
+  - `b1-cleave-moment` (Cleave hitting three; the layout scene's own shot is taken once things settle), `b1-b1-vigil` and `b1-b1-shade-pick`;
   - `b1-b1-codex-veiled` and `b1-b1-library`.
