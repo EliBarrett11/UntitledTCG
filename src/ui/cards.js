@@ -172,7 +172,7 @@ function typeText(c) {
     case 'Action': return ['Action', c.traits?.class].filter(Boolean).join(' · ');
     case 'Event': return `Event · Release ${c.release}`;
     case 'Item': return `Item · ${c.kind}`;
-    case 'Location': return `Location · ${c.width} lanes · ${c.rounds} Rounds`;
+    case 'Location': return `Location · ${c.width} lanes${c.rounds ? ` · ${c.rounds} Rounds` : ''}`;   // (Stage B2: a Legendary's Location has no countdown: no "null Rounds".)
     // (Stage N: a Campaign's length.)
     case 'Campaign': return c.length ? `Campaign · ${c.length}` : 'Campaign';
     default: return c.cardType ?? '';

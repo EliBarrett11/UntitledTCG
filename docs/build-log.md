@@ -1101,6 +1101,7 @@ Built from `docs/55-stage-b2-prompt.md` and `docs/47`: the 15 cards, with The We
 - **Effects:** Overrun, Siege, the greyed heal, the Mere-Queen's own cinematic, Grizzik's bombs, the Cinderborn's and Vix's fire, and every new card's signatures. The war banner is used for Siege Ladders, the Banner, Conquest and Inspire (the docs/54 textures were already in from stage B1).
 - **Other fixes:**
   - A 2-lane token's name steps down in size sooner: "Cogforged Golem" lost its last letters.
+  - A Legendary's Location card read "Location · 2 lanes · null Rounds" (it has no countdown): the Rounds are now left out (found on the contact sheet; The Ashfall and The Drowned Reach had it too).
   - New seed for one AI test (`r-rules`, the Wyrm summoned: 9 → 5), since the larger Market pool changes the draws.
 - **Scenes** (dev aids): `b2-board`, `b2-overrun`, `b2-shroud`, `b2-grizzik` and `b2-fleet` (`&go=1` plays the moment). The contact sheet shows the new set.
 - **Also fixed:** a React moment's panel was offered no clear place beside a 2-lane target at the end of the row once the Warlord was lifted in a corner, so it covered the target and its DEFEATED chip (`src/ui/react.js`). It now also tries the space beside each card involved, and keeps the chips under a card clear.
