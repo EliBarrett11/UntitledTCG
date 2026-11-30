@@ -2,8 +2,6 @@
 
 The locked style (`docs/19-art-prompts-v3.md`). 33 images. Name each file by the id after the arrow.
 
-**Redo after the first pass (30 November 2026):** Harvest Festival (its cottages read too close to a well-known film's hobbit holes) and all three Mott images (they came out elderly).
-
 **Characters grow by skill, not age** (Elliott, 30 November 2026): each Character keeps the same age in all three forms, and the forms show expertise, gear and power. Monsters still grow in size and age.
 
 
@@ -133,7 +131,7 @@ Make the Raider first: it's the series image for the other two. Same age (mid-tw
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference, but not its subject.
 
-Subject: Ruk, an orc raider in his mid-twenties: lean and wiry for an orc, grey-green skin, small tusks, a hawkish face with ochre war paint across the eyes, a shaved head with one long black topknot. A dusty leather riding coat, wrapped forearms, a curved sabre and a short bow. He gallops alone on a shaggy steppe horse through tall grass, leaning low, sabre out, a long trail of dust behind him.
+Subject: Ruk, an orc raider in his mid-twenties: lean and wiry for an orc, grey-green skin, small tusks, a hawkish face with ochre war paint across the eyes, a shaved head with one long black topknot. A dusty leather riding coat, a plain dark-red sash with no pattern or symbols on it, wrapped forearms, a curved sabre and a short bow. He gallops alone on a shaggy steppe horse through tall grass, leaning low, sabre out, a long trail of dust behind him.
 
 Setting: an endless grassland at sunset, wind rippling the grass, a burning sky, distant hills.
 

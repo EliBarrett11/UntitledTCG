@@ -595,5 +595,35 @@
  },
  "lichlamp-gravedigger": {
   "cardX": 720
+ },
+ "reedsong-piper": {
+  "cardX": 700
+ },
+ "reedsong-cantor": {
+  "cardX": 768
+ },
+ "dustrunner-khan": {
+  "cardX": 690
+ },
+ "hoarfrost-archmage": {
+  "cardX": 768
+ },
+ "tealeaf-oracle": {
+  "cardX": 768
+ },
+ "tealeaf-reader": {
+  "cardX": 760
+ },
+ "hoarfrost-apprentice": {
+  "cardX": 768
+ },
+ "dustrunner-scout": {
+  "cardX": 780
+ },
+ "hoarfrost-mage": {
+  "cardX": 768
+ },
+ "tealeaf-diviner": {
+  "cardX": 768
  }
 }
