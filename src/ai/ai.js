@@ -117,6 +117,13 @@ export function batch2Value(s, w, card) {
   if (keywordAmount(card, 'inspire') > 0) v += 0.15 * keywordAmount(card, 'inspire');
   const trig = (on) => (card.triggers ?? []).some((t) => t.on === on && !(t.prime && !card.primeSummon));
   if (trig('wounded')) v += 0.3;
+  // Stage B2: Shroud keeps the other player's spells off it; Overrun turns a kill into Warlord damage, more so the harder
+  // it hits; Siege is extra damage whenever the Warlord is open to it. (The look-ahead already sees what an attack with
+  // them does: these are what they're worth standing on the board.)
+  if (hasKw(card, 'shroud')) v += 0.4;
+  if (hasKw(card, 'overrun')) v += 0.3 + Math.max(0, card.attack) * 0.08;
+  const siege = keywordAmount(card, 'siege');
+  if (siege > 0) v += siege * 0.3;
   // Conquest: worth more where its side dominates the Location it stands in (or the Last Battle) right now.
   if (trig('conquest')) {
     const space = s.players[w].row.indexOf(card);
