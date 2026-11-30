@@ -2,6 +2,8 @@
 
 The locked style (`docs/19-art-prompts-v3.md`). 32 images. Name each file by the id after the arrow.
 
+**Redo after the first pass (30 November 2026):** Brassbound Sentinel and Brassbound Guardian (made from the first version of the prompt, their round green doors set into hills read too close to a well-known film's hobbit holes; the prompts now ask for stone cottages). The first images stay in the game until replaced.
+
 **Characters grow by skill, not age** (Elliott, 30 November 2026): each Character keeps the same age in all three forms, and the forms show expertise, gear and power. Monsters still grow in size and age.
 
 
@@ -421,9 +423,9 @@ Make the Sentinel first: it's the series image for the other two.
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference, but not its subject.
 
-Subject: a Brassbound Sentinel: a gnome-made clockwork guardian the size of a man, a rounded body of polished brass plates with green copper patina, a round shield on one arm, visible gears turning at the joints, a single round lens glowing soft gold, a faint shimmering ward of light around it. It stands alone guarding the round green door of a hillside burrow-house.
+Subject: a Brassbound Sentinel: a gnome-made clockwork guardian the size of a man, a rounded body of polished brass plates with green copper patina, a round shield on one arm, visible gears turning at the joints, a single round lens glowing soft gold, a faint shimmering ward of light around it. It stands alone guarding the arched oak door of a small stone cottage built into a hillside.
 
-Setting: a hillside garden at dusk, round doors and windows set into the hill, lanterns, flowers.
+Setting: a hillside cottage garden at dusk, a stone wall, lanterns, flowers.
 
 Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: warm brass and copper green against soft dusk blue and lantern gold, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 
@@ -459,7 +461,7 @@ Create an original fantasy illustration for a collectible card game: a cinematic
 
 Subject: a Brassbound Guardian: the same kind of construct grown large and elaborate, as tall as a cottage, layered brass armour, many interlocking gears, a great shield, a warm golden lens, and a dome of shimmering protective light spreading from it over the village behind.
 
-Setting: a hill-country village at night, round doors glowing warm, stars above.
+Setting: a hill-country village of thatched stone cottages at night, windows glowing warm, stars above.
 
 Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: polished brass and copper against deep night blue and glowing gold, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 

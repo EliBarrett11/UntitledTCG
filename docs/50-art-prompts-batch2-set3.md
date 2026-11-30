@@ -131,7 +131,7 @@ Make the Raider first: it's the series image for the other two. Same age (mid-tw
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference, but not its subject.
 
-Subject: Ruk, an orc raider in his mid-twenties: lean and wiry for an orc, grey-green skin, small tusks, a hawkish face with ochre war paint across the eyes, a shaved head with one long black topknot. A dusty leather riding coat, wrapped forearms, a curved sabre and a short bow. He gallops alone on a shaggy steppe horse through tall grass, leaning low, sabre out, a long trail of dust behind him.
+Subject: Ruk, an orc raider in his mid-twenties: lean and wiry for an orc, grey-green skin, small tusks, a hawkish face with ochre war paint across the eyes, a shaved head with one long black topknot. A dusty leather riding coat, a plain dark-red sash with no pattern or symbols on it, wrapped forearms, a curved sabre and a short bow. He gallops alone on a shaggy steppe horse through tall grass, leaning low, sabre out, a long trail of dust behind him.
 
 Setting: an endless grassland at sunset, wind rippling the grass, a burning sky, distant hills.
 
@@ -238,7 +238,7 @@ Any glyphs or runes are abstract shapes, never letters. Do not include any text,
 
 
 ## Mott, the Lichlamp series (Goblin Cleric)
-Make the Mourner first: it's the series image for the other two. Same age (about thirty) in all three. Attach `gutterknife-cutthroat` too if you want the Goblins to match closely.
+**Redo all three** (the first versions came out elderly). Make the Mourner first: it's the series image for the other two. Same age (about thirty) in all three. Attach `gutterknife-cutthroat` too if you want the Goblins to match closely.
 
 ### 13. Mott, the Lichlamp Mourner · grown (series image) → `lichlamp-mourner`
 
@@ -247,7 +247,7 @@ Make the Mourner first: it's the series image for the other two. Same age (about
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference, but not its subject.
 
-Subject: Mott, a goblin cleric of about thirty: small and hunched, mossy grey-green skin, long drooping pointed ears, a gentle, solemn face with large sad amber eyes. A patched grey-black hooded robe tied with a rope, a scarf of faded violet, a lantern on a crooked staff whose flame burns a soft pale green. He kneels alone at a fresh grave in a barrow-field, holding the lantern over it, and wisps of green light rise from the earth and gather into the dim shape of a hand reaching towards the lantern.
+Subject: Mott, a young goblin cleric of about thirty, clearly young: small and slight, smooth mossy green skin with no wrinkles, thick black hair, long drooping pointed ears, a gentle, solemn face with large sad amber eyes. Not old, no grey hair. A patched grey-black hooded robe tied with a rope, a scarf of faded violet, a lantern on a crooked staff whose flame burns a soft pale green. He kneels alone at a fresh grave in a barrow-field, holding the lantern over it, and wisps of green light rise from the earth and gather into the dim shape of a hand reaching towards the lantern.
 
 Setting: a barrow-field at night, grassy mounds and leaning grave-stones, fog, a pale crescent moon.
 
@@ -575,7 +575,7 @@ Create an original fantasy illustration for a collectible card game: a cinematic
 
 Subject: a halfling harvest festival seen from a gentle hill: long tables piled with pies, bread and fruit under strings of lanterns in a village green, a great bonfire, a maypole with ribbons, sheaves of golden wheat, everything ready for the celebration a moment before the guests arrive.
 
-Setting: rolling hills and round cottages with green doors at golden dusk, the first stars.
+Setting: rolling hills and a village of timber-framed cottages with steep thatched roofs and stone chimneys at golden dusk, the first stars.
 
 Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: warm harvest gold and orange against soft dusk blue, apple red as the accent, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 

@@ -535,5 +535,188 @@
  },
  "the-mere-queen": {
   "cardX": 680
+ },
+ "scroll-of-recall": {
+  "cardX": 768
+ },
+ "the-hollow-hills": {
+  "cardX": 768
+ },
+ "harvest-festival": {
+  "cardX": 768
+ },
+ "frost-lance": {
+  "cardX": 820
+ },
+ "hoarfrost-wand": {
+  "cardX": 900
+ },
+ "bramblehog-tusker": {
+  "cardX": 820
+ },
+ "stormcrest-dragon": {
+  "cardX": 900
+ },
+ "foresight": {
+  "cardX": 768
+ },
+ "rimebound-frost-king": {
+  "cardX": 768
+ },
+ "bramblehog-hoglet": {
+  "cardX": 760
+ },
+ "stormcrest-hatchling": {
+  "cardX": 768
+ },
+ "rimebound-thrall": {
+  "cardX": 700
+ },
+ "bramblehog": {
+  "cardX": 760
+ },
+ "stormcrest-drake": {
+  "cardX": 820
+ },
+ "lichlamp-gravelord": {
+  "cardX": 700
+ },
+ "deepdelver-vaultbreaker": {
+  "cardX": 700
+ },
+ "rimebound-barrow-knight": {
+  "cardX": 768
+ },
+ "reedsong-tidesinger": {
+  "cardX": 640
+ },
+ "deepdelver-tunneller": {
+  "cardX": 760
+ },
+ "lichlamp-gravedigger": {
+  "cardX": 720
+ },
+ "reedsong-piper": {
+  "cardX": 700
+ },
+ "reedsong-cantor": {
+  "cardX": 768
+ },
+ "dustrunner-khan": {
+  "cardX": 690
+ },
+ "hoarfrost-archmage": {
+  "cardX": 768
+ },
+ "tealeaf-oracle": {
+  "cardX": 768
+ },
+ "tealeaf-reader": {
+  "cardX": 760
+ },
+ "hoarfrost-apprentice": {
+  "cardX": 768
+ },
+ "dustrunner-scout": {
+  "cardX": 780
+ },
+ "hoarfrost-mage": {
+  "cardX": 768
+ },
+ "tealeaf-diviner": {
+  "cardX": 768
+ },
+ "the-realms-united": {
+  "cardX": 768
+ },
+ "whetstone": {
+  "cardX": 700
+ },
+ "stampede": {
+  "cardX": 768
+ },
+ "the-thundering-plains": {
+  "cardX": 720
+ },
+ "fathomless-dread": {
+  "cardX": 900
+ },
+ "brassbound-guardian": {
+  "cardX": 768
+ },
+ "spring-tide": {
+  "cardX": 700
+ },
+ "fathomless-spawn": {
+  "cardX": 820
+ },
+ "brassbound-windup": {
+  "cardX": 730
+ },
+ "sanctuary": {
+  "cardX": 768
+ },
+ "brassbound-sentinel": {
+  "cardX": 700
+ },
+ "fathomless-stalker": {
+  "cardX": 800
+ },
+ "volley": {
+  "cardX": 800
+ },
+ "boulderback-titan": {
+  "cardX": 820
+ },
+ "ironhorn-warsmith": {
+  "cardX": 768
+ },
+ "dawnlight-lightbearer": {
+  "cardX": 640
+ },
+ "boulderback-runt": {
+  "cardX": 768
+ },
+ "ironhorn-scrapper": {
+  "cardX": 700
+ },
+ "dawnlight-novice": {
+  "cardX": 640
+ },
+ "ironhorn-engineer": {
+  "cardX": 700
+ },
+ "dawnlight-priestess": {
+  "cardX": 700
+ },
+ "boulderback-hurler": {
+  "cardX": 720
+ },
+ "starglass-astromancer": {
+  "cardX": 680
+ },
+ "hedgewarden-marksman": {
+  "cardX": 760
+ },
+ "thornpact-briarlord": {
+  "cardX": 768
+ },
+ "hedgewarden-slinger": {
+  "cardX": 720
+ },
+ "starglass-student": {
+  "cardX": 820
+ },
+ "thornpact-oathtaker": {
+  "cardX": 720
+ },
+ "starglass-arcanist": {
+  "cardX": 700
+ },
+ "thornpact-hexblade": {
+  "cardX": 768
+ },
+ "hedgewarden-tracker": {
+  "cardX": 760
  }
 }
