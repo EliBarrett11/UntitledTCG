@@ -76,6 +76,7 @@ export const BEAT_EFFECTS = {
 export const CINEMATICS = {
   wyrm: { full: 'cine.wyrm', low: 'cine.wyrm.low', budget: 'wyrm' },
   deepmaw: { full: 'cine.deepmaw', low: 'cine.deepmaw.low', budget: 'wyrm' },
+  merequeen: { full: 'cine.merequeen', low: 'cine.merequeen.low', budget: 'wyrm' },
   aldric: { full: 'cine.aldric', low: 'cine.aldric.low', budget: 'legendary', opening: 'cine.aldric.quest' },
   last: { full: 'cine.last', low: 'cine.last.low', budget: 'lastBattle' },
 };
@@ -105,6 +106,11 @@ export const CARD_STYLE = {
   'the-drowned-reach': { damage: 'water.dusk' },
   'stormbreak-crags': { placed: 'location.storm' },
   'aldric-the-unbroken': { attack: 'attack.oathsworn', final: true, cinematic: 'aldric' },
+  // Stage B2: Grizzik's bombs, the Cinderborn's and Vix's fire, the Mere-Queen's arrival.
+  'cinderfuse-bombardier': { damage: 'grizzik.bombs' },
+  'cinderborn-flamewalker': { damage: 'cinder.triumph' },
+  'ashbound-pyrebinder': { damage: 'cinder.triumph' },
+  'the-mere-queen': { cinematic: 'merequeen' },
   // 5.3: Actions, by mode.
   // (Stage E: Firebolt is the new Fire test moment, at each size.)
   firebolt: { react: 'e.firebolt.react', adapt: 'e.firebolt', strat: 'e.firebolt.strat' },

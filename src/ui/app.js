@@ -7,7 +7,7 @@ import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel 
 import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
-import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase } from '../engine/game.js';
+import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf } from '../engine/game.js';
 import { effectText, triggerLine } from '../engine/wording.js';
 import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
@@ -937,6 +937,11 @@ export function startApp(params) {
         else if (t.area) for (const lane of lanesHere(s, t.space)) p.cell[`${t.who}:${lane}`] = k;
         else if (!t.none) p.creature[`${t.who}:${t.space}`] = k;
       }
+      // (Stage B2: an enemy Shroud creature can't be a spell's target: clicking it says why, rather than nothing.)
+      p.refuse = {};
+      if (['action', 'react', 'event', 'buyItem'].includes(sel.cands[0].type)) {
+        for (const { card, space } of creaturesOf(s, AI)) if (hasKeyword(card, 'shroud') && !p.creature[`${AI}:${space}`]) p.refuse[`${AI}:${space}`] = SHROUD_WHY(card);
+      }
       ui.prompt = `${sel.label}: choose a target · Esc to cancel`;
     } else if (field === 'aux') {
       // Stage B1 (reading 70): an On Attack that hits "another enemy creature in its target's Location" (Cairnlight
@@ -1085,6 +1090,8 @@ export function startApp(params) {
     return `${foe()} acted.`;
   }
 
+  // Stage B2: why a Shroud creature can't be chosen (rulebook 12.1).
+  const SHROUD_WHY = (card) => `${card.name} has Shroud: enemy Actions, Events and Items can't target it.`;
   function toast(msg) {
     ui.toast = msg;
     draw();
@@ -1523,6 +1530,14 @@ export function startApp(params) {
         return choose(list, `Buy and use: ${item.name}`);
       }
       case 'decline': return act({ type: 'decline', who: HUMAN });
+      // Stage B2: a Shroud creature clicked as a spell's target: refused, with its reason; the choice stays open.
+      case 'refused': {
+        const tok = el.querySelector('.slot-card');
+        tok?.animate(HAND_MOTION.refuse(), { duration: 380, easing: 'ease-out' });
+        document.body.dataset.refused = el.dataset.why;
+        ui.refusedAt = el.dataset.cell;
+        return toast(el.dataset.why);
+      }
       case 'react': {
         const o = ui.react.options[Number(el.dataset.i)];
         ui.react.chosen = Number(el.dataset.i);

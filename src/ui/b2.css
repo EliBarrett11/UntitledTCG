@@ -1,0 +1,14 @@
+/* Stage B2 (New Cards Batch 2, set 2): Shroud on the board and its refusal as a spell's target; The Weeping Mere. */
+
+/* Shroud: a pearl mist drifts round the token's edges, cool grey and silver (Ward is a cyan hex at the corner; Veiled
+   a blue shadow over the whole face): clear of the art's middle and of its text. */
+.mk-shroud { inset: -6px; z-index: 4; mix-blend-mode: screen; background-image: url('../../assets/vfx/vfx-fog-bank.webp'); background-size: 160% 160%;
+  -webkit-mask: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, #000 100%); mask: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, #000 100%);
+  filter: grayscale(1) brightness(1.35) contrast(1.1); opacity: .55; animation: mk-shroud 4.2s ease-in-out infinite alternate; }
+@keyframes mk-shroud { from { background-position: 10% 20%; opacity: .42; } to { background-position: 90% 80%; opacity: .66; } }
+body.low-motion .mk-shroud { animation: none; opacity: .5; }
+
+/* A Shroud creature while you choose a spell's target: dimmed, marked SHROUD; a click says why (stage B2). */
+.slot-card.no-target .card { filter: grayscale(.5) brightness(.7); }
+.tag-shroud { top: auto; bottom: 34%; background: #e9ecf2; color: #232836; box-shadow: 0 0 10px rgba(220,226,240,.85); }
+.cell[data-act="refused"] { cursor: not-allowed; }

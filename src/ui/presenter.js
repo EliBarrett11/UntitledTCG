@@ -17,7 +17,7 @@ import { gameParams } from './devparams.js';
 import { BEAT_EFFECTS, attackEffectFor, attackVars, effectFor, healFlags, heldEffectFor, cardByName, eventFlags, reactFlags, cinematicFor, CINEMATICS, arrivalEffectFor, placedEffectFor, signatureFor, MOMENT_OF_KIND } from './vfx/library.js';
 import { EFFECTS } from './vfx/library.js';
 // The Legendaries whose arrival is a cinematic (stage X2: both).
-const LEGEND_CINE = new Set(['wyrm', 'deepmaw']);
+const LEGEND_CINE = new Set(['wyrm', 'deepmaw', 'merequeen']);
 import { OLD_OF } from './vfx/stageE.js';
 
 const STAGE_W = 1920;
@@ -1033,6 +1033,38 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           const at = e.space != null ? where(e.who, e.space) : (e.who === HUMAN ? { ...myHand, w: 200, h: 280, x: myHand.cx - 100, y: myHand.cy - 140 } : { ...foeHand(), w: 200, h: 280, x: foeHand().cx - 100, y: foeHand().cy - 140 });
           B('trigger', `${e.name} is played Exerted.`, async (ctx) => { await tag(ctx, 'EXERTED', at); }, async (ctx) => {
             await fxRun(ctx, 'kw.exerted', { anchors: anchors({ dst: at }), els: { dst: e.space != null ? token(e.who, e.space) : null }, hooks: { land: () => tag(ctx, 'EXERTED', at) } });
+          });
+          break;
+        }
+        // Stage B2: Siege: a heavier impact on the Warlord, with debris; Overrun: the blow carries through the creature it
+        // defeated, in a shockwave, and lands on the Warlord; "can't be healed": the heal greys out and withers.
+        case 'siege': {
+          const a = next.players[e.who].row[e.from] ?? prevCard(e.who, e.from);
+          const foe = opponentOf(e.who);
+          const wl = warlordEl(foe) ? box(warlordEl(foe)) : centre;
+          B('trigger', `Siege: ${POSS[e.who].toLowerCase()} ${a?.name ?? 'creature'} deals +${e.amount} damage to the Warlord.`, async (ctx) => { await tag(ctx, `SIEGE +${e.amount}`, wl); }, async (ctx) => {
+            await fxRun(ctx, 'kw.siege', { anchors: anchors({ src: where(e.who, e.from), dst: wl }), els: { dst: warlordEl(foe) }, hooks: { land: () => tag(ctx, `SIEGE +${e.amount}`, wl) } });
+          });
+          break;
+        }
+        case 'overrun': {
+          const a = next.players[e.who].row[e.from] ?? prevCard(e.who, e.from);
+          const foe = opponentOf(e.who);
+          const wl = warlordEl(foe) ? box(warlordEl(foe)) : centre;
+          const from = where(foe, e.target.space);
+          focus = from;
+          B('trigger', `Overrun: ${POSS[e.who].toLowerCase()} ${a?.name ?? 'creature'} carries ${e.amount} on into the Warlord.`, async (ctx) => {
+            await Promise.all([tag(ctx, 'OVERRUN', from), ink(ctx, `−${e.amount}`, wl, 'dmg')]);
+          }, async (ctx) => {
+            await fxRun(ctx, 'kw.overrun', { anchors: anchors({ src: from, dst: wl }), els: { dst: warlordEl(foe) }, hooks: { land: () => { tag(ctx, 'OVERRUN', from); ink(ctx, `−${e.amount}`, wl, 'dmg'); } } });
+          });
+          break;
+        }
+        case 'healBlocked': {
+          const c = next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
+          const at = where(e.who, e.space);
+          B('trigger', `${POSS[e.who]} ${c?.name ?? 'creature'} can't be healed here.`, async (ctx) => { await tag(ctx, 'NO HEALING', at); }, async (ctx) => {
+            await fxRun(ctx, 'effect.healBlocked', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => tag(ctx, 'NO HEALING', at) } });
           });
           break;
         }

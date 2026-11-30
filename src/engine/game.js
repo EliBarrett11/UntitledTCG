@@ -793,9 +793,10 @@ const RESOLVE = {
     const dmg = Math.max(0, a.attack + (pending.bonus ?? 0) + siege - (pending.reduce ?? 0));
     if (!d) {
       a.spent = true;
-      if (siege > 0) emit(s, 'siege', { who, from, uid: a.uid, amount: siege });
       s.players[foe].warlordDamage += dmg;
       emit(s, 'attack', { who, from, target, amount: dmg });
+      // (A presentation event, after the blow it adds to: Siege's heavier impact on the Warlord.)
+      if (siege > 0) emit(s, 'siege', { who, from, uid: a.uid, amount: siege });
       log(s, `${a.name} hit ${NAME[foe]}'s Warlord for ${dmg}.`);
       gainRenown(s, who, dmg * RULES.perWarlordDamage, 'warlord', `${a.name}'s attack`);
       if (dmg > 0) progressQuests(s, who, 'warlordDamage', dmg);
@@ -999,6 +1000,7 @@ export function runEffect(s, ctx, ops) {
       for (const t of hits) if (t.dealt > 0 && s.players[t.who].row[t.space]?.currentHealth <= 0) defeat(s, t.who, t.space, ctx.who);
       continue;
     }
+    const blockedNow = new Set(o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => healBlocked(s, t.who, t.space)).map((t) => `${t.who}:${t.space}`) : []);
     for (const t of targets) {
       const c = s.players[t.who].row[t.space];
       switch (o.op) {
@@ -1046,7 +1048,9 @@ export function runEffect(s, ctx, ops) {
       }
       if (s.players[t.who].row[t.space] === c) syncFrenzy(s, t.who, t.space);
     }
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets, ...(o.keyword ? { keyword: o.keyword } : {}) });
+    // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
+    const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}) });
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.

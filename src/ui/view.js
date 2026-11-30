@@ -118,13 +118,15 @@ function row(s, who, ui) {
     const span = c?.width ?? 1;
     const pick = ui.picks?.cell?.[`${who}:${lane}`];
     const cpick = ui.picks?.creature?.[`${who}:${lane}`];
+    // (Stage B2: a Shroud creature a spell can't choose: refused with its reason when clicked.)
+    const refuse = !cpick && !pick && c ? ui.picks?.refuse?.[`${who}:${lane}`] : null;
     const chips = s.strats.filter((x) => !x.target.none && x.target.who === who && (x.target.area ? lanesHere(s, x.target.space).includes(lane) && (x.target.space === lane) : x.target.space === lane))
       .map((x) => `<div class="strat-chip ${x.owner === HUMAN ? 'mine' : 'theirs'}" data-codex="strat" data-uid="${esc(x.uid)}" title="${x.owner === HUMAN ? `Your sealed Strat (${esc(x.card.name)})` : 'The enemy\'s sealed Strat'} targets ${x.target.area ? 'this Location' : 'this creature'}">${cardBack('back-chip')}<span>STRAT</span></div>`).join('');
     // (Stage P: an empty space on a Location's tile is dark glass with a dashed brass outline.)
     let body = `<div class="empty-slot${!s.lastBattle && locationAt(s, lane) ? ' on-tile' : ''}"></div>`;
     if (c) {
       const ready = isReady(s, c);
-      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', isVeiled(c) ? 'veiled' : '', cpick ? 'target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : ''].filter(Boolean).join(' ');
+      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', isVeiled(c) ? 'veiled' : '', cpick ? 'target' : '', refuse ? 'no-target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : ''].filter(Boolean).join(' ');
       // (Stage N2: a Frozen creature shows a frost crust and FROZEN until it thaws.)
       const tag = c.frozen ? '<div class="tag tag-frozen" title="Frozen: Spent, and it stays Spent at the next Dawn, then thaws">FROZEN</div><div class="frost-crust"></div>' : c.spent ? '<div class="tag tag-spent">SPENT</div>' : ready ? '<div class="tag tag-ready">READY</div>' : '';
       // (Stage X2: what lasts on it is drawn as painted light over the token: a Frenzy's rage aura while it's raging,
@@ -135,6 +137,8 @@ function row(s, who, ui) {
         undyingReady(c) ? '<div class="mk mk-undying"></div>' : '',
         // (Stage B1: Veiled: a soft shadow veil shimmers over it until it attacks.)
         isVeiled(c) ? '<div class="mk mk-veil" title="Veiled: it can\'t be attacked until it has attacked"></div>' : '',
+        // (Stage B2: Shroud: a pearl mist shimmers round its edges, cool grey rather than Ward's cyan hex.)
+        hasKeyword(c, 'shroud') ? '<div class="mk mk-shroud" title="Shroud: enemy Actions, Events and Items can\'t target it"></div>' : '',
         hasKeyword(c, 'armour') ? '<div class="mk mk-armour" title="Armour"></div>' : '',
         hasKeyword(c, 'ward') ? '<div class="mk mk-ward" title="Ward"></div>' : '',
         hasKeyword(c, 'shield') ? '<div class="mk mk-shield" title="Shield"></div>' : '',
@@ -143,9 +147,10 @@ function row(s, who, ui) {
       const mloc = s.lastBattle ? 'lb' : locationAt(s, lane)?.uid;
       const hex = mloc ? `<div class="might-hex ${who === HUMAN ? 'you' : 'them'}" data-mloc="${esc(mloc)}"><span>${mightOf(c)}</span></div>` : '';
       const face = span > 1 ? renderWideToken(c, span * LANE_W - 12, TOKEN_H, { live: true }) : renderCard(c, { size: 'token', live: true });
-      body = `<div class="slot-card ${cls}${span > 1 ? ' wide' : ''}" data-who="${who}" data-space="${lane}" data-uid="${esc(c.uid)}" data-hover="board"${span > 1 ? ` style="width:${(span * LANE_W - 12).toFixed(1)}px"` : ''}>${tag}${face}${marks}${hex}</div>`;
+      const noTag = refuse ? '<div class="tag tag-shroud">SHROUD</div>' : '';
+      body = `<div class="slot-card ${cls}${span > 1 ? ' wide' : ''}" data-who="${who}" data-space="${lane}" data-uid="${esc(c.uid)}" data-hover="board"${span > 1 ? ` style="width:${(span * LANE_W - 12).toFixed(1)}px"` : ''}>${tag}${face}${marks}${noTag}${hex}</div>`;
     }
-    const attrs = cpick ? `data-pick="${esc(cpick)}"` : pick ? `data-pick="${esc(pick)}"` : ui.picks?.attacker?.[lane] && who === HUMAN && c ? 'data-act="attacker"' : '';
+    const attrs = cpick ? `data-pick="${esc(cpick)}"` : pick ? `data-pick="${esc(pick)}"` : refuse ? `data-act="refused" data-why="${esc(refuse)}"` : ui.picks?.attacker?.[lane] && who === HUMAN && c ? 'data-act="attacker"' : '';
     // The preview of choosing this target (on a Location target, once, on its leftmost lane).
     const pk = cpick ?? pick;
     const showBadge = pk && ui.previews?.[pk] && (!pk.endsWith(':area') || pk.split(':')[2] === String(lane));

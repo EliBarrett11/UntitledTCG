@@ -298,6 +298,62 @@ export function x2Effects() {
     { at: 120, op: 'dom', name: 'shudder', el: 'dst', dur: 300 },
     { at: 200, op: 'call', fn: 'land' }] };
 
+  // Stage B2 (New Cards Batch 2, set 2; docs/55 section 4, from the painted kit as docs/54 lists).
+  // Siege: a heavier impact on the Warlord, earth bursting and debris flying.
+  E['kw.siege'] = { duration: 900, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-earth-burst', on: 'dst', size: 300, scale: [0.4, 1.1], curve: 'out', life: 620, alpha: 1, ...burn(0.35, 'vfx-noise-cells') },
+    { at: 0, op: 'burst', tex: 'vfx-debris', on: 'dst', n: 16, speed: [260, 620], angle: 'up', spread: 160, life: [500, 800], size: [18, 34], gravity: 1400, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'dst', n: 3, speed: [20, 60], spread: 180, life: [600, 900], size: [160, 220], scaleEnd: 1.4, alpha: 0.6, ...burn(0.3, 'vfx-noise-wisps') },
+    ...impact('steel', 'heavy', { hold: 'land', debris: false }).filter((s) => !(s.op === 'dom' && s.name === 'knock')),
+    { at: 0, op: 'dom', name: 'slam', el: 'dst', dur: 260 }] };
+  // Overrun: the blow carries through the defeated creature in a shockwave and lands on the Warlord.
+  E['kw.overrun'] = { duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-shockwave', on: 'src', size: 360, scale: [0.2, 1.1], curve: 'out', life: 460, alpha: 0.9, ...burn(0.2, 'vfx-noise-cells'), ...P('steel', 0.5) },
+    { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'src', n: 3, speed: [30, 90], spread: 360, life: [500, 800], size: [140, 200], scaleEnd: 1.4, alpha: 0.5, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: 120, op: 'projectile', tex: 'vfx-speed-streaks', from: 'src', to: 'dst', dur: 320, size: 260, h: 120, alpha: 1, align: true },
+    { at: 120, op: 'beam', tex: 'vfx-slash-crescent', from: 'src', to: 'dst', life: 360, h: 70, alpha: 1.1, ...P('steel', 0.4) },
+    ...shift(impact('steel', 'medium', { hold: 'land', debris: 'vfx-debris' }).filter((s) => !(s.op === 'dom' && s.name === 'knock')), 440)] };
+  // "Can't be healed" (The Weeping Mere): the heal blooms grey and withers, and pale ash drifts down.
+  E['effect.healBlocked'] = { duration: 800, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', sizeK: 1, scale: [0.6, 0.9], curve: 'out', life: 600, alpha: 0.7, ...burn(0.7, 'vfx-noise-cells'), tint: '#9aa0ac', tintK: 1 },
+    { at: 100, op: 'emit', tex: 'vfx-ash', on: 'dst', area: 'card', rate: 30, dur: 400, speed: [10, 40], angle: 'down', spread: 40, life: [500, 800], size: [8, 14], alpha: 0.8, tint: '#c8ccd4', tintK: 1 },
+    { at: 0, op: 'light', on: 'dst', col: '#8a90a0', radius: 200, peak: -0.2, attack: 80, hold: 200, decay: 400 },
+    { at: 300, op: 'call', fn: 'land' }] };
+  // Grizzik's bombs: a fire burst on each creature hit, debris and a scorch mark left on the board.
+  E['grizzik.bombs'] = { duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'projectile', tex: 'vfx-fire-trail', from: 'src', to: 'each', dur: 360, size: 60, arc: -500, alpha: 1, stagger: 70 },
+    { at: 360, op: 'sprite', tex: 'vfx-fire-burst', ...EACH, size: 260, scale: [0.3, 1.1], curve: 'out', rot: 'random', life: 520, alpha: 1, ...burn(0.35, 'vfx-noise-embers') },
+    { at: 360, op: 'burst', tex: 'vfx-debris', ...EACH, n: 8, speed: [200, 480], angle: 'up', spread: 150, life: [400, 700], size: [14, 26], gravity: 1300, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 380, op: 'sprite', tex: 'vfx-scorch-mark', ...EACH, size: 180, flat: 0.5, dy: 90, life: 1400, alpha: 0.8, ...burn(0.6, 'vfx-noise-cells'), mark: true },
+    { at: 360, op: 'shake', weight: 'light' },
+    { at: 400, op: 'call', fn: 'land' }] };
+  // The Cinderborn's Triumph: fire runs through the Location from the kill.
+  E['cinder.triumph'] = { duration: 900, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-fire-ring', on: 'src', size: 280, flat: 0.45, scale: [0.3, 1.2], curve: 'out', spin: 30, life: 600, alpha: 1, ...burn(0.4, 'vfx-noise-embers') },
+    { at: 160, op: 'sprite', tex: 'vfx-fire-tongues', ...EACH, size: 200, h: 260, scale: [0.4, 1], curve: 'out', life: 620, alpha: 1, seq: { start: 0, count: 16, fps: 24 }, ...burn(0.4, 'vfx-noise-embers') },
+    { at: 200, op: 'sprite', tex: 'vfx-scorch-mark', ...EACH, size: 160, flat: 0.5, dy: 90, life: 1300, alpha: 0.7, ...burn(0.6, 'vfx-noise-cells'), mark: true },
+    { at: 220, op: 'call', fn: 'land' }] };
+  // The Mere-Queen rises from The Weeping Mere: the Location dims and greys, mist rolls in, her pale light breaks
+  // through, and colour drains from the creatures around her.
+  E['cine.merequeen'] = { budget: 'wyrm', duration: 2200, stageE: true, steps: [
+    { at: 0, op: 'call', fn: 'cineOpen' },
+    { at: 0, op: 'dip', on: 'dst', radius: 640, peak: 0.7, attack: 400, hold: 1500, decay: 900 },
+    { at: 0, op: 'light', on: 'dst', col: '#5a6478', radius: 900, peak: -0.4, attack: 400, hold: 900, decay: 600 },
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 7, area: [700, 140], speed: [15, 50], spread: 360, life: [1500, 2000], size: [320, 440], scaleEnd: 1.4, alpha: 0.55, ...burn(0.5, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#b8bfcc', tintK: 0.9 },
+    { at: 200, op: 'sprite', tex: 'vfx-ghost-veil', on: 'dst', sizeK: 3, scale: [0.4, 1.1], curve: 'out', life: 1300, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), tint: '#c9d0e0', tintK: 0.7 },
+    { at: 300, op: 'emit', tex: 'vfx-rain-streaks', on: 'dst', area: 'wide', rate: 40, dur: 1200, speed: [200, 400], angle: 'down', spread: 10, life: [400, 600], size: [40, 70], alpha: 0.45, tint: '#c9d0e0', tintK: 0.8 },
+    { at: 450, op: 'call', fn: 'drop' },
+    { at: 750, op: 'call', fn: 'arrive' },
+    { at: 750, op: 'dom', name: 'slam', el: 'dst', dur: 260 },
+    ...shift(impact('ghostlight', 'legendary', { hold: null, debris: false, mark: false }).filter((s) => !(s.op === 'dom' && s.name === 'knock')), 750),
+    { at: 1000, op: 'sprite', tex: 'vfx-water-surge', on: 'dst', sizeK: 2.2, flat: 0.5, dy: 80, scale: [0.4, 1.2], curve: 'out', life: 1000, alpha: 0.6, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), tint: '#9aa4b8', tintK: 0.9, mark: true }] };
+  E['cine.merequeen.low'] = { budget: 'wyrm', duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'call', fn: 'cineOpen' },
+    { at: 0, op: 'light', on: 'dst', col: '#5a6478', radius: 700, peak: -0.35, attack: 200, hold: 400, decay: 400 },
+    { at: 0, op: 'sprite', tex: 'vfx-fog-bank', on: 'dst', sizeK: 2.4, life: 900, alpha: 0.6, ...burn(0.5, 'vfx-noise-wisps'), tint: '#b8bfcc', tintK: 0.9 },
+    { at: 0, op: 'flash', k: [0.35, 0.35], dur: 240 },
+    { at: 200, op: 'call', fn: 'fadeIn', wait: true }] };
+
   // Rally triggers, On Dawn, On Dusk and plain triggers (On Summon, On Attack, On Defeat, On Retain): the creature's
   // trigger flares in its colour round it and its words are tagged.
   const trig = (el, ring) => [
@@ -885,5 +941,44 @@ function cardSignatures() {
     { at: 0, op: 'light', on: 'dst', col: '#bfefff', radius: 500, peak: 0.4, attack: 200, hold: 300, decay: 400 }]);
   // The Barrow Vigil: a ghostlight seal and a cairn's cold flames.
   campaign('the-barrow-vigil', '#4a5a6a', 'ghostlight', 'vfx-ghostlight-flames');
+
+  // Stage B2 (New Cards Batch 2, set 2): each new card's own signatures.
+  const BANNER = (on, { at = 0, size = 190, life = 900 } = {}) => ({ at, op: 'sprite', tex: 'vfx-war-banner', on, size, scale: [0.5, 1], curve: 'out', life, fadeOut: 0.35, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: GOLD, tintK: 0.35 });
+  // Siege Ladders (the war banner, docs/54): React the attacker is shoved back under the banner; Adapt the banner raised
+  // over the creature; Strat banners go up along the Location.
+  add('siege-ladders', 'react', [BANNER('dst', { size: 170 }), ...shift(impact('steel', 'light', { hold: 'land' }), 160)], { duration: 1000 });
+  add('siege-ladders', 'adapt', [...cast('steel', { dur: 220, ring: null }), { ...BANNER('dst'), at: 220 }, ...aura('steel', { at: 320, tex: 'vfx-light-flare', dom: 'lift' })]);
+  add('siege-ladders', 'strat', [...cast('steel', { dur: 300, ring: null }), { ...BANNER('dst', { size: 170 }), at: 300, ...EACH, on: undefined }, ...aura('steel', { at: 420, tex: 'vfx-light-flare', dom: 'lift' })], { duration: 1500, budget: 'stratResolve' });
+  // Smoke and Mirrors (a Rogue's trick): smoke puffs and a pale mist shimmer.
+  add('smoke-and-mirrors', 'react', [
+    { at: 0, op: 'burst', tex: 'vfx-smoke-puffs', ...EACH, n: 8, area: 'card', speed: [30, 120], spread: 360, life: [600, 900], size: [80, 140], scaleEnd: 1.5, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }) },
+    { at: 60, op: 'sprite', tex: 'vfx-fog-bank', ...EACH, sizeK: 1.6, life: 800, alpha: 0.6, ...burn(0.4, 'vfx-noise-wisps'), tint: '#c9d0e0', tintK: 0.8 },
+    { at: 100, op: 'dom', name: 'lift', el: 'dst', dur: 360 }, { at: 140, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('smoke-and-mirrors', 'adapt', [...cast('shadow', { dur: 220, ring: null }),
+    { at: 220, op: 'burst', tex: 'vfx-smoke-puffs', ...EACH, n: 10, area: 'card', speed: [30, 120], spread: 360, life: [700, 1000], size: [90, 150], scaleEnd: 1.6, alpha: 0.85, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }) },
+    { at: 300, op: 'sprite', tex: 'vfx-ghost-veil', ...EACH, sizeK: 1.5, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps'), ...P('shadow', 0.6) }]);
+  add('smoke-and-mirrors', 'strat', [...cast('shadow', { dur: 300, ring: null }),
+    { at: 300, op: 'burst', tex: 'vfx-smoke-puffs', ...EACH, n: 12, area: 'card', speed: [30, 140], spread: 360, life: [800, 1100], size: [100, 160], scaleEnd: 1.6, alpha: 0.85, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }) },
+    ...aura('shadow', { at: 420, tex: 'vfx-ghost-veil', dom: 'lift' })], { duration: 1500, budget: 'stratResolve' });
+  // Eruption: the ground bursts into fire and debris (Favour: a second, hotter blast).
+  ev('eruption', [
+    { at: 0, op: 'sprite', tex: 'vfx-fire-burst', on: 'card', size: 360, scale: [0.3, 1.1], curve: 'out', rot: 'random', life: 700, alpha: 1, ...burn(0.35, 'vfx-noise-embers') },
+    { at: 0, op: 'burst', tex: 'vfx-debris', on: 'card', n: 14, speed: [240, 560], angle: 'up', spread: 140, life: [500, 800], size: [16, 30], gravity: 1300, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 60, op: 'sprite', tex: 'vfx-scorch-mark', on: 'card', size: 260, flat: 0.5, dy: 120, life: 900, alpha: 0.8, ...burn(0.5, 'vfx-noise-cells') }], 'fire',
+  [{ at: 160, op: 'sprite', tex: 'vfx-fire-ring', on: 'card', size: 360, flat: 0.45, scale: [0.3, 1.2], curve: 'out', spin: 40, life: 700, alpha: 1, ...burn(0.4, 'vfx-noise-embers') }]);
+  // Banner of the Crownlands: the war banner raised over its holder.
+  bought('banner-of-the-crownlands', 'vfx-war-banner', 'holy');
+  held('banner-of-the-crownlands', on1([BANNER('dst'), { at: 0, op: 'light', on: 'dst', col: GOLD, radius: 220, peak: 0.4, attack: 60, hold: 160, decay: 500 }]));
+  // The Glass Dunes: heat shimmer and amber glass glittering across the tile.
+  placed('the-glass-dunes', [
+    { at: 0, op: 'heat', on: 'dst', radius: 500, strength: 8, dur: 900 },
+    { at: 0, op: 'burst', tex: 'vfx-arcane-shards', on: 'dst', n: 16, area: 'wide', speed: [60, 200], angle: 'up', spread: 120, life: [500, 800], size: [18, 34], gravity: 500, spin: [-300, 300], alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: '#ffb04a', tintK: 0.8 },
+    { at: 0, op: 'light', on: 'dst', col: '#ffb04a', radius: 500, peak: 0.4, attack: 200, hold: 300, decay: 400 }]);
+  // The Weeping Mere: grey mist settles and the tile's colour drains.
+  placed('the-weeping-mere', [
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 4, area: 'wide', speed: [10, 30], spread: 360, life: [1000, 1300], size: [240, 320], scaleEnd: 1.4, alpha: 0.5, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#b8bfcc', tintK: 0.9 },
+    { at: 0, op: 'light', on: 'dst', col: '#5a6478', radius: 500, peak: -0.3, attack: 200, hold: 300, decay: 400 }]);
+  // The Drowned Fleet: a sea-green seal and a surge of water.
+  campaign('the-drowned-fleet', '#1f5a5a', 'water', 'vfx-water-surge');
   return S;
 }
