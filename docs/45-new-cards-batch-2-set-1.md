@@ -186,3 +186,6 @@ Fifteen cards, designed to `docs/23-card-design-principles.md`, the V1 lists (`d
   - the Red Steppe, the Sunken Coast, the Hearthvales and the Mistveil 1 each.
 
 **Art needed:** 32 images. That's 8 series at 3 each (24), plus Blood Pact, Wild Growth, The Long Winter, Wraithbone Charm, Tidebrew Tonic, The Rimefields, The Barrow Vigil and Halden.
+
+## For Balance Patch 1
+- **Hester's Prime ("Drain also heals your Warlord")** does almost nothing: Warlords have no Health, and damage to them is already Renown. It only lowers the damage-taken count used to break ties. Elliott (30 November 2026): review it with every card in Balance Patch 1. Options proposed: Drain heals give you that much Renown; Drain heals take that much Renown from the enemy; or Drain also heals your other creatures in its Location.
