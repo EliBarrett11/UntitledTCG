@@ -625,5 +625,65 @@
  },
  "tealeaf-diviner": {
   "cardX": 768
+ },
+ "the-realms-united": {
+  "cardX": 768
+ },
+ "whetstone": {
+  "cardX": 700
+ },
+ "stampede": {
+  "cardX": 768
+ },
+ "the-thundering-plains": {
+  "cardX": 720
+ },
+ "fathomless-dread": {
+  "cardX": 900
+ },
+ "brassbound-guardian": {
+  "cardX": 768
+ },
+ "spring-tide": {
+  "cardX": 700
+ },
+ "fathomless-spawn": {
+  "cardX": 820
+ },
+ "brassbound-windup": {
+  "cardX": 730
+ },
+ "sanctuary": {
+  "cardX": 768
+ },
+ "brassbound-sentinel": {
+  "cardX": 700
+ },
+ "fathomless-stalker": {
+  "cardX": 800
+ },
+ "volley": {
+  "cardX": 800
+ },
+ "boulderback-titan": {
+  "cardX": 820
+ },
+ "ironhorn-warsmith": {
+  "cardX": 768
+ },
+ "dawnlight-lightbearer": {
+  "cardX": 640
+ },
+ "boulderback-runt": {
+  "cardX": 768
+ },
+ "ironhorn-scrapper": {
+  "cardX": 700
+ },
+ "dawnlight-novice": {
+  "cardX": 640
+ },
+ "ironhorn-engineer": {
+  "cardX": 700
  }
 }

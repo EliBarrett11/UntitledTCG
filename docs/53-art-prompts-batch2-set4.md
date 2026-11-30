@@ -2,6 +2,8 @@
 
 The locked style (`docs/19-art-prompts-v3.md`). 32 images. Name each file by the id after the arrow.
 
+**Redo after the first pass (30 November 2026):** Brassbound Sentinel and Brassbound Guardian (made from the first version of the prompt, their round green doors set into hills read too close to a well-known film's hobbit holes; the prompts now ask for stone cottages). The first images stay in the game until replaced.
+
 **Characters grow by skill, not age** (Elliott, 30 November 2026): each Character keeps the same age in all three forms, and the forms show expertise, gear and power. Monsters still grow in size and age.
 
 
