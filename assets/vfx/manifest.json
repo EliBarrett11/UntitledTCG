@@ -1785,6 +1785,13 @@
    "h": 1024,
    "blend": "light"
   },
+  "vfx-rain-streaks": {
+   "file": "assets/vfx/vfx-rain-streaks.webp",
+   "w": 1024,
+   "h": 1024,
+   "blend": "light",
+   "tile": true
+  },
   "vfx-renown-star": {
    "file": "assets/vfx/vfx-renown-star.webp",
    "w": 1017,
@@ -1986,6 +1993,38 @@
    "w": 1024,
    "h": 1021,
    "blend": "light"
+  },
+  "vfx-siphon-stream": {
+   "file": "assets/vfx/vfx-siphon-stream.webp",
+   "w": 1024,
+   "h": 1017,
+   "blend": "light",
+   "frames": [
+    {
+     "x": 11,
+     "y": 11,
+     "w": 501,
+     "h": 480
+    },
+    {
+     "x": 512,
+     "y": 10,
+     "w": 502,
+     "h": 498
+    },
+    {
+     "x": 10,
+     "y": 508,
+     "w": 502,
+     "h": 496
+    },
+    {
+     "x": 512,
+     "y": 508,
+     "w": 502,
+     "h": 499
+    }
+   ]
   },
   "vfx-slash-crescent": {
    "file": "assets/vfx/vfx-slash-crescent.webp",
@@ -2491,6 +2530,38 @@
     }
    ]
   },
+  "vfx-war-banner": {
+   "file": "assets/vfx/vfx-war-banner.webp",
+   "w": 957,
+   "h": 1024,
+   "blend": "alpha",
+   "frames": [
+    {
+     "x": 10,
+     "y": 10,
+     "w": 294,
+     "h": 484
+    },
+    {
+     "x": 483,
+     "y": 10,
+     "w": 422,
+     "h": 483
+    },
+    {
+     "x": 10,
+     "y": 514,
+     "w": 329,
+     "h": 495
+    },
+    {
+     "x": 486,
+     "y": 517,
+     "w": 461,
+     "h": 497
+    }
+   ]
+  },
   "vfx-ward-hex": {
    "file": "assets/vfx/vfx-ward-hex.webp",
    "w": 984,
@@ -2540,13 +2611,6 @@
    "w": 1024,
    "h": 997,
    "blend": "light"
-  },
-  "vfx-rain-streaks": {
-   "file": "assets/vfx/vfx-rain-streaks.webp",
-   "w": 1024,
-   "h": 1024,
-   "blend": "light",
-   "tile": true
   }
  }
 }
