@@ -47,7 +47,10 @@ export function viewFor(s, seat) {
   }
   let k = 0;
   const strats = s.strats.map((x) => (x.owner === seat ? x : { ...x, card: hiddenCard(`hidden-strat-${k++}`) }));
-  return { ...s, rng: 0, seed: 0, players, strats, events: redactEvents(s.events ?? [], seat, s), viewer: seat };
+  // (Stage B3: a Foresee waiting for the other player shows only who is choosing and how many cards: the cards, and the
+  // rest of the effect, are theirs to see.)
+  const choices = s.choices?.map((c) => (c.who === seat ? c : { type: c.type, who: c.who, n: c.n, name: c.name }));
+  return { ...s, rng: 0, seed: 0, players, strats, ...(choices ? { choices } : {}), events: redactEvents(s.events ?? [], seat, s), viewer: seat };
 }
 
 // What an action did, as one seat may know it. `after` (the state after the action) places the other player's

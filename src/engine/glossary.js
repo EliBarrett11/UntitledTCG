@@ -211,6 +211,17 @@ export const GLOSSARY = Object.freeze({
     '"Creatures here can\'t be healed": healing, Regrow and Drain do nothing to creatures there. The Mere-Queen herself isn\'t affected.'], see: ['legendary'] },
   construct: { term: 'Construct', section: '7', names: ['Construct', 'Constructs'], quotes: [
     'Construct (stage B2; the Cogforged, the first): built war engines rather than living things. Like every kind, it carries no rules of its own until a card names it.'], see: ['affiliation'] },
+  // Stage B3 (New Cards Batch 2, sets 3 and 4: approved by Elliott, 30 November 2026).
+  foresee: { term: 'Foresee N', section: '12', names: ['Foresee', 'Foresees'], quotes: [
+    'Foresee N: look at the top N cards of your Draw Pile, then put any of them on the bottom in any order and the rest back on top in any order. If the Draw Pile has fewer than N cards, look at what\'s there.'] },
+  returnReleased: { term: 'Return from the Released Pile', section: '12', names: ['from your Released Pile'], quotes: [
+    '"return a creature card from your Released Pile to your hand" puts it in your hand at this Round\'s Level, like any card in hand. Its owner chooses which. With none there, nothing happens.'] },
+  loseGuard: { term: 'Loses Shield and Ward', section: '12', names: ['loses Shield and Ward'], quotes: ['Loses Shield and Ward until Dusk: the creature has no guard until Dusk.'], see: ['shield', 'ward'] },
+  noDamage: { term: 'Takes no damage from this attack', section: '12', names: ['takes no damage from this attack'], quotes: [
+    "the attack happens, and the attacker still takes any damage it would (hitting back, Riposte), but your creature takes none."] },
+  healFully: { term: 'Heal fully', section: '12', names: ['Fully heal', 'fully heal'], quotes: ["Heal fully: heal up to the creature's full Health."] },
+  realmsQuest: { term: 'Realms (a Quest)', section: '8.4', names: ['different Realms'], quotes: [
+    '"Summon creatures from N different Realms": each Realm counts once, whichever creature brought it. Campaign Creatures count.'], see: ['realm', 'quest'] },
   gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 

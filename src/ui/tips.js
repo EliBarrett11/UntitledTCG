@@ -39,6 +39,12 @@ export const TIP_TERMS = [
   ...K('siege', ['Siege'], 'keyword', '#f0c86e'),
   ...K('cantBeHealed', ["can't be healed"], 'rule · Location', '#c8d0dc'),
   ...K('construct', ['Construct'], 'Monster kind', '#c9b58e'),
+  // (Stage B3: sets 3 and 4's effects.)
+  ...K('foresee', ['Foresee'], 'effect', '#a9c6ff'),
+  ...K('returnReleased', ['from your Released Pile'], 'effect', '#a9c6ff'),
+  ...K('loseGuard', ['loses Shield and Ward'], 'effect', '#a9c6ff'),
+  ...K('noDamage', ['takes no damage from this attack'], 'effect', '#a9c6ff'),
+  ...K('healFully', ['Fully heal'], 'effect', '#a9c6ff'),
   ...K('rally', ['Rally'], 'trigger', '#ffad6b'),
   ...K('onAttack', ['On Attack'], 'trigger', '#ffad6b'),
   ...K('onDawn', ['On Dawn'], 'trigger', '#ffad6b'),

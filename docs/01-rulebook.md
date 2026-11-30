@@ -235,6 +235,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - A defeated Campaign Creature goes to the Released Pile.
 - **Quests** the engine can count: defeats, Locations dominated (each Location at a Dusk is 1; the Last Battle is 1), damage to the enemy Warlord, and Items bought from the Market.
 - **Prime summons** (approved by Elliott, 30 November 2026): "Summon N creatures at their Prime" counts each creature its owner summons at its Prime Level. Campaign Creatures count: they're always Prime.
+- **Realms** (approved by Elliott, 30 November 2026; The Realms United): "Summon creatures from N different Realms": each Realm counts once, whichever creature brought it. Campaign Creatures count.
 - **Place Locations** (approved by Elliott, 30 November 2026; The Drowned Fleet): "Place N Locations" counts each Location its owner places. A Legendary's own Location doesn't count (it isn't placed).
 - **Campaign lengths** (approved by Elliott, 23 November 2026): every Campaign is a **Side-Quest** (meant for the early game), **mid-length** (the mid-game) or **long** (the late game, like Lady Corwen's Commission). Its Campaign Creature's Level follows its length: **Level 4** for a Side-Quest, **Level 6** for a mid-length Campaign, **Level 8** for a long one. Campaign Creatures always arrive at their Prime.
 
@@ -257,6 +258,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - **Gold:** +1 at each Dawn, +1 for each enemy card defeated.
 - **Buying an Item** is an action. Buy one Item from your hand or the Market and use it at once, with its target. If it has no legal target, it can't be bought. (There's no Bag: decided by Elliott, 29 November 2026.)
 - **Held Items:** one per card. Lost when that card is defeated.
+  - **An Item that changes attack kind** (approved by Elliott, 30 November 2026; Hoarfrost Wand): while it's held, its holder's attacks are Arcane.
 - **Consumed Items:** resolve, then leave play.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).
 - **The Market:** one shared pool, starting with **one copy of every Item in the game**, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and **one Item on sale**, always shown with its **Stock**:
@@ -346,6 +348,13 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 **"Exerted:"** (approved by Elliott, 30 November 2026) before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).
 
 **Choose one** (approved by Elliott, 23 November 2026): an On Summon with modes. The player picks the mode as part of the Summon action. **"Prime: Choose both."** At Prime, a choose-one card does every mode.
+
+**Effects added with Batch 2, sets 3 and 4** (approved by Elliott, 30 November 2026):
+- **Foresee N:** look at the top N cards of your Draw Pile, then put any of them on the bottom in any order and the rest back on top in any order. If the Draw Pile has fewer than N cards, look at what's there.
+- **Return from the Released Pile:** "return a creature card from your Released Pile to your hand" puts it in your hand at this Round's Level, like any card in hand. Its owner chooses which. With none there, nothing happens.
+- **Loses Shield and Ward until Dusk:** the creature has no guard until Dusk.
+- **Takes no damage from this attack** (Sanctuary's React): the attack happens, and the attacker still takes any damage it would (hitting back, Riposte), but your creature takes none.
+- **Heal fully:** heal up to the creature's full Health.
 
 ### 12.3 When triggers happen at the same moment (stage N)
 
@@ -497,6 +506,43 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 86. **Overrun from The Glass Dunes** belongs to creatures standing there at the moment of the attack, like any Location passive.
 87. **The card wording** follows the game's templates (as reading 71): "this gets +1 Attack for good" reads "+1 Attack to it"; "becomes Active" reads "Make … Active"; "gets −1 Attack for good" reads "−1 Attack to …"; Siege Ladders' Adapt and Smoke and Mirrors' React are two sentences each; "becomes Veiled" reads "Make … Veiled"; the Banner's "Its holder has Inspire 1" reads "Inspire 1." (as Wraithbone Charm's "Drain."). Grizzik's Prime reads "**Prime:** The On Summon deals 2 damage instead."
 88. **Saelin's "Prime"** in docs/47 is the rule every Campaign Creature follows: always at its Prime (8.4).
+
+### Readings from stage B3: needing Elliott's approval
+
+*Built from docs/57, docs/49 and docs/51, with the readings found while building (89–106).*
+
+89. **When Foresee is chosen.** The Foresee choice comes once everything else set off by that action has resolved (other triggers, and the attack a React answered). Its player chooses before anyone acts again, and the rest of its effect ("then draw 1 card") resolves after the choice. The other player sees only that a Foresee is being chosen, and how many cards.
+90. **Foresee with no Draw Pile** looks at nothing: the Discard Pile isn't shuffled in to look at.
+91. **Two Foresees waiting at once** are chosen in the order they arose.
+92. **Returning from the Released Pile.**
+    - The Released Pile is public, so the card is chosen as part of the Summon (or with the Scroll's purchase), like an On Summon's target.
+    - Mott's Prime chooses two together, or the one there is.
+    - A Campaign Creature can't be returned: it isn't a deck card, as for Return to hand.
+    - The Scroll of Recall can't be bought with no creature card there, as no Item can be bought without a legal target (section 10).
+93. **"Loses Shield and Ward until Dusk"** takes every guard it has until Dusk, a Held Item's included, and a guard it gains later that Round (Sanctuary's Ward) doesn't work either.
+94. **Hoarfrost Wand:** its holder's attacks are Arcane for as long as it holds the Wand (so Wards guard against them, and Soaring no longer passes them over Shields).
+95. **"The enemy across from it" for a 2-lane creature** (the Fathomless Dread's Prime) is the enemy across from its first lane, or, with none there, its second.
+96. **Sanctuary's React** spares only the creature attacked: hitting back, Riposte and Cleave's splash on the creatures beside it still happen. With no damage dealt, nothing is defeated, so Overrun carries nothing over and Venom or Chill on the attacker don't act on it.
+97. **The Realms Quest** counts the Realm of each creature its owner summons, Legendaries and Campaign Creatures included; a creature returned to hand and summoned again brings nothing new.
+98. **Spring Tide's Favour** (Level 5 or less) is offered when the card Released for it meets the Favour, so the choice of what to Release and the target go together.
+99. **Aveline's "the creatures beside it"** are her own side's, as Inspire's (stage B1); The Weeping Mere still stops the heal.
+100. **Oriel's "that creature"** is the creature whose summoning set off the Rally; the Tidesinger's "your other Tideborn" doesn't include her.
+101. **The "Prime:" extras** change the On Summon they belong to:
+     - Kestra's "it also takes 2 damage" comes after it's Frozen.
+     - Posy's "draw 2 cards instead" replaces the 1.
+     - Quill's "it also hits each enemy creature beside that one" deals the same 2 damage to each.
+102. **Vaelith's "Prime: Exerted: On Summon"** works only when both hold: summoned at her Prime, and played Exerted.
+103. **Ruk's Triumph "this becomes Active"** thaws it, as any "becomes Active" does (reading 52). If it's then Ready it may attack again that Battle Phase.
+104. **The Hollow Hills' draw** is its owner's (the defeated creature's), as soon as the creature is defeated there.
+105. **The card wording** follows the game's templates (as readings 71 and 87):
+     - "an enemy creature becomes Frozen" reads "Make an enemy creature Frozen.";
+     - "this gets +X for good" reads "+X Attack to it.";
+     - "heal 2 to the creatures beside it" reads "Heal 2 to each creature beside it.";
+     - Favours repeat the whole effect ("Heal 3 to each of your creatures. Draw 1 card.");
+     - Hoarfrost Wand reads "+1 Attack. Chill. Its holder's attacks are Arcane.";
+     - Sanctuary's Adapt and Strat, and Aelinor's and Oriel's "+1 Attack and +1 Health", are two sentences each;
+     - "heal … fully" reads "Fully heal …".
+106. **Counts:** sets 3 and 4 bring the pool to 120 deck cards (docs/57 says 122: 29 + 31 + 60) and the Market to 14 Items (docs/57 says 15: the 8 before Batch 2 and its 6).
 
 ### Open questions
 
