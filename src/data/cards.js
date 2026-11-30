@@ -3959,6 +3959,1259 @@ export const CARDS = [
       ]
     },
     "text": "At Dusk, each creature here takes 1 damage."
+  },
+  {
+    "id": "gutterknife-cutthroat",
+    "cardType": "Character",
+    "series": "Light",
+    "firstName": "Snikkit",
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 3,
+    "traits": {
+      "race": "Goblin",
+      "class": "Rogue",
+      "realm": "The Red Steppe"
+    },
+    "forms": [
+      {
+        "id": "gutterknife-sneak",
+        "name": "Snikkit, the Gutterknife Sneak",
+        "art": "assets/cards/gutterknife-sneak.jpg",
+        "artFull": "assets/cards-v3/gutterknife-sneak.jpg",
+        "cardX": 720,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 1
+          },
+          "2": {
+            "attack": 2,
+            "health": 1
+          }
+        },
+        "keywords": {
+          "veiled": true
+        },
+        "trigger": null,
+        "text": [
+          "Veiled"
+        ],
+        "firstName": "Snikkit",
+        "title": "the Gutterknife Sneak"
+      },
+      {
+        "id": "gutterknife-cutthroat",
+        "name": "Snikkit, the Gutterknife Cutthroat",
+        "art": "assets/cards/gutterknife-cutthroat.jpg",
+        "artFull": "assets/cards-v3/gutterknife-cutthroat.jpg",
+        "cardX": 740,
+        "levels": {
+          "3": {
+            "attack": 3,
+            "health": 2,
+            "prime": {
+              "trigger": {
+                "on": "triumph",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  }
+                ]
+              }
+            },
+            "text": [
+              "Veiled",
+              "**Triumph:** Gain 1 Gold.",
+              "**Prime: Triumph:** Draw 1 card."
+            ]
+          },
+          "4": {
+            "attack": 3,
+            "health": 1
+          }
+        },
+        "keywords": {
+          "veiled": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "Veiled",
+          "**Triumph:** Gain 1 Gold."
+        ],
+        "firstName": "Snikkit",
+        "title": "the Gutterknife Cutthroat"
+      },
+      {
+        "id": "gutterknife-kingpin",
+        "name": "Snikkit, the Gutterknife Kingpin",
+        "art": "assets/cards/gutterknife-kingpin.jpg",
+        "artFull": "assets/cards-v3/gutterknife-kingpin.jpg",
+        "cardX": 740,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 2
+          },
+          "6": {
+            "attack": 4,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "veiled": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 2
+            }
+          ]
+        },
+        "text": [
+          "Veiled",
+          "**Triumph:** Gain 2 Gold."
+        ],
+        "firstName": "Snikkit",
+        "title": "the Gutterknife Kingpin"
+      }
+    ]
+  },
+  {
+    "id": "saltwhisper-tidecaller",
+    "cardType": "Character",
+    "series": "Mid",
+    "firstName": "Neris",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "prime": 7,
+    "traits": {
+      "race": "Tideborn",
+      "class": "Druid",
+      "realm": "The Sunken Coast"
+    },
+    "forms": [
+      {
+        "id": "saltwhisper-novice",
+        "name": "Neris, the Saltwhisper Novice",
+        "art": "assets/cards/saltwhisper-novice.jpg",
+        "artFull": "assets/cards-v3/saltwhisper-novice.jpg",
+        "cardX": 760,
+        "levels": {
+          "2": {
+            "attack": 1,
+            "health": 2
+          },
+          "3": {
+            "attack": 2,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": null,
+        "text": [
+          "Regrow 1"
+        ],
+        "firstName": "Neris",
+        "title": "the Saltwhisper Novice"
+      },
+      {
+        "id": "saltwhisper-tidecaller",
+        "name": "Neris, the Tidecaller",
+        "art": "assets/cards/saltwhisper-tidecaller.jpg",
+        "artFull": "assets/cards-v3/saltwhisper-tidecaller.jpg",
+        "cardX": 720,
+        "levels": {
+          "4": {
+            "attack": 2,
+            "health": 2
+          },
+          "5": {
+            "attack": 2,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "Regrow 1",
+          "**On Summon:** Heal 2 to each of your creatures in its Location."
+        ],
+        "firstName": "Neris",
+        "title": "the Tidecaller"
+      },
+      {
+        "id": "saltwhisper-deepmother",
+        "name": "Neris, the Deepmother",
+        "art": "assets/cards/saltwhisper-deepmother.jpg",
+        "artFull": "assets/cards-v3/saltwhisper-deepmother.jpg",
+        "cardX": 760,
+        "levels": {
+          "6": {
+            "attack": 3,
+            "health": 3
+          },
+          "7": {
+            "attack": 4,
+            "health": 5,
+            "prime": {
+              "trigger": {
+                "on": "summon",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "keyword",
+                    "keyword": "regrow",
+                    "amount": 1,
+                    "to": "eachOwnHere"
+                  }
+                ]
+              }
+            },
+            "text": [
+              "Regrow 2",
+              "**On Summon:** Heal 2 to each of your creatures in its Location.",
+              "**Prime: On Summon:** Regrow 1 for good to each of your creatures in its Location."
+            ]
+          }
+        },
+        "keywords": {
+          "regrow": 2
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "Regrow 2",
+          "**On Summon:** Heal 2 to each of your creatures in its Location."
+        ],
+        "firstName": "Neris",
+        "title": "the Deepmother"
+      }
+    ]
+  },
+  {
+    "id": "cairnbound-hexer",
+    "cardType": "Character",
+    "series": "Mid",
+    "firstName": "Hester",
+    "speed": "Swift",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 6,
+    "traits": {
+      "race": "Human",
+      "class": "Warlock",
+      "realm": "The Barrowmoor"
+    },
+    "forms": [
+      {
+        "id": "cairnbound-initiate",
+        "name": "Hester, the Cairnbound Initiate",
+        "art": "assets/cards/cairnbound-initiate.jpg",
+        "artFull": "assets/cards-v3/cairnbound-initiate.jpg",
+        "cardX": 780,
+        "levels": {
+          "2": {
+            "attack": 2,
+            "health": 1
+          },
+          "3": {
+            "attack": 3,
+            "health": 1
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": null,
+        "text": [
+          "Drain"
+        ],
+        "firstName": "Hester",
+        "title": "the Cairnbound Initiate"
+      },
+      {
+        "id": "cairnbound-hexer",
+        "name": "Hester, the Cairnbound Hexer",
+        "art": "assets/cards/cairnbound-hexer.jpg",
+        "artFull": "assets/cards-v3/cairnbound-hexer.jpg",
+        "cardX": 740,
+        "levels": {
+          "4": {
+            "attack": 3,
+            "health": 1
+          },
+          "5": {
+            "attack": 3,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2
+            }
+          ],
+          "exerted": true
+        },
+        "text": [
+          "Drain",
+          "**Exerted: On Summon:** 2 damage to an enemy creature."
+        ],
+        "firstName": "Hester",
+        "title": "the Cairnbound Hexer"
+      },
+      {
+        "id": "cairnbound-witch-queen",
+        "name": "Hester, the Cairnbound Witch-Queen",
+        "art": "assets/cards/cairnbound-witch-queen.jpg",
+        "artFull": "assets/cards-v3/cairnbound-witch-queen.jpg",
+        "cardX": 768,
+        "levels": {
+          "6": {
+            "attack": 5,
+            "health": 3,
+            "prime": {
+              "drainWarlord": true
+            },
+            "text": [
+              "Drain",
+              "**Exerted: On Summon:** 3 damage to an enemy creature.",
+              "**Prime:** Drain also heals your Warlord."
+            ]
+          },
+          "7": {
+            "attack": 4,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 3
+            }
+          ],
+          "exerted": true
+        },
+        "text": [
+          "Drain",
+          "**Exerted: On Summon:** 3 damage to an enemy creature."
+        ],
+        "firstName": "Hester",
+        "title": "the Cairnbound Witch-Queen"
+      }
+    ]
+  },
+  {
+    "id": "rimeguard-huscarl",
+    "cardType": "Character",
+    "series": "Heavy",
+    "firstName": "Brakka",
+    "speed": "Steady",
+    "attackKind": "Martial",
+    "guard": "Shield",
+    "prime": 7,
+    "traits": {
+      "race": "Orc",
+      "class": "Fighter",
+      "realm": "The Frostmarch"
+    },
+    "forms": [
+      {
+        "id": "rimeguard-shieldbearer",
+        "name": "Brakka, the Rimeguard Shieldbearer",
+        "art": "assets/cards/rimeguard-shieldbearer.jpg",
+        "artFull": "assets/cards-v3/rimeguard-shieldbearer.jpg",
+        "cardX": 760,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 2
+          },
+          "4": {
+            "attack": 2,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "inspire": 1
+        },
+        "trigger": null,
+        "text": [
+          "Inspire 1"
+        ],
+        "firstName": "Brakka",
+        "title": "the Rimeguard Shieldbearer"
+      },
+      {
+        "id": "rimeguard-huscarl",
+        "name": "Brakka, the Rimeguard Huscarl",
+        "art": "assets/cards/rimeguard-huscarl.jpg",
+        "artFull": "assets/cards-v3/rimeguard-huscarl.jpg",
+        "cardX": 760,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 3
+          },
+          "6": {
+            "attack": 3,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "inspire": 1
+        },
+        "trigger": null,
+        "text": [
+          "Inspire 1"
+        ],
+        "firstName": "Brakka",
+        "title": "the Rimeguard Huscarl"
+      },
+      {
+        "id": "rimeguard-warchief",
+        "name": "Brakka, the Rimeguard Warchief",
+        "art": "assets/cards/rimeguard-warchief.jpg",
+        "artFull": "assets/cards-v3/rimeguard-warchief.jpg",
+        "cardX": 760,
+        "levels": {
+          "7": {
+            "attack": 5,
+            "health": 5,
+            "prime": {
+              "inspireHealth": 1
+            },
+            "text": [
+              "Inspire 2",
+              "**Prime:** The creatures beside it also have +1 Health."
+            ]
+          },
+          "8": {
+            "attack": 4,
+            "health": 5
+          }
+        },
+        "keywords": {
+          "inspire": 2
+        },
+        "trigger": null,
+        "text": [
+          "Inspire 2"
+        ],
+        "firstName": "Brakka",
+        "title": "the Rimeguard Warchief"
+      }
+    ]
+  },
+  {
+    "id": "hearthbell-chaplain",
+    "cardType": "Character",
+    "series": "Mid",
+    "firstName": "Tobin",
+    "speed": "Slow",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "prime": 4,
+    "traits": {
+      "race": "Gnome",
+      "class": "Cleric",
+      "realm": "The Hearthvales"
+    },
+    "forms": [
+      {
+        "id": "hearthbell-acolyte",
+        "name": "Tobin, the Hearthbell Acolyte",
+        "art": "assets/cards/hearthbell-acolyte.jpg",
+        "artFull": "assets/cards-v3/hearthbell-acolyte.jpg",
+        "cardX": 760,
+        "levels": {
+          "2": {
+            "attack": 1,
+            "health": 2
+          },
+          "3": {
+            "attack": 1,
+            "health": 3
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "**Conquest:** Gain 1 Gold."
+        ],
+        "firstName": "Tobin",
+        "title": "the Hearthbell Acolyte"
+      },
+      {
+        "id": "hearthbell-chaplain",
+        "name": "Tobin, the Hearthbell Chaplain",
+        "art": "assets/cards/hearthbell-chaplain.jpg",
+        "artFull": "assets/cards-v3/hearthbell-chaplain.jpg",
+        "cardX": 720,
+        "levels": {
+          "4": {
+            "attack": 3,
+            "health": 4,
+            "prime": {
+              "trigger": {
+                "on": "summon",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "heal",
+                    "amount": 3,
+                    "to": "eachOwnHere"
+                  }
+                ]
+              }
+            },
+            "text": [
+              "**Conquest:** Gain 2 Gold.",
+              "**Prime: On Summon:** Heal 3 to each of your creatures in its Location."
+            ]
+          },
+          "5": {
+            "attack": 2,
+            "health": 4
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 2
+            }
+          ]
+        },
+        "text": [
+          "**Conquest:** Gain 2 Gold."
+        ],
+        "firstName": "Tobin",
+        "title": "the Hearthbell Chaplain"
+      },
+      {
+        "id": "hearthbell-abbot",
+        "name": "Tobin, the Hearthbell Abbot",
+        "art": "assets/cards/hearthbell-abbot.jpg",
+        "artFull": "assets/cards-v3/hearthbell-abbot.jpg",
+        "cardX": 700,
+        "levels": {
+          "6": {
+            "attack": 2,
+            "health": 5
+          },
+          "7": {
+            "attack": 3,
+            "health": 5
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "amount": 2,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "**Conquest:** Gain 2 Gold. Heal 2 to each of your creatures in its Location."
+        ],
+        "firstName": "Tobin",
+        "title": "the Hearthbell Abbot"
+      }
+    ]
+  },
+  {
+    "id": "frosthewn-giant",
+    "cardType": "Monster",
+    "series": "Heavy",
+    "speed": "Slow",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 6,
+    "traits": {
+      "kind": "Giant",
+      "realm": "The Frostmarch"
+    },
+    "forms": [
+      {
+        "id": "frosthewn-youngling",
+        "name": "Frosthewn Youngling",
+        "art": "assets/cards/frosthewn-youngling.jpg",
+        "artFull": "assets/cards-v3/frosthewn-youngling.jpg",
+        "cardX": 760,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 5
+          },
+          "4": {
+            "attack": 2,
+            "health": 6
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self"
+            }
+          ]
+        },
+        "text": [
+          "**On Wounded:** +1 Attack to it."
+        ]
+      },
+      {
+        "id": "frosthewn-giant",
+        "name": "Frosthewn Giant",
+        "art": "assets/cards/frosthewn-giant.jpg",
+        "artFull": "assets/cards-v3/frosthewn-giant.jpg",
+        "cardX": 768,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 6
+          },
+          "6": {
+            "attack": 4,
+            "health": 8,
+            "prime": {
+              "keywords": {
+                "armour": 1
+              }
+            },
+            "text": [
+              "**On Wounded:** +1 Attack to it.",
+              "**Prime:** Armour 1"
+            ]
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self"
+            }
+          ]
+        },
+        "text": [
+          "**On Wounded:** +1 Attack to it."
+        ]
+      },
+      {
+        "id": "frosthewn-jarl",
+        "name": "Frosthewn Jarl",
+        "art": "assets/cards/frosthewn-jarl.jpg",
+        "artFull": "assets/cards-v3/frosthewn-jarl.jpg",
+        "cardX": 760,
+        "levels": {
+          "7": {
+            "attack": 3,
+            "health": 7
+          },
+          "8": {
+            "attack": 4,
+            "health": 7
+          }
+        },
+        "keywords": {
+          "cleave": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self"
+            }
+          ]
+        },
+        "text": [
+          "Cleave",
+          "**On Wounded:** +1 Attack to it."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cairnlight-shade",
+    "cardType": "Monster",
+    "series": "Light",
+    "speed": "Swift",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "prime": 4,
+    "traits": {
+      "kind": "Spirit",
+      "realm": "The Barrowmoor"
+    },
+    "forms": [
+      {
+        "id": "cairnlight-wisp",
+        "name": "Cairnlight Wisp",
+        "art": "assets/cards/cairnlight-wisp.jpg",
+        "artFull": "assets/cards-v3/cairnlight-wisp.jpg",
+        "cardX": 720,
+        "levels": {
+          "1": {
+            "attack": 2,
+            "health": 3
+          },
+          "2": {
+            "attack": 3,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "veiled": true
+        },
+        "trigger": null,
+        "text": [
+          "Veiled"
+        ]
+      },
+      {
+        "id": "cairnlight-shade",
+        "name": "Cairnlight Shade",
+        "art": "assets/cards/cairnlight-shade.jpg",
+        "artFull": "assets/cards-v3/cairnlight-shade.jpg",
+        "cardX": 730,
+        "levels": {
+          "3": {
+            "attack": 3,
+            "health": 3
+          },
+          "4": {
+            "attack": 5,
+            "health": 4,
+            "prime": {
+              "keywords": {
+                "ambush": true
+              }
+            },
+            "text": [
+              "Veiled",
+              "**On Attack:** 1 damage to another enemy creature in its target's Location.",
+              "**Prime:** Ambush"
+            ]
+          }
+        },
+        "keywords": {
+          "veiled": true
+        },
+        "trigger": {
+          "on": "attack",
+          "target": "otherEnemyThere",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "Veiled",
+          "**On Attack:** 1 damage to another enemy creature in its target's Location."
+        ]
+      },
+      {
+        "id": "cairnlight-revenant",
+        "name": "Cairnlight Revenant",
+        "art": "assets/cards/cairnlight-revenant.jpg",
+        "artFull": "assets/cards-v3/cairnlight-revenant.jpg",
+        "cardX": 768,
+        "levels": {
+          "5": {
+            "attack": 4,
+            "health": 4
+          },
+          "6": {
+            "attack": 5,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "veiled": true,
+          "drain": true
+        },
+        "trigger": null,
+        "text": [
+          "Veiled",
+          "Drain"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gloamtide-maw",
+    "cardType": "Monster",
+    "series": "Mid",
+    "speed": "Steady",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 5,
+    "traits": {
+      "kind": "Horror",
+      "realm": "The Mistveil"
+    },
+    "forms": [
+      {
+        "id": "gloamtide-lurker",
+        "name": "Gloamtide Lurker",
+        "art": "assets/cards/gloamtide-lurker.jpg",
+        "artFull": "assets/cards-v3/gloamtide-lurker.jpg",
+        "cardX": 800,
+        "levels": {
+          "2": {
+            "attack": 2,
+            "health": 4
+          },
+          "3": {
+            "attack": 3,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": null,
+        "text": [
+          "Drain"
+        ]
+      },
+      {
+        "id": "gloamtide-maw",
+        "name": "Gloamtide Maw",
+        "art": "assets/cards/gloamtide-maw.jpg",
+        "artFull": "assets/cards-v3/gloamtide-maw.jpg",
+        "cardX": 720,
+        "levels": {
+          "4": {
+            "attack": 3,
+            "health": 4
+          },
+          "5": {
+            "attack": 4,
+            "health": 6,
+            "prime": {
+              "forGood": true
+            },
+            "text": [
+              "Drain",
+              "**On Summon:** −2 Attack until Dusk to an enemy creature across from it.",
+              "**Prime:** The −2 Attack is for good."
+            ]
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "acrossEnemy",
+          "ops": [
+            {
+              "op": "tempAttack",
+              "amount": -2
+            }
+          ]
+        },
+        "text": [
+          "Drain",
+          "**On Summon:** −2 Attack until Dusk to an enemy creature across from it."
+        ]
+      },
+      {
+        "id": "gloamtide-horror",
+        "name": "Gloamtide Horror",
+        "art": "assets/cards/gloamtide-horror.jpg",
+        "artFull": "assets/cards-v3/gloamtide-horror.jpg",
+        "cardX": 660,
+        "levels": {
+          "6": {
+            "attack": 4,
+            "health": 5
+          },
+          "7": {
+            "attack": 4,
+            "health": 6
+          }
+        },
+        "keywords": {
+          "drain": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "acrossEnemy",
+          "ops": [
+            {
+              "op": "tempAttack",
+              "amount": -2
+            }
+          ]
+        },
+        "text": [
+          "Drain",
+          "**On Summon:** −2 Attack until Dusk to an enemy creature across from it."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blood-pact",
+    "cardType": "Action",
+    "name": "Blood Pact",
+    "art": "assets/cards/blood-pact.jpg",
+    "artFull": "assets/cards-v3/blood-pact.jpg",
+    "cardX": 800,
+    "traits": {
+      "class": "Warlock"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "tempKeyword",
+            "keyword": "drain"
+          },
+          {
+            "op": "tempHealth",
+            "amount": 2
+          }
+        ],
+        "text": "Drain until Dusk to your creature being attacked. +2 Health until Dusk to it."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "none",
+        "ops": [
+          {
+            "op": "draw",
+            "amount": 2
+          }
+        ],
+        "exerted": {
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 3
+            }
+          ]
+        },
+        "text": "Draw 2 cards. **Exerted:** Draw 3 cards instead."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "enemy",
+        "ops": [
+          {
+            "op": "damage",
+            "amount": 3
+          },
+          {
+            "op": "tempKeyword",
+            "keyword": "drain",
+            "to": "eachOwnThere"
+          }
+        ],
+        "text": "3 damage to an enemy creature. Drain until Dusk to each of your creatures in its Location."
+      }
+    }
+  },
+  {
+    "id": "wild-growth",
+    "cardType": "Action",
+    "name": "Wild Growth",
+    "art": "assets/cards/wild-growth.jpg",
+    "artFull": "assets/cards-v3/wild-growth.jpg",
+    "cardX": 780,
+    "traits": {
+      "class": "Druid"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "heal",
+            "amount": 3
+          },
+          {
+            "op": "keyword",
+            "keyword": "regrow",
+            "amount": 1
+          }
+        ],
+        "text": "Heal 3 to your creature being attacked. Regrow 1 for good to it."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "ownLocation",
+        "ops": [
+          {
+            "op": "keyword",
+            "keyword": "regrow",
+            "amount": 1
+          }
+        ],
+        "text": "Regrow 1 for good to each of your creatures in a Location."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "ownLocation",
+        "ops": [
+          {
+            "op": "health",
+            "amount": 2
+          }
+        ],
+        "text": "+2 Health to each of your creatures in a Location."
+      }
+    }
+  },
+  {
+    "id": "the-long-winter",
+    "cardType": "Event",
+    "name": "The Long Winter",
+    "art": "assets/cards/the-long-winter.jpg",
+    "artFull": "assets/cards-v3/the-long-winter.jpg",
+    "cardX": 820,
+    "release": 2,
+    "target": "enemyLocation",
+    "ops": [
+      {
+        "op": "freeze"
+      }
+    ],
+    "text": "Make each enemy creature in a Location Frozen.",
+    "favour": {
+      "condition": {
+        "realm": "The Frostmarch"
+      },
+      "conditionText": "a Frostmarch creature",
+      "ops": [
+        {
+          "op": "freeze"
+        },
+        {
+          "op": "damage",
+          "amount": 1
+        }
+      ],
+      "text": "Make each enemy creature in a Location Frozen. 1 damage to them."
+    }
+  },
+  {
+    "id": "wraithbone-charm",
+    "cardType": "Item",
+    "name": "Wraithbone Charm",
+    "art": "assets/cards/wraithbone-charm.jpg",
+    "artFull": "assets/cards-v3/wraithbone-charm.jpg",
+    "cardX": 730,
+    "price": 2,
+    "rarity": "Uncommon",
+    "kind": "Held",
+    "ops": [
+      {
+        "op": "attack",
+        "amount": 1
+      },
+      {
+        "op": "keyword",
+        "keyword": "drain"
+      }
+    ],
+    "text": "+1 Attack. Drain."
+  },
+  {
+    "id": "tidebrew-tonic",
+    "cardType": "Item",
+    "name": "Tidebrew Tonic",
+    "art": "assets/cards/tidebrew-tonic.jpg",
+    "artFull": "assets/cards-v3/tidebrew-tonic.jpg",
+    "cardX": 750,
+    "price": 1,
+    "rarity": "Common",
+    "kind": "Consumed",
+    "target": "own",
+    "ops": [
+      {
+        "op": "heal",
+        "amount": 3
+      },
+      {
+        "op": "keyword",
+        "keyword": "regrow",
+        "amount": 1
+      }
+    ],
+    "text": "Heal 3 to one of your creatures. Regrow 1 for good to it."
+  },
+  {
+    "id": "the-rimefields",
+    "cardType": "Location",
+    "name": "The Rimefields",
+    "art": "assets/cards/the-rimefields.jpg",
+    "artFull": "assets/cards-v3/the-rimefields.jpg",
+    "cardX": 768,
+    "tileX": 820,
+    "tileY": 400,
+    "width": 2,
+    "rounds": 3,
+    "passive": {
+      "ops": [
+        {
+          "op": "keyword",
+          "keyword": "chill"
+        }
+      ]
+    },
+    "text": "Creatures here have Chill."
+  },
+  {
+    "id": "the-barrow-vigil",
+    "cardType": "Campaign",
+    "name": "The Barrow Vigil",
+    "art": "assets/cards/the-barrow-vigil.jpg",
+    "artFull": "assets/cards-v3/the-barrow-vigil.jpg",
+    "cardX": 768,
+    "length": "Side-Quest",
+    "quest": {
+      "kind": "primeSummons",
+      "need": 3,
+      "text": "Summon 3 creatures at their Prime."
+    },
+    "order": {
+      "cost": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1 card."
+    },
+    "campaignCreature": {
+      "id": "halden-the-barrow-warden",
+      "cardType": "Character",
+      "name": "Halden, the Barrow Warden",
+      "art": "assets/cards/halden-the-barrow-warden.jpg",
+      "artFull": "assets/cards-v3/halden-the-barrow-warden.jpg",
+      "cardX": 820,
+      "traits": {
+        "race": "Dwarf",
+        "class": "Cleric",
+        "realm": "The Barrowmoor"
+      },
+      "speed": "Slow",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "level": 4,
+      "attack": 3,
+      "health": 4,
+      "keywords": {},
+      "trigger": {
+        "on": "summon",
+        "target": "none",
+        "ops": [
+          {
+            "op": "heal",
+            "amount": 3,
+            "to": "eachOwnHere"
+          }
+        ]
+      },
+      "text": [
+        "**On Summon:** Heal 3 to each of your creatures in its Location."
+      ]
+    }
   }
 ];
 

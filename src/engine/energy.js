@@ -30,16 +30,20 @@ export function refreshEnergy(p, round) {
   return before - p.exhaust.length;
 }
 
-// Base Energy first; Exert only covers the shortfall.
-export function splitCost(p, cost) {
-  const fromBase = Math.min(cost, p.baseEnergy);
+// Base Energy first; Exert only covers the shortfall. (Stage B1, reading a: when a card with an "Exerted:" line is played
+// "Exerted", 1 point of its cost is paid with Exert even if Base Energy would cover it.)
+export function splitCost(p, cost, exert = false) {
+  const fromBase = Math.min(cost, p.baseEnergy, exert && cost > 0 ? cost - 1 : cost);
   return { fromBase, fromExert: cost - fromBase };
 }
+// Stage B1: whether this cost would spend Exert anyway (a shortfall), and whether it could be played "Exerted" by choice.
+export const coversWithBase = (p, cost) => p.baseEnergy >= cost;
+export const canExert = (p, cost) => cost > 0 && availableExert(p) >= 1 && canPay(p, cost);
 
 // Pays a cost. Each Exert point spent becomes Exhausted in the fastest free Recovery Position.
-export function payCost(p, cost, round) {
+export function payCost(p, cost, round, exert = false) {
   if (!canPay(p, cost)) throw new Error(`Not enough Energy: cost ${cost}`);
-  const { fromBase, fromExert } = splitCost(p, cost);
+  const { fromBase, fromExert } = splitCost(p, cost, exert);
   p.baseEnergy -= fromBase;
   for (let i = 0; i < fromExert; i++) {
     const taken = p.exhaust.map((x) => x.position);

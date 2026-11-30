@@ -156,6 +156,8 @@ const triggerHtml = (l) => {
   return m ? `<b>${esc(m[1])}</b> · ${esc(m[2])}` : esc(l);
 };
 const triggerLines = (c) => creatureLines(c).filter((l) => l.startsWith('**'));
+// (Stage B1: an Action mode's "Exerted:" alternative, in bold: "Draw 2 cards. Exerted: Draw 3 cards instead.")
+const modeHtml = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, '<b class="cv-exerted">$1</b>');
 
 function typeText(c) {
   if (isCreature(c)) {
@@ -271,7 +273,7 @@ function fullRules(c, opts, dense = false) {
   }
   switch (c.cardType) {
     case 'Action': {
-      const rows = Object.entries(c.modes).map(([m, x], i, all) => `<div class="cv-mode${i === all.length - 1 ? ' last' : ''}" data-z="text"><span class="cv-mode-name nowrap" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span><span class="cv-mode-text">${esc(x.text)}</span><span class="cv-mode-cost nowrap">${CRYSTAL_ICON}${x.cost}</span></div>`);
+      const rows = Object.entries(c.modes).map(([m, x], i, all) => `<div class="cv-mode${i === all.length - 1 ? ' last' : ''}" data-z="text"><span class="cv-mode-name nowrap" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span><span class="cv-mode-text">${modeHtml(x.text)}</span><span class="cv-mode-cost nowrap">${CRYSTAL_ICON}${x.cost}</span></div>`);
       const lines = Object.values(c.modes).reduce((n, x) => n + linesOf(x.text, 30), 0);
       add(`<div class="cv-modes">${rows.join('')}</div>`, lines, Object.keys(c.modes).length * 12);
       // One target for every mode: its words, from the wording templates.

@@ -37,7 +37,7 @@ export const GLOSSARY = Object.freeze({
     'Base Energy is the Round number, up to 10. Passing adds 1 (section 5.2), which can go past 10. Unspent Base Energy is lost at the end of the Round.',
     "An action can't be taken if Base Energy plus available Exert is less than its cost."], see: ['exert'] },
   exert: { term: 'Exert', section: '6', names: ['Exert'], quotes: [
-    'Exert: extra points beyond Base Energy.', 'The Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7 and 3 from Round 8.', 'Exert can only cover a shortfall: Base Energy is spent first.'], see: ['exhaust'] },
+    'Exert: extra points beyond Base Energy.', 'The Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7 and 3 from Round 8.', 'Exert can only cover a shortfall: Base Energy is spent first.'], see: ['exhaust', 'exerted'] },
   exhaust: { term: 'Exhaust', section: '6', names: ['Exhausted', 'Exhaust'], quotes: [
     'each Exert point spent becomes Exhausted and recovers at a later Dawn, by the fastest free Recovery Position',
     'A position is free again once its point has recovered. Points never move up a position.'] },
@@ -179,6 +179,28 @@ export const GLOSSARY = Object.freeze({
     "Its Campaign Creature's Level follows its length: Level 4 for a Side-Quest, Level 6 for a mid-length Campaign, Level 8 for a long one. Campaign Creatures always arrive at their Prime."], see: ['campaignCreature'] },
   returnToHand: { term: 'Return to hand', section: '12', names: ["owner's hand"], quotes: [
     "Return to hand: the card goes back to its owner's hand at this Round's Level; damage and anything it gained are lost; its Held Item goes to the Market's pool."] },
+  // Stage B1 (New Cards Batch 2, set 1: the V1 keywords and triggers, approved by Elliott, 30 November 2026).
+  veiled: { term: 'Veiled', section: '12.1', names: ['Veiled'], quotes: ["It can't be attacked until it has attacked or used an ability."], see: ['shield', 'ward'] },
+  drain: { term: 'Drain', section: '12.1', names: ['Drain'], quotes: [
+    'Damage it deals to a creature heals it by the same amount, including the damage it deals when it hits back.',
+    '"heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.'], see: ['warlord'] },
+  regrow: { term: 'Regrow X', section: '12.1', names: ['Regrow', 'Regrows'], quotes: [
+    'At each Dawn, it heals X (at the Dawn healing step).',
+    'A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.'], see: ['dawn', 'forGood'] },
+  inspire: { term: 'Inspire X', section: '12.1', names: ['Inspire'], quotes: [
+    'The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends.'] },
+  cleave: { term: 'Cleave', section: '12.1', names: ['Cleave'], quotes: [
+    "When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target's side, as for Inspire)."], see: ['inspire'] },
+  forGood: { term: 'For good', section: '12.1', names: ['for good'], quotes: [
+    'a keyword given "for good" (Neris\'s Prime, Wild Growth, Tidebrew Tonic) is a lasting keyword. A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.'] },
+  triumph: { term: 'Triumph', section: '12.2', names: ['Triumph'], quotes: ["resolves just after this creature's attack defeats a creature."] },
+  onWounded: { term: 'On Wounded', section: '12.2', names: ['On Wounded'], quotes: ['resolves each time it takes damage and survives.'] },
+  conquest: { term: 'Conquest', section: '12.2', names: ['Conquest'], quotes: ['resolves at Dusk when its owner dominates its Location, after dominance is scored.'], see: ['dominance'] },
+  exerted: { term: '"Exerted:" lines', section: '6, 12.2', names: ['Exerted:', 'Exerted'], quotes: [
+    'before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).',
+    'when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.'], see: ['exert'] },
+  primeSummons: { term: 'Prime summons', section: '8.4', names: ['at their Prime'], quotes: [
+    '"Summon N creatures at their Prime" counts each creature its owner summons at its Prime Level. Campaign Creatures count: they\'re always Prime.'], see: ['quest', 'prime'] },
   gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 

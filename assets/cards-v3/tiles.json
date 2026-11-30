@@ -7,5 +7,6 @@
  "the-sunlit-shrine": { "tileX": 780, "tileY": 420, "landmark": "the shrine and its basin" },
  "stormbreak-crags": { "tileX": 840, "tileY": 360, "landmark": "the lightning-struck spire" },
  "the-ashfall": { "tileX": 840, "tileY": 440, "landmark": "the burning cleft" },
- "the-drowned-reach": { "tileX": 800, "tileY": 420, "landmark": "the drowned lighthouse" }
+ "the-drowned-reach": { "tileX": 800, "tileY": 420, "landmark": "the drowned lighthouse" },
+ "the-rimefields": { "tileX": 820, "tileY": 400, "landmark": "the frozen siege engine under the ice spires" }
 }

@@ -16,11 +16,11 @@ const withArt = CARDS.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreatur
 test('every card has its new art: the card crop, its full scene and its crop centre, recorded from the art', () => {
   // (54 at stage A; stage N's New Cards Batch 1 adds 60: every new form, card and Campaign Creature, The Ashfall's art,
   // and The Drowned Reach. Stage N2: Knives in the Dark (once the Night Raid Event) awaits its new art, showing Art
-  // Pending: its old picture is retired.)
+  // Pending: its old picture is retired. Stage B1: Batch 2 set 1 adds 32, docs/46.)
   const PENDING = ['knives-in-the-dark'];
   const pendingOf = (x) => PENDING.includes(x.art.split('/').pop().replace('.jpg', '')) && !existsSync(x.art);
-  assert.equal(withArt.length, 114);
-  assert.equal(ART.size, 114 - withArt.filter(pendingOf).length);
+  assert.equal(withArt.length, 146);
+  assert.equal(ART.size, 146 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter((y) => !pendingOf(y))) {
     const id = x.art.split('/').pop().replace('.jpg', '');
     assert.ok(existsSync(x.art), `${x.art} exists`);
@@ -30,14 +30,14 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   }
   // (docs/cards.json carries the same, written by tools/buildcards.mjs.)
   const jsonArt = json.cards.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreature ? [d.campaignCreature] : [])]).filter((x) => x.art);
-  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 114 - withArt.filter(pendingOf).length);
+  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 146 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter(pendingOf)) assert.ok(!x.artFull && !existsSync(x.art.replace('cards/', 'cards-v3/')), `${x.art}: Art Pending, no old picture`);
 });
 
 test('Location tiles: each has its focus point, and a tile of any width is drawn around it', () => {
   const tiles = JSON.parse(readFileSync('assets/cards-v3/tiles.json', 'utf8'));
   // (Stage N: the new Locations and both Legendaries' Locations too.)
-  for (const id of ['ironroot-pass', 'emberfall-ruins', 'mistveil-marshes', 'gallows-hill', 'the-sunlit-shrine', 'stormbreak-crags', 'the-ashfall', 'the-drowned-reach']) {
+  for (const id of ['ironroot-pass', 'emberfall-ruins', 'mistveil-marshes', 'gallows-hill', 'the-sunlit-shrine', 'stormbreak-crags', 'the-ashfall', 'the-drowned-reach', 'the-rimefields']) {
     const c = cardAtRound(id, 1, 'x');
     assert.deepEqual([c.tileX, c.tileY], [tiles[id].tileX, tiles[id].tileY]);
     for (const lanes of [2, 3, 4]) {
@@ -58,7 +58,9 @@ test('Location tiles: each has its focus point, and a tile of any width is drawn
 test('Characters have first names shared by all three forms, and three forms are renamed', () => {
   const FIRST = { 'oathsworn-recruit': 'Garrick', 'hollowfoot-cutpurse': 'Fennick', 'ashen-spire-apprentice': 'Corvin', 'deepforge-acolyte': 'Brenna', 'thornwood-scout': 'Ilyra', 'ironhide-brawler': 'Gorran', 'cinderwick-prodigy': 'Tilda', 'duskmere-oracle': 'Elowen',
     // Stage N (New Cards Batch 1).
-    'lanternhall-minstrel': 'Maren', 'stonewatch-bulwark': 'Hilde', 'nightglass-blade': 'Vessa', 'hearthmoor-keeper': 'Tamsin', 'redmaw-shaman': 'Grusha', 'cogwright-inventor': 'Pell' };
+    'lanternhall-minstrel': 'Maren', 'stonewatch-bulwark': 'Hilde', 'nightglass-blade': 'Vessa', 'hearthmoor-keeper': 'Tamsin', 'redmaw-shaman': 'Grusha', 'cogwright-inventor': 'Pell',
+    // Stage B1 (New Cards Batch 2, set 1).
+    'gutterknife-cutthroat': 'Snikkit', 'saltwhisper-tidecaller': 'Neris', 'cairnbound-hexer': 'Hester', 'rimeguard-huscarl': 'Brakka', 'hearthbell-chaplain': 'Tobin' };
   for (const d of CARDS.filter((x) => x.cardType === 'Character')) {
     assert.equal(d.firstName, FIRST[d.id], d.id);
     for (const f of d.forms) {

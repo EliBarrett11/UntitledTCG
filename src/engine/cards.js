@@ -78,7 +78,18 @@ export function creatureAtLevel(def, level, uid) {
     primeKeywords: stage === 'prime' ? Object.keys(prime?.keywords ?? {}) : [],
     // (trigger: the first, for the interface's labels; triggers: all of them. chooseBoth: "Prime: Choose both".)
     trigger: triggers[0] ?? null, triggers, chooseBoth: stage === 'prime' && !!prime?.chooseBoth,
+    // (Stage B1: the "Prime:" abilities that are neither keywords nor triggers: Hester's Drain heals her Warlord too;
+    // Brakka's Inspire gives +1 Health; the Gloamtide's −2 Attack is for good.)
+    ...primeExtrasAt(prime, stage),
   };
+}
+function primeExtrasAt(prime, stage) {
+  if (stage !== 'prime' || !prime) return {};
+  const out = {};
+  if (prime.drainWarlord) out.drainWarlord = true;
+  if (prime.inspireHealth) out.inspireHealth = prime.inspireHealth;
+  if (prime.forGood) out.forGood = true;
+  return out;
 }
 
 // A card instance as it is this Round (off the battlefield, Characters and Monsters take this Round's Level).

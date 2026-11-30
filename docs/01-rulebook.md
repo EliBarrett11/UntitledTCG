@@ -87,6 +87,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 - **Exert:** extra points beyond Base Energy.
   - The Exert maximum is 0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7 and 3 from Round 8. (Decided by Elliott, 29 November 2026; it was 1, 2, then 3.)
   - Exert can only cover a shortfall: Base Energy is spent first.
+  - **"Exerted:" plays** (stage B1, reading a): when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.
 - **Exhaust:** each Exert point spent becomes Exhausted and recovers at a later Dawn, by the fastest free **Recovery Position**:
 
   | Recovery Position | Recovers at Dawn… |
@@ -231,6 +232,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
   (There's no waiting queue and no arrival step any more: the Campaign Creature arrives when its player summons it.)
 - A defeated Campaign Creature goes to the Released Pile.
 - **Quests** the engine can count: defeats, Locations dominated (each Location at a Dusk is 1; the Last Battle is 1), damage to the enemy Warlord, and Items bought from the Market.
+- **Prime summons** (approved by Elliott, 30 November 2026): "Summon N creatures at their Prime" counts each creature its owner summons at its Prime Level. Campaign Creatures count: they're always Prime.
 - **Campaign lengths** (approved by Elliott, 23 November 2026): every Campaign is a **Side-Quest** (meant for the early game), **mid-length** (the mid-game) or **long** (the late game, like Lady Corwen's Commission). Its Campaign Creature's Level follows its length: **Level 4** for a Side-Quest, **Level 6** for a mid-length Campaign, **Level 8** for a long one. Campaign Creatures always arrive at their Prime.
 
 ## 9. Locations
@@ -308,6 +310,15 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **Tinker** | Whenever you buy an Item from the Market, this gets +1/+1 for good. (Approved by Elliott, 23 November 2026.) |
 | **Chill** | A creature that damages this one becomes **Frozen**: Spent, and it stays Spent at the next Dawn, then thaws (section 7). (Revised and approved by Elliott, 23 November 2026, docs/35.) |
 | **Frenzy** | While damaged, it has +2 Attack. (Approved by Elliott, 23 November 2026.) |
+| **Veiled** | It can't be attacked until it has attacked or used an ability. (Approved by Elliott, 30 November 2026.) |
+| **Drain** | Damage it deals to a creature heals it by the same amount, including the damage it deals when it hits back. (Approved by Elliott, 30 November 2026.) |
+| **Regrow X** | At each Dawn, it heals X (at the Dawn healing step). (Approved by Elliott, 30 November 2026.) |
+| **Inspire X** | The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends. (Approved by Elliott, 30 November 2026.) |
+| **Cleave** | When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target's side, as for Inspire). (Approved by Elliott, 30 November 2026.) |
+
+**Drain can heal your Warlord** (Hester's Prime, approved by Elliott, 30 November 2026): "heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.
+
+**"For good"** (approved by Elliott, 30 November 2026): a keyword given "for good" (Neris's Prime, Wild Growth, Tidebrew Tonic) is a lasting keyword. A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.
 
 ### 12.2 Triggers (approved by Elliott, 13 November 2026)
 
@@ -320,8 +331,13 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **On Attack** | resolves when the creature attacks, after the target is chosen and before damage. (Approved by Elliott, 23 November 2026.) |
 | **On Dawn** | resolves at each Dawn while the creature is on the battlefield, at the Dawn healing step. (Approved by Elliott, 23 November 2026.) |
 | **On Dusk** | resolves at each Dusk while the creature is on the battlefield, before dominance is scored. (Approved by Elliott, 23 November 2026.) |
+| **Triumph** | resolves just after this creature's attack defeats a creature. (Approved by Elliott, 30 November 2026.) |
+| **On Wounded** | resolves each time it takes damage and survives. (Approved by Elliott, 30 November 2026.) |
+| **Conquest** | resolves at Dusk when its owner dominates its Location, after dominance is scored. (Approved by Elliott, 30 November 2026.) |
 
 **"Prime:"** before a trigger means it works only if the creature was summoned at its Prime Level (7.1). A "Prime:" keyword ("Prime: Ambush") is the same: the creature has it only if it was summoned at its Prime Level.
+
+**"Exerted:"** (approved by Elliott, 30 November 2026) before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).
 
 **Choose one** (approved by Elliott, 23 November 2026): an On Summon with modes. The player picks the mode as part of the Summon action. **"Prime: Choose both."** At Prime, a choose-one card does every mode.
 
@@ -432,6 +448,28 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 *Reading 61 and the note on reading c approved by Elliott, 30 November 2026.*
 
 61. **"Every Item in the game"** is every Item card in `docs/cards.json` (8 today), one copy each, deck copies or not. An Item in a deck is still in that deck too, so a game can hold more than one copy of it (one in the Market's pool, the others in decks); used and lost Items go to the pool as before, so the pool can hold duplicates.
+
+### Readings from stage B1: needing Elliott's approval
+
+*Built as docs/52 section 3 sets them out (a–e), with the readings found while building (62–72).*
+
+- **a. How Exert is spent for "Exerted:".** When you play a card with an "Exerted:" line you may choose to pay with Exert even if Base Energy would cover it; the Exert then goes to Exhaust as usual. The Summon or play action offers both choices ("Play" and "Play, Exerted"). Paying for a shortfall with Exert also counts as Exerted.
+- **b. Veiled and guards.** A Veiled creature doesn't guard: its Shield or Ward starts working once it's no longer Veiled.
+- **c. What ends Veiled:** only attacking. Creatures have no other actions, and On Attack is part of the attack. A creature made Veiled by an effect follows the same rule.
+- **d. Cleave and On Attack together:** the On Attack resolves first, then the attack's damage and Cleave's damage at the same moment.
+- **e. Trigger order** for new triggers that happen together (for example two On Wounded from one Cleave): the same fixed order as 12.3: the active player's first, then left to right.
+
+62. **"Play, Exerted" pays exactly 1 Exert** (or the whole shortfall, if Base Energy is short). Paying more Exert than that is never offered: it would change nothing but the cost.
+63. **Veiled ends the moment the attack is made,** even if the attack then fizzles or is stopped by a React. A Veiled creature can't be chosen as an attack's target; Actions, Events, Items and triggers can still target it.
+64. **Drain heals at the same moment as the damage,** before defeats are checked, so a Drain creature can survive a trade it would otherwise lose. It heals the damage dealt after Armour, up to its Health. Every kind of damage the creature itself deals counts: its attack, hitting back, Cleave, Riposte and its own triggers (Hester's "Exerted: On Summon" heals her).
+65. **Triumph resolves once for each creature its attack defeats,** Cleave's defeats included. It doesn't resolve if the attacker is defeated in the same trade.
+66. **On Wounded** resolves once the damage of that moment has settled, only if the creature is still on the battlefield (Undying counts as surviving). Damage that Armour reduces to 0 isn't taken, so it doesn't trigger.
+67. **Conquest and "its Location":** the placed Location the creature stands in, or the whole battlefield in the Last Battle. The Wilds are never dominated, so a creature in the Wilds never has Conquest resolve.
+68. **Inspire and Cleave ignore Location borders:** "beside" is the next space, whatever Location or Wilds lane it's in. Inspire's bonus works like a Location's: it comes and goes as creatures move in and out beside it, and losing Brakka's +1 Health never defeats a creature.
+69. **"An enemy creature across from it"** (the Gloamtide's On Summon) is an enemy creature in either of the lanes it arrives in, chosen as part of the Summon action (as reading 55); with none, it does nothing.
+70. **"Another enemy creature in its target's Location"** (Cairnlight Shade's On Attack) is chosen as part of the Attack action, like an On Summon's target. With none there, or when it attacks the enemy Warlord, it does nothing; if the chosen creature has gone by then, it does nothing.
+71. **The card wording** follows the game's templates, as Batch 1's did: "this gets +1 Attack for good" reads "+1 Attack to it"; "Prime: Triumph: also draw 1 card" reads "Prime: Triumph: Draw 1 card." (it resolves after the main Triumph); "Gain 2 Gold and heal 2 to…" reads "Gain 2 Gold. Heal 2 to…"; "gets Regrow 1 for good" reads "Regrow 1 for good to…"; The Rimefields' second sentence is Chill's own tip. Neris's elder form is "Neris, the Deepmother" (docs/45; the art notes call her "Saltwhisper Deepmother").
+72. **The Long Winter's "in a Location"** works as every "in a Location" effect does (section 12): a placed Location, a single Wilds lane, or the whole battlefield in the Last Battle.
 
 ### Open questions
 

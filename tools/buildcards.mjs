@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KEYWORDS, TRIGGERS, EFFECT_OPS, EFFECT_TARGETS, TARGET_SPECS } from '../src/engine/abilities.js';
-import { creatureLines, effectText, heldText, passiveText, questText } from '../src/engine/wording.js';
+import { creatureLines, effectText, heldText, passiveText, questText, modeText } from '../src/engine/wording.js';
 import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, RULES } from '../src/engine/rules.js';
 export const MONSTER_BONUS = Object.freeze({ attack: RULES.monsterAttack, health: RULES.monsterHealth });
 
@@ -77,7 +77,7 @@ export function validate(data) {
         if (primes.some((x) => x.chooseBoth) && !f.trigger?.choose) out.push(`${f.id}: "Prime: Choose both" needs a choose-one On Summon`);
       }
     }
-    if (c.cardType === 'Action') for (const [m, x] of Object.entries(c.modes)) { spec(`${c.id} ${m}`, x.target); ops(`${c.id} ${m}`, x.ops); }
+    if (c.cardType === 'Action') for (const [m, x] of Object.entries(c.modes)) { spec(`${c.id} ${m}`, x.target); ops(`${c.id} ${m}`, x.ops); ops(`${c.id} ${m} Exerted`, x.exerted?.ops); }
     if (c.cardType === 'Event') { spec(c.id, c.target); ops(c.id, c.ops); ops(`${c.id} Favour`, c.favour?.ops); }
     if (c.cardType === 'Item' && c.kind === 'Consumed') { spec(c.id, c.target); ops(c.id, c.ops); }
     // (Stage U: every Item has a rarity, which sets its Stock: Common, Uncommon, Rare or Epic.)
@@ -119,7 +119,7 @@ export function generateText(c) {
           levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime)])),
         })),
       };
-    case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, effectText(x.ops, x.target)])) };
+    case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, modeText(x)])) };
     case 'Event': return { text: effectText(c.ops, c.target), favour: effectText(c.favour.ops, c.target) };
     case 'Item': return { text: c.kind === 'Held' ? heldText(c.ops) : effectText(c.ops, c.target) };
     case 'Location': return { text: passiveText(c.passive.ops) };

@@ -8,7 +8,7 @@
 //     a Prime trigger starts "Prime:" ("**Prime: On Summon:** Draw 2 cards.");
 //   - an effect: one sentence per op, starting with a capital and ending with a full stop;
 //   - "creature" means a Character or Monster; temporary changes say "until Dusk".
-import { KEYWORDS, TRIGGERS, PRIME_PREFIX } from './abilities.js';
+import { KEYWORDS, TRIGGERS, PRIME_PREFIX, EXERTED_PREFIX } from './abilities.js';
 
 // Who an op acts on, by its `to` and (for the chosen card) the card's target spec.
 const CHOSEN = {
@@ -25,6 +25,9 @@ const CHOSEN = {
   enemyUpTo4: 'an enemy creature of Level 4 or less',
   otherEnemy: 'another enemy creature',
   enemyOrWarlord: 'an enemy creature or the enemy Warlord',
+  // Stage B1.
+  acrossEnemy: 'an enemy creature across from it',
+  otherEnemyThere: "another enemy creature in its target's Location",
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
 const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation']);
@@ -42,6 +45,8 @@ const TO = {
   attacked: 'your creature being attacked',
   eachOwnOther: 'each of your other creatures',
   eachOtherEnemyThere: 'each other enemy creature in its Location',
+  // Stage B1 (Blood Pact's Strat: the chosen creature's Location).
+  eachOwnThere: 'each of your creatures in its Location',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
@@ -93,6 +98,9 @@ export function opClause(o, spec = 'none', ctx = {}) {
     // Stage N.
     case 'tempKeyword': return `${keywordLine(o.keyword, n)} until Dusk to ${w()}`;
     case 'fullHeal': return `fully heal ${w()}`;
+    // Stage B1: a lasting keyword ("Regrow 1 for good to it"); Frozen (The Long Winter).
+    case 'keyword': return `${keywordLine(o.keyword, n)} for good to ${w()}`;
+    case 'freeze': return `make ${w()} Frozen`;
     case 'cancel': return 'the attack does nothing';
     case 'attackBonus': {
       if (!WHEN[o.when]) throw new Error(`No wording for an attack bonus "${o.when}"`);
@@ -130,9 +138,28 @@ function triggerName(trigger) {
 // "+2 Attack until Dusk to one of your creatures; or draw 1 card."
 const chooseText = (modes, point) => sentence(modes.map((m) => m.ops.map((o) => opClause(o, m.target, { point })).join(' and ')).join('; or '));
 export function triggerLine(trigger, prime = false) {
-  // "Prime:" before the trigger's name when it works only if summoned at the Prime Level.
+  // "Prime:" before the trigger's name when it works only if summoned at the Prime Level; (stage B1) "Exerted:" when it
+  // works only if Exert was spent to play the card.
   const body = trigger.choose ? chooseText(trigger.choose, trigger.on) : effectText(trigger.ops, trigger.target, trigger.on);
-  return `**${trigger.prime || prime ? `${PRIME_PREFIX}: ` : ''}${triggerName(trigger)}:** ${body}`;
+  return `**${trigger.prime || prime ? `${PRIME_PREFIX}: ` : ''}${trigger.exerted ? `${EXERTED_PREFIX}: ` : ''}${triggerName(trigger)}:** ${body}`;
+}
+// Stage B1: an Action mode's effect, with its "Exerted:" alternative ("Draw 2 cards. **Exerted:** Draw 3 cards instead.").
+export function modeText(mode) {
+  const base = effectText(mode.ops, mode.target);
+  if (!mode.exerted) return base;
+  return `${base} **${EXERTED_PREFIX}:** ${effectText(mode.exerted.ops, mode.target).replace(/\.$/, '')} instead.`;
+}
+// Stage B1: the "Prime:" abilities that aren't keywords or triggers, as lines.
+function primeExtras(prime, trigger) {
+  const out = [];
+  if (prime?.drainWarlord) out.push(`**${PRIME_PREFIX}:** Drain also heals your Warlord.`);
+  if (prime?.inspireHealth) out.push(`**${PRIME_PREFIX}:** The creatures beside it also have ${signed(prime.inspireHealth)} Health.`);
+  if (prime?.forGood) {
+    const o = trigger?.ops?.find((x) => x.op === 'tempAttack');
+    if (!o) throw new Error('"Prime: … is for good" needs an until-Dusk Attack change');
+    out.push(`**${PRIME_PREFIX}:** The ${signed(o.amount)} Attack is for good.`);
+  }
+  return out;
 }
 // A creature form's lines at a Level: its keywords, then its trigger (a Level may change the trigger), then its
 // "Prime:" abilities (stage N): Prime keywords ("**Prime:** Ambush"), a Prime trigger, and "**Prime:** Choose both".
@@ -143,6 +170,7 @@ export function creatureLines(keywords = {}, trigger = null, prime = null) {
     ...Object.entries(prime?.keywords ?? {}).map(([k, v]) => `**${PRIME_PREFIX}:** ${keywordLine(k, v)}`),
     ...(prime?.trigger ? [triggerLine(prime.trigger, true)] : []),
     ...(prime?.chooseBoth ? [`**${PRIME_PREFIX}:** Choose both`] : []),
+    ...primeExtras(prime, trigger),
   ];
 }
 
@@ -180,5 +208,7 @@ export function questText(q) {
   if (q.kind === 'defeat') return `Defeat ${q.need} enemy ${q.need === 1 ? 'creature' : 'creatures'}.`;
   if (q.kind === 'warlordDamage') return `Deal ${q.need} damage to the enemy Warlord.`;
   if (q.kind === 'itemsBought') return `Buy ${plural(q.need, 'Item')} from the Market.`;
+  // Stage B1 (rule 1 of docs/45): "Summon N creatures at their Prime."
+  if (q.kind === 'primeSummons') return `Summon ${q.need} ${q.need === 1 ? 'creature' : 'creatures'} at ${q.need === 1 ? 'its' : 'their'} Prime.`;
   throw new Error(`No wording for a Quest "${q.kind}"`);
 }

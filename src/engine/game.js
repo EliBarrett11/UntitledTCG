@@ -8,7 +8,7 @@
 // Reused from the old game's engine (read as a reference only), rewritten in the new vocabulary.
 import { RULES, SPEED_ORDER, levelFor, dominanceRenown, marketPhaseAt, phasePrice, MARKET_PHASES } from './rules.js';
 import { nextRandom, shuffle } from './random.js';
-import { newEnergy, refreshEnergy, canPay, payCost, energyLeft } from './energy.js';
+import { newEnergy, refreshEnergy, canPay, payCost, energyLeft, coversWithBase, canExert } from './energy.js';
 import { cardDef, cardAtRound, isCreature, campaignCreatureOf, gameItems } from './cards.js';
 import { MAX_CHAIN, PLAYER_OPS } from './abilities.js';
 
@@ -118,9 +118,24 @@ export const passiveOps = (l) => l?.passive?.ops ?? [];
 const heldOps = (card) => card?.held?.ops ?? [];
 
 // 12: keywords add up from every source: the card's own, its Held Item, its Location, until-Dusk gains.
-const kwSources = (card) => [card.keywords, ...heldOps(card).filter((o) => o.op === 'keyword').map((o) => ({ [o.keyword]: o.amount ?? true })), card.locKw, card.tempKw];
+// (Stage B1: and keywords gained for good, permKw: a lasting Regrow 1 adds to a printed one.)
+const kwSources = (card) => [card.keywords, ...heldOps(card).filter((o) => o.op === 'keyword').map((o) => ({ [o.keyword]: o.amount ?? true })), card.locKw, card.tempKw, card.permKw];
 export const hasKeyword = (card, k) => !!card && kwSources(card).some((x) => x?.[k]);
 export const keywordAmount = (card, k) => (card ? kwSources(card).reduce((n, x) => n + (typeof x?.[k] === 'number' ? x[k] : 0), 0) : 0);
+// 12.1 Veiled (stage B1): it can't be attacked until it has attacked (reading c: only attacking ends it). While Veiled it
+// doesn't guard (reading b).
+export const isVeiled = (card) => !!card && hasKeyword(card, 'veiled') && !card.unveiled;
+// Stage B1: the creatures beside a creature on its side: the next space on either side; for a 2-lane creature, the spaces
+// beyond each of its ends. [{ card, space }], each once (Inspire, Cleave).
+export function besideOf(s, who, space, card) {
+  const out = [];
+  for (const lane of [space - 1, space + (card?.width ?? 1)]) {
+    if (lane < 0 || lane >= RULES.lanes) continue;
+    const o = occupantAt(s, who, lane);
+    if (o && o.space !== space && !out.some((x) => x.space === o.space)) out.push(o);
+  }
+  return out;
+}
 
 // 7: Active, Ready and Spent. Ready: Active and of the highest Speed among all Active cards on both sides.
 const speedRank = (card) => SPEED_ORDER.indexOf(card.speed);
@@ -132,7 +147,7 @@ export const readySpaces = (s, who) => creaturesOf(s, who).filter(({ card }) => 
 // a Ward from Arcane. A guard also protects its Warlord from matching attackers in its own Location.
 // A card's guards: its own, plus any a Held Item gives it ("Its holder has a Shield").
 const guardFor = (attackKind) => (attackKind === 'Martial' ? 'Shield' : 'Ward');
-export const guardsOf = (card) => [card?.guard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean);
+export const guardsOf = (card) => (isVeiled(card) ? [] : [card?.guard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
 export const hasGuard = (card, kind) => guardsOf(card).includes(kind);
 // 12.1 Soaring (stage N): Shields can't guard against its attacks; Wards still can, if it's Arcane.
 const guardKindVs = (attacker) => (attacker && hasKeyword(attacker, 'soaring') && guardFor(attacker.attackKind) === 'Shield' ? null : guardFor(attacker?.attackKind));
@@ -163,7 +178,7 @@ export function protections(s, who, from) {
     .map(({ card, space }) => ({ who: foe, space, name: card.name, guard: kind, item: card.guard === kind ? null : heldOps(card).some((o) => o.op === 'guard' && o.guard === kind) ? card.held.name : null }));
   const out = [];
   for (const { card, space } of creaturesOf(s, foe)) {
-    if (hasGuard(card, kind)) continue;
+    if (hasGuard(card, kind) || isVeiled(card)) continue;
     const by = guardsIn(locationKey(s, space), space);
     if (by.length) out.push({ target: { kind: 'creature', space }, by });
   }
@@ -179,7 +194,7 @@ export function attackTargets(s, who, from) {
   const a = s.players[who].row[from];
   if (!a) return [];
   const foe = opponentOf(who);
-  const out = creaturesOf(s, foe).filter(({ space }) => !guardOf(s, foe, space, a.attackKind, a)).map(({ space }) => ({ kind: 'creature', space }));
+  const out = creaturesOf(s, foe).filter(({ card, space }) => !isVeiled(card) && !guardOf(s, foe, space, a.attackKind, a)).map(({ space }) => ({ kind: 'creature', space }));
   if (!warlordGuard(s, who, from)) out.push({ kind: 'warlord' });
   return out;
 }
@@ -275,6 +290,8 @@ export function specTargets(s, who, spec) {
       const p = s.reactWindow?.pending;
       return p?.type === 'attack' && s.reactWindow.reactor === who && p.target.kind === 'creature' && s.players[who].row[p.target.space]?.uid === p.targetUid ? [{ who, space: p.target.space }] : [];
     }
+    // (Stage B1: these depend on where the creature arrives or what it attacks; summonOptions and attackOptions give them.)
+    case 'acrossEnemy': case 'otherEnemyThere': return [];
     default: throw new Error(`Unknown target spec ${spec}`);
   }
 }
@@ -335,11 +352,16 @@ export function legalActions(s, who, only = null) {
     if (isCreature(c) && want('summon') && canPay(p, c.cost)) {
       // 12.2: an On Summon that needs a chosen target: one Summon per legal target, or none if there's none. Stage N:
       // a choose-one On Summon: one Summon per mode (and its target), or every mode at once with "Prime: Choose both".
-      const opts = summonOptions(s, who, c);
-      for (const space of summonSpaces(s, who, c)) for (const o of opts) out.push({ type: 'summon', who, uid: c.uid, space, ...o });
+      // Stage B1 (reading a): a card with an "Exerted:" line can be played "Exerted" (exert: true) as well as plainly.
+      for (const exert of exertChoices(p, c.cost, hasExertedLine(c))) {
+        for (const space of summonSpaces(s, who, c)) for (const o of summonOptions(s, who, c, { space, exert })) out.push({ type: 'summon', who, uid: c.uid, space, ...o, ...(exert ? { exert: true } : {}) });
+      }
     }
     if (c.cardType === 'Action' && want('action')) {
-      for (const mode of ['adapt', 'strat']) if (modeUsable(s, who, c, mode)) for (const target of specTargets(s, who, c.modes[mode].target)) out.push({ type: 'action', who, uid: c.uid, mode, target });
+      for (const mode of ['adapt', 'strat']) {
+        if (!modeUsable(s, who, c, mode)) continue;
+        for (const exert of exertChoices(p, c.modes[mode].cost, !!c.modes[mode].exerted)) for (const target of specTargets(s, who, c.modes[mode].target)) out.push({ type: 'action', who, uid: c.uid, mode, target, ...(exert ? { exert: true } : {}) });
+      }
     }
     if (c.cardType === 'Event' && want('event')) {
       // (Stage U, reading d: a Campaign reward in hand can't be Released.)
@@ -354,14 +376,38 @@ export function legalActions(s, who, only = null) {
     if (want('retain') && !c.retained && !c.reward && canPay(p, RULES.retainCost)) out.push({ type: 'retain', who, uid: c.uid });
   }
   if (want('buyItem') && s.market.onSale) out.push(...buyOptions(s, who, s.market.onSale, { from: 'market', uid: s.market.onSale.uid }));
-  if (want('attack')) for (const from of readySpaces(s, who)) for (const target of attackTargets(s, who, from)) out.push({ type: 'attack', who, from, target });
+  if (want('attack')) for (const from of readySpaces(s, who)) for (const target of attackTargets(s, who, from)) for (const aux of attackAux(s, who, from, target)) out.push({ type: 'attack', who, from, target, ...(aux ? { aux } : {}) });
   return out;
+}
+// Stage B1 (reading a): whether a play is offered plainly, "Exerted", or both. Without an "Exerted:" line nothing changes.
+// With one: if Base Energy covers the cost, both (Exerted pays 1 with Exert); if not, the Exert that covers the shortfall
+// makes it Exerted anyway, so only that one.
+function exertChoices(p, cost, hasLine) {
+  if (!hasLine) return [false];
+  if (!coversWithBase(p, cost)) return [true];
+  return canExert(p, cost) ? [false, true] : [false];
+}
+// A creature card has an "Exerted:" line (stage B1).
+export const hasExertedLine = (card) => triggersOfCard(card).some((t) => t.exerted);
+// Stage B1: an On Attack that names "another enemy creature in its target's Location" (Cairnlight Shade) picks it as part
+// of the Attack action: one Attack per choice; none there (or the Warlord attacked): [null], and it does nothing.
+export function attackAuxTrigger(card) {
+  return triggersOfCard(card).find((t) => t.on === 'attack' && t.target === 'otherEnemyThere' && !(t.prime && !card.primeSummon)) ?? null;
+}
+export function attackAux(s, who, from, target) {
+  const a = s.players[who].row[from];
+  if (!attackAuxTrigger(a) || target.kind !== 'creature') return [null];
+  const foe = opponentOf(who);
+  const d = s.players[foe].row[target.space];
+  const list = [...new Set(lanesHere(s, target.space).map((l) => occupantAt(s, foe, l)?.space).filter((x) => x != null && x !== target.space))].map((space) => ({ who: foe, space }));
+  return list.length ? list : (d ? [{ none: true }] : [null]);
 }
 // A card's triggers (stage N: a card may have its main trigger and a "Prime:" one).
 export const triggersOfCard = (card) => card?.triggers ?? (card?.trigger ? [card.trigger] : []);
-// Its On Summon that asks for a choice when summoned now (a "Prime:" one only at its Prime), or null.
-export function summonChoiceTrigger(card) {
-  return triggersOfCard(card).find((t) => t.on === 'summon' && !(t.prime && card.stage !== 'prime') && (t.choose || (t.target && t.target !== 'none'))) ?? null;
+// Its On Summon that asks for a choice when summoned now (a "Prime:" one only at its Prime; stage B1: an "Exerted:" one
+// only when played Exerted), or null.
+export function summonChoiceTrigger(card, exert = false) {
+  return triggersOfCard(card).find((t) => t.on === 'summon' && !(t.prime && card.stage !== 'prime') && !(t.exerted && !exert) && (t.choose || (t.target && t.target !== 'none'))) ?? null;
 }
 // The targets an On Summon offers when it needs one (null when it doesn't). The summoned creature isn't on
 // the battlefield yet, so it can't choose itself. No legal target: [{ none: true }] (it arrives; nothing happens).
@@ -370,17 +416,24 @@ const targetsFor = (s, who, spec) => {
   const list = specTargets(s, who, spec);
   return list.length ? list : [{ none: true }];
 };
-export function summonTargets(s, who, card) {
-  const t = summonChoiceTrigger(card);
+export function summonTargets(s, who, card, { space = null, exert = false } = {}) {
+  const t = summonChoiceTrigger(card, exert);
   if (!t || t.choose) return null;
-  return targetsFor(s, who, t.target);
+  return t.target === 'acrossEnemy' ? acrossTargets(s, who, card, space) : targetsFor(s, who, t.target);
+}
+// Stage B1: "an enemy creature across from it", for an On Summon: an enemy creature in any lane it arrives in.
+function acrossTargets(s, who, card, space) {
+  if (space == null) return [{ none: true }];
+  const foe = opponentOf(who);
+  const list = [...new Set(lanesOfCard(space, card).map((l) => occupantAt(s, foe, l)?.space).filter((x) => x != null))].map((sp) => ({ who: foe, space: sp }));
+  return list.length ? list : [{ none: true }];
 }
 // Stage N: what a Summon asks for: [{}] (nothing), [{ target }...], or for a choose-one On Summon [{ mode, target }...]
 // (mode: the mode's index, or 'both' for "Prime: Choose both", whose target is the one mode that needs one).
-export function summonOptions(s, who, card) {
-  const t = summonChoiceTrigger(card);
+export function summonOptions(s, who, card, { space = null, exert = false } = {}) {
+  const t = summonChoiceTrigger(card, exert);
   if (!t) return [{}];
-  if (!t.choose) return targetsFor(s, who, t.target).map((target) => ({ target }));
+  if (!t.choose) return summonTargets(s, who, card, { space, exert }).map((target) => ({ target }));
   if (card.chooseBoth) {
     const m = t.choose.find((x) => x.target && x.target !== 'none');
     return (m ? targetsFor(s, who, m.target) : [{ none: true }]).map((target) => ({ mode: 'both', target }));
@@ -413,8 +466,8 @@ export function actionKey(a) {
   switch (a.type) {
     case 'mulligan': return `mulligan|${a.who}|${sorted(a.cards)}`;
     case 'event': return `event|${a.who}|${a.uid}|${sorted(a.release)}|${tkey(a.target)}`;
-    case 'attack': return `attack|${a.who}|${a.from}|${tkey(a.target)}`;
-    default: return [a.type, a.who, a.uid ?? '', a.mode ?? '', a.space ?? '', a.start ?? '', a.from ?? '', tkey(a.target)].join('|');
+    case 'attack': return `attack|${a.who}|${a.from}|${tkey(a.target)}${a.aux ? `|${tkey(a.aux)}` : ''}`;
+    default: return [a.type, a.who, a.uid ?? '', a.mode ?? '', a.space ?? '', a.start ?? '', a.from ?? '', tkey(a.target), a.exert ? 'exert' : ''].join('|');
   }
 }
 export const isLegal = (s, a) => legalActions(s, a.who, a.type).some((x) => actionKey(x) === actionKey(a));
@@ -454,12 +507,14 @@ const ACTIONS = {
   },
 
   // 7: pay the cost and place it in an empty space on your side. It arrives Spent, a snapshot.
-  summon(s, { who, uid, space, target, mode }) {
+  summon(s, { who, uid, space, target, mode, exert }) {
     const p = s.players[who];
     const t = target ? lockTarget(s, target) : null;
     const card = removeFromHand(p, uid);
-    payCost(p, card.cost, s.round);
+    const paid = payCost(p, card.cost, s.round, !!exert);
     p.row[space] = onBoard(s, card);
+    // Stage B1: played "Exerted" (Exert spent to pay for it, by choice or for a shortfall): its "Exerted:" lines work.
+    if (paid.fromExert > 0 && hasExertedLine(card)) { p.row[space].exertedPlay = true; emit(s, 'exerted', { who, uid, name: card.name, space }); log(s, `${card.name} is played Exerted.`); }
     // Stage R (7.2): a Legendary's own Location arrives with it on its lanes (2, stage U), on both sides (not in the Last Battle).
     if (card.ownLocation && !s.lastBattle) placeOwnLocation(s, who, p.row[space], space);
     // Stage P: summoned at its Prime Level (a Legendary card always is): it keeps that, and its player gains Renown.
@@ -474,6 +529,9 @@ const ACTIONS = {
       emit(s, 'primeSummon', { who, space, uid, name: card.name });
       gainRenown(s, who, RULES.perPrimeSummon, 'prime', `summoning ${card.name} at its Prime`);
       if (s.phase === 'gameOver') return;
+      // Stage B1 (rule 1 of docs/45): a Quest "Summon N creatures at their Prime" (Campaign Creatures are always Prime).
+      progressQuests(s, who, 'primeSummons');
+      if (s.phase === 'gameOver') return;
     }
     queueTrigger(s, who, space, p.row[space], 'summon', { target: t, ...(mode != null ? { mode } : {}) });
     // 12.2 Rally (group) (stage N): each other creature of yours whose Rally names a group the summoned creature belongs
@@ -487,24 +545,29 @@ const ACTIONS = {
   },
 
   // 8.1: commit an attack; the other player may React before it resolves.
-  attack(s, { who, from, target }) {
+  attack(s, { who, from, target, aux }) {
     const a = s.players[who].row[from];
     const d = target.kind === 'creature' ? s.players[opponentOf(who)].row[target.space] : null;
     log(s, `${NAME[who]}'s ${a.name} attacks ${d ? d.name : `${NAME[opponentOf(who)]}'s Warlord`}.`);
-    commit(s, { type: 'attack', who, from, target, attackerUid: a.uid, targetUid: d?.uid ?? null });
+    // 12.1 Veiled (stage B1, reading c): attacking ends it, the moment the attack is made.
+    if (isVeiled(a)) { a.unveiled = true; emit(s, 'unveiled', { who, space: from, uid: a.uid, name: a.name }); log(s, `${a.name} is no longer Veiled.`); }
+    commit(s, { type: 'attack', who, from, target, attackerUid: a.uid, targetUid: d?.uid ?? null, ...(aux && !aux.none ? { aux: lockTarget(s, aux) } : {}) });
   },
 
   // 8.2: an Action card as Adapt (committed; may be Reacted to) or Strat (sealed face-down).
-  action(s, { who, uid, mode, target }) {
+  action(s, { who, uid, mode, target, exert }) {
     const p = s.players[who];
     const card = removeFromHand(p, uid);
-    payCost(p, card.modes[mode].cost, s.round);
+    const paid = payCost(p, card.modes[mode].cost, s.round, !!exert);
     const t = lockTarget(s, target);
+    // Stage B1: "Exerted:" on an Action (rule 3 of docs/45): for this play of the card, if Exert paid for it.
+    const exerted = paid.fromExert > 0 && !!card.modes[mode].exerted;
+    if (exerted) { emit(s, 'exerted', { who, uid, name: card.name, mode }); log(s, `${card.name} is played Exerted.`); }
     if (mode === 'strat') {
       // (Stage M: the Strat's uid is numbered, not made from the card's, so it says nothing about the card.)
       s.stratsSealed = (s.stratsSealed ?? 0) + 1;
       const sid = `strat-${s.stratsSealed}`;
-      s.strats.push({ uid: sid, owner: who, card, target: t, playedRound: s.round });
+      s.strats.push({ uid: sid, owner: who, card, target: t, playedRound: s.round, ...(exerted ? { exerted: true } : {}) });
       emit(s, 'stratSealed', { who, uid: sid, target: t });
       log(s, `${NAME[who]} sealed a Strat${t.none ? '' : ` on ${targetName(s, t)}`}.`);
       return finishTurn(s, who);
@@ -512,7 +575,7 @@ const ACTIONS = {
     log(s, `${NAME[who]} played ${card.name} as Adapt.`);
     // (V5: for the announcement of what the other player did; it changes nothing.)
     emit(s, 'adapt', { who, uid, name: card.name, target: t });
-    commit(s, { type: 'action', who, card, target: t });
+    commit(s, { type: 'action', who, card, target: t, ...(exerted ? { exerted: true } : {}) });
   },
 
   // 8.2: React: pay, resolve fully, then the committed action resolves against the new state.
@@ -723,19 +786,31 @@ const RESOLVE = {
     }
     const trades = isReady(s, d);
     const back = trades ? Math.max(0, d.attack) : 0;
+    // 12.1 Cleave (stage B1): 1 damage to each enemy creature beside the target, at the same moment as the attack's
+    // damage (reading d: after any On Attack).
+    const cleaved = hasKeyword(a, 'cleave') ? besideOf(s, foe, target.space, d) : [];
     const hit = damageCard(s, foe, target.space, dmg);
     const took = trades ? damageCard(s, who, from, back) : 0;
+    const cleaves = cleaved.map((o) => ({ who: foe, space: o.space, card: o.card, dealt: damageCard(s, foe, o.space, 1) }));
     a.spent = true;
     if (trades) d.spent = true;
     emit(s, 'attack', { who, from, target, amount: hit, back: took });
     log(s, `${a.name} hit ${d.name} for ${hit}${trades ? `; ${d.name} was Ready and hit back for ${took}` : ''}.`);
-    // 12.1 Venom and Chill (stage N): whoever took damage from the other side's creature.
+    if (cleaves.length) {
+      emit(s, 'cleave', { who, from, uid: a.uid, target, targets: cleaves.map(({ who: w, space, dealt }) => ({ who: w, space, dealt })) });
+      log(s, `${a.name}'s Cleave deals 1 to ${cleaves.map((c) => c.card.name).join(' and ')}.`);
+    }
+    // 12.1 Venom and Chill (stage N), Drain (stage B1): whoever took damage from the other side's creature.
     afterHit(s, { who, space: from, card: a }, { who: foe, space: target.space, card: d }, hit);
     if (trades) afterHit(s, { who: foe, space: target.space, card: d }, { who, space: from, card: a }, took);
+    for (const c of cleaves) afterHit(s, { who, space: from, card: a }, c, c.dealt);
     // (Stage N: Undying may leave either at 1 Health.)
     const dDown = d.currentHealth <= 0 && defeat(s, foe, target.space, who);
     const aDown = a.currentHealth <= 0 && defeat(s, who, from, foe);
+    const cleaveDowns = cleaves.filter((c) => s.players[foe].row[c.space]?.uid === c.card.uid && c.card.currentHealth <= 0 && defeat(s, foe, c.space, who)).length;
     if (s.phase === 'gameOver') return;
+    // 12.2 Triumph (stage B1): just after its attack defeats a creature, once for each creature it defeats (Cleave's too).
+    for (let i = 0; i < (dDown ? 1 : 0) + cleaveDowns; i++) if (!aDown) queueTrigger(s, who, from, a, 'triumph');
     // 12.1 Riposte X: after the attack resolves, if the target is still on the battlefield (Spent or not),
     // it deals X damage to the attacker (if that is still there). Armour applies.
     const rip = keywordAmount(d, 'riposte');
@@ -750,11 +825,11 @@ const RESOLVE = {
   },
 
   // An Adapt resolves (or fizzles if its target is gone); the card is discarded.
-  action(s, { who, card, target }) {
+  action(s, { who, card, target, exerted }) {
     s.players[who].discard.push(card);
     if (gone(s, target)) return fizzle(s, who, card.name, 'its target is gone');
     log(s, `${card.name} (Adapt) resolves.`);
-    runEffect(s, { who, name: card.name, kind: 'adapt', target, spec: card.modes.adapt.target }, card.modes.adapt.ops);
+    runEffect(s, { who, name: card.name, kind: 'adapt', target, spec: card.modes.adapt.target }, modeOps(card.modes.adapt, exerted));
   },
 };
 // A chosen target is gone if its card has left that space (even if another card now stands there). The Warlord never is.
@@ -768,7 +843,8 @@ function onAttack(s, pending, a) {
   for (const tr of triggersOfCard(a)) {
     if (tr.on !== 'attack' || (tr.prime && !a.primeSummon)) continue;
     if (s.players[who].row[from]?.uid !== a.uid || s.phase === 'gameOver') return;
-    const t = target.kind === 'warlord' ? { who: foe, warlord: true } : { who: foe, space: target.space, uid: pending.targetUid };
+    // (Stage B1: "another enemy creature in its target's Location" was chosen with the Attack action.)
+    const t = tr.target === 'otherEnemyThere' ? pending.aux ?? { none: true } : target.kind === 'warlord' ? { who: foe, warlord: true } : { who: foe, space: target.space, uid: pending.targetUid };
     emit(s, 'trigger', { who, space: from, uid: a.uid, point: 'attack', depth: 0 });
     s.triggerDepth = 1;
     try {
@@ -792,6 +868,18 @@ function afterHit(s, by, to, dealt) {
     by.card.frozen = true;
     emit(s, 'chill', { who: by.who, space: by.space, uid: by.card.uid, by: to.card.uid });
     log(s, `${to.card.name}'s Chill freezes ${by.card.name}: it stays Spent through the next Dawn.`);
+  }
+  // 12.1 Drain (stage B1): damage it deals to a creature heals it by the same amount, at the same moment, so it can keep
+  // it standing in a trade. Hester's Prime (rule 2 of docs/45): it also removes that much damage from her Warlord.
+  if (hasKeyword(by.card, 'drain') && live(by)) {
+    const c = by.card;
+    const before = c.currentHealth;
+    c.currentHealth = Math.min(c.health, c.currentHealth + dealt);
+    syncFrenzy(s, by.who, by.space);
+    const wl = c.drainWarlord ? Math.min(dealt, s.players[by.who].warlordDamage) : 0;
+    if (wl) s.players[by.who].warlordDamage -= wl;
+    emit(s, 'drain', { who: by.who, space: by.space, uid: c.uid, from: { who: to.who, space: to.space, uid: to.card.uid }, healed: c.currentHealth - before, warlord: wl });
+    log(s, `${c.name}'s Drain heals it ${c.currentHealth - before}${wl ? ` and its Warlord ${wl}` : ''}.`);
   }
 }
 
@@ -825,8 +913,10 @@ function resolveStratNow(s, x) {
   if (gone(s, x.target)) return fizzle(s, x.owner, `${NAME[x.owner]}'s Strat ${x.card.name}`, 'its target is gone');
   log(s, `${NAME[x.owner]}'s Strat resolves: ${x.card.name}.`);
   emit(s, 'stratResolved', { who: x.owner, uid: x.uid, name: x.card.name });
-  runEffect(s, { who: x.owner, name: x.card.name, kind: 'strat', target: x.target, spec: x.card.modes.strat.target }, x.card.modes.strat.ops);
+  runEffect(s, { who: x.owner, name: x.card.name, kind: 'strat', target: x.target, spec: x.card.modes.strat.target }, modeOps(x.card.modes.strat, x.exerted));
 }
+// Stage B1: a mode's ops, or its "Exerted:" ones when it was played Exerted ("Draw 3 cards instead").
+const modeOps = (m, exerted) => (exerted && m.exerted ? m.exerted.ops : m.ops);
 
 // --- Effects (12) ----------------------------------------------------------------------------------------
 
@@ -885,11 +975,25 @@ export function runEffect(s, ctx, ops) {
         case 'tempAttack': {
           // (Attack never goes below 0; Dusk gives back only what was taken.)
           const d = Math.max(n, -c.attack);
-          c.attack += d; c.tempAttack += d;
+          c.attack += d;
+          // (Stage B1: the Gloamtide's "Prime: the −2 Attack is for good".)
+          if (!ctx.forGood) c.tempAttack += d;
           break;
         }
+        // Stage B1: a keyword for good (a lasting amount adds to a printed one); being given Veiled veils it again.
+        case 'keyword':
+          c.permKw = { ...(c.permKw ?? {}), [o.keyword]: typeof o.amount === 'number' ? (typeof c.permKw?.[o.keyword] === 'number' ? c.permKw[o.keyword] : 0) + o.amount : true };
+          if (o.keyword === 'veiled') delete c.unveiled;
+          break;
+        case 'freeze':
+          c.spent = true; c.frozen = true;
+          emit(s, 'frozen', { who: t.who, space: t.space, uid: c.uid, by: ctx.name });
+          break;
         case 'tempHealth': c.health += n; c.currentHealth += n; c.tempHealth += n; break;
-        case 'tempKeyword': c.tempKw = { ...(c.tempKw ?? {}), [o.keyword]: (typeof c.tempKw?.[o.keyword] === 'number' ? c.tempKw[o.keyword] : 0) + (o.amount ?? 0) || true }; break;
+        case 'tempKeyword':
+          c.tempKw = { ...(c.tempKw ?? {}), [o.keyword]: (typeof c.tempKw?.[o.keyword] === 'number' ? c.tempKw[o.keyword] : 0) + (o.amount ?? 0) || true };
+          if (o.keyword === 'veiled') delete c.unveiled;
+          break;
         case 'activate':
           c.spent = false;
           // (Stage N2: making a Frozen creature Active thaws it.)
@@ -901,7 +1005,7 @@ export function runEffect(s, ctx, ops) {
       }
       if (s.players[t.who].row[t.space] === c) syncFrenzy(s, t.who, t.space);
     }
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op, amount: n, targets, ...(o.keyword ? { keyword: o.keyword } : {}) });
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets, ...(o.keyword ? { keyword: o.keyword } : {}) });
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.
@@ -937,6 +1041,12 @@ function effectTargets(s, ctx, o) {
       if (!t || t.none || t.warlord || t.area) return [];
       return lanesHere(s, t.space).filter((l) => s.players[t.who].row[l] && s.players[t.who].row[l].uid !== t.uid).map((l) => ({ who: t.who, space: l }));
     }
+    // Stage B1 (Blood Pact's Strat): your creatures in the chosen creature's Location, even if it has gone.
+    case 'eachOwnThere': {
+      const t = ctx.target;
+      if (!t || t.none || t.warlord) return [];
+      return lanesHere(s, t.space).filter((l) => s.players[ctx.who].row[l]).map((l) => ({ who: ctx.who, space: l }));
+    }
     // "In its Location": the lanes of the Location it stands (or stood) in.
     case 'eachEnemyHere': return ctx.src ? lanesHere(s, ctx.src.space).filter((l) => s.players[foe].row[l]).map((l) => ({ who: foe, space: l })) : [];
     case 'eachOwnHere': return ctx.src ? lanesHere(s, ctx.src.space).filter((l) => s.players[ctx.who].row[l]).map((l) => ({ who: ctx.who, space: l })) : [];
@@ -966,6 +1076,8 @@ function damageCard(s, side, space, n) {
   if (armour && dealt < n) emit(s, 'armour', { who: side, space, prevented: n - dealt });
   c.currentHealth -= dealt;
   syncFrenzy(s, side, space);
+  // 12.2 On Wounded (stage B1): noted now, queued once the damage has settled (drainTriggers), if it survived.
+  if (dealt > 0 && triggersOfCard(c).some((tr) => tr.on === 'wounded')) (s.wounds ??= []).push({ who: side, space, uid: c.uid, depth: s.triggerDepth ?? 0 });
   return dealt;
 }
 // 12.1 Frenzy (stage N): while damaged (below its full Health), it has +2 Attack.
@@ -1032,6 +1144,7 @@ function queueTrigger(s, who, space, card, point, ctx = {}, only = null) {
   for (const trig of only ? [only] : triggersOfCard(card)) {
     if (!trig || trig.on !== point) continue;
     if (trig.prime && !card.primeSummon) continue;   // stage P: "Prime:" works only if summoned at the Prime Level
+    if (trig.exerted && !card.exertedPlay) continue;  // stage B1: "Exerted:" works only if Exert paid for it
     s.triggers.push({ who, space, uid: card.uid, trig, card: point === 'defeat' ? structuredClone(card) : null, point, ctx, depth: s.triggerDepth ?? 0 });
   }
 }
@@ -1047,7 +1160,9 @@ export function drainTriggers(s) {
   if (s.draining) return;
   s.draining = true;
   try {
-    while (s.triggers.length && s.phase !== 'gameOver') {
+    for (;;) {
+      flushWounds(s);
+      if (!s.triggers.length || s.phase === 'gameOver') break;
       const depth = Math.min(...s.triggers.map((t) => t.depth));
       const t = s.triggers.find((x) => x.depth === depth);
       s.triggers = s.triggers.filter((x) => x !== t);
@@ -1066,13 +1181,31 @@ export function drainTriggers(s) {
         if (s.phase === 'gameOver') break;
         // (The chosen target belongs to the mode that asks for one.)
         const target = part.spec && part.spec !== 'none' ? t.ctx.target ?? null : null;
-        runEffect(s, { who: t.who, name: card.name, kind: 'trigger', src: { who: t.who, space: t.space, uid: t.uid }, trig: t.ctx, target, spec: part.spec, point: t.point }, part.ops);
+        runEffect(s, { who: t.who, name: card.name, kind: 'trigger', src: { who: t.who, space: t.space, uid: t.uid }, trig: t.ctx, target, spec: part.spec, point: t.point, forGood: !!card.forGood && t.point === 'summon' }, part.ops);
       }
       s.triggerDepth = 0;
     }
   } finally {
     s.draining = false;
     delete s.triggerDepth;
+    if (s.wounds && !s.wounds.length) delete s.wounds;
+  }
+}
+// 12.2 On Wounded, 12.3 (stage B1, reading e): the creatures damaged in one moment that survived, the active player's
+// first (the player whose turn it is, or with initiative), then left to right; each queued at the depth it was hurt at.
+function flushWounds(s) {
+  if (!s.wounds?.length) return;
+  const first = s.turn ?? s.initiative;
+  const list = s.wounds.sort((a, b) => a.depth - b.depth || (a.who === first ? 0 : 1) - (b.who === first ? 0 : 1) || a.space - b.space);
+  s.wounds = [];
+  for (const w of list) {
+    const card = s.players[w.who].row[w.space];
+    if (card?.uid !== w.uid || card.currentHealth <= 0) continue;
+    const keep = s.triggerDepth;
+    s.triggerDepth = w.depth;
+    queueTrigger(s, w.who, w.space, card, 'wounded');
+    s.triggerDepth = keep;
+    if (keep === undefined) delete s.triggerDepth;
   }
 }
 
@@ -1170,17 +1303,31 @@ function completeQuest(s, who, q) {
 
 // Stat bonuses from a card's Location passive and its Held Item, kept in step with the board after every
 // action. Losing a Health bonus never defeats a card: at least 1 Health is left.
-export function wantedBonus(s, space, card) {
+export function wantedBonus(s, space, card, who = null) {
   const l = locationAt(s, space);
   const ops = [...(l?.legendaryUid && l.legendaryUid === card?.uid ? [] : passiveOps(l)), ...heldOps(card)];
   const sum = (kind) => ops.filter((o) => o.op === kind).reduce((n, o) => n + o.amount, 0);
-  return { attack: sum('attack'), health: sum('health') };
+  const ins = who ? inspiredBy(s, who, space, card) : { attack: 0, health: 0 };
+  return { attack: sum('attack') + ins.attack, health: sum('health') + ins.health };
+}
+// 12.1 Inspire X (stage B1): the creatures beside an Inspiring creature on its side have +X Attack (Brakka's Prime: and
+// +1 Health). What a creature gets from the creatures beside it.
+export function inspiredBy(s, who, space, card) {
+  let attack = 0;
+  let health = 0;
+  for (const o of besideOf(s, who, space, card)) {
+    const x = keywordAmount(o.card, 'inspire');
+    if (x <= 0) continue;
+    attack += x;
+    health += o.card.inspireHealth ?? 0;
+  }
+  return { attack, health };
 }
 export function syncBonuses(s) {
-  for (const { card, space } of allCreatures(s)) {
+  for (const { card, space, who } of allCreatures(s)) {
     const kw = Object.fromEntries(passiveOps(locationAt(s, space)?.legendaryUid === card.uid ? null : locationAt(s, space)).filter((o) => o.op === 'keyword').map((o) => [o.keyword, o.amount ?? true]));
     if (Object.keys(kw).length) card.locKw = kw; else delete card.locKw;
-    const want = wantedBonus(s, space, card);
+    const want = wantedBonus(s, space, card, who);
     // (Stage R: Attack can't go below 0; a creature gets back only what it lost.)
     const base = card.attack - card.bonusAttack;
     const atk = Math.max(want.attack, -Math.max(0, base));
@@ -1293,6 +1440,15 @@ function dawn(s, round) {
         const l = locationAt(s, space);
         if (card.currentHealth > before) emit(s, 'effect', { who: l.owner, name: l.name, kind: 'passive', op: 'heal', amount: card.currentHealth - before, targets: [{ who, space }], location: l.uid });
       }
+      // 12.1 Regrow X (stage B1): at each Dawn, at the healing step, it heals X.
+      const r = keywordAmount(card, 'regrow');
+      if (r > 0 && card.currentHealth < card.health) {
+        const before = card.currentHealth;
+        card.currentHealth = Math.min(card.health, card.currentHealth + r);
+        syncFrenzy(s, who, space);
+        emit(s, 'regrow', { who, space, uid: card.uid, amount: card.currentHealth - before });
+        log(s, `${card.name} Regrows ${card.currentHealth - before}.`);
+      }
     }
   }
   // 6 (stage N): On Dawn triggers resolve at the healing step, the player with initiative first, then left to right.
@@ -1376,11 +1532,24 @@ function duskAfterStrats(s) {
       if (s.phase === 'gameOver') return;
     }
   }
+  // 2b (stage B1): Conquest triggers, after dominance is scored: the creatures of each player who dominated the Location
+  // they stand in (the Last Battle counts as one), the player with initiative first, then left to right.
+  queueConquests(s);
   // 3. Quest progress from dominance.
   for (const who of PLAYERS) if (dominated[who]) progressQuests(s, who, 'dominate', dominated[who]);
   drainTriggers(s);
   if (s.phase === 'gameOver') return;
   duskAfterArrivals(s);
+}
+function queueConquests(s) {
+  const rule = (who, space) => {
+    if (s.lastBattle) return lastBattleDominant(s) === who;
+    const l = locationAt(s, space);
+    return !!l && dominantOf(s, l) === who;
+  };
+  for (const who of [s.initiative, opponentOf(s.initiative)]) {
+    for (const { card, space } of creaturesOf(s, who)) if (triggersOfCard(card).some((t) => t.on === 'conquest') && rule(who, space)) queueTrigger(s, who, space, card, 'conquest');
+  }
 }
 // Stage N: what happens at Dusk before dominance, in a fixed order: the player with initiative first, then the other;
 // each player's in lane order, left to right (a creature by the lane it stands in, a Location by its first lane). Each

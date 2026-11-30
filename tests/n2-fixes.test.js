@@ -11,7 +11,9 @@ import { termAtOffset, tipSentences } from '../src/ui/tips.js';
 defineCards(CARDS);
 
 test('every keyword, every trigger and Frozen has a keyword tip, from its glossary entry', () => {
-  const words = [...Object.values(KEYWORDS).map((k) => k.name), 'On Summon', 'On Defeat', 'On Retain', 'Rally', 'On Attack', 'On Dawn', 'On Dusk', 'Frozen'];
+  const words = [...Object.values(KEYWORDS).map((k) => k.name), 'On Summon', 'On Defeat', 'On Retain', 'Rally', 'On Attack', 'On Dawn', 'On Dusk', 'Frozen',
+    // (Stage B1: the new triggers and "Exerted:".)
+    'Triumph', 'On Wounded', 'Conquest', 'Exerted'];
   for (const w of words) {
     const hit = termAtOffset(`x ${w} x`, 3);
     assert.ok(hit, `${w} has a tip`);

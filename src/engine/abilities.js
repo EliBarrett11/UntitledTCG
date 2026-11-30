@@ -17,6 +17,12 @@ export const KEYWORDS = Object.freeze({
   tinker: Object.freeze({ name: 'Tinker', hasAmount: false, rule: 'Whenever its owner buys an Item, this gets +1 Attack and +1 Health for good.' }),
   chill: Object.freeze({ name: 'Chill', hasAmount: false, rule: 'A creature that damages this one becomes Frozen: Spent, and it stays Spent at the next Dawn, then thaws.' }),
   frenzy: Object.freeze({ name: 'Frenzy', hasAmount: false, rule: 'While damaged, it has +2 Attack.' }),
+  // Stage B1 (New Cards Batch 2, the V1 keywords approved by Elliott, 30 November 2026; docs/43, docs/52).
+  veiled: Object.freeze({ name: 'Veiled', hasAmount: false, rule: 'It can\'t be attacked until it has attacked or used an ability.' }),
+  drain: Object.freeze({ name: 'Drain', hasAmount: false, rule: 'Damage it deals to a creature heals it by the same amount, including the damage it deals when it hits back.' }),
+  regrow: Object.freeze({ name: 'Regrow', hasAmount: true, rule: 'At each Dawn, it heals X (at the Dawn healing step).' }),
+  inspire: Object.freeze({ name: 'Inspire', hasAmount: true, rule: 'The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends.' }),
+  cleave: Object.freeze({ name: 'Cleave', hasAmount: false, rule: 'When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target\'s side, as for Inspire).' }),
 });
 
 // Approved trigger types (rulebook 12.2, Elliott, 13 November 2026). `on` is the engine's trigger point.
@@ -30,7 +36,16 @@ export const TRIGGERS = Object.freeze({
   attack: Object.freeze({ name: 'On Attack', rule: 'Resolves when the creature attacks, after the target is chosen and before damage.' }),
   dawn: Object.freeze({ name: 'On Dawn', rule: 'Resolves at each Dawn while the creature is on the battlefield, at the Dawn healing step.' }),
   dusk: Object.freeze({ name: 'On Dusk', rule: 'Resolves at each Dusk while the creature is on the battlefield, before dominance is scored.' }),
+  // Stage B1 (the V1 triggers approved by Elliott, 30 November 2026).
+  triumph: Object.freeze({ name: 'Triumph', rule: 'Resolves just after this creature\'s attack defeats a creature.' }),
+  wounded: Object.freeze({ name: 'On Wounded', rule: 'Resolves each time it takes damage and survives.' }),
+  conquest: Object.freeze({ name: 'Conquest', rule: 'Resolves at Dusk when its owner dominates its Location, after dominance is scored.' }),
 });
+
+// Stage B1: "Exerted:" (a prefix, like "Prime:"): the line works only if Exert was spent to play that card. When you
+// play a card with an "Exerted:" line, you may choose to pay with Exert even if Base Energy would cover it (reading a).
+export const EXERTED_PREFIX = 'Exerted';
+export const EXERTED_RULE = 'The line works only if you spent Exert to play the card. When you play a card with an "Exerted:" line you may choose to pay 1 of its cost with Exert, even if Base Energy would cover it; paying a shortfall with Exert counts too.';
 
 // Stage N: "Choose one" (an On Summon with modes, picked as part of the Summon action) and "Prime: Choose both" (at its
 // Prime, it does every mode).
@@ -40,7 +55,7 @@ export const CHOOSE_RULE = 'An On Summon with modes: you pick one as part of the
 export const PRIME_PREFIX = 'Prime';
 
 // The moments the engine raises, where a trigger can be attached (only approved ones appear on cards).
-export const TRIGGER_POINTS = Object.freeze(['summon', 'attack', 'defend', 'defeat', 'dawn', 'dusk', 'rally', 'retain']);
+export const TRIGGER_POINTS = Object.freeze(['summon', 'attack', 'defend', 'defeat', 'dawn', 'dusk', 'rally', 'retain', 'triumph', 'wounded', 'conquest']);
 
 // Triggers resolve in a queue after the action that caused them; chains stop at this depth.
 export const MAX_CHAIN = 4;
@@ -65,6 +80,9 @@ export const EFFECT_OPS = Object.freeze({
   fullHeal: 'Heal it fully',
   cancel: 'The attack being Reacted to does nothing',
   attackBonus: 'On Attack: the attack deals +N damage, when its condition holds (when: targetSpent or targetWarlord)',
+  // Stage B1.
+  keyword: 'It has a keyword for good (Regrow 1 for good); a lasting amount adds to a printed one',
+  freeze: 'Make it Frozen: Spent, and it stays Spent at the next Dawn, then thaws',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -82,6 +100,8 @@ export const EFFECT_TARGETS = Object.freeze({
   // Stage N. (An op may also name a group, filter: { class | race | kind }: "each of your other Fighters".)
   eachOwnOther: 'each of your other creatures',
   eachOtherEnemyThere: 'each other enemy creature in the chosen creature\'s (or attack target\'s) Location',
+  // Stage B1.
+  eachOwnThere: 'each of your creatures in the chosen creature\'s Location',
 });
 
 // What a card asks you to choose when you play it.
@@ -100,6 +120,9 @@ export const TARGET_SPECS = Object.freeze({
   enemyUpTo4: 'an enemy creature of Level 4 or less',
   otherEnemy: 'another enemy creature (a React to an attack: not the attacker)',
   enemyOrWarlord: 'an enemy creature or the enemy Warlord',
+  // Stage B1.
+  acrossEnemy: 'an enemy creature across from it (an On Summon: in any of the lanes it arrives in)',
+  otherEnemyThere: 'another enemy creature in its target\'s Location (an On Attack: chosen as part of the Attack action)',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
