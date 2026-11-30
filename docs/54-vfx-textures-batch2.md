@@ -42,4 +42,6 @@ Square 1024 × 1024. A grid of 2 × 2 separate war banners on short poles, each 
 No text, letters, symbols that read as letters, borders or watermarks.
 ```
 
+**Both delivered and processed (30 November 2026):** `vfx-siphon-stream` (light, 4 frames) and `vfx-war-banner` (solid, 4 frames) are in `assets/vfx/` and the manifest; preview `docs/mockups/vfx-batch2.jpg`.
+
 When they arrive, the design chat processes them with `tools/vfx_process.py` into `assets/vfx/` and the manifest. Stage B1 uses them if they're in place, and otherwise falls back to the recoloured arcane ribbon (Drain) and the laurel wreath (Conquest), noting it in the report.
