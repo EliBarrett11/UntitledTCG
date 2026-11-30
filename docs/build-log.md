@@ -1041,6 +1041,10 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - "Exerted:" in bold in Action text;
   - a Library filter for Exerted;
   - an effect cue for every new keyword and trigger, and signatures for the new Actions, Event, Items, Location and Campaign.
+  - The two textures of `docs/54` are in use:
+    - `vfx-siphon-stream` for Drain: a crimson stream from the wounded creature, pouring its thick end into the drainer. The beam step can now lay a diagonal sheet frame along its line (`square`, `rotOffset`).
+    - `vfx-war-banner`, tinted banner-gold, for Conquest (raised over the Location held at Dusk) and for Inspire's summon pulse.
+  - `tools/x2clips.mjs` lists the B1 cues. Clips and strips of Drain, Inspire and Conquest are in `tools/clips/x2/` (local).
 - **Other fixes:**
   - A Spent token's tilt overlapped the hand's PRIME tabs; Spent tokens in the bottom row now lift 4 px.
   - The subtitle line slid 5 px into place as it appeared and left, briefly covering the hand's top or the map's bottom: its 17 px band has no room to spare. It now only fades in and out.
@@ -1062,7 +1066,8 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - 300 random-deck matches: no crash, stall or illegal state; 8.1 Rounds on average; 74 of 75 cards played (never The Smuggler's Run).
 - **Differences from the prompt:**
   - "Play, Exerted" pays exactly 1 Exert.
-  - The new effect cues are checked by the B1 scenes and real-input tool, not added to the effects check's storyboard.
+  - The new effect cues are checked by the B1 scenes, the real-input tool and their clips, not added to the effects check's storyboard.
+  - The effects check ran before the two new textures were swapped in. After the swap, the tests and the three cues' clips were checked, with no page errors.
   - Card wording comes from the templates.
   - Neris's Prime form is named "Neris, the Deepmother".
   - The Spent-tilt lift and the subtitle's fade (above) are small visual changes.

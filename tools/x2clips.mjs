@@ -46,7 +46,9 @@ const OLD_HELD = { 'runed-blade': 'item.held.blade', 'venomglass-dagger': 'item.
 const G = { elements: [], keywords: [], actions: [], events: [], items: [], campaigns: [], locations: [], legendary: [], systems: [], attacks: [] };
 for (const el of Object.keys(ELEMENT)) G.elements.push([`el-${el}`, `proof.element.${el}`, null, { src: 'mine' }]);
 for (const [id, before] of [['kw.venom', 'kw.venom'], ['kw.chill', 'kw.chill'], ['kw.thaw', null], ['kw.frenzy', 'kw.frenzy'], ['kw.tinker', 'kw.tinker'], ['kw.retain', 'quiet'],
-  ['trigger.summon', 'trigger'], ['trigger.attack', 'trigger'], ['trigger.defend', 'trigger'], ['trigger.defeat', 'trigger'], ['trigger.retain', 'trigger'], ['trigger.dawn', 'trigger.dawn'], ['trigger.dusk', 'trigger.dusk']]) G.keywords.push([id, id, before, {}]);
+  ['trigger.summon', 'trigger'], ['trigger.attack', 'trigger'], ['trigger.defend', 'trigger'], ['trigger.defeat', 'trigger'], ['trigger.retain', 'trigger'], ['trigger.dawn', 'trigger.dawn'], ['trigger.dusk', 'trigger.dusk'],
+  // (Stage B1's keywords and triggers; none had a moment before.)
+  ['kw.unveil', null], ['kw.drain', null], ['kw.regrow', null], ['kw.inspire', null], ['kw.cleave', null], ['kw.exerted', null], ['effect.freeze', null], ['trigger.triumph', null], ['trigger.wounded', null], ['trigger.conquest', null]]) G.keywords.push([id, id, before, {}]);
 for (const id of Object.keys(EFFECTS).filter((x) => x.startsWith('card.'))) {
   const [, cid, moment] = id.split('.');
   const d = byId.get(cid);

@@ -298,6 +298,13 @@ export async function runEffect(ctx, vfx, id, env) {
           const k = s.frac ?? 1;
           const ex = a.cx + (b.cx - a.cx) * k; const ey = a.cy + (b.cy - a.cy) * k;
           const len = Math.hypot(ex - a.cx, ey - a.cy);
+          // (Stage B1: a texture painted on the diagonal, such as the siphon stream, lies along the line: a square
+          // sprite turned by rotOffset degrees, one of its sheet's frames.)
+          if (s.square) {
+            const sz = len * (s.sizeK ?? 0.75);
+            vfx.spawn(tex, { x: (a.cx + ex) / 2, y: (a.cy + ey) / 2, w: sz, h: sz, rot: Math.atan2(ey - a.cy, ex - a.cx) + rad(s.rotOffset ?? 0), life: s.life * f, fadeIn: s.fadeIn ?? 0.15, fadeOut: s.fadeOut ?? 0.5, frame: Math.floor(r() * vfx.frameCount(texOf(s))), col0: col(s), tint: s.tint ? s.tintK ?? 0.6 : 0, delay: (s.stagger ?? 0) * i * f, ...shaped(s) }, group);
+            return;
+          }
           const parts = s.flicker && !low ? 3 : 1;
           for (let j = 0; j < parts; j++) {
             vfx.spawn(tex, { x: (a.cx + ex) / 2, y: (a.cy + ey) / 2, w: len, h: (s.h ?? 60) * (j ? 0.7 + r() * 0.5 : 1), rot: Math.atan2(ey - a.cy, ex - a.cx) + (j ? (r() - 0.5) * 0.06 : 0), life: s.life * f / parts * (j ? 1.4 : 1), fadeIn: s.fadeIn ?? 0.1, fadeOut: s.fadeOut ?? 0.4, col0: col(s), tint: s.tint ? s.tintK ?? 0.6 : 0, delay: ((s.stagger ?? 0) * i + j * s.life / parts * 0.7) * f }, group);

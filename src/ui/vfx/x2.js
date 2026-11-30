@@ -248,7 +248,10 @@ export function x2Effects() {
     { at: 120, op: 'call', fn: 'land' }] };
   // Drain: a dark crimson stream from the damaged creature back into the drainer, which flushes as it heals.
   E['kw.drain'] = { duration: 850, stageE: true, steps: [
-    { at: 0, op: 'ribbon', tex: 'vfx-ghost-veil', from: 'src', to: 'dst', bend: 70, width: 46, travel: 360, lag: 220, alpha: 1, erodeTail: 0.6, tint: CRIMSON, tintK: 0.85,
+    // (The siphon stream, docs/54: its fine tail at the wounded creature, its thick end pouring into the drainer.)
+    { at: 0, op: 'beam', tex: 'vfx-siphon-stream', square: true, rotOffset: -135, from: 'src', to: 'dst', sizeK: 0.8, life: 620, fadeIn: 0.2, fadeOut: 0.45, alpha: 1.1, ...burn(0.35, 'vfx-noise-wisps', { flow: 0.25 }) },
+    { at: 140, op: 'beam', tex: 'vfx-siphon-stream', square: true, rotOffset: -135, from: 'src', to: 'dst', sizeK: 0.6, life: 520, fadeIn: 0.2, fadeOut: 0.5, alpha: 0.8, ...burn(0.35, 'vfx-noise-wisps', { flow: 0.25 }) },
+    { at: 0, op: 'ribbon', tex: 'vfx-ghost-veil', from: 'src', to: 'dst', bend: 70, width: 30, travel: 360, lag: 220, alpha: 0.45, erodeTail: 0.6, tint: CRIMSON, tintK: 0.85,
       motes: { tex: 'fx-dot', rate: 120, speed: [10, 50], life: [400, 700], size: [4, 9], curl: 80, tint: '#ff8a8a', tint1: '#5a0010', tintK: 1 } },
     { at: 380, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', sizeK: 1.1, scale: [0.4, 1], curve: 'out', rot: 'random', life: 420, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: CRIMSON, tintK: 0.7 },
     { at: 380, op: 'light', on: 'dst', col: '#ff4a5a', radius: 220, peak: 0.4, attack: 40, hold: 100, decay: 360 },
@@ -265,6 +268,8 @@ export function x2Effects() {
   E['kw.inspire'] = { duration: 800, stageE: true, steps: [
     { at: 0, op: 'sprite', tex: 'vfx-light-flare', on: 'src', size: 220, scale: [0.4, 1], curve: 'out', life: 460, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), tint: GOLD, tintK: 0.7 },
     { at: 80, op: 'beam', tex: 'vfx-light-flare', from: 'src', to: 'each', life: 520, h: 22, alpha: 1.3, tint: GOLD, tintK: 0.8, stagger: 60 },
+    // (Its summon pulse: the war banner, docs/54, raised briefly over the creature that Inspires.)
+    { at: 0, op: 'sprite', tex: 'vfx-war-banner', on: 'src', dy: -30, size: 150, scale: [0.5, 1], curve: 'out', life: 640, fadeOut: 0.4, alpha: 0.95, ...burn(0.4, 'vfx-noise-cells'), tint: GOLD, tintK: 0.35 },
     { at: 200, op: 'light', ...EACH, col: GOLD, radius: 200, peak: 0.4, attack: 40, hold: 120, decay: 360 },
     { at: 200, op: 'burst', ...mote('holy'), ...EACH, n: 24, area: 'card', speed: [30, 120], angle: 'up', spread: 90, life: [500, 800], size: [3, 7], curl: 80 },
     { at: 220, op: 'dom', name: 'pulse', el: 'dst', dur: 300 },
@@ -323,7 +328,8 @@ export function x2Effects() {
     { at: 60, op: 'sprite', tex: 'vfx-rage-aura', on: 'dst', sizeK: 1.3, scale: [0.6, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), ...P('beast', 0.5) }] };
   E['trigger.conquest'] = { duration: 800, stageE: true, steps: [...trig('holy', 'vfx-arcane-glyphring'),
     { at: 0, op: 'sprite', tex: 'vfx-holy-rays', on: 'dst', dy: -70, sizeK: 1.3, scale: [0.6, 1], curve: 'out', life: 700, alpha: 0.8, ...burn(0.5, 'vfx-noise-wisps'), tint: GOLD, tintK: 0.6 },
-    { at: 80, op: 'sprite', tex: 'vfx-laurel-wreath', on: 'dst', size: 170, scale: [0.6, 1], curve: 'out', life: 620, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('holy', 0.6) }] };
+    // (The war banner, docs/54: raised over the Location held at Dusk, tinted banner-gold.)
+    { at: 60, op: 'sprite', tex: 'vfx-war-banner', on: 'dst', dy: -40, size: 190, scale: [0.55, 1], curve: 'out', life: 900, fadeOut: 0.35, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: GOLD, tintK: 0.35 }] };
   // On Retain and Patient: the card kept is marked in the hand (a wax seal, a ribbon of light; Patient's glows gold).
   E['kw.retain'] = { duration: 800, stageE: true, steps: [
     ...seal('dst', { at: 0, size: 1.1, tint: '#6d4aa0', shards: false }),
