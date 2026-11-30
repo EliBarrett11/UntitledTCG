@@ -403,7 +403,9 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 52. **Frozen isn't a keyword:** it lasts until it thaws and can't be removed except by being made Active (Second Wind, Draught of Vigour) or by leaving the battlefield (a creature returned to hand comes back unfrozen). Venom's plain Spent doesn't cancel it or add to it.
 53. **Knives in the Dark's old id:** a saved deck or deck code naming `night-raid-event` reads it as Knives in the Dark; version 2 deck codes keep its place in the card list, so they import unchanged.
 
-### Readings from stage U: needing Elliott's approval
+### Readings from stage U
+
+*Readings 54–60 approved by Elliott, 30 November 2026. Readings a–g still need his approval.*
 
 *Rule 6's readings a–g (docs/41) are used as written:*
 

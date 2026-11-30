@@ -1,6 +1,6 @@
-# The V1 lists: 350 cards (proposal for Elliott's approval, 29 November 2026)
+# The V1 lists: 350 cards (approved by Elliott, 30 November 2026)
 
-What V1 holds, so every batch fills gaps on purpose. **These numbers guide; they never limit a good design** (the same as for Realms). New names below are proposals: Elliott approves, renames or cuts each one.
+What V1 holds, so every batch fills gaps on purpose. **These numbers guide; they never limit a good design** (the same as for Realms). Every target, new ancestry, class, Monster kind, keyword and trigger below is approved, and Batch 2 is 60 cards in four sets.
 
 Today's pool is 62 cards.
 
@@ -140,8 +140,12 @@ Proposed size: **60 cards**, taking the pool to 122. Its share follows the gaps:
 - **Every new keyword and trigger** appears on at least 2 cards, so each is tested in play before Balance Patch 1.
 - **Batch 2 is designed in four sets of about 15,** each approved before its art prompts, as Batch 1 was.
 
-## 9. Open questions for Elliott
+## 9. Answered
+All four questions approved as proposed (30 November 2026).
+
+<!-- the questions were:
 1. The type targets in section 1.
 2. New ancestries Goblin and Tideborn, new classes Druid and Warlock, new kinds Giant, Spirit, Construct and Horror: keep, rename or cut each.
 3. The 8 new keywords and 4 new triggers: keep, reword or cut each.
 4. Batch 2 at 60 cards in four sets.
+-->
