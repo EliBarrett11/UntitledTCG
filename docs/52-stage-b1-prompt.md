@@ -87,7 +87,7 @@ Every new keyword and trigger gets a readable cue at the standard of the Firebol
 - **Conquest:** a banner-gold pulse at Dusk.
 - **Exerted:** the Exert lightning flares on the card as it's played.
 
-Keep them within the existing timing budgets. If one needs a texture the kit doesn't have, list it in the report and the design chat will supply a prompt.
+Keep them within the existing timing budgets. Two new textures are coming for these (`docs/54-vfx-textures-batch2.md`): `vfx-siphon-stream` for Drain and `vfx-war-banner` for Conquest and Inspire's pulse. Use them if they're in `assets/vfx/`; if not yet, fall back as docs/54 says and note it. If any other cue needs a texture the kit doesn't have, list it in the report.
 
 ## 6. Finishing
 - **Tests** for every keyword, trigger and rule above, every reading, the new Quest kind, and data validation of every deck card.
