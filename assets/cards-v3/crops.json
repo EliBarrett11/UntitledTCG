@@ -400,5 +400,41 @@
  },
  "hearthbell-acolyte": {
   "cardX": 760
+ },
+ "rimeguard-huscarl": {
+  "cardX": 760
+ },
+ "hearthbell-chaplain": {
+  "cardX": 720
+ },
+ "frosthewn-giant": {
+  "cardX": 768
+ },
+ "saltwhisper-novice": {
+  "cardX": 760
+ },
+ "cairnbound-witch-queen": {
+  "cardX": 768
+ },
+ "saltwhisper-deepmother": {
+  "cardX": 760
+ },
+ "gutterknife-kingpin": {
+  "cardX": 740
+ },
+ "cairnbound-initiate": {
+  "cardX": 780
+ },
+ "gutterknife-sneak": {
+  "cardX": 720
+ },
+ "cairnbound-hexer": {
+  "cardX": 740
+ },
+ "saltwhisper-tidecaller": {
+  "cardX": 720
+ },
+ "gutterknife-cutthroat": {
+  "cardX": 740
  }
 }
