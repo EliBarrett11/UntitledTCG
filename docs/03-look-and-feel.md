@@ -919,7 +919,7 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
     - **The lobby:** the room code glows while it waits.
     - **Loading:** embers drift along the painted loading bar.
 
-## 26. Readings from stage U (the rules and interface update): needing Elliott's approval
+## 26. Readings from stage U (the rules and interface update): approved by Elliott, 30 November 2026
 
 1. **The Quest Log** sits under your Warlord, replacing the single Quest panel: up to 3 stacked rows, each with its Campaign Creature's portrait (its wax seal stamped on the portrait's corner), the Campaign's name, a progress bar with the length beside it (SIDE-QUEST, MID-LENGTH, LONG) and the goal in words ("2 of 3 enemy creatures defeated", "Dominated at Dusk 1 of 8 times", "1 of 2 Items bought", "4 of 6 damage to the enemy Warlord"). To fit three rows, your Warlord's Renown ring is a little smaller (78 px, was 96). Hovering a row shows the full Campaign card with its progress.
 2. **The other player's Quest Log** is compact, in their band: one line per Campaign (a small seal, its name, a short bar and "3/8", or ✓ once complete).
@@ -932,7 +932,7 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
 9. **The Market panel** shows its phase strip: the phase's name and price change ("Fresh Stock +50%", "Market Price", "Clearance −50%"), the price now in Gold, the turns left in the phase, and the three phases with the current one lit.
 10. **A Campaign Creature's card type line** reads "Campaign Creature · Human Wizard" without its Realm: with the Realm it doesn't fit the card. Its Realm shows in the Codex and the Library, like every creature's.
 
-## 27. Readings from stage U2 (fixes after stage U): needing Elliott's approval
+## 27. Readings from stage U2 (fixes after stage U): approved by Elliott, 30 November 2026
 
 1. **A 2-lane token has the Monster's own outline,** made for its width: the corner sockets at both top corners, at the same size as on a 1-lane token, and one run of the three crown teeth per lane along the top edge (repeated, not stretched). The art is cut to that shape and the brass rim follows it (gold on Legendaries, Campaign Creatures and cards at their Prime). The Level badge sits in the top-right socket. The same outline is used for Legendaries, Monster Campaign Creatures (Oakheart) and the placement ghost; a dragged card is its own card, already in the Monster's shape.
 2. **A 2-lane token's Ready light** is a warm glow that follows the Monster edge and breathes, instead of the ember-lit box a 1-lane token has.

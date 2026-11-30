@@ -28,7 +28,7 @@
 
    So you see its On Summon at its best moment, and play it when it suits you rather than at once. The "waiting for space" queue and the arrival choice at Dusk and Dawn are removed.
 
-   **Readings for Elliott's approval:**
+   **Readings (approved by Elliott, 30 November 2026):**
    - **a. It's a summon,** with everything that comes with one: its On Summon resolves (with its target chosen as part of the Summon action), it's always at its Prime so its "Prime:" lines work, it earns the Prime summon's Renown, and it triggers Rally. It arrives Spent, like any summon. (Until now a Campaign Creature's arrival wasn't a summon.)
    - **b. Its Level** stays at its Campaign's Level (4, 6 or 8), whatever the Round.
    - **c. Playing it is a normal Battle Phase action:** it ends your turn and uses 1 of the Market's Stock. If the Quest completes during your own action, you play the card on a later turn, not at once.

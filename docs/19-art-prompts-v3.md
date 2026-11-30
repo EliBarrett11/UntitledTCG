@@ -6,8 +6,9 @@
 
 1. **Attach one style reference to every prompt.** Use the reference closest in subject: Garrick for humans and knights, Brenna for dwarves, magic and interiors, the wolf for creatures and landscapes. The prompt tells the generator to copy its painting style, not its subject.
 2. **For a young or elder form, attach its series' image as well,** so the character stays the same person.
-3. **Never add crowds, onlookers or comic props.** If an image comes back with them, regenerate it.
-4. **If it looks too realistic,** add "more stylised, more visible painted brushwork" to the end of the Style paragraph. **If it looks too dull,** add "more vivid colour".
+3. **Characters grow by skill, not age** (Elliott, 30 November 2026). A Character keeps the same age in all three forms: the forms show growing expertise, better gear and greater power, never grey hair or old age (the late game shouldn't fill with elderly heroes). Monsters may still grow in size and age.
+4. **Never add crowds, onlookers or comic props.** If an image comes back with them, regenerate it.
+5. **If it looks too realistic,** add "more stylised, more visible painted brushwork" to the end of the Style paragraph. **If it looks too dull,** add "more vivid colour".
 
 ## The reusable template
 

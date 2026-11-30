@@ -405,7 +405,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 
 ### Readings from stage U
 
-*Readings 54–60 approved by Elliott, 30 November 2026. Readings a–g still need his approval.*
+*Readings 54–60 and rule 6's readings a–g (docs/41) approved by Elliott, 30 November 2026.*
 
 *Rule 6's readings a–g (docs/41) are used as written:*
 
@@ -427,7 +427,9 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 59. **The Exert maximum** is set at Dawn step 3 by the new table (0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7, 3 from Round 8). Exert already stored above the new maximum isn't lost (it can't happen today: the maximum only rises).
 60. **A Favour or condition naming a Realm** (none on today's cards) counts the creature's Realm, as Ancestry, Class and Kind are counted.
 
-### Readings from stage U2: needing Elliott's approval
+### Readings from stage U2
+
+*Reading 61 and the note on reading c approved by Elliott, 30 November 2026.*
 
 61. **"Every Item in the game"** is every Item card in `docs/cards.json` (8 today), one copy each, deck copies or not. An Item in a deck is still in that deck too, so a game can hold more than one copy of it (one in the Market's pool, the others in decks); used and lost Items go to the pool as before, so the pool can hold duplicates.
 

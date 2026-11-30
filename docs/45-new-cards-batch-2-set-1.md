@@ -1,4 +1,6 @@
-# New Cards Batch 2, set 1 of 4 (proposal for Elliott's approval, 30 November 2026)
+# New Cards Batch 2, set 1 of 4: approved by Elliott (30 November 2026)
+
+All fifteen cards and the three new rules are approved. The art prompts are in `docs/46-art-prompts-batch2-set1.md`.
 
 Fifteen cards, designed to `docs/23-card-design-principles.md`, the V1 lists (`docs/43`) and the stat curve (rulebook 7.1):
 - A Rising or Waning creature's Attack + Health = **Level + 2, less 1 per ability**. Shield, Ward and "Prime:" abilities are free.
@@ -15,7 +17,7 @@ Fifteen cards, designed to `docs/23-card-design-principles.md`, the V1 lists (`d
 - **New keywords and triggers** (approved in `docs/43`): Veiled, Drain, Regrow, Inspire, Cleave, Triumph, On Wounded, Conquest and "Exerted:". Overrun, Shroud and Siege come in later sets.
 - **Primes** are spread from Round 3 to Round 6.
 
-## New rules this set needs (each for approval)
+## New rules this set needs (approved)
 1. **A new Quest kind: Prime summons.** "Summon N creatures at their Prime." (The Barrow Vigil.)
 2. **Drain can heal your Warlord** (Hester's Prime): "heals your Warlord by the same amount" means it removes that much damage from your Warlord.
 3. **"Exerted:" on Actions:** the line works if you spent Exert to pay for that play of the card (Blood Pact), as on creatures.

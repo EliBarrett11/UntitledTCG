@@ -26,3 +26,5 @@ The standards every new card is designed against. This is built up from the card
      - mid-length Campaigns, for the mid-game;
      - long Campaigns like Lady Corwen's Commission, for the late game.
    - **Campaign Creatures** (like Aldric) are not Legendaries.
+
+**Character art across forms** (Elliott, 30 November 2026): a Character's three forms show growth in expertise, gear and power, at the same age. Never make the elder form old.
