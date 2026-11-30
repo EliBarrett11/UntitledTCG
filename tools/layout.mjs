@@ -386,7 +386,8 @@ let failures = 0;
 
 for (const [w, h] of SIZES) {
   for (const sc of SCENES) {
-    if (sc.only && !sc.only.includes(w)) continue;   // (V5: a token's text is too small to tip at 1280×720)
+    if (sc.only && !sc.only.includes(w)) continue;
+    if (process.env.WIDTH && Number(process.env.WIDTH) !== w) continue;   // (re-run one size only)   // (V5: a token's text is too small to tip at 1280×720)
     if (process.env.SCENES && !process.env.SCENES.split(',').includes(sc.name)) continue;   // (re-run some scenes only)
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     const errors = [];
