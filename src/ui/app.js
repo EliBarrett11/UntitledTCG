@@ -643,6 +643,88 @@ export function startApp(params) {
   };
   Object.assign(R_SCENES, B1_SCENES);
 
+  // Stage B2's scenes (dev aids for the screenshots and checks; never part of play; &go=1 plays the moment):
+  //   b2-board   The Mere-Queen and The Weeping Mere on your side, set 2's creatures on the board, The Glass Dunes;
+  //   b2-overrun your Caddoc (Overrun) is Ready across from a hurt enemy: it carries on into the Warlord;
+  //   b2-shroud  an enemy Maelis (Shroud) and Firebolt in your hand: it can't be her target;
+  //   b2-grizzik Grizzik in your hand at his Prime, two enemies in The Glass Dunes across from where he goes;
+  //   b2-fleet   The Drowned Fleet at 2 of 3, a Location in your hand: placing it completes it.
+  const B2_SCENES = {
+    'b2-board': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
+      s.locations = [];
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      me.row[0] = L('wavecutter-harpooner', 3, 'b2-maelis', { spent: false });
+      me.row[1] = L('gallant-knight', 5, 'b2-caddoc', { spent: true });
+      me.row[2] = L('the-mere-queen', 8, 'b2-queen', { spent: true, primeSummon: true });
+      me.row[4] = L('hammerchant-warsinger', 4, 'b2-durgan', { spent: true });
+      me.row[5] = L('cogforged-golem', 5, 'b2-golem', { spent: true, primeSummon: true });
+      me.row[7] = L('ashbound-pyrebinder', 4, 'b2-vix', { spent: true });
+      them.row[0] = L('cinderfuse-bombardier', 4, 'b2-grizzik', { spent: true });
+      them.row[2] = L('thornheart-grovewarden', 5, 'b2-faelan', { spent: true, currentHealth: 2 });
+      them.row[3] = L('ironhide-brawler', 3, 'b2-gorran', { spent: true, attack: 1 });
+      them.row[5] = L('cinderborn-flamewalker', 4, 'b2-cinder', { spent: true });
+      them.row[7] = L('wavecutter-harpooner', 5, 'b2-maelis2', { spent: true });
+      const mere = cardAtRound('the-weeping-mere', s.round, 'loc-of-b2-queen');
+      s.locations.push({ uid: 'loc-b2-queen', owner: HUMAN, card: mere, name: mere.name, start: 2, width: 2, roundsLeft: null, passive: mere.passive, legendaryUid: 'b2-queen' });
+      const dunes = cardAtRound('the-glass-dunes', s.round, 'b2-dunes');
+      s.locations.push({ uid: 'loc-b2-dunes', owner: AI, card: dunes, name: dunes.name, start: 5, width: 3, roundsLeft: 2, passive: dunes.passive });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');   // (no React to turn the scenes' attacks aside)
+      syncBonuses(s);
+    },
+    'b2-overrun': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      for (const x of me.row) if (x) x.spent = true;
+      me.row[1].spent = false;
+      for (const x of them.row) if (x) x.spent = true;
+      them.row[3].currentHealth = 1;
+      syncBonuses(s);
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 1 && x.target?.kind === 'creature' && x.target.space === 3);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+    'b2-shroud': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN];
+      for (const x of me.row) if (x) x.spent = true;
+      me.hand = [cardAtRound('firebolt', s.round, 'b2-hand-bolt'), ...me.hand.filter((c) => c.cardType !== 'Item' && c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+    },
+    'b2-grizzik': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      for (const x of me.row) if (x) x.spent = true;
+      me.row[5] = null; me.row[7] = null;
+      void them;
+      me.hand = [creatureAtLevel(cardDef('cinderfuse-bombardier'), 5, 'b2-hand-grizzik'), ...me.hand.filter((c) => c.cardType !== 'Item' && c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+      syncBonuses(s);
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b2-hand-grizzik' && x.space === 6);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+    'b2-fleet': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN];
+      for (const x of me.row) if (x) x.spent = true;
+      s.locations = s.locations.filter((l) => l.legendaryUid);
+      const c = cardAtRound('the-drowned-fleet', s.round, 'b2-fleet-card');
+      me.quests = [{ uid: 'quest-b2-fleet', cardUid: c.uid, id: 'the-drowned-fleet', name: c.name, quest: c.quest, progress: 2, complete: false }];
+      me.hand = [cardAtRound('ironroot-pass', s.round, 'b2-hand-pass'), ...me.hand.filter((c2) => c2.cardType !== 'Item' && c2.cardType !== 'Action').slice(0, 4)];
+      syncBonuses(s);
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'placeLocation').find((x) => x.uid === 'b2-hand-pass' && x.start === 0);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+  };
+  Object.assign(R_SCENES, B2_SCENES);
+
   function apply(a) {
     const before = s.log.length;
     const prev = s;

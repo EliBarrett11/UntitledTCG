@@ -28,7 +28,9 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
-const STAGE = 'b1';
+const STAGE = 'b2';
+// (Stage B2: the contact sheet shows the new set: its 15 cards, The Weeping Mere and Saelin.)
+const SHEET_IDS = ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'the-weeping-mere', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet'];
 const SEED = 7;
 
 // Each scene: a URL, then optional real-input steps to reach it.
@@ -164,6 +166,17 @@ const SCENES = [
   { name: 'b1-shade-pick', query: '?seed=4&scene=b1-shade&pace=100000', steps: async (p) => { await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:4"]', 0); }, need: '[data-cell="p2:5"][data-pick]' },
   { name: 'b1-vigil', query: '?seed=4&scene=b1-vigil&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.quests[0]?.complete && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(1500); }, need: '.hand-card.reward' },
   { name: 'b1-codex-veiled', query: '?seed=4&scene=b1-veiled&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="0"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="veiled"]' },
+  // Stage B2: set 2 on the board; The Mere-Queen and The Weeping Mere; an Overrun into the Warlord; Shroud refused as a
+  // spell's target; Grizzik's On Summon; The Drowned Fleet completing; Shroud's Codex entry; the Construct filter.
+  { name: 'b2-board', query: '?seed=4&scene=b2-board&pace=100000', need: '[data-cell="p1:0"] .mk-shroud' },
+  { name: 'b2-overrun', query: '?seed=4&scene=b2-overrun&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => document.body.dataset.effect === 'kw.overrun', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(560); }, need: '.slot-card' },
+  { name: 'b2-shroud-refused', query: '?seed=4&scene=b2-shroud&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await clickTop(p, '[data-cell="p2:7"]', 0); await p.mouse.move(5, 5); await p.waitForTimeout(200); }, need: '[data-cell="p2:7"] .tag-shroud' },
+  { name: 'b2-grizzik', query: '?seed=4&scene=b2-grizzik&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.row[6]?.uid === 'b2-hand-grizzik', null, { timeout: 60000, polling: 50 }); await p.waitForFunction(() => document.body.dataset.effect === 'grizzik.bombs', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(500); }, need: '[data-cell="p1:6"] .slot-card' },
+  { name: 'b2-fleet', query: '?seed=4&scene=b2-fleet&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.quests[0]?.complete && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(1500); await calm(p); }, need: '.hand-card.reward' },
+  { name: 'b2-codex-shroud', query: '?seed=4&scene=b2-board&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="0"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="shroud"]' },
+  { name: 'b2-library', query: '?screen=library', steps: async (p) => {
+    for (const v of ['kind:Construct', 'kind:Elemental']) await scrollClick(p, `[data-lib="chip"][data-g="affiliation"][data-v="${v}"]`, 0);
+  }, need: '.lf-chip.on[data-v="kind:Construct"]' },
   { name: 'b1-library', query: '?screen=library', steps: async (p) => {
     for (const v of ['ancestry:Goblin', 'ancestry:Tideborn', 'class:Warlock', 'class:Druid', 'kind:Giant', 'kind:Spirit', 'kind:Horror']) await scrollClick(p, `[data-lib="chip"][data-g="affiliation"][data-v="${v}"]`, 0);
   }, need: '.lf-chip.on[data-v="kind:Horror"]' },
@@ -174,7 +187,7 @@ const SCENES = [
 ];
 // The labels on the painted map, checked for contrast in these scenes.
 const CONTRAST = new Set(['opening-board', 'mid', 'lastbattle', 'tiles', 'a-tiles-2-4', 'a-tiles-3', 'r-wyrm', 'n-board', 'n-deepmaw', 'n2-frozen']);
-const SHOT_ALL_SIZES = new Set(['b1-board', 'b1-hester-menu', 'b1-hester-exerted', 'b1-veiled', 'b1-veiled-after', 'b1-cleave', 'b1-shade-pick', 'b1-vigil', 'b1-codex-veiled', 'b1-library', 'u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
+const SHOT_ALL_SIZES = new Set(['b2-board', 'b2-overrun', 'b2-shroud-refused', 'b2-grizzik', 'b2-fleet', 'b2-codex-shroud', 'b2-library', 'b1-board', 'b1-hester-menu', 'b1-hester-exerted', 'b1-veiled', 'b1-veiled-after', 'b1-cleave', 'b1-shade-pick', 'b1-vigil', 'b1-codex-veiled', 'b1-library', 'u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
 
 async function topPoint(p, sel, i) {
   return p.evaluate(([s, k]) => {
@@ -482,7 +495,7 @@ for (const [w, h] of SIZES) {
 // Screenshots for the report: the contact sheet (every card at Full size), the foil cards, the hand.
 {
   const page = await browser.newPage({ viewport: { width: 2600, height: 1000 }, deviceScaleFactor: 1 });
-  await page.goto(withDev(`${url}?sheet=full`), { waitUntil: 'networkidle' });
+  await page.goto(withDev(`${url}?sheet=full&ids=${SHEET_IDS.join(',')}`), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(shotDir, `${STAGE}-contact-sheet.png`), fullPage: true });
   await page.goto(withDev(`${url}?sheet=foil`), { waitUntil: 'networkidle' });

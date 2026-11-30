@@ -532,7 +532,8 @@ export const TOKEN_H = 252;
 // The wide token's name: its size and lines for the room it has (Cinzel 700, measured by a per-letter estimate on the
 // generous side, so it never overflows; the layout check measures the real thing).
 function fitWideName(text, room) {
-  const est = (t, f) => [...t].reduce((n, ch) => n + (ch === ' ' ? 0.32 : /[A-Z]/.test(ch) ? 0.8 : /[,.'’]/.test(ch) ? 0.3 : 0.62), 0) * f + t.length * 1;
+  // (Stage B2: Cinzel's small capitals run wider than 0.62 em: "Cogforged Golem" was judged to fit at 22 px and lost its end.)
+  const est = (t, f) => [...t].reduce((n, ch) => n + (ch === ' ' ? 0.32 : /[A-Z]/.test(ch) ? 0.8 : /[,.'’]/.test(ch) ? 0.3 : 0.7), 0) * f + t.length * 1;
   for (const f of [22, 20, 18]) if (est(text, f) <= room) return { text, size: f, lines: 1 };
   return { text, size: 18, lines: 2 };
 }

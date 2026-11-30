@@ -816,7 +816,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           const label = (o) => ({ damage: `−${e.amount}`, heal: `+${e.amount}`, fullHeal: 'Healed', tempAttack: `${signed(e.amount)} Attack`, attack: `${signed(e.amount)} Attack`, health: `${signed(e.amount)} Health`, tempHealth: `+${e.amount} Health`, spend: 'Spent', activate: 'Active', returnHand: 'to hand',
             tempKeyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null,
             // (Stage B1: a keyword for good; Frozen.)
-            keyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null, freeze: 'Frozen' }[o] ?? null);
+            keyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null, freeze: 'Frozen',
+            // (Stage B2: Smoke and Mirrors.)
+            veil: 'Veiled' }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
           const where = (who, space) => (space == null ? (warlordEl(who) ? box(warlordEl(who)) : centre) : whereCell(who, space));
           B('effect', `${e.name}: ${describeOp(e)}.`, async (ctx) => {
@@ -1913,6 +1915,7 @@ function describeOp(e) {
     // Stage B1.
     case 'keyword': return `${e.keyword ? e.keyword.replace(/^./, (c) => c.toUpperCase()) : 'a keyword'}${n ? ` ${n}` : ''} for good`;
     case 'freeze': return 'made Frozen';
+    case 'veil': return 'made Veiled';
     default: return e.op;
   }
 }
