@@ -1129,3 +1129,33 @@ Built from `docs/55-stage-b2-prompt.md` and `docs/47`: the 15 cards, with The We
   - `b2-b2-grizzik`;
   - `b2-b2-fleet`;
   - `b2-b2-codex-shroud`, `b2-b2-library` and `b2-react-strat`.
+
+### B3: New Cards Batch 2, sets 3 and 4 (30 November 2026)
+Built from `docs/57-stage-b3-prompt.md`, with docs/49 (set 3) and docs/51 (set 4).
+- **Cards:** the 30 cards of sets 3 and 4, plus Aelinor, Voice of the Realms (The Realms United's Campaign Creature), in `docs/cards.json`, built into `src/data` (123 cards, 244 art images). Crops for every new card; tile focus for The Hollow Hills and The Thundering Plains.
+- **New rules** (rulebook 8.4, 10 and 12, each with tests in `tests/b3-rules.test.js`):
+  - **Foresee N** is a choice the player makes through `legalActions`: every order of the cards seen, and every split between top and bottom. The effect waits for it (`s.choices`), and the other seat sees only "Foresee N".
+  - **Return from the Released Pile:** its owner chooses which creature card (Mott's Mourner form, a Character only; his Prime, two). It comes back at this Round's Level.
+  - **Loses Shield and Ward until Dusk** (Nessa), and **a Ward until Dusk** (Sanctuary's Adapt).
+  - The **Hoarfrost Wand** makes its holder's attacks Arcane.
+  - **The Realms Quest:** summon creatures from 5 different Realms.
+  - **Sanctuary's** "takes no damage from this attack", and **heal fully**.
+  - **Spring Tide's** return to hand, its Favour raising the Level limit to 5 and choosing its own targets.
+  - **Vaelith's "Prime: Exerted:"** needs both.
+  - The new Prime extras (draw more, damage too, return two, the creature beside too) and a second trigger per form.
+- **AI** (`tests/b3-ai.test.js`): it orders Foresee cards by what it wants to draw (Prime next Round first), and picks the best card to bring back from the Released Pile. It aims Spring Tide and Volley, plays Sanctuary against a big hit, and counts new Realms for The Realms United. It plays only through `applyAction`.
+- **Interface:**
+  - the Foresee dialog (`src/ui/view.js`, `src/ui/b2.css`): the cards face up, BACK ON TOP and TO THE BOTTOM rows, click to move one to the bottom, arrows to reorder, Done;
+  - a menu of the cards in your Released Pile that can come back (`src/ui/app.js`).
+- **Effects** (`src/ui/vfx/x2.js`, `src/ui/presenter.js`):
+  - Foresee: glyphs, with the cards fanning up;
+  - the ghostlight rise and the card drifting to the hand;
+  - the Shield or Ward cracking away;
+  - Sanctuary's holy dome;
+  - Stormcrest's lightning fork;
+  - Boulderback's boulder, earth burst and debris;
+  - frost for Frost Lance and Kestra;
+  - Volley's arrows, Spring Tide's surge, and Stampede's dust and streaks;
+  - a signature for every new Action, Event, Item, Location and the Campaign.
+- **Also fixed:** an Action's mode text is estimated by word wrap. Frost Lance's long Strat ran out of its box at full size; it's now set denser. No other card changed size.
+- **Scenes:** `b3-foresee`, `b3-mott`, `b3-nessa`, `b3-sanctuary` and `b3-realms` (dev aids, `?scene=`). The layout scenes include a Foresee choice made by real clicks, checked against the Draw Pile afterwards, and a Released Pile return by real clicks, at all three sizes. `tools/libinput.mjs` counts the 120-card pool.
