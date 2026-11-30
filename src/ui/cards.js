@@ -247,7 +247,8 @@ function tabNum(cls, x, y, n, trend, px, title, label) {
 // --- The text panel -------------------------------------------------------------------------------------------
 // About how many lines a run of text takes in the rules box (Alegreya Sans 14.5 px, 288 px wide).
 const linesOfAt = (s, perLine = 44) => Math.max(1, Math.ceil(String(s).replace(/<[^>]+>/g, '').length / perLine));
-const KW = (t) => `<div class="cv-kw nowrap" data-z="text">${esc(t)}</div>`;
+// (Stage B2: a long line, four keywords as on the Cogforged Colossus, closes up its letter-spacing to stay in the box.)
+const KW = (t) => `<div class="cv-kw nowrap${t.length > 30 ? ' kw-long' : ''}" data-z="text">${esc(t)}</div>`;
 const RULE = (html, cls = '') => `<div class="cv-rule ${cls}" data-z="text">${energyHtml(html)}</div>`;
 
 // The rules for a Full card, and roughly how tall they are (to place the panel line).

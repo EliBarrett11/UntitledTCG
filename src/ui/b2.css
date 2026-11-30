@@ -12,3 +12,6 @@ body.low-motion .mk-shroud { animation: none; opacity: .5; }
 .slot-card.no-target .card { filter: grayscale(.5) brightness(.7); }
 .tag-shroud { top: auto; bottom: 34%; background: #e9ecf2; color: #232836; box-shadow: 0 0 10px rgba(220,226,240,.85); }
 .cell[data-act="refused"] { cursor: not-allowed; }
+
+/* A long keyword line on the Full card (four keywords: the Cogforged Colossus) closes up so it stays in its box. */
+.cv-kw.kw-long { letter-spacing: 1px; }
