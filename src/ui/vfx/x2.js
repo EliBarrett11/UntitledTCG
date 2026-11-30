@@ -237,6 +237,62 @@ export function x2Effects() {
     { at: 0, op: 'burst', tex: 'vfx-sparks', on: 'dst', n: 20, speed: [300, 700], angle: 'up', spread: 200, life: [300, 600], size: [20, 36], gravity: 1400, align: true, stretch: 0.0016, alpha: 1, ...P('steel', 0.35) },
     { at: 120, op: 'dom', name: 'pulse', el: 'dst', dur: 360 },
     { at: 150, op: 'call', fn: 'land' }] };
+  // Stage B1 (docs/52 section 5): set 1's keywords and triggers, each its own readable cue in the painted kit.
+  const CRIMSON = '#a3121f';
+  // Veiled falls away the moment it attacks: the shadow veil tears and blows off the token.
+  E['kw.unveil'] = { duration: 800, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-ghost-veil', on: 'dst', sizeK: 1.5, scale: [1, 1.35], curve: 'out', life: 620, alpha: 0.9, ...burn(0.25, 'vfx-noise-wisps', { flow: 0.3, edge: 0.06 }), tint: '#3a2a5a', tintK: 0.8 },
+    { at: 0, op: 'burst', tex: 'vfx-shadow-wisps', on: 'dst', n: 8, area: 'card', speed: [120, 320], spread: 360, life: [500, 800], size: [80, 120], drag: 1.6, curl: 60, alpha: 0.8, ...burn(0.35, 'vfx-noise-wisps') },
+    { at: 0, op: 'light', on: 'dst', col: '#b49cff', radius: 220, peak: 0.35, attack: 60, hold: 120, decay: 400 },
+    { at: 60, op: 'dom', name: 'lift', el: 'dst', dur: 320 },
+    { at: 120, op: 'call', fn: 'land' }] };
+  // Drain: a dark crimson stream from the damaged creature back into the drainer, which flushes as it heals.
+  E['kw.drain'] = { duration: 850, stageE: true, steps: [
+    { at: 0, op: 'ribbon', tex: 'vfx-ghost-veil', from: 'src', to: 'dst', bend: 70, width: 46, travel: 360, lag: 220, alpha: 1, erodeTail: 0.6, tint: CRIMSON, tintK: 0.85,
+      motes: { tex: 'fx-dot', rate: 120, speed: [10, 50], life: [400, 700], size: [4, 9], curl: 80, tint: '#ff8a8a', tint1: '#5a0010', tintK: 1 } },
+    { at: 380, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', sizeK: 1.1, scale: [0.4, 1], curve: 'out', rot: 'random', life: 420, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: CRIMSON, tintK: 0.7 },
+    { at: 380, op: 'light', on: 'dst', col: '#ff4a5a', radius: 220, peak: 0.4, attack: 40, hold: 100, decay: 360 },
+    { at: 400, op: 'dom', name: 'pulse', el: 'dst', dur: 300 },
+    { at: 400, op: 'call', fn: 'land' }] };
+  // Regrow: small green leaves and a soft heal glow at Dawn.
+  E['kw.regrow'] = { duration: 800, stageE: true, steps: [
+    { at: 0, op: 'light', on: 'dst', col: '#8ee07a', radius: 240, peak: 0.38, attack: 120, hold: 200, decay: 400 },
+    { at: 0, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', sizeK: 1.2, scale: [0.4, 1], curve: 'out', rot: 'random', life: 700, alpha: 0.8, ...burn(0.45, 'vfx-noise-cells'), ...P('nature', 0.5) },
+    { at: 40, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 10, area: 'card', speed: [30, 110], angle: 'up', spread: 120, life: [600, 900], size: [14, 24], gravity: -30, drag: 1.4, spin: [-200, 200], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 80, op: 'dom', name: 'lift', el: 'dst', dur: 320 },
+    { at: 140, op: 'call', fn: 'land' }] };
+  // Inspire: as it arrives, a thin gold link runs from it to each creature beside it, with a small pulse.
+  E['kw.inspire'] = { duration: 800, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-light-flare', on: 'src', size: 220, scale: [0.4, 1], curve: 'out', life: 460, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), tint: GOLD, tintK: 0.7 },
+    { at: 80, op: 'beam', tex: 'vfx-light-flare', from: 'src', to: 'each', life: 520, h: 22, alpha: 1.3, tint: GOLD, tintK: 0.8, stagger: 60 },
+    { at: 200, op: 'light', ...EACH, col: GOLD, radius: 200, peak: 0.4, attack: 40, hold: 120, decay: 360 },
+    { at: 200, op: 'burst', ...mote('holy'), ...EACH, n: 24, area: 'card', speed: [30, 120], angle: 'up', spread: 90, life: [500, 800], size: [3, 7], curl: 80 },
+    { at: 220, op: 'dom', name: 'pulse', el: 'dst', dur: 300 },
+    { at: 240, op: 'call', fn: 'land' }] };
+  // Cleave: a sweeping arc through the target that carries on into the creatures beside it.
+  E['kw.cleave'] = { duration: 850, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-slash-crescent', on: 'dst', sizeK: 2.6, rot: -12, scale: [0.7, 1.15], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.35) },
+    { at: 90, op: 'sprite', tex: 'vfx-slash-crescent', ...EACH, sizeK: 1.5, rot: -12, scale: [0.8, 1.05], curve: 'out', life: 360, alpha: 0.95, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.35) },
+    { at: 90, op: 'burst', tex: 'vfx-sparks', ...EACH, n: 14, speed: [240, 560], spread: 160, life: [260, 480], size: [16, 30], gravity: 900, align: true, stretch: 0.0016, alpha: 1, ...P('steel', 0.35) },
+    { at: 90, op: 'dom', name: 'shudder', el: 'dst', dur: 280 },
+    { at: 90, op: 'shake', weight: 'light' },
+    { at: 140, op: 'call', fn: 'land' }] };
+  // "Exerted": the Exert lightning flares on the card as it's played.
+  E['kw.exerted'] = { duration: 700, stageE: true, steps: [
+    { at: 0, op: 'beam', tex: 'vfx-lightning-fork', from: 'dstUp', to: 'dst', life: 300, h: 120, alpha: 1.5, flicker: true, tint: '#ffcf5a', tintK: 0.7 },
+    { at: 0, op: 'sprite', tex: 'vfx-rune-glyphs', on: 'dst', size: 150, scale: [0.5, 1], curve: 'out', life: 480, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: '#ffb54a', tintK: 0.8 },
+    { at: 0, op: 'light', on: 'dst', col: '#ffb54a', radius: 240, peak: 0.5, attack: 30, hold: 120, decay: 360 },
+    { at: 0, op: 'flash', k: [0.2, 0.2], dur: 120 },
+    { at: 60, op: 'dom', name: 'pulse', el: 'dst', dur: 300 },
+    { at: 100, op: 'call', fn: 'land' }] };
+  // The Long Winter's Frozen, on each enemy in its Location: the frost crust closes over them.
+  E['effect.freeze'] = { duration: 900, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-frost-crust', ...EACH, sizeK: 1.3, scale: [0.9, 1], life: 900, alpha: 1, ...reveal(), ...P('frost', 0.4) },
+    { at: 0, op: 'burst', tex: 'vfx-ice-shards', ...EACH, n: 10, speed: [140, 360], spread: 360, life: [400, 700], size: [30, 60], drag: 3, align: true, alpha: 0.95, ...burn(0.3, 'vfx-noise-embers'), ...P('frost', 0.7) },
+    { at: 0, op: 'light', ...EACH, col: '#bfefff', radius: 240, peak: 0.4, attack: 60, hold: 200, decay: 500 },
+    { at: 120, op: 'dom', name: 'shudder', el: 'dst', dur: 300 },
+    { at: 200, op: 'call', fn: 'land' }] };
+
   // Rally triggers, On Dawn, On Dusk and plain triggers (On Summon, On Attack, On Defeat, On Retain): the creature's
   // trigger flares in its colour round it and its words are tagged.
   const trig = (el, ring) => [
@@ -256,6 +312,18 @@ export function x2Effects() {
   E['trigger.defend'] = { duration: 800, stageE: true, steps: [...trig('steel', 'vfx-arcane-glyphring'), { at: 0, op: 'sprite', tex: 'vfx-shield-sigil', on: 'dst', sizeK: 1, scale: [1.5, 1], curve: 'out', life: 560, alpha: 1, ...burn(0.5, 'vfx-noise-cells'), ...P('steel', 0.35) }] };
   E['trigger.defeat'] = { duration: 800, stageE: true, steps: [...trig('ghostlight', 'vfx-arcane-glyphring'), { at: 0, op: 'sprite', tex: 'vfx-ghost-veil', on: 'dst', sizeK: 1.4, scale: [0.5, 1.1], curve: 'out', life: 760, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), ...P('ghostlight', 0.6) }] };
   E['trigger.retain'] = { duration: 800, stageE: true, steps: [...trig('arcane', 'vfx-arcane-glyphring'), ...seal('dst', { at: 0, size: 1.2, tint: '#6d4aa0' })] };
+  // Stage B1: Triumph (a short gold burst after the kill), On Wounded (a flash and a small surge), Conquest (a
+  // banner-gold pulse at Dusk).
+  E['trigger.triumph'] = { duration: 800, stageE: true, steps: [...trig('holy', 'vfx-arcane-glyphring'),
+    { at: 0, op: 'sprite', tex: 'vfx-prime-burst', on: 'dst', size: 260, scale: [0.4, 1.1], curve: 'out', life: 520, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: GOLD, tintK: 0.6 },
+    { at: 60, op: 'burst', tex: 'vfx-renown-star', on: 'dst', n: 5, speed: [100, 240], angle: 'up', spread: 140, life: [400, 600], size: [20, 32], gravity: 400, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), ...P('holy', 0.3) }] };
+  E['trigger.wounded'] = { duration: 800, stageE: true, steps: [...trig('fire', 'vfx-arcane-glyphring'),
+    { at: 0, op: 'flash', k: [0.25, 0.25], dur: 120 },
+    { at: 0, op: 'sprite', tex: 'vfx-shockwave', on: 'dst', size: 340, scale: [0.2, 1], curve: 'out', life: 420, alpha: 0.6, ...burn(0.2, 'vfx-noise-cells'), ...P('fire', 0.8) },
+    { at: 60, op: 'sprite', tex: 'vfx-rage-aura', on: 'dst', sizeK: 1.3, scale: [0.6, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), ...P('beast', 0.5) }] };
+  E['trigger.conquest'] = { duration: 800, stageE: true, steps: [...trig('holy', 'vfx-arcane-glyphring'),
+    { at: 0, op: 'sprite', tex: 'vfx-holy-rays', on: 'dst', dy: -70, sizeK: 1.3, scale: [0.6, 1], curve: 'out', life: 700, alpha: 0.8, ...burn(0.5, 'vfx-noise-wisps'), tint: GOLD, tintK: 0.6 },
+    { at: 80, op: 'sprite', tex: 'vfx-laurel-wreath', on: 'dst', size: 170, scale: [0.6, 1], curve: 'out', life: 620, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('holy', 0.6) }] };
   // On Retain and Patient: the card kept is marked in the hand (a wax seal, a ribbon of light; Patient's glows gold).
   E['kw.retain'] = { duration: 800, stageE: true, steps: [
     ...seal('dst', { at: 0, size: 1.1, tint: '#6d4aa0', shards: false }),
@@ -766,5 +834,50 @@ function cardSignatures() {
   add('the-drowned-reach', 'pulse', S['card.the-drowned-reach.pulse']?.steps ?? [
     { at: 0, op: 'emit', tex: 'vfx-rain-streaks', ...EACH, area: 'card', rate: 40, dur: 500, speed: [300, 500], angle: 'down', spread: 10, life: [300, 400], size: [40, 60], alpha: 0.8, ...P('water', 0.8) },
     ...shift(impact('water', 'light', { each: true, hold: 'land' }), 300)]);
+
+  // Stage B1 (New Cards Batch 2, set 1): each new card's own signatures.
+  const CRIM = '#a3121f';
+  // Blood Pact (a Warlock's bargain): React a crimson veil binds the creature; Adapt blood-ink runes; Strat a crimson bolt.
+  add('blood-pact', 'react', [
+    { at: 0, op: 'sprite', tex: 'vfx-ghost-veil', ...EACH, sizeK: 1.5, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: CRIM, tintK: 0.8 },
+    { at: 60, op: 'burst', tex: 'vfx-ink-splashes', ...EACH, n: 8, area: 'card', speed: [60, 200], spread: 360, life: [400, 700], size: [16, 30], alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: CRIM, tintK: 0.9 },
+    { at: 60, op: 'light', ...EACH, col: '#ff4a5a', radius: 240, peak: 0.4, attack: 60, hold: 160, decay: 400 },
+    { at: 100, op: 'dom', name: 'lift', el: 'dst', dur: 360 }, { at: 140, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('blood-pact', 'adapt', [...cast('shadow', { dur: 220 }),
+    { at: 220, op: 'sprite', tex: 'vfx-rune-glyphs', on: 'src', size: 220, scale: [0.4, 1], curve: 'out', life: 600, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: CRIM, tintK: 0.8 },
+    { at: 220, op: 'sprite', tex: 'vfx-ink-splashes', on: 'src', size: 240, scale: [0.3, 1], curve: 'out', rot: 'random', life: 600, alpha: 0.8, ...burn(0.4, 'vfx-noise-cells'), tint: CRIM, tintK: 0.9 }], { duration: 1000 });
+  add('blood-pact', 'strat', [...cast('shadow', { dur: 300 }), ...bolt('shadow', { at: 300, dur: 400, imp: { hold: 'land' } }),
+    { at: 700, op: 'sprite', tex: 'vfx-ink-splashes', ...EACH, sizeK: 1.6, scale: [0.4, 1.05], curve: 'out', rot: 'random', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: CRIM, tintK: 0.9 }], { duration: 1600, budget: 'stratResolve' });
+  // Wild Growth (a Druid's green): React a bloom and leaves; Adapt vines take root; Strat the grove swells.
+  add('wild-growth', 'react', heal('nature', { at: 80, rays: false, tex: 'vfx-heal-bloom', petals: 'vfx-leaves' }), { duration: 1100 });
+  add('wild-growth', 'adapt', [...cast('nature', { dur: 220, ring: null }),
+    { at: 220, op: 'sprite', tex: 'vfx-vines', ...EACH, sizeK: 1.4, scale: [0.4, 1.05], curve: 'out', rot: 'random', life: 900, alpha: 0.9, ...reveal() },
+    ...heal('nature', { at: 320, rays: false, tex: 'vfx-heal-bloom', petals: 'vfx-leaves', size: 0.8 })]);
+  add('wild-growth', 'strat', [...cast('nature', { dur: 300, ring: null }),
+    { at: 300, op: 'sprite', tex: 'vfx-vines', ...EACH, sizeK: 1.7, scale: [0.4, 1.1], curve: 'out', rot: 'random', life: 1000, alpha: 1, ...reveal() },
+    ...aura('nature', { at: 420, tex: 'vfx-heal-bloom', dom: 'lift' })], { duration: 1500, budget: 'stratResolve' });
+  // The Long Winter: a white storm of frost and ice over the card (Favour: shards that bite).
+  ev('the-long-winter', [
+    { at: 0, op: 'sprite', tex: 'vfx-frost-crust', on: 'card', size: 320, scale: [0.4, 1.05], curve: 'out', life: 760, alpha: 1, ...reveal(), ...P('frost', 0.4) },
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'card', n: 5, area: [200, 140], speed: [20, 80], spread: 360, life: [900, 1300], size: [160, 240], scaleEnd: 1.5, alpha: 0.5, ...burn(0.3, 'vfx-noise-wisps', { flow: 0.2 }), ...P('frost', 0.7) },
+    { at: 0, op: 'emit', tex: 'vfx-ice-shards', on: 'card', area: [300, 200], rate: 30, dur: 500, speed: [60, 160], angle: 'down', spread: 40, life: [500, 800], size: [16, 28], gravity: 200, alpha: 0.9, ...burn(0.3, 'vfx-noise-embers'), ...P('frost', 0.7) }], 'frost',
+  [{ at: 120, op: 'burst', tex: 'vfx-ice-shards', on: 'card', n: 18, speed: [300, 700], spread: 360, life: [300, 500], size: [40, 70], drag: 3, align: true, alpha: 1, ...burn(0.3, 'vfx-noise-embers'), ...P('frost', 0.7) }]);
+  // Wraithbone Charm (ghostlight, bone): bone shards and a crimson-cold glow settle on its holder.
+  bought('wraithbone-charm', 'vfx-bone-shards', 'ghostlight');
+  held('wraithbone-charm', on1([
+    { at: 0, op: 'burst', tex: 'vfx-bone-shards', ...EACH, n: 10, area: 'card', speed: [60, 200], angle: 'up', spread: 140, life: [500, 800], size: [20, 34], gravity: 500, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 0, op: 'sprite', tex: 'vfx-ghostlight-flames', ...EACH, sizeK: 1.3, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-embers'), tint: CRIM, tintK: 0.5 },
+    { at: 0, op: 'light', ...EACH, col: '#ff5a6a', radius: 220, peak: 0.4, attack: 60, hold: 160, decay: 500 }]));
+  // Tidebrew Tonic (the sea's brew): a splash of seawater and a green heal.
+  bought('tidebrew-tonic', 'vfx-water-surge', 'water');
+  add('tidebrew-tonic', 'consumed', [{ at: 0, op: 'sprite', tex: 'vfx-potion-splash', ...EACH, sizeK: 1.4, scale: [0.4, 1.05], curve: 'out', rot: 'random', life: 520, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('water', 0.7) },
+    ...heal('water', { at: 80, rays: false, tex: 'vfx-heal-bloom', petals: 'vfx-leaves' })]);
+  // The Rimefields: frost spreads across the tile, ice shards rise and a cold fog settles.
+  placed('the-rimefields', [
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 4, area: 'wide', speed: [10, 30], spread: 360, life: [1000, 1300], size: [240, 320], scaleEnd: 1.4, alpha: 0.4, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), ...P('frost', 0.7) },
+    { at: 0, op: 'burst', tex: 'vfx-ice-shards', on: 'dst', n: 16, area: 'wide', speed: [80, 240], angle: 'up', spread: 120, life: [500, 800], size: [24, 44], gravity: 600, spin: [-200, 200], alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('frost', 0.6) },
+    { at: 0, op: 'light', on: 'dst', col: '#bfefff', radius: 500, peak: 0.4, attack: 200, hold: 300, decay: 400 }]);
+  // The Barrow Vigil: a ghostlight seal and a cairn's cold flames.
+  campaign('the-barrow-vigil', '#4a5a6a', 'ghostlight', 'vfx-ghostlight-flames');
   return S;
 }

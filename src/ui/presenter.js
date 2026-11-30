@@ -9,7 +9,7 @@
 import { renderCard, cardBack, TOKEN_W, TOKEN_H } from './cards.js';
 import { accentOf, esc, HUMAN, AI, artOf, tintOf, foe, foes } from './text.js';
 import { handLayout, LANE_W, HAND, tileArt, mapHtml } from './view.js';
-import { hasGuard, mightOf } from '../engine/game.js';
+import { hasGuard, mightOf, opponentOf } from '../engine/game.js';
 import { runEffect } from './vfx/runner.js';
 import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
@@ -814,7 +814,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           const signed = (n) => (n < 0 ? `−${-n}` : `+${n}`);
           // (Stage N: healed fully, a keyword until Dusk, a negative Attack; a target may be the enemy Warlord.)
           const label = (o) => ({ damage: `−${e.amount}`, heal: `+${e.amount}`, fullHeal: 'Healed', tempAttack: `${signed(e.amount)} Attack`, attack: `${signed(e.amount)} Attack`, health: `${signed(e.amount)} Health`, tempHealth: `+${e.amount} Health`, spend: 'Spent', activate: 'Active', returnHand: 'to hand',
-            tempKeyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())} ${e.amount}` : null }[o] ?? null);
+            tempKeyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null,
+            // (Stage B1: a keyword for good; Frozen.)
+            keyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null, freeze: 'Frozen' }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
           const where = (who, space) => (space == null ? (warlordEl(who) ? box(warlordEl(who)) : centre) : whereCell(who, space));
           B('effect', `${e.name}: ${describeOp(e)}.`, async (ctx) => {
@@ -870,7 +872,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         case 'trigger': {
           const inCine = !!activeCine;
           const c = e.point === 'defeat' ? prevCard(e.who, e.space) : next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
-          const name = { summon: 'On Summon', defeat: 'On Defeat', dawn: 'On Dawn', dusk: 'On Dusk', rally: 'Rally', attack: 'On Attack', defend: 'On Defend' }[e.point] ?? 'Trigger';
+          const name = { summon: 'On Summon', defeat: 'On Defeat', dawn: 'On Dawn', dusk: 'On Dusk', rally: 'Rally', attack: 'On Attack', defend: 'On Defend', triumph: 'Triumph', wounded: 'On Wounded', conquest: 'Conquest' }[e.point] ?? 'Trigger';
           // (Stage N: On Dusk and On Dawn pulse in their moment's colour.)
           // (Stage X1: Rally carries gold light on a gust from the creature just summoned to each one it Rallies.)
           // (Stage X2: every trigger point its own moment: On Summon, On Attack, On Defend, On Defeat, On Dawn, On Dusk, Rally.)
@@ -959,6 +961,78 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
               tag(ctx, 'TINKER', at);
               ink(ctx, '+1 / +1', at, 'heal');
             } } });
+          });
+          break;
+        }
+        // Stage B1: set 1's keywords, each its own moment (docs/52 section 5).
+        case 'unveiled': {
+          B('trigger', `${POSS[e.who]} ${e.name} is no longer Veiled.`, async (ctx) => { await ink(ctx, 'Unveiled', where(e.who, e.space), 'info'); }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await fxRun(ctx, 'kw.unveil', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => { token(e.who, e.space)?.closest('.slot-card')?.querySelector('.mk-veil')?.remove(); ink(ctx, 'Unveiled', at, 'info'); } } });
+          });
+          break;
+        }
+        case 'drain': {
+          if (!(e.healed > 0) && !e.warlord) break;
+          const c = next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
+          const words = `${e.healed > 0 ? `+${e.healed}` : ''}${e.warlord ? `${e.healed > 0 ? ' · ' : ''}Warlord +${e.warlord}` : ''}`;
+          B('trigger', `Drain: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} heals ${e.healed}${e.warlord ? `, and its Warlord ${e.warlord}` : ''}.`, async (ctx) => {
+            await Promise.all([tag(ctx, 'DRAIN', where(e.who, e.space)), ink(ctx, words, where(e.who, e.space), 'heal')]);
+          }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await fxRun(ctx, 'kw.drain', { anchors: anchors({ src: where(e.from.who, e.from.space), dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => {
+              const tk = token(e.who, e.space);
+              if (tk && c) setText(tk.querySelector('.tab-h span'), next.players[e.who].row[e.space]?.currentHealth ?? c.currentHealth);
+              tag(ctx, 'DRAIN', at);
+              ink(ctx, words, at, 'heal');
+            } } });
+          });
+          break;
+        }
+        case 'regrow': {
+          const c = next.players[e.who].row[e.space];
+          B('trigger', `Regrow: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} heals ${e.amount}.`, async (ctx) => { await ink(ctx, `+${e.amount}`, where(e.who, e.space), 'heal'); }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await fxRun(ctx, 'kw.regrow', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => {
+              const tk = token(e.who, e.space);
+              if (tk && c) setText(tk.querySelector('.tab-h span'), c.currentHealth);
+              tag(ctx, 'REGROW', at);
+              ink(ctx, `+${e.amount}`, at, 'heal');
+            } } });
+          });
+          break;
+        }
+        case 'inspire': {
+          const c = next.players[e.who].row[e.space];
+          B('trigger', `Inspire ${e.amount}: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} gives the creatures beside it +${e.amount} Attack.`, async (ctx) => { await tag(ctx, 'INSPIRE', where(e.who, e.space)); }, async (ctx) => {
+            const at = where(e.who, e.space);
+            const targets = e.targets.map((x) => ({ box: where(x.who, x.space), el: token(x.who, x.space) }));
+            await fxRun(ctx, 'kw.inspire', { anchors: anchors({ src: at, dst: targets[0].box }), els: { dst: targets[0].el }, targets, hooks: { land: () => {
+              tag(ctx, 'INSPIRE', at);
+              for (const x of e.targets) { const r = next.players[x.who].row[x.space]; const tk = token(x.who, x.space); if (tk && r) setText(tk.querySelector('.tab-a span'), r.attack); ink(ctx, `+${e.amount} Attack`, where(x.who, x.space), 'info'); }
+            } } });
+          });
+          break;
+        }
+        case 'cleave': {
+          const a = next.players[e.who].row[e.from] ?? prevCard(e.who, e.from);
+          B('trigger', `Cleave: ${POSS[e.who].toLowerCase()} ${a?.name ?? 'creature'} also hits the creatures beside its target for 1.`, async (ctx) => {
+            await Promise.all(e.targets.map((x) => ink(ctx, `−${x.dealt}`, where(x.who, x.space), 'dmg')));
+          }, async (ctx) => {
+            const dst = where(opponentOf(e.who), e.target.space);
+            const targets = e.targets.map((x) => ({ box: where(x.who, x.space), el: token(x.who, x.space) }));
+            await fxRun(ctx, 'kw.cleave', { anchors: anchors({ src: where(e.who, e.from), dst }), els: { dst: token(opponentOf(e.who), e.target.space) }, targets, hooks: { land: () => {
+              tag(ctx, 'CLEAVE', dst);
+              for (const x of e.targets) { const tk = token(x.who, x.space); if (tk) setText(tk.querySelector('.tab-h span'), next.players[x.who].row[x.space]?.currentHealth ?? 0); ink(ctx, `−${x.dealt}`, where(x.who, x.space), 'dmg'); }
+            } } });
+          });
+          break;
+        }
+        case 'exerted': {
+          // ("Exerted": the Exert lightning flares on the card as it's played: on its token, or over the hand for an Action.)
+          const at = e.space != null ? where(e.who, e.space) : (e.who === HUMAN ? { ...myHand, w: 200, h: 280, x: myHand.cx - 100, y: myHand.cy - 140 } : { ...foeHand(), w: 200, h: 280, x: foeHand().cx - 100, y: foeHand().cy - 140 });
+          B('trigger', `${e.name} is played Exerted.`, async (ctx) => { await tag(ctx, 'EXERTED', at); }, async (ctx) => {
+            await fxRun(ctx, 'kw.exerted', { anchors: anchors({ dst: at }), els: { dst: e.space != null ? token(e.who, e.space) : null }, hooks: { land: () => tag(ctx, 'EXERTED', at) } });
           });
           break;
         }
@@ -1804,6 +1878,9 @@ function describeOp(e) {
     case 'spend': return 'made Spent';
     case 'activate': return 'made Active';
     case 'returnHand': return 'returned to hand';
+    // Stage B1.
+    case 'keyword': return `${e.keyword ? e.keyword.replace(/^./, (c) => c.toUpperCase()) : 'a keyword'}${n ? ` ${n}` : ''} for good`;
+    case 'freeze': return 'made Frozen';
     default: return e.op;
   }
 }

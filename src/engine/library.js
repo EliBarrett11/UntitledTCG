@@ -41,6 +41,8 @@ function factsOf(def, extra = {}) {
   }
   if (creature && !forms.length) { Object.keys(def.keywords ?? {}).forEach((k) => keywords.add(k)); if (def.trigger) triggers.add(def.trigger.on); }
   if (lines.some((l) => /^\*\*Prime:/.test(l))) triggers.add('prime');
+  // (Stage B1: "Exerted:" lines, on creatures and on Actions, like "Prime:".)
+  if (lines.some((l) => /\*\*Exerted:/.test(l)) || Object.values(def.modes ?? {}).some((m) => m.exerted)) triggers.add('exerted');
   return {
     type: def.cardType,
     creature,
@@ -138,7 +140,7 @@ export function filterOptions(entries) {
   const attacks = ['Martial', 'Arcane'].filter((v) => all.some((e) => e.facts.attackKind === v));
   const guards = uniq(all.map((e) => e.facts.guard).filter(Boolean)).sort((a, b) => (a === 'none') - (b === 'none') || a.localeCompare(b));
   const keywords = uniq(all.flatMap((e) => e.facts.keywords)).sort();
-  const triggers = [...Object.keys(TRIGGERS), 'prime'].filter((v) => all.some((e) => e.facts.triggers.includes(v)));
+  const triggers = [...Object.keys(TRIGGERS), 'prime', 'exerted'].filter((v) => all.some((e) => e.facts.triggers.includes(v)));
   const affs = {};
   for (const e of all) for (const a of e.facts.affiliations) (affs[a.group] ??= new Set()).add(a.value);
   const groupOrder = [...AFFILIATION_GROUPS.map((g) => g.group), ...Object.keys(affs).filter((g) => !AFFILIATION_GROUPS.some((x) => x.group === g)).sort()];
@@ -152,7 +154,7 @@ export function filterOptions(entries) {
     { group: 'attack', label: 'Attack kind', options: attacks.map((v) => ({ value: v, label: v })) },
     { group: 'guard', label: 'Guard', options: guards.map((v) => ({ value: v, label: v === 'none' ? 'No guard' : v })) },
     { group: 'keyword', label: 'Keyword', options: keywords.map((v) => ({ value: v, label: KEYWORDS[v]?.name ?? v.replace(/^./, (c) => c.toUpperCase()) })) },
-    { group: 'trigger', label: 'Trigger', options: triggers.map((v) => ({ value: v, label: v === 'prime' ? 'Prime:' : TRIGGERS[v].name })) },
+    { group: 'trigger', label: 'Trigger', options: triggers.map((v) => ({ value: v, label: v === 'prime' ? 'Prime:' : v === 'exerted' ? 'Exerted:' : TRIGGERS[v].name })) },
     { group: 'affiliation', label: 'Affiliation', options: groupOrder.filter((g) => affs[g]).flatMap((g) => [...affs[g]].sort().map((v) => ({ value: `${g}:${v}`, label: v, sub: groupLabel(g) }))) },
   ];
   // (Campaign length: once Campaigns carry one.)

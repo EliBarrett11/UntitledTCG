@@ -192,6 +192,9 @@ export function effectFor(op, sourceName, kind = null) {
     // Stage N.
     case 'fullHeal': return 'heal';
     case 'tempKeyword': return 'effect.fortify';
+    // Stage B1: a keyword for good (Regrow 1), and Frozen (The Long Winter).
+    case 'keyword': return 'effect.fortify';
+    case 'freeze': return 'effect.freeze';
     default: return 'effect.damage';
   }
 }

@@ -8,7 +8,8 @@ import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
 import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase } from '../engine/game.js';
-import { effectText } from '../engine/wording.js';
+import { effectText, triggerLine } from '../engine/wording.js';
+import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
 import { makeRng } from '../engine/random.js';
 import { render, fitLabels, primeNextTab, ROW_Y } from './view.js';
@@ -550,6 +551,98 @@ export function startApp(params) {
   };
   Object.assign(R_SCENES, U_SCENES);
 
+  // Stage B1's scenes (dev aids for the screenshots and checks, from the mid-match position; never part of play):
+  //   b1-board    a board of set 1's cards: Brakka's Inspire links, Snikkit and the Cairnlight Wisp Veiled, a Jarl;
+  //   b1-veiled   your Veiled Snikkit is Ready to attack (&go=1: it attacks, and its veil falls away);
+  //   b1-hester   Hester (Level 4) in your hand with Exert ready and an enemy to hit: "Summon, Exerted";
+  //   b1-cleave   your Frosthewn Jarl attacks the middle of three enemy creatures (&go=1: it attacks);
+  //   b1-vigil    The Barrow Vigil at 2 of 3, a creature at its Prime in your hand (&go=1: it's summoned).
+  const B1_SCENES = {
+    'b1-board': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
+      s.locations = [];
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      me.row[0] = L('gutterknife-cutthroat', 3, 'b1-snikkit', { spent: false, primeSummon: true });
+      me.row[1] = L('ironhide-brawler', 5, 'b1-gorran', { spent: false });
+      me.row[2] = L('rimeguard-huscarl', 5, 'b1-brakka', { spent: true });
+      me.row[3] = L('saltwhisper-tidecaller', 4, 'b1-neris', { spent: true });
+      me.row[4] = L('frosthewn-giant', 7, 'b1-jarl', { spent: true });
+      them.row[0] = L('cairnlight-shade', 2, 'b1-wisp', { spent: true });
+      them.row[2] = L('gloamtide-maw', 4, 'b1-maw', { spent: true });
+      them.row[4] = L('hearthbell-chaplain', 4, 'b1-tobin', { spent: true, primeSummon: true });
+      them.row[5] = L('cairnbound-hexer', 6, 'b1-hester', { spent: true, primeSummon: true });
+      them.row[6] = L('frosthewn-giant', 3, 'b1-young', { spent: true });
+      const card = cardAtRound('the-rimefields', s.round, 'b1-rime');
+      s.locations.push({ uid: 'loc-b1-rime', owner: AI, card, name: card.name, start: 4, width: 2, roundsLeft: 3, passive: card.passive });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');   // (no React to turn the scenes' attacks aside)
+      syncBonuses(s);
+    },
+    'b1-veiled': () => {
+      B1_SCENES['b1-board']();
+      const me = s.players[HUMAN];
+      for (const x of me.row) if (x && x.uid !== 'b1-snikkit') x.spent = true;
+      for (const x of s.players[AI].row) if (x) x.spent = true;
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 0 && x.target?.kind === 'creature' && x.target.space === 2);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+    'b1-hester': () => {
+      B1_SCENES['b1-board']();
+      const me = s.players[HUMAN];
+      me.row[6] = null; me.row[7] = null;
+      me.hand = [creatureAtLevel(cardDef('cairnbound-hexer'), 4, 'b1-hand-hester'), ...me.hand.filter((c) => c.cardType !== 'Item').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+      me.exertMax = Math.max(me.exertMax, 2);
+      me.exhaust = [];
+    },
+    'b1-cleave': () => {
+      B1_SCENES['b1-board']();
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
+      s.locations = [];
+      for (const x of me.row) if (x) x.spent = true;
+      me.row[4].spent = false;
+      them.row = them.row.map(() => null);
+      them.row[4] = L('hollowfoot-cutpurse', 5, 'b1-c1', { spent: true });
+      them.row[5] = L('ironhide-brawler', 5, 'b1-c2', { spent: true });
+      them.row[6] = L('thornwood-scout', 5, 'b1-c3', { spent: true });
+      syncBonuses(s);
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 4 && x.target?.kind === 'creature' && x.target.space === 5);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+    // b1-shade: your Cairnlight Shade is Ready; its On Attack picks another enemy in its target's Location.
+    'b1-shade': () => {
+      B1_SCENES['b1-board']();
+      const me = s.players[HUMAN];
+      for (const x of me.row) if (x) x.spent = true;
+      me.row[6] = { ...onBoard(s, creatureAtLevel(cardDef('cairnlight-shade'), 3, 'b1-shade')), spent: false };
+      // (A 4-lane Location over Tobin, Hester and the Youngling, so its On Attack has two to choose from.)
+      const card = cardAtRound('stormbreak-crags', s.round, 'b1-crags');
+      s.locations = [{ uid: 'loc-b1-crags', owner: AI, card, name: card.name, start: 4, width: 4, roundsLeft: 2, passive: card.passive }];
+      syncBonuses(s);
+    },
+    'b1-vigil': () => {
+      B1_SCENES['b1-board']();
+      const me = s.players[HUMAN];
+      const c = cardAtRound('the-barrow-vigil', s.round, 'b1-vigil-card');
+      me.quests = [{ uid: 'quest-b1-vigil', cardUid: c.uid, id: 'the-barrow-vigil', name: c.name, quest: c.quest, progress: 2, complete: false }];
+      me.row[6] = null; me.row[7] = null;
+      const prime = creatureAtLevel(cardDef('saltwhisper-tidecaller'), 7, 'b1-hand-neris');
+      me.hand = [prime, ...me.hand.filter((c2) => c2.cardType !== 'Item').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 5);
+      if (params.get('go')) {
+        const a = legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b1-hand-neris' && x.space === 6);
+        if (a) setTimeout(() => act(a), 600);
+      }
+    },
+  };
+  Object.assign(R_SCENES, B1_SCENES);
+
   function apply(a) {
     const before = s.log.length;
     const prev = s;
@@ -801,7 +894,8 @@ export function startApp(params) {
     const placing = !sel.placed && (t0.type === 'placeLocation' || (t0.type === 'summon' && (s.players[HUMAN].hand.find((c) => c.uid === t0.uid)?.width ?? 1) > 1));
     if (keys.size === 1 && !showGuarded && !placing) return act(sel.cands[0]);
     const differs = (f) => new Set(sel.cands.map((a) => (f === 'release' ? [...(a.release ?? [])].sort().join() : f === 'target' ? tkey(a.target) : String(a[f])))).size > 1;
-    const field = ['space', 'start', 'mode', 'release', 'target'].find(differs) ?? (showGuarded ? 'target' : placing ? (t0.type === 'placeLocation' ? 'start' : 'space') : undefined);
+    const field = ['space', 'start', 'mode', 'release', 'target'].find(differs) ?? (showGuarded ? 'target' : placing ? (t0.type === 'placeLocation' ? 'start' : 'space') : undefined)
+      ?? (new Set(sel.cands.map((a) => tkey(a.aux))).size > 1 ? 'aux' : undefined);
     if (!field) return act(sel.cands[0]);
     sel.field = field;
     const p = ui.picks;
@@ -844,6 +938,12 @@ export function startApp(params) {
         else if (!t.none) p.creature[`${t.who}:${t.space}`] = k;
       }
       ui.prompt = `${sel.label}: choose a target · Esc to cancel`;
+    } else if (field === 'aux') {
+      // Stage B1 (reading 70): an On Attack that hits "another enemy creature in its target's Location" (Cairnlight
+      // Shade): that creature is chosen with the attack, after its target.
+      p.cell = {}; p.creature = {};
+      for (const a of sel.cands) if (a.aux && !a.aux.none) p.creature[`${a.aux.who}:${a.aux.space}`] = `x:${tkey(a.aux)}`;
+      ui.prompt = `${sel.label}: its On Attack: choose another enemy creature in its target's Location · Esc to cancel`;
     }
     draw();
   }
@@ -877,6 +977,7 @@ export function startApp(params) {
     else if (kind === 'start') sel.cands = sel.cands.filter((a) => String(a.start) === v);
     else if (kind === 'rel') { sel.release.push(v); sel.cands = sel.cands.filter((a) => sel.release.every((u) => a.release.includes(u))); }
     else if (kind === 't') { sel.cands = sel.cands.filter((a) => tkey(a.target) === v); sel.targetPicked = true; }
+    else if (kind === 'x') sel.cands = sel.cands.filter((a) => tkey(a.aux) === v);
     step();
   }
   function cancel() {
@@ -910,9 +1011,17 @@ export function startApp(params) {
     const groups = [];
     // (Stage U2: a row's text is built only when it has actions: a Campaign reward isn't a deck card, so looking its
     // text up for rows it doesn't need threw and the click died.)
-    const add = (label, sub, filter) => { const list = acts.filter(filter); if (list.length) groups.push({ label, sub: sub(), list }); };
-    add('Summon', () => (card.reward ? 'Free · a Campaign reward' : `${card.cost} Energy`), (a) => a.type === 'summon');
-    for (const m of ['adapt', 'strat']) if (card.modes?.[m]) add(MODE[m], () => `${card.modes[m].cost} Energy · ${card.modes[m].text}`, (a) => a.type === 'action' && a.mode === m);
+    const add = (label, sub, filter, extra = {}) => { const list = acts.filter(filter); if (list.length) groups.push({ label, sub: sub(), list, ...extra }); };
+    // (Stage B1, reading a: a card with an "Exerted:" line offers "Summon" and "Summon, Exerted", which pays with Exert.)
+    const exertWords = (cost) => { const n = splitCost(s.players[HUMAN], cost, true).fromExert; return `${cost} Energy, ${n} of it from Exert`; };
+    const exertedLine = () => { const tr = (card.triggers ?? []).find((x) => x.exerted); return tr ? triggerLine(tr).replace(/\*\*/g, '') : ''; };
+    add('Summon', () => (card.reward ? 'Free · a Campaign reward' : `${card.cost} Energy`), (a) => a.type === 'summon' && !a.exert);
+    add('Summon, Exerted', () => `${exertWords(card.cost)} · ${exertedLine()}`, (a) => a.type === 'summon' && a.exert, { exert: true });
+    for (const m of ['adapt', 'strat']) {
+      if (!card.modes?.[m]) continue;
+      add(MODE[m], () => `${card.modes[m].cost} Energy · ${card.modes[m].text.replace(/\*\*/g, '')}`, (a) => a.type === 'action' && a.mode === m && !a.exert);
+      add(`${MODE[m]}, Exerted`, () => `${exertWords(card.modes[m].cost)} · ${card.modes[m].text.replace(/\*\*/g, '')}`, (a) => a.type === 'action' && a.mode === m && a.exert, { exert: true });
+    }
     add('Play', () => `Release ${card.release} · ${card.text ?? safeDef(card)?.text ?? ''}`, (a) => a.type === 'event');
     add('Buy and use', () => `${card.price} Gold`, (a) => a.type === 'buyItem');
     add('Place', () => `over ${card.width} lanes for ${card.rounds} Rounds`, (a) => a.type === 'placeLocation');
@@ -925,7 +1034,7 @@ export function startApp(params) {
     if (groups.length === 1) { choose(groups[0].list, `${groups[0].label} ${card.name}`); return; }
     const i = s.players[HUMAN].hand.indexOf(card);
     const el = stage.querySelectorAll('.hand-card')[i];
-    ui.menu = { title: card.name, x: el ? parseFloat(el.style.left) : 600, items: groups.map((g) => ({ label: g.label, sub: g.sub, list: g.list, name: `${g.label} ${card.name}` })) };
+    ui.menu = { title: card.name, x: el ? parseFloat(el.style.left) : 600, items: groups.map((g) => ({ label: g.label, sub: g.sub, list: g.list, name: `${g.label} ${card.name}`, exert: !!g.exert })) };
     ui.picks = basePicks();
     ui.prompt = `${card.name}: choose how to play it · Esc to cancel`;
     draw();

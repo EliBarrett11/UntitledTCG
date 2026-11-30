@@ -12,7 +12,7 @@
 import { cardDef, cardAtRound, creatureAtLevel, formAt, levelsOf, isCreature, campaignCreatureOf, allDefs, primeRoundOf, nameOf } from './cards.js';
 import { levelFor, RULES, SPEED_ORDER, dominanceRenown } from './rules.js';
 import { availableExert } from './energy.js';
-import { opponentOf, locationAt, lanesOf, passiveOps, isReady, topSpeed, keywordAmount, mightIn, dominantIn, guardsOf, marketPhase } from './game.js';
+import { opponentOf, locationAt, lanesOf, passiveOps, isReady, topSpeed, keywordAmount, mightIn, dominantIn, guardsOf, marketPhase, inspiredBy, isVeiled } from './game.js';
 import { KEYWORDS } from './abilities.js';
 import { chosenTargetWords } from './wording.js';
 
@@ -95,10 +95,13 @@ export function statBreakdown(s, found) {
       const temp = stat === 'attack' ? card.tempAttack ?? 0 : card.tempHealth ?? 0;
       const bonus = stat === 'attack' ? card.bonusAttack ?? 0 : card.bonusHealth ?? 0;
       const max = stat === 'attack' ? card.attack : card.health;
+      // (Stage B1: Inspire from the creatures beside it, kept with those bonuses.)
+      const fromInspire = inspiredBy(s, found.who, space, card)[stat];
       if (fromLoc) parts.push({ label: `${loc.name} (Location)`, value: fromLoc, term: 'location', signed: true });
       if (fromItem) parts.push({ label: `${card.held.name} (Held Item)`, value: fromItem, term: 'held', signed: true });
+      if (fromInspire) parts.push({ label: 'Inspire, from beside it', value: fromInspire, term: 'inspire', signed: true });
       // (The board keeps the Location and Item bonuses as one number; if it ever differs from their sum, show the rest.)
-      if (bonus !== fromLoc + fromItem) parts.push({ label: stat === 'attack' ? "Attack can't go below 0" : 'Location and Item bonuses (kept at least 1 Health)', value: bonus - fromLoc - fromItem, signed: true, term: 'location' });
+      if (bonus !== fromLoc + fromItem + fromInspire) parts.push({ label: stat === 'attack' ? "Attack can't go below 0" : 'Location and Item bonuses (kept at least 1 Health)', value: bonus - fromLoc - fromItem - fromInspire, signed: true, term: 'location' });
       if (temp) parts.push({ label: 'effects until Dusk', value: temp, term: 'untilDusk', signed: true });
       const kept = max - base[stat] - bonus - temp;
       if (kept) parts.push({ label: 'effects for good', value: kept, signed: true });
@@ -112,18 +115,21 @@ export function statBreakdown(s, found) {
     out.push({ stat, label: stat === 'attack' ? 'Attack' : 'Health', total, parts });
   }
   // Numbered keywords (Armour, Riposte): from the card, its Held Item, its Location and until-Dusk effects.
-  for (const k of ['armour', 'riposte']) {
+  for (const k of ['armour', 'riposte', 'regrow', 'inspire']) {
     const total = keywordAmount(card, k);
     if (!total) continue;
     const own = typeof card.keywords?.[k] === 'number' ? card.keywords[k] : 0;
     const item = (card.held?.ops ?? []).filter((o) => o.op === 'keyword' && o.keyword === k).reduce((n, o) => n + (o.amount ?? 0), 0);
     const loc = typeof card.locKw?.[k] === 'number' ? card.locKw[k] : 0;
     const temp = typeof card.tempKw?.[k] === 'number' ? card.tempKw[k] : 0;
+    // (Stage B1: a keyword gained for good: "Regrow 1 for good".)
+    const kept = typeof card.permKw?.[k] === 'number' ? card.permKw[k] : 0;
     const parts = [];
     if (own) parts.push({ label: 'its own', value: own });
     if (item) parts.push({ label: `${card.held.name} (Held Item)`, value: item, term: 'held', signed: true });
     if (loc) parts.push({ label: 'its Location', value: loc, term: 'location', signed: true });
     if (temp) parts.push({ label: 'effects until Dusk', value: temp, term: 'untilDusk', signed: true });
+    if (kept) parts.push({ label: 'effects for good', value: kept, term: 'forGood', signed: true });
     out.push({ stat: k, label: KEYWORDS[k].name, total, parts, term: k });
   }
   return out;
@@ -193,7 +199,7 @@ export function explain(s, ref, viewer = 'p1') {
     ex.now = creatureNow(s, found, viewer);
     // (Stage N: every trigger it has, and "Choose one".)
     const trigs = card.triggers ?? (card.trigger ? [card.trigger] : []);
-    ex.terms = [...new Set([card.frozen ? 'frozen' : null, card.guard?.toLowerCase(), ...Object.keys(card.keywords ?? {}), ...trigs.map((t) => TRIGGER_TERM[t.on]), trigs.some((t) => t.choose) ? 'chooseOne' : null, card.stage === 'prime' ? 'prime' : 'level'].filter(Boolean))];
+    ex.terms = [...new Set([card.frozen ? 'frozen' : null, card.guard?.toLowerCase(), ...Object.keys(card.keywords ?? {}), ...trigs.map((t) => TRIGGER_TERM[t.on]), trigs.some((t) => t.choose) ? 'chooseOne' : null, trigs.some((t) => t.exerted) ? 'exerted' : null, ...Object.keys(card.permKw ?? {}), card.stage === 'prime' ? 'prime' : 'level'].filter(Boolean))];
   } else if (card.cardType === 'Action') {
     ex.modes = ['react', 'adapt', 'strat'].filter((m) => card.modes[m]).map((m) => ({ mode: m, name: Cap(m), cost: card.modes[m].cost, text: card.modes[m].text, target: chosenTargetWords(card.modes[m].target), term: m }));
     ex.now = otherNow(s, found, viewer);
@@ -226,7 +232,7 @@ export function explain(s, ref, viewer = 'p1') {
   ex.cost = costOf(card, found);
   return ex;
 }
-const TRIGGER_TERM = { summon: 'onSummon', defeat: 'onDefeat', retain: 'onRetain', rally: 'rally', attack: 'onAttack', dawn: 'onDawn', dusk: 'onDusk' };
+const TRIGGER_TERM = { summon: 'onSummon', defeat: 'onDefeat', retain: 'onRetain', rally: 'rally', attack: 'onAttack', dawn: 'onDawn', dusk: 'onDusk', triumph: 'triumph', wounded: 'onWounded', conquest: 'conquest' };
 
 function costOf(card, found) {
   if (isCreature(card)) {
@@ -263,6 +269,11 @@ function creatureNow(s, found, viewer) {
     else if (isReady(s, card)) lines.push(`**Ready:** it can attack (the fastest Active Speed is ${SPEED_ORDER[topSpeed(s)]}).`);
     else lines.push(`**Active,** not Ready: a faster creature is Active (${SPEED_ORDER[topSpeed(s)]}).`);
     if (card.held) lines.push(`Holds **${card.held.name}** (Held Item).`);
+    // (Stage B1: Veiled until it attacks; played Exerted; keywords gained for good.)
+    if (isVeiled(card)) lines.push('**Veiled:** it can\'t be attacked until it has attacked, and it doesn\'t guard yet.');
+    else if (card.keywords?.veiled || card.permKw?.veiled) lines.push('It has attacked, so it\'s **no longer Veiled**.');
+    if (card.exertedPlay) lines.push('Played **Exerted:** its "Exerted:" lines worked.');
+    for (const [k, v] of Object.entries(card.permKw ?? {})) lines.push(`Has **${KEYWORDS[k]?.name ?? k}${typeof v === 'number' ? ` ${v}` : ''}** for good (gained on the battlefield).`);
     const dmg = card.health - card.currentHealth;
     if (dmg > 0) lines.push(`It has taken ${dmg} damage: ${card.currentHealth} of ${card.health} Health left.`);
     for (const x of s.strats.filter((y) => !y.target.none && !y.target.area && y.target.who === who && y.target.space === space)) {
@@ -283,6 +294,7 @@ function creatureNow(s, found, viewer) {
   else if (card.stage === 'rising') lines.push(`Summon it this Round and it comes in at **Level ${card.level}**, Rising. Its Prime is Level ${card.prime}, in Round ${card.primeRound}.`);
   else lines.push(`Summon it this Round and it comes in at **Level ${card.level}**, Waning. Its Prime was Level ${card.prime}, in Round ${card.primeRound}.`);
   lines.push(`Costs **${card.cost} Energy** (${card.legendary ? 'Legendary cards cost 5' : 'half its Level, rounded up'}). ${energyNow(p)}`);
+  if ((card.triggers ?? []).some((x) => x.exerted)) lines.push('Its **Exerted:** line works only if Exert pays for it: choose **Summon, Exerted** to pay 1 with Exert.');
   if (card.retained) lines.push('**Retained:** it stays in hand through Dusk.');
   return lines;
 }

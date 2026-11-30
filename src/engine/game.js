@@ -533,6 +533,11 @@ const ACTIONS = {
       progressQuests(s, who, 'primeSummons');
       if (s.phase === 'gameOver') return;
     }
+    // (Stage B1: a presentation event, so Inspire's links can be seen as it arrives: no rule reads it.)
+    if (keywordAmount(p.row[space], 'inspire') > 0) {
+      const by = besideOf(s, who, space, p.row[space]);
+      if (by.length) emit(s, 'inspire', { who, space, uid, amount: keywordAmount(p.row[space], 'inspire'), targets: by.map((o) => ({ who, space: o.space })) });
+    }
     queueTrigger(s, who, space, p.row[space], 'summon', { target: t, ...(mode != null ? { mode } : {}) });
     // 12.2 Rally (group) (stage N): each other creature of yours whose Rally names a group the summoned creature belongs
     // to; after its On Summon, left to right.

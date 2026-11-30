@@ -10,7 +10,7 @@ import { esc, HUMAN, AI, ONLINE, foe, foes, artOf, defText, creatureLines, energ
 const plain = (line) => esc(String(line)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const CRYSTAL = '<svg class="en-crys" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="enc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#b8f3ff"/><stop offset=".55" stop-color="#2fc6ef"/><stop offset=".85" stop-color="#0a5d7d"/><stop offset="1" stop-color="#6fe0ff"/></linearGradient></defs><polygon points="20,1 38,12 38,36 20,47 2,36 2,12" fill="url(#enc)" stroke="#04394a" stroke-width="2"/><polygon points="20,1 38,12 20,24 2,12" fill="#e9fbff" opacity=".7"/><polygon points="2,36 20,47 20,24 2,12" fill="#043c52" opacity=".25"/></svg>';
 // An Exert rune: a hexagonal frame with a lightning rune.
-const RUNE = '<svg viewBox="0 0 36 40" aria-hidden="true"><polygon class="rn-hex" points="18,2 34,11 34,29 18,38 2,29 2,11"/><path class="rn-bolt" d="M20 7 L11 22 L17 22 L14 33 L25 16 L19 16 Z"/></svg>';
+export const RUNE = '<svg viewBox="0 0 36 40" aria-hidden="true"><polygon class="rn-hex" points="18,2 34,11 34,29 18,38 2,29 2,11"/><path class="rn-bolt" d="M20 7 L11 22 L17 22 L14 33 L25 16 L19 16 Z"/></svg>';
 
 // --- The Energy display: one crystal and one number, and three Exert runes ------------------------------------------
 // size 'full' (yours, right of your hand: the crystal and number, the runes stacked beneath with how many are ready)

@@ -2,7 +2,7 @@
 // action from legalActions, tries each on a copy of its own view of the state through applyAction,
 // scores the result, and plays the best. It never edits state directly and never sees the other
 // player's hand, Draw Pile or face-down Strats. Its small random tie-break comes from a seeded generator.
-import { applyAction, legalActions, resolveStrats, drainTriggers, opponentOf, creaturesOf, isReady, dominantOf, lastBattleDominant, boosted, actionKey, locationKey, emptySpaces, guardsOf, keywordAmount, occupantAt, primeNextRound } from '../engine/game.js';
+import { applyAction, legalActions, resolveStrats, drainTriggers, opponentOf, creaturesOf, isReady, dominantOf, lastBattleDominant, boosted, actionKey, locationKey, emptySpaces, guardsOf, keywordAmount, occupantAt, primeNextRound, isVeiled, besideOf, locationAt } from '../engine/game.js';
 import { isCreature } from '../engine/cards.js';
 import { RULES, dominanceRenown } from '../engine/rules.js';
 import { makeRng } from '../engine/random.js';
@@ -54,10 +54,13 @@ function evaluateNow(s, who) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
       v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + (card.trigger?.on === 'defeat' ? 0.5 : 0);
       v += newAbilitiesValue(card);
+      v += batch2Value(s, w, card);
       // Stage N2: a Frozen creature misses next Round: it can't attack, and being Spent, it can't hit back. The
       // look-ahead sees an attacker Frozen by a Chill creature, so attacking one costs that Round in the score.
       if (card.frozen) v -= FROZEN_COST + Math.max(0, card.attack) * 0.35;
     }
+    // Stage B1: against an enemy with Cleave, creatures side by side take its splash: keep them spread out.
+    if (cleaveAgainst(s, w)) for (const { card, space } of creaturesOf(s, w)) v -= besideOf(s, w, space, card).filter((o) => o.space > space).length * CLEAVE_CROWD;
     return v;
   };
   let dom = 0;
@@ -83,7 +86,7 @@ export const FROZEN_COST = 0.6;
 // Health; Soaring reaches past Shields; Frenzy is worth more the more it's hurt (its Attack already counts the +2);
 // Tinker grows with every Item bought; a trigger that keeps working (Rally, On Attack, On Dawn, On Dusk) is worth a
 // little each.
-const ONGOING = new Set(['rally', 'attack', 'dawn', 'dusk']);
+const ONGOING = new Set(['rally', 'attack', 'dawn', 'dusk', 'triumph', 'wounded', 'conquest']);
 export function newAbilitiesValue(card) {
   let v = 0;
   const has = (k) => keywordAmount(card, k) > 0 || !!card.keywords?.[k] || !!card.locKw?.[k] || !!card.tempKw?.[k] || (card.held?.ops ?? []).some((o) => o.op === 'keyword' && o.keyword === k);
@@ -94,6 +97,33 @@ export function newAbilitiesValue(card) {
   if (has('tinker')) v += 0.4;
   if (has('frenzy') && card.currentHealth >= card.health) v += 0.3;
   v += (card.triggers ?? []).filter((t) => ONGOING.has(t.on) && !(t.prime && !card.primeSummon)).length * 0.5;
+  return v;
+}
+
+// Stage B1: what set 1's abilities are worth beyond what the board already shows (Inspire's Attack is already on its
+// neighbours). Veiled keeps it out of reach until it strikes; Drain is worth more Health in a trade (about its Attack
+// again, as Health, when it's hurt); Regrow is healing over time, worth more on a hurt creature; Cleave reaches the
+// creatures beside its target; On Wounded rewards being hit; Conquest values holding its Location to Dusk.
+export const CLEAVE_CROWD = 0.25;
+const cleaveAgainst = (s, w) => creaturesOf(s, opponentOf(w)).some(({ card }) => keywordAmount(card, 'cleave') > 0 || !!card.keywords?.cleave);
+const hasKw = (card, k) => keywordAmount(card, k) > 0 || !!card.keywords?.[k] || !!card.locKw?.[k] || !!card.tempKw?.[k] || !!card.permKw?.[k] || (card.held?.ops ?? []).some((o) => o.op === 'keyword' && o.keyword === k);
+export function batch2Value(s, w, card) {
+  let v = 0;
+  if (isVeiled(card)) v += 0.6 + Math.max(0, card.attack) * 0.1;
+  if (hasKw(card, 'drain')) v += 0.35 + Math.max(0, card.attack) * (card.currentHealth < card.health ? 0.3 : 0.18) + (card.drainWarlord ? 0.4 : 0);
+  const regrow = keywordAmount(card, 'regrow');
+  if (regrow > 0) v += regrow * (card.currentHealth < card.health ? 0.45 : 0.25);
+  if (hasKw(card, 'cleave')) v += 0.5;
+  if (keywordAmount(card, 'inspire') > 0) v += 0.15 * keywordAmount(card, 'inspire');
+  const trig = (on) => (card.triggers ?? []).some((t) => t.on === on && !(t.prime && !card.primeSummon));
+  if (trig('wounded')) v += 0.3;
+  // Conquest: worth more where its side dominates the Location it stands in (or the Last Battle) right now.
+  if (trig('conquest')) {
+    const space = s.players[w].row.indexOf(card);
+    const l = space >= 0 ? locationAt(s, space) : null;
+    const mine = s.lastBattle ? lastBattleDominant(s) === w : !!l && dominantOf(s, l) === w;
+    v += mine ? 0.9 : l || s.lastBattle ? 0.3 : 0;
+  }
   return v;
 }
 
@@ -112,6 +142,9 @@ const worth = (c) => (isCreature(c) ? 1 + c.level : c.cardType === 'Event' ? 0.5
 export function summonSpaces(s, who) {
   const foe = opponentOf(who);
   const keep = new Set();
+  // (Stage B1: where it stands beside matters with an Inspire creature of its own on the board, or Cleave against it:
+  // every space is worth trying then.)
+  if (cleaveAgainst(s, who) || creaturesOf(s, who).some(({ card }) => keywordAmount(card, 'inspire') > 0)) return new Set(emptySpaces(s, who));
   const seen = new Set();
   for (const space of emptySpaces(s, who)) {
     const k = `${locationKey(s, space)}:${occupantAt(s, foe, space) ? 'faced' : 'open'}`;
@@ -133,7 +166,8 @@ export function candidates(s, who) {
     if (a.type === 'event') { (events[a.uid] ??= []).push(a); continue; }
     if (a.type === 'retain') continue;
     // (A wide creature's few positions are all tried: Monsters and Legendaries, 2 lanes since stage U.)
-    if (a.type === 'summon' && (byUid[a.uid]?.width ?? 1) === 1 && !spaces.has(a.space)) continue;
+    // (Stage B1: and an Inspire creature tries every space, to stand beside its best attackers.)
+    if (a.type === 'summon' && (byUid[a.uid]?.width ?? 1) === 1 && !spaces.has(a.space) && !(keywordAmount(byUid[a.uid], 'inspire') > 0)) continue;
     const card = byUid[a.uid];
     const key = actionKey({ ...a, uid: card ? `${card.id}:${card.level ?? ''}` : a.uid });
     if (seen.has(key)) continue;
@@ -158,7 +192,7 @@ export function candidates(s, who) {
   else if (retains.length && p.baseEnergy > 1) out.push([...retains].sort((a, b) => worth(byUid[b.uid]) - worth(byUid[a.uid]))[0]);
   return out;
 }
-const meets = (c, cond) => (!cond.cardType || c.cardType === cond.cardType) && (!cond.class || c.traits?.class === cond.class) && (!cond.race || c.traits?.race === cond.race) && (!cond.kind || c.traits?.kind === cond.kind);
+const meets = (c, cond) => (!cond.cardType || c.cardType === cond.cardType) && (!cond.class || c.traits?.class === cond.class) && (!cond.race || c.traits?.race === cond.race) && (!cond.kind || c.traits?.kind === cond.kind) && (!cond.realm || c.traits?.realm === cond.realm);
 
 // The action the AI plays now. rng: a seeded generator (default: one seeded from the state).
 export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {

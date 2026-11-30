@@ -1,0 +1,30 @@
+/* Stage B1 (New Cards Batch 2, set 1): "Exerted" plays, Action modes' "Exerted:" words, and the board's new marks
+   (Veiled, Inspire links). */
+
+/* The hand menu: "Summon, Exerted" carries the Exert rune and the Exert colour (reading a). */
+.menu-item.exerted { display: grid; grid-template-columns: 22px 1fr; column-gap: 6px; border-color: rgba(255,181,74,.7); background: linear-gradient(90deg, rgba(90,44,6,.55), #2a1b10 60%); }
+.menu-item.exerted > span { grid-column: 2; }
+.menu-item.exerted .mi-exert { grid-row: 1 / span 2; width: 20px; height: 22px; align-self: center; }
+.mi-exert svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px rgba(255,170,60,.85)); }
+.mi-exert .rn-hex { fill: #5a2c06; stroke: #ffb54a; stroke-width: 2.4; }
+.mi-exert .rn-bolt { fill: #ffd27a; }
+.menu-item.exerted:hover { border-color: #ffcf5a; }
+
+/* An Action mode's "Exerted:" alternative, on the card. */
+.cv-exerted { color: #ffcf5a; font-weight: 700; }
+
+/* Veiled: a soft shadow veil shimmers over the token until it attacks (its tip and the Codex say why). */
+.slot-card.veiled .card { filter: saturate(.8) brightness(.92); }
+.mk-veil { inset: -8px; z-index: 4; mix-blend-mode: normal; background-image: url('../../assets/vfx/vfx-ghost-veil.webp'); background-size: 140% 140%; opacity: .5;
+  filter: hue-rotate(200deg) saturate(.6) brightness(.8); animation: mk-veil 3.2s ease-in-out infinite alternate; }
+@keyframes mk-veil { from { background-position: 0% 30%; opacity: .38; } to { background-position: 100% 70%; opacity: .58; } }
+body.low-motion .mk-veil { animation: none; opacity: .45; }
+
+/* Inspire: a thin gold link across the gap from the inspirer to each creature beside it. */
+.inspire-link { position: absolute; width: 44px; height: 22px; z-index: 6; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.inspire-link i { position: absolute; left: 2px; right: 2px; top: 10px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,214,120,.2), #ffd77a, rgba(255,214,120,.2));
+  box-shadow: 0 0 6px rgba(255,200,90,.9), 0 0 14px rgba(255,180,60,.5); animation: inspire-flow 1.6s linear infinite; background-size: 200% 100%; }
+.inspire-link b { position: relative; font: 700 11px/1 Cinzel, serif; color: #2a1a06; background: #f2c46a; border-radius: 7px; padding: 2px 4px 1px; box-shadow: 0 0 6px rgba(255,200,90,.8); }
+.inspire-link.to-left i { animation-direction: reverse; }
+@keyframes inspire-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+body.low-motion .inspire-link i { animation: none; }

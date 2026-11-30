@@ -1,10 +1,11 @@
 // The board, drawn from the game state and the UI's own state (what's selected, what's highlighted).
 // It only draws: every action goes through src/ui/app.js, legalActions and applyAction.
 import { RULES, dominanceRenown } from '../engine/rules.js';
-import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword } from '../engine/game.js';
+import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword, isVeiled, besideOf, keywordAmount } from '../engine/game.js';
 import { enemyBand, youPanel, energyPanel, column, fullLog } from './hud.js';
 import { renderCard, cardBack, STAR_PATH, renderWideToken, TOKEN_W, TOKEN_H, undyingReady } from './cards.js';
 import { energyHtml } from './text.js';
+import { RUNE } from './turn.js';
 import { esc, displayLine, tintOf, HUMAN, AI, artOf, defText, foe, foes, ONLINE } from './text.js';
 import { endScreen } from './screens.js';
 
@@ -123,7 +124,7 @@ function row(s, who, ui) {
     let body = `<div class="empty-slot${!s.lastBattle && locationAt(s, lane) ? ' on-tile' : ''}"></div>`;
     if (c) {
       const ready = isReady(s, c);
-      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', cpick ? 'target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : ''].filter(Boolean).join(' ');
+      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', isVeiled(c) ? 'veiled' : '', cpick ? 'target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : ''].filter(Boolean).join(' ');
       // (Stage N2: a Frozen creature shows a frost crust and FROZEN until it thaws.)
       const tag = c.frozen ? '<div class="tag tag-frozen" title="Frozen: Spent, and it stays Spent at the next Dawn, then thaws">FROZEN</div><div class="frost-crust"></div>' : c.spent ? '<div class="tag tag-spent">SPENT</div>' : ready ? '<div class="tag tag-ready">READY</div>' : '';
       // (Stage X2: what lasts on it is drawn as painted light over the token: a Frenzy's rage aura while it's raging,
@@ -132,6 +133,8 @@ function row(s, who, ui) {
       const marks = [
         (c.frenzyAttack ?? 0) > 0 ? '<div class="mk mk-rage"></div>' : '',
         undyingReady(c) ? '<div class="mk mk-undying"></div>' : '',
+        // (Stage B1: Veiled: a soft shadow veil shimmers over it until it attacks.)
+        isVeiled(c) ? '<div class="mk mk-veil" title="Veiled: it can\'t be attacked until it has attacked"></div>' : '',
         hasKeyword(c, 'armour') ? '<div class="mk mk-armour" title="Armour"></div>' : '',
         hasKeyword(c, 'ward') ? '<div class="mk mk-ward" title="Ward"></div>' : '',
         hasKeyword(c, 'shield') ? '<div class="mk mk-shield" title="Shield"></div>' : '',
@@ -151,7 +154,22 @@ function row(s, who, ui) {
     const foot = ui.picks?.span?.[`${who}:${lane}`] ? ' span3' : '';
     return `<div class="cell${pick ? ' target' : ''}${foot}${who === HUMAN ? '' : ' top-row'}" data-cell="${who}:${lane}" data-lane="${lane}" style="left:${lane * LANE_W}px;top:${ROW_Y[who]}px;width:${span * LANE_W}px" ${attrs}>${body}${chips}${badge}</div>`;
   }).join('');
-  return cells;
+  return cells + inspireLinks(s, who);
+}
+// Stage B1: Inspire: a thin gold link from each Inspiring creature to each creature beside it on its side, across the
+// gap between their tokens, pointing at the one it inspires.
+function inspireLinks(s, who) {
+  const out = [];
+  for (const { card, space } of creaturesOf(s, who)) {
+    const x = keywordAmount(card, 'inspire');
+    if (x <= 0) continue;
+    for (const o of besideOf(s, who, space, card)) {
+      const right = o.space > space;
+      const edge = (right ? space + (card.width ?? 1) : space) * LANE_W;
+      out.push(`<div class="inspire-link ${right ? 'to-right' : 'to-left'}" data-region="inspire-link" data-from="${space}" data-to="${o.space}" style="left:${(edge - 22).toFixed(1)}px;top:${ROW_Y[who] + Math.round(TOKEN_H * 0.42)}px" title="Inspire ${x}: +${x} Attack${card.inspireHealth ? ` and +${card.inspireHealth} Health` : ''} to the creature beside it"><i></i><b>+${x}</b></div>`);
+    }
+  }
+  return out.join('');
 }
 
 // --- The hand ----------------------------------------------------------------------------------------------------
@@ -211,7 +229,7 @@ function menu(ui) {
   const { x, items, title } = ui.menu;
   return `<div class="menu" style="left:${Math.round(Math.max(8, Math.min(1572 - 300, x - 50)))}px" data-region="menu">
     <div class="menu-title">${esc(title)}</div>
-    ${items.map((it, i) => `<button type="button" class="menu-item" data-act="menu" data-i="${i}">${esc(it.label)}${it.sub ? `<span>${energyHtml(esc(it.sub))}</span>` : ''}</button>`).join('')}
+    ${items.map((it, i) => `<button type="button" class="menu-item${it.exert ? ' exerted' : ''}" data-act="menu" data-i="${i}"${it.exert ? ' data-exert="true"' : ''}>${it.exert ? `<i class="mi-exert" aria-hidden="true">${RUNE}</i>` : ''}${esc(it.label)}${it.sub ? `<span>${energyHtml(esc(it.sub))}</span>` : ''}</button>`).join('')}
     <button type="button" class="menu-item cancel" data-act="cancel">Cancel <span>Esc</span></button>
   </div>`;
 }
