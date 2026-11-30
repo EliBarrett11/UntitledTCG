@@ -1,4 +1,6 @@
-# New Cards Batch 2, set 2 of 4 (proposal for Elliott's approval, 30 November 2026)
+# New Cards Batch 2, set 2 of 4: approved by Elliott (30 November 2026)
+
+All fifteen cards and the two new rules are approved. The art prompts are in `docs/48-art-prompts-batch2-set2.md`.
 
 Fifteen cards, to the same standards as set 1 (`docs/45`): the stat curve (Level + 2, less 1 per ability; +1/+1 at Prime), Light 1–6, Mid 2–7, Heavy 3–8, and the Monster bonus (+1 Attack, +2 Health) added by the card data.
 
@@ -8,7 +10,7 @@ Fifteen cards, to the same standards as set 1 (`docs/45`): the stat curve (Level
 - **New keywords:** Overrun, Shroud and Siege appear for the first time. Inspire, Cleave, Triumph, On Wounded and Conquest get their second card each.
 - **Primes** run from Round 2 to Round 6.
 
-## New rules this set needs (each for approval)
+## New rules this set needs (approved)
 1. **A new Quest kind: place Locations.** "Place N Locations." Legendaries' Locations don't count. (The Drowned Fleet.)
 2. **"Can't be healed"** (The Weeping Mere): healing, Regrow and Drain do nothing to creatures there. It doesn't affect the Legendary, as with every Legendary Location.
 
