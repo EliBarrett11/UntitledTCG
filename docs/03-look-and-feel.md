@@ -931,3 +931,13 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
 8. **A 2-lane Monster's token** is the wide token Legendaries use, labelled MONSTER (or CAMPAIGN CREATURE) instead of LEGENDARY; its foil is kept for Legendaries, Campaign Creatures and cards summoned at their Prime.
 9. **The Market panel** shows its phase strip: the phase's name and price change ("Fresh Stock +50%", "Market Price", "Clearance −50%"), the price now in Gold, the turns left in the phase, and the three phases with the current one lit.
 10. **A Campaign Creature's card type line** reads "Campaign Creature · Human Wizard" without its Realm: with the Realm it doesn't fit the card. Its Realm shows in the Codex and the Library, like every creature's.
+
+## 27. Readings from stage U2 (fixes after stage U): needing Elliott's approval
+
+1. **A 2-lane token has the Monster's own outline,** made for its width: the corner sockets at both top corners, at the same size as on a 1-lane token, and one run of the three crown teeth per lane along the top edge (repeated, not stretched). The art is cut to that shape and the brass rim follows it (gold on Legendaries, Campaign Creatures and cards at their Prime). The Level badge sits in the top-right socket. The same outline is used for Legendaries, Monster Campaign Creatures (Oakheart) and the placement ghost; a dragged card is its own card, already in the Monster's shape.
+2. **A 2-lane token's Ready light** is a warm glow that follows the Monster edge and breathes, instead of the ember-lit box a 1-lane token has.
+3. **A 2-lane token shows its Held Item** as a band under the crown edge (as a 1-lane token does above its name). Until now it didn't show at all.
+4. **A 2-lane token's name is always shown in full:** 22 px, then 20 and 18; if it still doesn't fit, it takes two lines ("Oakheart, the / Grove Guardian").
+5. **Crowded Prime tabs shorten**, left to right: a tab that would meet the next card's tab becomes "★ NEXT ROUND", then the star alone. The card's hover preview still shows the full "PRIME NEXT ROUND". The rightmost tab keeps its full words.
+6. **A refused placement says its reason once,** in the ghost's pill, which flashes as the ghost shakes; there's no toast. In your own row the pill sits inside the ghost, under its crown edge, clear of the prompt bar. A refused drop, where the preview goes with the card, says the reason in a toast.
+7. **The Market card's coin shows the price you pay now;** in Fresh Stock and Clearance the standard price sits beside it in a small dark pill, struck through in red. The card's hover preview shows the same.

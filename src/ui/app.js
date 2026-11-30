@@ -377,7 +377,15 @@ export function startApp(params) {
       const me = s.players[HUMAN];
       me.hand.push(cardAtRound('the-deepmaw', s.round, 'scene-deepmaw'));
       me.baseEnergy = Math.max(me.baseEnergy, 5);
-      const list = legalActions(s, HUMAN, 'summon').filter((a) => a.uid === 'scene-deepmaw');
+      if (s.phase === 'battle' && !s.reactWindow) s.turn = HUMAN;   // (stage U2: on your turn, whenever it's set up)
+      let list = legalActions(s, HUMAN, 'summon').filter((a) => a.uid === 'scene-deepmaw');
+      // (Stage U2: it needs 2 empty spaces side by side in the Wilds; if the seed's board has none, yours in the Wilds
+      // make way.)
+      if (!list.length) {
+        for (let l = 0; l < me.row.length; l++) if (!s.locations.some((x) => l >= x.start && l < x.start + x.width)) me.row[l] = null;
+        syncBonuses(s);
+        list = legalActions(s, HUMAN, 'summon').filter((a) => a.uid === 'scene-deepmaw');
+      }
       if (list.length) apply(list[Math.floor(list.length / 2)]);
     },
     'n-choose': () => {

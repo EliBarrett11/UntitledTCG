@@ -953,3 +953,36 @@ Built from `docs/42-stage-u-prompt.md`, with the rules and interface of `docs/41
 - **Readings for Elliott's approval:**
   - rules: `docs/01-rulebook.md`, "Readings from stage U";
   - interface: `docs/03-look-and-feel.md` section 26.
+
+### U2: Fixes after stage U (30 November 2026)
+Built from `docs/44-fixes-after-stage-u.md`: Elliott's three bugs first, then the four review fixes.
+- **A1. A Campaign reward can be played** (`src/ui/app.js`):
+  - The click died: `openHand()` built every menu row's text first, and the "Play" row looked the card up with `cardDef`. A reward isn't a deck card, so that threw "Unknown card rook-the-bounty-hunter". Now rows are built only when they have actions, and the lookup can't throw.
+  - The other paths a reward goes through were checked: hover, the Codex by right-click (in hand and on the board), keyword tips, drag and the Chronicle.
+  - The rule (Elliott): a reward can be played for free on the same Round its Campaign completes (your next turn) or in any later Round. Added to reading c, with a test.
+  - New dev scene `u-later` (`&camp=the-grove-accord` for Oakheart): the Quest completed by the engine a Round ago.
+  - Real input (`tools/urealinput.mjs` section 3), at three sizes:
+    - the same Round: an attack completes the Quest, then on your next turn Rook is clicked and summoned;
+    - a Round later: Rook by drag;
+    - a Round later: Oakheart (2 lanes) by click and the preview.
+- **A2. Monsters keep their card shape on the board** (`wideOutline` in `src/ui/cards.js`):
+  - The 2-lane token is cut to the Monster outline made for its width: the corner sockets, and the crown teeth once per lane. Its rim follows the edge.
+  - This covers Legendaries, Monster Campaign Creatures and the placement ghost.
+  - The Level badge sits in the corner socket, and the Ready glow follows the edge.
+  - A 2-lane token now shows its Held Item (it didn't before).
+- **A3. The Market sells every Item** (rule 10, Elliott): the pool starts with one copy of every Item in the game, whatever the decks hold (8 today; the first deck has 5).
+  - `gameItems` in `src/engine/cards.js` lists the game's own Items, never a test's.
+  - Updated: the rulebook (section 10, reading c, and new reading 61) and the Codex glossary.
+  - Tests in `tests/u2-market.test.js`: the pool holds all 8, and over 400 restocks every Item comes up. The online test now treats a reward as public, as rule 6 e says.
+  - Every Item can be bought and used:
+    - `tools/u2items.mjs`: every legal purchase by either player, from a mid-match position. Held Items are held by their creature; Consumed Items are used and go back to the pool.
+    - Real input: each of the 8 bought from the Market by clicks (urealinput section 4).
+    - The AI buys all 8 in 200 matches (`docs/balance/u2-simulation.txt`): Cinderfeather Amulet 128, Venomglass Dagger 251 and Warhorn of the Vanguard 407 times, besides the deck's 5.
+- **B1. Prime tabs never overlap:** a crowded tab shortens to "★ NEXT ROUND", then to the star alone. The layout check now fails on overlapping hand tabs.
+- **B2. Full names on 2-lane tokens:** the name steps down in size, then takes a second line; never an ellipsis.
+- **B3. A refused placement says its reason once,** in the pill, clear of the prompt bar; the shake stays. The layout check fails if the pill and a toast say the same thing.
+- **B4. The Market card shows the price you pay now,** with the standard price struck through beside it in Fresh Stock and Clearance. Its tip does the same.
+- **Scenes:**
+  - new: `u2-reward-later`, `u2-oak-preview`, `u2-oak-placed`; `u-market` takes `&item=`.
+  - `u-quests` and `n-deepmaw` are set up whatever the seed's board. The new Market pool changes the random draws, so the seeds' boards changed.
+- **Before and after** at three sizes: `tools/screenshots/u2/` (local).
