@@ -685,5 +685,38 @@
  },
  "ironhorn-engineer": {
   "cardX": 700
+ },
+ "dawnlight-priestess": {
+  "cardX": 700
+ },
+ "boulderback-hurler": {
+  "cardX": 720
+ },
+ "starglass-astromancer": {
+  "cardX": 680
+ },
+ "hedgewarden-marksman": {
+  "cardX": 760
+ },
+ "thornpact-briarlord": {
+  "cardX": 768
+ },
+ "hedgewarden-slinger": {
+  "cardX": 720
+ },
+ "starglass-student": {
+  "cardX": 820
+ },
+ "thornpact-oathtaker": {
+  "cardX": 720
+ },
+ "starglass-arcanist": {
+  "cardX": 700
+ },
+ "thornpact-hexblade": {
+  "cardX": 768
+ },
+ "hedgewarden-tracker": {
+  "cardX": 760
  }
 }
