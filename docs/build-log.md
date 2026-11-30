@@ -1110,7 +1110,8 @@ Built from `docs/55-stage-b2-prompt.md` and `docs/47`: the 15 cards, with The We
   - layout at all three sizes: every B2 scene passes at each size, including the Shroud refusal by real clicks; the reseeded scenes and the React scenes pass at each size after the fixes above;
   - real input (a whole match by clicks), Stage U and B1 real input, Library input, presenter, and the two-browser online match: all pass;
   - card text: every render passes once a long keyword line closes up (the Cogforged Colossus's four keywords overran its box); card contrast passes;
-  - 300 random-deck matches: no crash, stall or illegal state; 8.2 Rounds on average; 89 of 90 cards played (never The Smuggler's Run).
+  - 300 random-deck matches: no crash, stall or illegal state; 8.2 Rounds on average; 89 of 90 cards played (never The Smuggler's Run);
+  - effects check: every coverage run passes with every targeted effect on top of its target; every storyboard effect played; the fallbacks for missing textures and no WebGL pass.
 - **Differences from the prompt:**
   - Grizzik in the Wilds hits the enemy creature in his own lane, as every "in its Location" effect does (reading 73). docs/55 could be read as every enemy creature in the Wilds.
   - Card wording comes from the templates (reading 87).
