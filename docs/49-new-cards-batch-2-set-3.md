@@ -1,4 +1,6 @@
-# New Cards Batch 2, set 3 of 4 (proposal for Elliott's approval, 30 November 2026)
+# New Cards Batch 2, set 3 of 4: approved by Elliott (30 November 2026)
+
+All fifteen cards and the four new rules are approved. The art prompts are in `docs/50-art-prompts-batch2-set3.md`.
 
 Fifteen cards, to the same standards as sets 1 and 2: the stat curve (Level + 2, less 1 per ability; +1/+1 at Prime), Light 1–6, Mid 2–7, Heavy 3–8, and the Monster bonus (+1 Attack, +2 Health) added by the card data.
 
@@ -9,7 +11,7 @@ Fifteen cards, to the same standards as sets 1 and 2: the stat curve (Level + 2,
 - **New mechanics:** looking ahead in your deck (Foresee), bringing creatures back from the Released Pile, and stripping guards.
 - **Primes** run from Round 3 to Round 6.
 
-## New rules this set needs (each for approval)
+## New rules this set needs (approved)
 1. **Foresee N** (a new keyword action): look at the top N cards of your Draw Pile, then put any of them on the bottom in any order and the rest back on top in any order. If the Draw Pile has fewer than N cards, look at what's there. (Posy, Foresight.)
 2. **Return from the Released Pile:** "return a creature card from your Released Pile to your hand" puts it in your hand at this Round's Level, like any card in hand. Its owner chooses which. With none there, nothing happens. (Mott, Scroll of Recall.)
 3. **Loses Shield and Ward until Dusk:** the creature has no guard until Dusk. (Nessa.)
