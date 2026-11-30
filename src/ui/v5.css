@@ -49,9 +49,10 @@ body.low-motion .turn-plaque.sweep::after { animation: none; display: none; }
 /* --- Dominance by Might (docs/mockups/dominance-v1) ------------------------------------------------------------- */
 .loc-label-wrap { top: 279px; }
 .dom-line { display: flex; align-items: center; gap: 6px; height: 18px; margin-top: 1px; pointer-events: auto; cursor: help; white-space: nowrap; }
-.dom-n { font: 700 17px/1 Cinzel, serif; min-width: 22px; text-align: center; text-shadow: 0 1px 2px #000; }
+/* (Stage U2: a dense dark halo under the number; a "5" read 4.2:1 on a bright patch of map with the thin one.) */
+.dom-n { font: 700 17px/1 Cinzel, serif; min-width: 22px; text-align: center; text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 6px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.85); }
 .dom-n.them { color: #8fb0f0; } .dom-n.you { color: #f2a092; }
-.dom-n.lead { color: #f6cf74; text-shadow: 0 0 8px rgba(246,207,116,.7), 0 1px 2px #000; }
+.dom-n.lead { color: #f6cf74; text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 7px rgba(0,0,0,.95), 0 0 12px rgba(246,207,116,.45); }
 .dom-k { font: 700 9.5px Cinzel, serif; letter-spacing: 2px; text-shadow: 0 1px 2px #000; }
 .dom-k.them { color: #9cc0ff; } .dom-k.you { color: #ff9b8f; }
 .dom-bar { position: relative; width: 120px; height: 8px; display: flex; border-radius: 4px; overflow: hidden; background: rgba(0,0,0,.5); box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px rgba(232,196,122,.35); }

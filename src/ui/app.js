@@ -1079,6 +1079,7 @@ export function startApp(params) {
     drawAim(true);
     afterDraw();
     fitHandTabs();
+    fitQuestLines();
     mountPlace();
     // (Stage U: a redraw while a card is being dragged, a toast's timer for one, keeps the dragged card and its
     // placement preview.)
@@ -1732,6 +1733,15 @@ export function startApp(params) {
     // (Of two tabs that meet, the left one, the one the next card overlaps, shortens first.)
     for (let i = 0; i < tabs.length - 1; i++) {
       for (let guard = 0; guard < 6 && meet(tabs[i], tabs[i + 1]); guard++) if (!shorten(tabs[i]) && !shorten(tabs[i + 1])) break;
+    }
+  }
+
+  // Stage U2: a completed Campaign's line in the Quest Log ("Complete · Aldric the Unbroken joined your hand") takes
+  // the longest of its forms that fits the row.
+  function fitQuestLines() {
+    for (const el of stage.querySelectorAll('.ql-line[data-forms]')) {
+      const forms = el.dataset.forms.split('|');
+      for (let f = 0; f < forms.length && el.scrollWidth > el.clientWidth + 1; f++) el.textContent = forms[f + 1] ?? forms[f];
     }
   }
 

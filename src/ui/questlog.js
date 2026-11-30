@@ -34,7 +34,10 @@ function row(s, who, q, compact) {
   const lc = def.campaignCreature.name;
   const short = lc.split(',')[0];
   const done = q.complete;
-  const line = done ? `Complete · ${short} ${who === HUMAN ? 'joined your hand' : 'joined their hand'}` : questWords(q);
+  const whose = who === HUMAN ? 'your' : 'their';
+  const line = done ? `Complete · ${short} joined ${whose} hand` : questWords(q);
+  // (Stage U2: a long creature name steps down to shorter forms rather than running past the panel; app.js fits it.)
+  const forms = done ? [line, `Complete · ${short} in ${whose} hand`, `Complete · in ${whose} hand`].join('|') : '';
   const pct = ((k / n) * 100).toFixed(1);
   const attrs = `data-quid="${esc(q.uid)}" data-hover="quest" data-id="${esc(q.id)}" data-who="${who}" title="${esc(`${q.name} · ${def.length ?? ''} · ${q.quest.text}`)}"`;
   if (compact) {
@@ -49,7 +52,7 @@ function row(s, who, q, compact) {
     <div class="ql-main">
       <div class="ql-name">${esc(q.name)}</div>
       <div class="ql-mid"><span class="ql-bar" aria-label="${k} of ${n}"><i style="width:${pct}%"></i></span><span class="ql-len">${LENGTH[def.length] ?? ''}</span></div>
-      <div class="ql-line">${esc(line)}</div>
+      <div class="ql-line"${forms ? ` data-forms="${esc(forms)}"` : ''}>${esc(line)}</div>
     </div>
   </div>`;
 }

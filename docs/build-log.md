@@ -985,4 +985,8 @@ Built from `docs/44-fixes-after-stage-u.md`: Elliott's three bugs first, then th
 - **Scenes:**
   - new: `u2-reward-later`, `u2-oak-preview`, `u2-oak-placed`; `u-market` takes `&item=`.
   - `u-quests` and `n-deepmaw` are set up whatever the seed's board. The new Market pool changes the random draws, so the seeds' boards changed.
+  - New seeds, because the old ones no longer reach their moment: `react-adapt` 6 → 4, `defeat` 3 → 4, `v5-tip-token` 10 → 11 and `v5-dom-tie` 6 → 10. Each passes on the Stage U code with its old seed.
+- **Two real faults the new boards showed:**
+  - A completed Campaign's line ran past the Quest Log ("Complete · Aldric the Unbroken joined your hand"). It now takes the longest form that fits: "… in your hand", then "Complete · in your hand". The full name stays in the row's tip.
+  - A dominance number read 4.2:1 on a bright patch of map. The dark halo in `skin.css` was overridden by `v5.css`, so it was never drawn. It is now in `v5.css`, and the lowest label is 6.2:1.
 - **Before and after** at three sizes: `tools/screenshots/u2/` (local).
