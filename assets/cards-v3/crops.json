@@ -436,5 +436,65 @@
  },
  "gutterknife-cutthroat": {
   "cardX": 740
+ },
+ "ashbound-cinderlord": {
+  "cardX": 768
+ },
+ "cogforged-sentry": {
+  "cardX": 740
+ },
+ "cinderborn-flamewalker": {
+  "cardX": 700
+ },
+ "hammerchant-skald": {
+  "cardX": 720
+ },
+ "ashbound-firestarter": {
+  "cardX": 730
+ },
+ "cogforged-golem": {
+  "cardX": 750
+ },
+ "hammerchant-drummer": {
+  "cardX": 760
+ },
+ "gallant-champion": {
+  "cardX": 768
+ },
+ "ashbound-pyrebinder": {
+  "cardX": 760
+ },
+ "thornheart-wildshaper": {
+  "cardX": 760
+ },
+ "gallant-squire": {
+  "cardX": 800
+ },
+ "hammerchant-warsinger": {
+  "cardX": 768
+ },
+ "cinderfuse-mastermind": {
+  "cardX": 680
+ },
+ "gallant-knight": {
+  "cardX": 790
+ },
+ "wavecutter-stormhunter": {
+  "cardX": 700
+ },
+ "cinderfuse-tinkerer": {
+  "cardX": 820
+ },
+ "thornheart-seedkeeper": {
+  "cardX": 820
+ },
+ "wavecutter-spearfisher": {
+  "cardX": 700
+ },
+ "cinderfuse-bombardier": {
+  "cardX": 768
+ },
+ "thornheart-grovewarden": {
+  "cardX": 768
  }
 }
