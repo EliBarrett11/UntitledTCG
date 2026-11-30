@@ -359,7 +359,8 @@ export function x2Effects() {
     { at: 360, op: 'call', fn: 'land' }] };
   // Sanctuary: a holy dome closes over the creature; the blow will land on the dome.
   E['effect.noDamage'] = { duration: 1100, stageE: true, steps: [
-    { at: 0, op: 'sprite', tex: 'vfx-holy-dome', on: 'dst', sizeK: 1.6, scale: [0.4, 1.02], curve: 'out', life: 1050, alpha: 0.95, ...burn(0.7, 'vfx-noise-wisps', { flow: 0.1 }), ...P('holy', 0.5) },
+    { at: 0, op: 'sprite', tex: 'vfx-holy-dome', on: 'dst', size: 340, h: 290, dy: -20, scale: [0.4, 1.02], curve: 'out', life: 1100, alpha: 0.7, ...burn(0.75, 'vfx-noise-wisps', { flow: 0.1 }) },
+    { at: 0, op: 'sprite', tex: 'vfx-shield-sigil', on: 'dst', size: 200, scale: [0.6, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.5, 'vfx-noise-cells'), tint: GOLD, tintK: 0.6 },
     { at: 0, op: 'sprite', tex: 'vfx-holy-rays', on: 'dst', dy: -120, sizeK: 1.4, scale: [0.6, 1], curve: 'out', life: 800, alpha: 0.8, ...burn(0.5, 'vfx-noise-wisps') },
     { at: 120, op: 'burst', tex: 'vfx-holy-motes', on: 'dst', n: 14, area: 'card', speed: [20, 90], angle: 'up', spread: 80, life: [700, 1000], size: [10, 20], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
     { at: 0, op: 'light', on: 'dst', col: GOLD, radius: 300, peak: 0.55, attack: 80, hold: 400, decay: 500 },

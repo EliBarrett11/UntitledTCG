@@ -771,7 +771,7 @@ export function startApp(params) {
       them.row[3].spent = false; them.row[3].attack = 5;
       s.turn = AI;
       syncBonuses(s);
-      const atk = legalActions(s, AI, 'attack').find((x) => x.from === 3 && x.target?.kind === 'creature');
+      const atk = legalActions(s, AI, 'attack').find((x) => x.from === 3 && x.target?.kind === 'creature' && x.target.space === 4) ?? legalActions(s, AI, 'attack').find((x) => x.from === 3 && x.target?.kind === 'creature');
       if (!atk) console.warn('b3-sanctuary: no attack', JSON.stringify(legalActions(s, AI).slice(0, 8)), s.turn, s.phase);
       if (atk) apply(atk);
       if (params.get('go') && s.reactWindow?.reactor === HUMAN) b3Go(() => legalActions(s, HUMAN, 'react').find((x) => x.uid === 'b3-hand-sanctuary'));
