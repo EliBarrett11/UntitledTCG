@@ -543,7 +543,7 @@
   "cardX": 768
  },
  "harvest-festival": {
-  "cardX": 768
+  "cardX": 840
  },
  "frost-lance": {
   "cardX": 820
@@ -594,7 +594,7 @@
   "cardX": 760
  },
  "lichlamp-gravedigger": {
-  "cardX": 720
+  "cardX": 760
  },
  "reedsong-piper": {
   "cardX": 700
@@ -642,7 +642,7 @@
   "cardX": 900
  },
  "brassbound-guardian": {
-  "cardX": 768
+  "cardX": 700
  },
  "spring-tide": {
   "cardX": 700
@@ -718,5 +718,17 @@
  },
  "hedgewarden-tracker": {
   "cardX": 760
+ },
+ "deepdelver-sapper": {
+  "cardX": 640
+ },
+ "dustrunner-raider": {
+  "cardX": 760
+ },
+ "aelinor-voice-of-the-realms": {
+  "cardX": 680
+ },
+ "lichlamp-mourner": {
+  "cardX": 700
  }
 }
