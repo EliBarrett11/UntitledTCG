@@ -12,9 +12,9 @@ import { makeRng } from '../src/engine/random.js';
 defineCards(CARDS);
 const FIRST = idsToList(FIRST_DECK);
 
-test('the stable card list: the 75 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
+test('the stable card list: the 90 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
   assert.equal(CODE_VERSION, 2);
-  assert.equal(CODE_IDS.length, 75);
+  assert.equal(CODE_IDS.length, 90);
   assert.deepEqual(CODE_IDS.slice(0, 29), ['oathsworn-recruit', 'hollowfoot-cutpurse', 'ashen-spire-apprentice', 'deepforge-acolyte', 'thornwood-scout', 'ironhide-brawler', 'gloomfang-wolf',
     'barrow-shade', 'stonehide-basilisk', 'cinderwick-prodigy', 'duskmere-oracle', 'mossback-ancient', 'the-ashen-wyrm', 'firebolt', 'parry', 'night-raid', 'mending-prayer', 'call-to-arms',
     'rumour-of-treasure', 'desperate-gambit', 'healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'ironroot-pass', 'emberfall-ruins', 'mistveil-marshes',
@@ -24,7 +24,9 @@ test('the stable card list: the 75 deck cards in the order they were added (neve
     'the-ember-crown', 'warhorn-of-the-vanguard', 'cinderfeather-amulet', 'the-sunlit-shrine', 'stormbreak-crags', 'redmaw-shaman', 'cogwright-inventor', 'rime-elemental', 'ironclaw-bear',
     'chain-lightning', 'market-day', 'knives-in-the-dark', 'the-deepmaw']);
   // (Stage B1: New Cards Batch 2, set 1, on the end.)
-  assert.deepEqual(CODE_IDS.slice(60), ['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw', 'blood-pact', 'wild-growth', 'the-long-winter', 'wraithbone-charm', 'tidebrew-tonic', 'the-rimefields', 'the-barrow-vigil']);
+  assert.deepEqual(CODE_IDS.slice(60, 75), ['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw', 'blood-pact', 'wild-growth', 'the-long-winter', 'wraithbone-charm', 'tidebrew-tonic', 'the-rimefields', 'the-barrow-vigil']);
+  // Stage B2 (Batch 2, set 2), on the end.
+  assert.deepEqual(CODE_IDS.slice(75), ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet']);
 });
 
 test('version 2 codes round-trip and are short: under 100 characters for a 40-card deck with a short name', () => {

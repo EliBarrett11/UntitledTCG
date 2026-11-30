@@ -23,6 +23,10 @@ export const KEYWORDS = Object.freeze({
   regrow: Object.freeze({ name: 'Regrow', hasAmount: true, rule: 'At each Dawn, it heals X (at the Dawn healing step).' }),
   inspire: Object.freeze({ name: 'Inspire', hasAmount: true, rule: 'The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends.' }),
   cleave: Object.freeze({ name: 'Cleave', hasAmount: false, rule: 'When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target\'s side, as for Inspire).' }),
+  // Stage B2 (New Cards Batch 2, set 2, approved by Elliott, 30 November 2026; docs/47, docs/55).
+  overrun: Object.freeze({ name: 'Overrun', hasAmount: false, rule: 'When its attack defeats a creature, the damage left over goes to the enemy Warlord, and earns Renown as Warlord damage does.' }),
+  shroud: Object.freeze({ name: 'Shroud', hasAmount: false, rule: 'Enemy Actions, Events and Items can\'t target it. Effects that don\'t target (for example "each enemy creature in a Location") still reach it.' }),
+  siege: Object.freeze({ name: 'Siege', hasAmount: true, rule: 'It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun\'s leftover damage.' }),
 });
 
 // Approved trigger types (rulebook 12.2, Elliott, 13 November 2026). `on` is the engine's trigger point.
@@ -83,6 +87,8 @@ export const EFFECT_OPS = Object.freeze({
   // Stage B1.
   keyword: 'It has a keyword for good (Regrow 1 for good); a lasting amount adds to a printed one',
   freeze: 'Make it Frozen: Spent, and it stays Spent at the next Dawn, then thaws',
+  // Stage B2 (Smoke and Mirrors): Veiled, by stage B1's rules: until it next attacks (reading c).
+  veil: 'Make it Veiled (until it next attacks)',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -102,6 +108,9 @@ export const EFFECT_TARGETS = Object.freeze({
   eachOtherEnemyThere: 'each other enemy creature in the chosen creature\'s (or attack target\'s) Location',
   // Stage B1.
   eachOwnThere: 'each of your creatures in the chosen creature\'s Location',
+  // Stage B2.
+  eachEnemyAcross: 'each enemy creature across from it (in any lane it stands in)',
+  eachEnemyThere: 'each enemy creature in the chosen Location (Eruption\'s Favour)',
 });
 
 // What a card asks you to choose when you play it.
@@ -123,6 +132,8 @@ export const TARGET_SPECS = Object.freeze({
   // Stage B1.
   acrossEnemy: 'an enemy creature across from it (an On Summon: in any of the lanes it arrives in)',
   otherEnemyThere: 'another enemy creature in its target\'s Location (an On Attack: chosen as part of the Attack action)',
+  // Stage B2 (Eruption): a Location with a creature of either side in it; it acts on the creatures of both sides there.
+  anyLocation: 'a Location with a creature in it (either side)',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.

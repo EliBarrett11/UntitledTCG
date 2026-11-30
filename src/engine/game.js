@@ -265,6 +265,8 @@ export function specTargets(s, who, spec) {
     // A Location with a creature of that side in it: one target per Location (its leftmost lane); in the
     // Wilds each lane is its own area (rulebook 12); during the Last Battle, the whole battlefield.
     case 'enemyLocation': return areaTargets(s, foe);
+    // Stage B2 (Eruption): a Location with a creature of either side in it.
+    case 'anyLocation': return areaTargets(s, foe, () => true, true);
     case 'ownLocation': return areaTargets(s, who);
     // Stage N.
     case 'ownSpent': return creaturesOf(s, who).filter(({ card }) => card.spent).map(({ space }) => ({ who, space }));
@@ -295,12 +297,13 @@ export function specTargets(s, who, spec) {
     default: throw new Error(`Unknown target spec ${spec}`);
   }
 }
-function areaTargets(s, side, which = () => true) {
+function areaTargets(s, side, which = () => true, eitherSide = false) {
   const seen = new Set();
   const out = [];
+  const has = (l) => (eitherSide ? PLAYERS : [side]).some((w) => s.players[w].row[l] && which(s.players[w].row[l]));
   for (let lane = 0; lane < RULES.lanes; lane++) {
     const area = lanesHere(s, lane);
-    if (seen.has(area[0]) || !area.some((l) => s.players[side].row[l] && which(s.players[side].row[l]))) continue;
+    if (seen.has(area[0]) || !area.some(has)) continue;
     seen.add(area[0]);
     out.push({ who: side, space: area[0], area: true });
   }
@@ -326,7 +329,11 @@ export function actor(s) {
   return s.phase === 'battle' ? s.turn : null;
 }
 
-const modeUsable = (s, who, card, mode) => card.cardType === 'Action' && !!card.modes?.[mode] && canPay(s.players[who], card.modes[mode].cost) && specTargets(s, who, card.modes[mode].target).length > 0;
+// 12.1 Shroud (stage B2): an enemy creature with Shroud can't be chosen as the target of a player's Action, Event or Item.
+// A Location target still reaches it (that doesn't target it), and so do creatures' own triggers and Campaign Orders.
+export const shrouded = (s, who, t) => !!t && !t.none && !t.area && !t.warlord && t.who === opponentOf(who) && hasKeyword(s.players[t.who].row[t.space], 'shroud');
+export const spellTargets = (s, who, spec) => specTargets(s, who, spec).filter((t) => !shrouded(s, who, t));
+const modeUsable = (s, who, card, mode) => card.cardType === 'Action' && !!card.modes?.[mode] && canPay(s.players[who], card.modes[mode].cost) && spellTargets(s, who, card.modes[mode].target).length > 0;
 export const reactOptions = (s, who) => s.players[who].hand.filter((c) => modeUsable(s, who, c, 'react'));
 
 // Every legal action for `who`, fully specified. Grouped by type; `only` limits it to one type.
@@ -343,7 +350,7 @@ export function legalActions(s, who, only = null) {
   if (s.reactWindow) {
     // 8.2: React with one card, or let it happen.
     if (want('decline')) out.push({ type: 'decline', who });
-    if (want('react')) for (const c of reactOptions(s, who)) for (const target of specTargets(s, who, c.modes.react.target)) out.push({ type: 'react', who, uid: c.uid, target });
+    if (want('react')) for (const c of reactOptions(s, who)) for (const target of spellTargets(s, who, c.modes.react.target)) out.push({ type: 'react', who, uid: c.uid, target });
     return out;
   }
   if (s.phase !== 'battle') return out;
@@ -360,13 +367,13 @@ export function legalActions(s, who, only = null) {
     if (c.cardType === 'Action' && want('action')) {
       for (const mode of ['adapt', 'strat']) {
         if (!modeUsable(s, who, c, mode)) continue;
-        for (const exert of exertChoices(p, c.modes[mode].cost, !!c.modes[mode].exerted)) for (const target of specTargets(s, who, c.modes[mode].target)) out.push({ type: 'action', who, uid: c.uid, mode, target, ...(exert ? { exert: true } : {}) });
+        for (const exert of exertChoices(p, c.modes[mode].cost, !!c.modes[mode].exerted)) for (const target of spellTargets(s, who, c.modes[mode].target)) out.push({ type: 'action', who, uid: c.uid, mode, target, ...(exert ? { exert: true } : {}) });
       }
     }
     if (c.cardType === 'Event' && want('event')) {
       // (Stage U, reading d: a Campaign reward in hand can't be Released.)
       const others = p.hand.filter((x) => x !== c && !x.reward).map((x) => x.uid);
-      const targets = specTargets(s, who, c.target);
+      const targets = spellTargets(s, who, c.target);
       for (const release of comboOf(others, c.release)) for (const target of targets) out.push({ type: 'event', who, uid: c.uid, release, target });
     }
     if (c.cardType === 'Item' && want('buyItem')) out.push(...buyOptions(s, who, c, { from: 'hand', uid: c.uid }));
@@ -450,7 +457,7 @@ export function marketPhase(s) {
   return { ...at, ...MARKET_PHASES[at.phase], base: m.onSale.price, price: phasePrice(m.onSale.price, at.phase) };
 }
 export const priceOf = (s, item, from) => (from === 'market' ? marketPhase(s)?.price ?? item.price : item.price);
-export const itemTargets = (s, who, item) => specTargets(s, who, item.kind === 'Held' ? 'ownNoHeld' : item.target ?? 'none');
+export const itemTargets = (s, who, item) => spellTargets(s, who, item.kind === 'Held' ? 'ownNoHeld' : item.target ?? 'none');
 function buyOptions(s, who, item, src) {
   const p = s.players[who];
   if (p.gold < priceOf(s, item, src.from)) return [];
@@ -657,6 +664,8 @@ const ACTIONS = {
     emit(s, 'locationPlaced', { who, uid: `loc-${uid}`, name: card.name, start, width: card.width });
     log(s, `${NAME[who]} placed ${card.name} over lanes ${start + 1}–${start + card.width} for ${card.rounds} Rounds.`);
     syncBonuses(s);
+    // Stage B2 (rule 1 of docs/47): a Quest "Place N Locations" counts each Location placed (a Legendary's own never).
+    progressQuests(s, who, 'placeLocations');
     finishTurn(s, who);
   },
 
@@ -779,9 +788,13 @@ const RESOLVE = {
     d = target.kind === 'creature' ? s.players[foe].row[target.space] : null;
     if (target.kind === 'creature' && d?.uid !== targetUid) { a.spent = true; return fizzle(s, who, `${a.name}'s attack`, 'its target is gone'); }
     // A React may make the attack deal less damage (minimum 0); an On Attack may make it deal more.
-    const dmg = Math.max(0, a.attack + (pending.bonus ?? 0) - (pending.reduce ?? 0));
+    const dmg0 = Math.max(0, a.attack + (pending.bonus ?? 0) - (pending.reduce ?? 0));
+    // 12.1 Siege X (stage B2): +X damage when it attacks the enemy Warlord.
+    const siege = !d ? keywordAmount(a, 'siege') : 0;
+    const dmg = dmg0 + siege;
     if (!d) {
       a.spent = true;
+      if (siege > 0) emit(s, 'siege', { who, from, uid: a.uid, amount: siege });
       s.players[foe].warlordDamage += dmg;
       emit(s, 'attack', { who, from, target, amount: dmg });
       log(s, `${a.name} hit ${NAME[foe]}'s Warlord for ${dmg}.`);
@@ -794,6 +807,7 @@ const RESOLVE = {
     // 12.1 Cleave (stage B1): 1 damage to each enemy creature beside the target, at the same moment as the attack's
     // damage (reading d: after any On Attack).
     const cleaved = hasKeyword(a, 'cleave') ? besideOf(s, foe, target.space, d) : [];
+    const healthBefore = d.currentHealth;
     const hit = damageCard(s, foe, target.space, dmg);
     const took = trades ? damageCard(s, who, from, back) : 0;
     const cleaves = cleaved.map((o) => ({ who: foe, space: o.space, card: o.card, dealt: damageCard(s, foe, o.space, 1) }));
@@ -814,6 +828,18 @@ const RESOLVE = {
     const aDown = a.currentHealth <= 0 && defeat(s, who, from, foe);
     const cleaveDowns = cleaves.filter((c) => s.players[foe].row[c.space]?.uid === c.card.uid && c.card.currentHealth <= 0 && defeat(s, foe, c.space, who)).length;
     if (s.phase === 'gameOver') return;
+    // 12.1 Overrun (stage B2): when its attack defeats the creature it attacked, the damage left over (what it dealt beyond
+    // that creature's Health, after Armour) goes to the enemy Warlord, with Renown as for any Warlord damage. Siege doesn't
+    // add to it (this was an attack on a creature). It applies even if the attacker falls in the trade (reading 74).
+    const over = dDown && hasKeyword(a, 'overrun') ? Math.max(0, hit - Math.max(0, healthBefore)) : 0;
+    if (over > 0) {
+      s.players[foe].warlordDamage += over;
+      emit(s, 'overrun', { who, from, uid: a.uid, target, amount: over });
+      log(s, `${a.name}'s Overrun carries ${over} on into ${NAME[foe]}'s Warlord.`);
+      gainRenown(s, who, over * RULES.perWarlordDamage, 'warlord', `${a.name}'s Overrun`);
+      progressQuests(s, who, 'warlordDamage', over);
+      if (s.phase === 'gameOver') return;
+    }
     // 12.2 Triumph (stage B1): just after its attack defeats a creature, once for each creature it defeats (Cleave's too).
     for (let i = 0; i < (dDown ? 1 : 0) + cleaveDowns; i++) if (!aDown) queueTrigger(s, who, from, a, 'triumph');
     // 12.1 Riposte X: after the attack resolves, if the target is still on the battlefield (Spent or not),
@@ -833,6 +859,8 @@ const RESOLVE = {
   action(s, { who, card, target, exerted }) {
     s.players[who].discard.push(card);
     if (gone(s, target)) return fizzle(s, who, card.name, 'its target is gone');
+    // (Stage B2, reading 75: a target that has gained Shroud since it was chosen can't be targeted now.)
+    if (shrouded(s, who, target)) return fizzle(s, who, card.name, 'its target has Shroud');
     log(s, `${card.name} (Adapt) resolves.`);
     runEffect(s, { who, name: card.name, kind: 'adapt', target, spec: card.modes.adapt.target }, modeOps(card.modes.adapt, exerted));
   },
@@ -879,7 +907,8 @@ function afterHit(s, by, to, dealt) {
   if (hasKeyword(by.card, 'drain') && live(by)) {
     const c = by.card;
     const before = c.currentHealth;
-    c.currentHealth = Math.min(c.health, c.currentHealth + dealt);
+    if (healBlocked(s, by.who, by.space)) emitHealBlocked(s, by.who, by.space, 'Drain');
+    else c.currentHealth = Math.min(c.health, c.currentHealth + dealt);
     syncFrenzy(s, by.who, by.space);
     const wl = c.drainWarlord ? Math.min(dealt, s.players[by.who].warlordDamage) : 0;
     if (wl) s.players[by.who].warlordDamage -= wl;
@@ -916,6 +945,7 @@ function resolveStratNow(s, x) {
   if (s.phase === 'gameOver') return;
   s.players[x.owner].discard.push(x.card);
   if (gone(s, x.target)) return fizzle(s, x.owner, `${NAME[x.owner]}'s Strat ${x.card.name}`, 'its target is gone');
+  if (shrouded(s, x.owner, x.target)) return fizzle(s, x.owner, `${NAME[x.owner]}'s Strat ${x.card.name}`, 'its target has Shroud');
   log(s, `${NAME[x.owner]}'s Strat resolves: ${x.card.name}.`);
   emit(s, 'stratResolved', { who: x.owner, uid: x.uid, name: x.card.name });
   runEffect(s, { who: x.owner, name: x.card.name, kind: 'strat', target: x.target, spec: x.card.modes.strat.target }, modeOps(x.card.modes.strat, x.exerted));
@@ -973,9 +1003,11 @@ export function runEffect(s, ctx, ops) {
     for (const t of targets) {
       const c = s.players[t.who].row[t.space];
       switch (o.op) {
-        case 'heal': c.currentHealth = Math.min(c.health, c.currentHealth + n); break;
-        case 'fullHeal': c.currentHealth = c.health; break;
-        case 'attack': c.attack += n; break;
+        // (Stage B2, The Weeping Mere: creatures there can't be healed, except the Mere-Queen herself.)
+        case 'heal': if (healBlocked(s, t.who, t.space)) { emitHealBlocked(s, t.who, t.space, ctx.name); break; } c.currentHealth = Math.min(c.health, c.currentHealth + n); break;
+        case 'fullHeal': if (healBlocked(s, t.who, t.space)) { emitHealBlocked(s, t.who, t.space, ctx.name); break; } c.currentHealth = c.health; break;
+        // (Stage B2: Attack never goes below 0, the Mere-Queen's −1 Attack for good included.)
+        case 'attack': c.attack += Math.max(n, -c.attack); break;
         case 'health': c.health += n; c.currentHealth += n; break;
         case 'tempAttack': {
           // (Attack never goes below 0; Dusk gives back only what was taken.)
@@ -989,6 +1021,11 @@ export function runEffect(s, ctx, ops) {
         case 'keyword':
           c.permKw = { ...(c.permKw ?? {}), [o.keyword]: typeof o.amount === 'number' ? (typeof c.permKw?.[o.keyword] === 'number' ? c.permKw[o.keyword] : 0) + o.amount : true };
           if (o.keyword === 'veiled') delete c.unveiled;
+          break;
+        // Stage B2 (Smoke and Mirrors): Veiled by stage B1's rules: it can't be attacked until it next attacks (reading c).
+        case 'veil':
+          c.permKw = { ...(c.permKw ?? {}), veiled: true };
+          delete c.unveiled;
           break;
         case 'freeze':
           c.spent = true; c.frozen = true;
@@ -1032,7 +1069,10 @@ function effectTargets(s, ctx, o) {
     case 'chosen': {
       if (ctx.chosen) return ctx.chosen.filter((t) => s.players[t.who].row[t.space]?.uid === t.uid);
       let list = [];
-      if (ctx.target?.area) {
+      if (ctx.target?.area && ctx.spec === 'anyLocation') {
+        // (Stage B2, Eruption: every creature there, on both sides; the player's own first.)
+        list = [ctx.who, opponentOf(ctx.who)].flatMap((side) => lanesHere(s, ctx.target.space).filter((l) => s.players[side].row[l]).map((l) => ({ who: side, space: l })));
+      } else if (ctx.target?.area) {
         const spentOnly = ctx.spec === 'ownSpentLocation';
         list = lanesHere(s, ctx.target.space).filter((l) => s.players[ctx.target.who].row[l] && (!spentOnly || s.players[ctx.target.who].row[l].spent)).map((l) => ({ who: ctx.target.who, space: l }));
       } else if (ctx.target && !ctx.target.none && !ctx.target.warlord && !gone(s, ctx.target)) list = [{ who: ctx.target.who, space: ctx.target.space }];
@@ -1057,6 +1097,15 @@ function effectTargets(s, ctx, o) {
     case 'eachOwnHere': return ctx.src ? lanesHere(s, ctx.src.space).filter((l) => s.players[ctx.who].row[l]).map((l) => ({ who: ctx.who, space: l })) : [];
     // On Defeat: the enemy in the lane it stood in (nothing if that space is empty).
     case 'acrossEnemy': { const o = ctx.src ? occupantAt(s, foe, ctx.src.space) : null; return o ? [{ who: foe, space: o.space }] : []; }
+    // Stage B2 (Vix): each enemy creature across from it, in any lane it stands in.
+    case 'eachEnemyAcross': {
+      if (!ctx.src) return [];
+      const me = s.players[ctx.src.who].row[ctx.src.space];
+      const lanes = me ? lanesOfCard(ctx.src.space, me) : [ctx.src.space];
+      return [...new Set(lanes.map((l) => occupantAt(s, foe, l)?.space).filter((x) => x != null))].map((space) => ({ who: foe, space }));
+    }
+    // Stage B2 (Eruption's Favour): each enemy creature in the chosen Location.
+    case 'eachEnemyThere': return ctx.target?.area ? lanesHere(s, ctx.target.space).filter((l) => s.players[foe].row[l]).map((l) => ({ who: foe, space: l })) : [];
     case 'self': return ctx.src && s.players[ctx.src.who].row[ctx.src.space]?.uid === ctx.src.uid ? [ctx.src] : [];
     case 'eachEnemy': return each(foe);
     case 'eachOwn': return each(ctx.who);
@@ -1084,6 +1133,20 @@ function damageCard(s, side, space, n) {
   // 12.2 On Wounded (stage B1): noted now, queued once the damage has settled (drainTriggers), if it survived.
   if (dealt > 0 && triggersOfCard(c).some((tr) => tr.on === 'wounded')) (s.wounds ??= []).push({ who: side, space, uid: c.uid, depth: s.triggerDepth ?? 0 });
   return dealt;
+}
+// Stage B2 (rule 2 of docs/47): a creature in a Location whose passive says "can't be healed" (The Weeping Mere) isn't
+// healed by anything: heals, Regrow, Drain, a Location's Dawn heal. Like every Legendary's Location, it doesn't affect
+// its own Legendary.
+export function healBlocked(s, who, space) {
+  const c = s.players[who].row[space];
+  const l = locationAt(s, space);
+  return !!c && !!l && l.legendaryUid !== c.uid && passiveOps(l).some((o) => o.op === 'noHeal');
+}
+function emitHealBlocked(s, who, space, by) {
+  const c = s.players[who].row[space];
+  if (!c || c.currentHealth >= c.health) return;
+  emit(s, 'healBlocked', { who, space, uid: c.uid, by, location: locationAt(s, space)?.uid ?? null });
+  log(s, `${c.name} can't be healed here.`);
 }
 // 12.1 Frenzy (stage N): while damaged (below its full Health), it has +2 Attack.
 export const FRENZY_ATTACK = 2;
@@ -1186,7 +1249,9 @@ export function drainTriggers(s) {
         if (s.phase === 'gameOver') break;
         // (The chosen target belongs to the mode that asks for one.)
         const target = part.spec && part.spec !== 'none' ? t.ctx.target ?? null : null;
-        runEffect(s, { who: t.who, name: card.name, kind: 'trigger', src: { who: t.who, space: t.space, uid: t.uid }, trig: t.ctx, target, spec: part.spec, point: t.point, forGood: !!card.forGood && t.point === 'summon' }, part.ops);
+        // (Stage B2, Grizzik's Prime: "the On Summon deals N damage instead".)
+        const ops = card.summonDamage && t.point === 'summon' && !t.trig.prime ? part.ops.map((o) => (o.op === 'damage' ? { ...o, amount: card.summonDamage } : o)) : part.ops;
+        runEffect(s, { who: t.who, name: card.name, kind: 'trigger', src: { who: t.who, space: t.space, uid: t.uid }, trig: t.ctx, target, spec: part.spec, point: t.point, forGood: !!card.forGood && t.point === 'summon' }, ops);
       }
       s.triggerDepth = 0;
     }
@@ -1437,7 +1502,8 @@ function dawn(s, round) {
     gainGold(s, who, RULES.goldPerDawn, 'Dawn');                           // 5
     for (const { card, space } of creaturesOf(s, who)) {                   // 6
       const n = passiveOps(locationAt(s, space)).filter((o) => o.op === 'dawnHeal').reduce((k, o) => k + o.amount, 0);
-      if (n) {
+      const blocked = healBlocked(s, who, space);
+      if (n && !blocked) {
         const before = card.currentHealth;
         card.currentHealth = Math.min(card.health, card.currentHealth + n);
         syncFrenzy(s, who, space);
@@ -1447,7 +1513,8 @@ function dawn(s, round) {
       }
       // 12.1 Regrow X (stage B1): at each Dawn, at the healing step, it heals X.
       const r = keywordAmount(card, 'regrow');
-      if (r > 0 && card.currentHealth < card.health) {
+      if (r > 0 && card.currentHealth < card.health && blocked) emitHealBlocked(s, who, space, 'Regrow');
+      else if (r > 0 && card.currentHealth < card.health) {
         const before = card.currentHealth;
         card.currentHealth = Math.min(card.health, card.currentHealth + r);
         syncFrenzy(s, who, space);

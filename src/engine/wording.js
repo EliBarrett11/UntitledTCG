@@ -28,9 +28,11 @@ const CHOSEN = {
   // Stage B1.
   acrossEnemy: 'an enemy creature across from it',
   otherEnemyThere: "another enemy creature in its target's Location",
+  // Stage B2 (Eruption).
+  anyLocation: 'each creature in a Location',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
-const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation']);
+const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation']);
 const OWN_SPECS = new Set(['own', 'ownNoHeld', 'attacked', 'ownSpent', 'ownSpentLocation', 'ownLocation']);
 // The words for a chosen target (for a card face's "Target" line).
 export const chosenTargetWords = (spec) => CHOSEN[spec] ?? null;
@@ -47,6 +49,9 @@ const TO = {
   eachOtherEnemyThere: 'each other enemy creature in its Location',
   // Stage B1 (Blood Pact's Strat: the chosen creature's Location).
   eachOwnThere: 'each of your creatures in its Location',
+  // Stage B2: Vix's On Wounded; Eruption's Favour (the chosen Location).
+  eachEnemyAcross: 'each enemy creature across from it',
+  eachEnemyThere: 'each enemy creature in a Location',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
@@ -101,6 +106,8 @@ export function opClause(o, spec = 'none', ctx = {}) {
     // Stage B1: a lasting keyword ("Regrow 1 for good to it"); Frozen (The Long Winter).
     case 'keyword': return `${keywordLine(o.keyword, n)} for good to ${w()}`;
     case 'freeze': return `make ${w()} Frozen`;
+    // Stage B2 (Smoke and Mirrors).
+    case 'veil': return `make ${w()} Veiled`;
     case 'cancel': return 'the attack does nothing';
     case 'attackBonus': {
       if (!WHEN[o.when]) throw new Error(`No wording for an attack bonus "${o.when}"`);
@@ -154,6 +161,11 @@ function primeExtras(prime, trigger) {
   const out = [];
   if (prime?.drainWarlord) out.push(`**${PRIME_PREFIX}:** Drain also heals your Warlord.`);
   if (prime?.inspireHealth) out.push(`**${PRIME_PREFIX}:** The creatures beside it also have ${signed(prime.inspireHealth)} Health.`);
+  // Stage B2 (Grizzik): its On Summon deals N damage instead.
+  if (prime?.summonDamage) {
+    if (!trigger?.ops?.some((x) => x.op === 'damage')) throw new Error('"Prime: the On Summon deals N damage instead" needs an On Summon that deals damage');
+    out.push(`**${PRIME_PREFIX}:** The On Summon deals ${prime.summonDamage} damage instead.`);
+  }
   if (prime?.forGood) {
     const o = trigger?.ops?.find((x) => x.op === 'tempAttack');
     if (!o) throw new Error('"Prime: … is for good" needs an until-Dusk Attack change');
@@ -199,6 +211,8 @@ export function passiveText(ops) {
     else if (o.op === 'keyword') out.push(`Creatures here have ${keywordLine(o.keyword, o.amount)}.`);
     else if (o.op === 'dawnHeal') out.push(`At Dawn, heal ${o.amount} to each creature here.`);
     else if (o.op === 'duskDamage') out.push(`At Dusk, each creature here takes ${o.amount} damage.`);
+    // Stage B2 (The Weeping Mere, rule 2 of docs/47).
+    else if (o.op === 'noHeal') out.push("Creatures here can't be healed.");
     else throw new Error(`No wording for a passive op "${o.op}"`);
   }
   return out.join(' ');
@@ -210,5 +224,7 @@ export function questText(q) {
   if (q.kind === 'itemsBought') return `Buy ${plural(q.need, 'Item')} from the Market.`;
   // Stage B1 (rule 1 of docs/45): "Summon N creatures at their Prime."
   if (q.kind === 'primeSummons') return `Summon ${q.need} ${q.need === 1 ? 'creature' : 'creatures'} at ${q.need === 1 ? 'its' : 'their'} Prime.`;
+  // Stage B2 (rule 1 of docs/47): "Place N Locations."
+  if (q.kind === 'placeLocations') return `Place ${plural(q.need, 'Location')}.`;
   throw new Error(`No wording for a Quest "${q.kind}"`);
 }

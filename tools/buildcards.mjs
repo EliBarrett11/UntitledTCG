@@ -95,7 +95,7 @@ export function validate(data) {
       const owner = data.cards.find((x) => x.id === c.legendaryOf);
       if (owner?.series !== 'Legendary' || owner.location !== c.id) out.push(`${c.id}: its Legendary (${c.legendaryOf}) should name it as its location`);
       if (c.width !== 2 || c.rounds !== null) out.push(`${c.id}: a Legendary's Location is 2 lanes wide with no countdown`);
-      if (!c.passive.ops.every((o) => o.amount < 0 || o.op === 'duskDamage')) out.push(`${c.id}: a Legendary's Location has a negative passive`);
+      if (!c.passive.ops.every((o) => o.amount < 0 || o.op === 'duskDamage' || o.op === 'noHeal')) out.push(`${c.id}: a Legendary's Location has a negative passive`);
     }
     if (c.series === 'Legendary' && c.location && !data.cards.some((x) => x.id === c.location && x.legendaryOf === c.id)) out.push(`${c.id}: its Location ${c.location} is missing`);
   }

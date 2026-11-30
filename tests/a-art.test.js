@@ -19,8 +19,8 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   // Pending: its old picture is retired. Stage B1: Batch 2 set 1 adds 32, docs/46.)
   const PENDING = ['knives-in-the-dark'];
   const pendingOf = (x) => PENDING.includes(x.art.split('/').pop().replace('.jpg', '')) && !existsSync(x.art);
-  assert.equal(withArt.length, 146);
-  assert.equal(ART.size, 146 - withArt.filter(pendingOf).length);
+  assert.equal(withArt.length, 179);
+  assert.equal(ART.size, 179 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter((y) => !pendingOf(y))) {
     const id = x.art.split('/').pop().replace('.jpg', '');
     assert.ok(existsSync(x.art), `${x.art} exists`);
@@ -30,7 +30,7 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   }
   // (docs/cards.json carries the same, written by tools/buildcards.mjs.)
   const jsonArt = json.cards.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreature ? [d.campaignCreature] : [])]).filter((x) => x.art);
-  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 146 - withArt.filter(pendingOf).length);
+  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 179 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter(pendingOf)) assert.ok(!x.artFull && !existsSync(x.art.replace('cards/', 'cards-v3/')), `${x.art}: Art Pending, no old picture`);
 });
 
@@ -60,7 +60,9 @@ test('Characters have first names shared by all three forms, and three forms are
     // Stage N (New Cards Batch 1).
     'lanternhall-minstrel': 'Maren', 'stonewatch-bulwark': 'Hilde', 'nightglass-blade': 'Vessa', 'hearthmoor-keeper': 'Tamsin', 'redmaw-shaman': 'Grusha', 'cogwright-inventor': 'Pell',
     // Stage B1 (New Cards Batch 2, set 1).
-    'gutterknife-cutthroat': 'Snikkit', 'saltwhisper-tidecaller': 'Neris', 'cairnbound-hexer': 'Hester', 'rimeguard-huscarl': 'Brakka', 'hearthbell-chaplain': 'Tobin' };
+    'gutterknife-cutthroat': 'Snikkit', 'saltwhisper-tidecaller': 'Neris', 'cairnbound-hexer': 'Hester', 'rimeguard-huscarl': 'Brakka', 'hearthbell-chaplain': 'Tobin',
+    // Stage B2 (New Cards Batch 2, set 2).
+    'wavecutter-harpooner': 'Maelis', 'cinderfuse-bombardier': 'Grizzik', 'thornheart-grovewarden': 'Faelan', 'gallant-knight': 'Caddoc', 'hammerchant-warsinger': 'Durgan', 'ashbound-pyrebinder': 'Vix' };
   for (const d of CARDS.filter((x) => x.cardType === 'Character')) {
     assert.equal(d.firstName, FIRST[d.id], d.id);
     for (const f of d.forms) {

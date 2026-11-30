@@ -8,5 +8,7 @@
  "stormbreak-crags": { "tileX": 840, "tileY": 360, "landmark": "the lightning-struck spire" },
  "the-ashfall": { "tileX": 840, "tileY": 440, "landmark": "the burning cleft" },
  "the-drowned-reach": { "tileX": 800, "tileY": 420, "landmark": "the drowned lighthouse" },
- "the-rimefields": { "tileX": 820, "tileY": 400, "landmark": "the frozen siege engine under the ice spires" }
+ "the-rimefields": { "tileX": 820, "tileY": 400, "landmark": "the frozen siege engine under the ice spires" },
+ "the-glass-dunes": { "tileX": 880, "tileY": 330, "landmark": "the great wave of black and amber glass" },
+ "the-weeping-mere": { "tileX": 780, "tileY": 380, "landmark": "the sunken shrine weeping into the mere" }
 }

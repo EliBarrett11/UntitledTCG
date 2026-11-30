@@ -5212,6 +5212,1309 @@ export const CARDS = [
         "**On Summon:** Heal 3 to each of your creatures in its Location."
       ]
     }
+  },
+  {
+    "id": "wavecutter-harpooner",
+    "cardType": "Character",
+    "series": "Light",
+    "firstName": "Maelis",
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 2,
+    "traits": {
+      "race": "Tideborn",
+      "class": "Ranger",
+      "realm": "The Sunken Coast"
+    },
+    "forms": [
+      {
+        "id": "wavecutter-spearfisher",
+        "name": "Maelis, the Wavecutter Spearfisher",
+        "art": "assets/cards/wavecutter-spearfisher.jpg",
+        "artFull": "assets/cards-v3/wavecutter-spearfisher.jpg",
+        "cardX": 700,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 1
+          },
+          "2": {
+            "attack": 3,
+            "health": 2,
+            "prime": {
+              "keywords": {
+                "ambush": true
+              }
+            },
+            "text": [
+              "Shroud",
+              "**Prime:** Ambush"
+            ]
+          }
+        },
+        "keywords": {
+          "shroud": true
+        },
+        "trigger": null,
+        "text": [
+          "Shroud"
+        ],
+        "firstName": "Maelis",
+        "title": "the Wavecutter Spearfisher"
+      },
+      {
+        "id": "wavecutter-harpooner",
+        "name": "Maelis, the Wavecutter Harpooner",
+        "art": "assets/cards/wavecutter-harpooner.jpg",
+        "artFull": "assets/cards-v3/wavecutter-harpooner.jpg",
+        "cardX": 760,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 1
+          },
+          "4": {
+            "attack": 3,
+            "health": 1
+          }
+        },
+        "keywords": {
+          "shroud": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self"
+            }
+          ]
+        },
+        "text": [
+          "Shroud",
+          "**Triumph:** +1 Attack to it."
+        ],
+        "firstName": "Maelis",
+        "title": "the Wavecutter Harpooner"
+      },
+      {
+        "id": "wavecutter-stormhunter",
+        "name": "Maelis, the Wavecutter Stormhunter",
+        "art": "assets/cards/wavecutter-stormhunter.jpg",
+        "artFull": "assets/cards-v3/wavecutter-stormhunter.jpg",
+        "cardX": 700,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 2
+          },
+          "6": {
+            "attack": 4,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "shroud": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "self"
+            }
+          ]
+        },
+        "text": [
+          "Shroud",
+          "**Triumph:** +1 Attack to it. +1 Health to it."
+        ],
+        "firstName": "Maelis",
+        "title": "the Wavecutter Stormhunter"
+      }
+    ]
+  },
+  {
+    "id": "cinderfuse-bombardier",
+    "cardType": "Character",
+    "series": "Mid",
+    "firstName": "Grizzik",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 5,
+    "traits": {
+      "race": "Goblin",
+      "class": "Artificer",
+      "realm": "The Emberwastes"
+    },
+    "forms": [
+      {
+        "id": "cinderfuse-tinkerer",
+        "name": "Grizzik, the Cinderfuse Tinkerer",
+        "art": "assets/cards/cinderfuse-tinkerer.jpg",
+        "artFull": "assets/cards-v3/cinderfuse-tinkerer.jpg",
+        "cardX": 820,
+        "levels": {
+          "2": {
+            "attack": 1,
+            "health": 2
+          },
+          "3": {
+            "attack": 2,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "tinker": true
+        },
+        "trigger": null,
+        "text": [
+          "Tinker"
+        ],
+        "firstName": "Grizzik",
+        "title": "the Cinderfuse Tinkerer"
+      },
+      {
+        "id": "cinderfuse-bombardier",
+        "name": "Grizzik, the Cinderfuse Bombardier",
+        "art": "assets/cards/cinderfuse-bombardier.jpg",
+        "artFull": "assets/cards-v3/cinderfuse-bombardier.jpg",
+        "cardX": 768,
+        "levels": {
+          "4": {
+            "attack": 2,
+            "health": 2
+          },
+          "5": {
+            "attack": 4,
+            "health": 3,
+            "prime": {
+              "summonDamage": 2
+            },
+            "text": [
+              "Tinker",
+              "**On Summon:** 1 damage to each enemy creature in its Location.",
+              "**Prime:** The On Summon deals 2 damage instead."
+            ]
+          }
+        },
+        "keywords": {
+          "tinker": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "Tinker",
+          "**On Summon:** 1 damage to each enemy creature in its Location."
+        ],
+        "firstName": "Grizzik",
+        "title": "the Cinderfuse Bombardier"
+      },
+      {
+        "id": "cinderfuse-mastermind",
+        "name": "Grizzik, the Cinderfuse Mastermind",
+        "art": "assets/cards/cinderfuse-mastermind.jpg",
+        "artFull": "assets/cards-v3/cinderfuse-mastermind.jpg",
+        "cardX": 680,
+        "levels": {
+          "6": {
+            "attack": 3,
+            "health": 3
+          },
+          "7": {
+            "attack": 3,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "tinker": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "Tinker",
+          "**On Summon:** 2 damage to each enemy creature in its Location."
+        ],
+        "firstName": "Grizzik",
+        "title": "the Cinderfuse Mastermind"
+      }
+    ]
+  },
+  {
+    "id": "thornheart-grovewarden",
+    "cardType": "Character",
+    "series": "Heavy",
+    "firstName": "Faelan",
+    "speed": "Slow",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "prime": 8,
+    "traits": {
+      "race": "Elf",
+      "class": "Druid",
+      "realm": "The Thornwood"
+    },
+    "forms": [
+      {
+        "id": "thornheart-seedkeeper",
+        "name": "Faelan, the Thornheart Seedkeeper",
+        "art": "assets/cards/thornheart-seedkeeper.jpg",
+        "artFull": "assets/cards-v3/thornheart-seedkeeper.jpg",
+        "cardX": 820,
+        "levels": {
+          "3": {
+            "attack": 1,
+            "health": 3
+          },
+          "4": {
+            "attack": 1,
+            "health": 4
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "**Conquest:** +1 Health to each of your creatures in its Location."
+        ],
+        "firstName": "Faelan",
+        "title": "the Thornheart Seedkeeper"
+      },
+      {
+        "id": "thornheart-grovewarden",
+        "name": "Faelan, the Thornheart Grovewarden",
+        "art": "assets/cards/thornheart-grovewarden.jpg",
+        "artFull": "assets/cards-v3/thornheart-grovewarden.jpg",
+        "cardX": 768,
+        "levels": {
+          "5": {
+            "attack": 1,
+            "health": 4
+          },
+          "6": {
+            "attack": 2,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "Regrow 1",
+          "**Conquest:** +1 Health to each of your creatures in its Location."
+        ],
+        "firstName": "Faelan",
+        "title": "the Thornheart Grovewarden"
+      },
+      {
+        "id": "thornheart-wildshaper",
+        "name": "Faelan, the Thornheart Wildshaper",
+        "art": "assets/cards/thornheart-wildshaper.jpg",
+        "artFull": "assets/cards-v3/thornheart-wildshaper.jpg",
+        "cardX": 760,
+        "levels": {
+          "7": {
+            "attack": 2,
+            "health": 5
+          },
+          "8": {
+            "attack": 4,
+            "health": 6,
+            "prime": {
+              "trigger": {
+                "on": "summon",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "activate",
+                    "to": "eachOwnHere"
+                  }
+                ]
+              }
+            },
+            "text": [
+              "Regrow 1",
+              "**Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location.",
+              "**Prime: On Summon:** Make each of your creatures in its Location Active."
+            ]
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": {
+          "on": "conquest",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "eachOwnHere"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "Regrow 1",
+          "**Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location."
+        ],
+        "firstName": "Faelan",
+        "title": "the Thornheart Wildshaper"
+      }
+    ]
+  },
+  {
+    "id": "gallant-knight",
+    "cardType": "Character",
+    "series": "Heavy",
+    "firstName": "Caddoc",
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 6,
+    "traits": {
+      "race": "Human",
+      "class": "Fighter",
+      "realm": "The Crownlands"
+    },
+    "forms": [
+      {
+        "id": "gallant-squire",
+        "name": "Caddoc, the Gallant Squire",
+        "art": "assets/cards/gallant-squire.jpg",
+        "artFull": "assets/cards-v3/gallant-squire.jpg",
+        "cardX": 800,
+        "levels": {
+          "3": {
+            "attack": 3,
+            "health": 1
+          },
+          "4": {
+            "attack": 3,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "siege": 1
+        },
+        "trigger": null,
+        "text": [
+          "Siege 1"
+        ],
+        "firstName": "Caddoc",
+        "title": "the Gallant Squire"
+      },
+      {
+        "id": "gallant-knight",
+        "name": "Caddoc, the Gallant Knight",
+        "art": "assets/cards/gallant-knight.jpg",
+        "artFull": "assets/cards-v3/gallant-knight.jpg",
+        "cardX": 790,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 2
+          },
+          "6": {
+            "attack": 5,
+            "health": 3,
+            "prime": {
+              "keywords": {
+                "ambush": true
+              }
+            },
+            "text": [
+              "Overrun",
+              "Siege 1",
+              "**Prime:** Ambush"
+            ]
+          }
+        },
+        "keywords": {
+          "overrun": true,
+          "siege": 1
+        },
+        "trigger": null,
+        "text": [
+          "Overrun",
+          "Siege 1"
+        ],
+        "firstName": "Caddoc",
+        "title": "the Gallant Knight"
+      },
+      {
+        "id": "gallant-champion",
+        "name": "Caddoc, the Gallant Champion",
+        "art": "assets/cards/gallant-champion.jpg",
+        "artFull": "assets/cards-v3/gallant-champion.jpg",
+        "cardX": 768,
+        "levels": {
+          "7": {
+            "attack": 4,
+            "health": 3
+          },
+          "8": {
+            "attack": 5,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "overrun": true,
+          "siege": 2
+        },
+        "trigger": null,
+        "text": [
+          "Overrun",
+          "Siege 2"
+        ],
+        "firstName": "Caddoc",
+        "title": "the Gallant Champion"
+      }
+    ]
+  },
+  {
+    "id": "hammerchant-warsinger",
+    "cardType": "Character",
+    "series": "Mid",
+    "firstName": "Durgan",
+    "speed": "Steady",
+    "attackKind": "Martial",
+    "guard": "Shield",
+    "prime": 3,
+    "traits": {
+      "race": "Dwarf",
+      "class": "Bard",
+      "realm": "The Highpeaks"
+    },
+    "forms": [
+      {
+        "id": "hammerchant-drummer",
+        "name": "Durgan, the Hammerchant Drummer",
+        "art": "assets/cards/hammerchant-drummer.jpg",
+        "artFull": "assets/cards-v3/hammerchant-drummer.jpg",
+        "cardX": 760,
+        "levels": {
+          "2": {
+            "attack": 1,
+            "health": 2
+          },
+          "3": {
+            "attack": 3,
+            "health": 3,
+            "prime": {
+              "trigger": {
+                "on": "summon",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  }
+                ]
+              }
+            },
+            "text": [
+              "Inspire 1",
+              "**Prime: On Summon:** Draw 1 card."
+            ]
+          }
+        },
+        "keywords": {
+          "inspire": 1
+        },
+        "trigger": null,
+        "text": [
+          "Inspire 1"
+        ],
+        "firstName": "Durgan",
+        "title": "the Hammerchant Drummer"
+      },
+      {
+        "id": "hammerchant-warsinger",
+        "name": "Durgan, the Hammerchant Warsinger",
+        "art": "assets/cards/hammerchant-warsinger.jpg",
+        "artFull": "assets/cards-v3/hammerchant-warsinger.jpg",
+        "cardX": 768,
+        "levels": {
+          "4": {
+            "attack": 2,
+            "health": 2
+          },
+          "5": {
+            "attack": 2,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "inspire": 1
+        },
+        "trigger": {
+          "on": "rally",
+          "target": "none",
+          "ops": [
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "self"
+            }
+          ],
+          "group": {
+            "race": "Dwarf"
+          }
+        },
+        "text": [
+          "Inspire 1",
+          "**Rally (Dwarf):** +1 Health to it."
+        ],
+        "firstName": "Durgan",
+        "title": "the Hammerchant Warsinger"
+      },
+      {
+        "id": "hammerchant-skald",
+        "name": "Durgan, the Hammerchant Skald",
+        "art": "assets/cards/hammerchant-skald.jpg",
+        "artFull": "assets/cards-v3/hammerchant-skald.jpg",
+        "cardX": 720,
+        "levels": {
+          "6": {
+            "attack": 3,
+            "health": 3
+          },
+          "7": {
+            "attack": 3,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "inspire": 2
+        },
+        "trigger": {
+          "on": "rally",
+          "target": "none",
+          "ops": [
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "self"
+            }
+          ],
+          "group": {
+            "race": "Dwarf"
+          }
+        },
+        "text": [
+          "Inspire 2",
+          "**Rally (Dwarf):** +1 Health to it."
+        ],
+        "firstName": "Durgan",
+        "title": "the Hammerchant Skald"
+      }
+    ]
+  },
+  {
+    "id": "ashbound-pyrebinder",
+    "cardType": "Character",
+    "series": "Light",
+    "firstName": "Vix",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 5,
+    "traits": {
+      "race": "Goblin",
+      "class": "Warlock",
+      "realm": "The Emberwastes"
+    },
+    "forms": [
+      {
+        "id": "ashbound-firestarter",
+        "name": "Vix, the Ashbound Firestarter",
+        "art": "assets/cards/ashbound-firestarter.jpg",
+        "artFull": "assets/cards-v3/ashbound-firestarter.jpg",
+        "cardX": 730,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 1
+          },
+          "2": {
+            "attack": 1,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "frenzy": true
+        },
+        "trigger": null,
+        "text": [
+          "Frenzy"
+        ],
+        "firstName": "Vix",
+        "title": "the Ashbound Firestarter"
+      },
+      {
+        "id": "ashbound-pyrebinder",
+        "name": "Vix, the Ashbound Pyrebinder",
+        "art": "assets/cards/ashbound-pyrebinder.jpg",
+        "artFull": "assets/cards-v3/ashbound-pyrebinder.jpg",
+        "cardX": 760,
+        "levels": {
+          "3": {
+            "attack": 1,
+            "health": 2
+          },
+          "4": {
+            "attack": 2,
+            "health": 2
+          }
+        },
+        "keywords": {
+          "frenzy": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "to": "eachEnemyAcross"
+            }
+          ]
+        },
+        "text": [
+          "Frenzy",
+          "**On Wounded:** 1 damage to each enemy creature across from it."
+        ],
+        "firstName": "Vix",
+        "title": "the Ashbound Pyrebinder"
+      },
+      {
+        "id": "ashbound-cinderlord",
+        "name": "Vix, the Ashbound Cinderlord",
+        "art": "assets/cards/ashbound-cinderlord.jpg",
+        "artFull": "assets/cards-v3/ashbound-cinderlord.jpg",
+        "cardX": 768,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 4,
+            "prime": {
+              "keywords": {
+                "armour": 1
+              }
+            },
+            "text": [
+              "Frenzy",
+              "**On Wounded:** 2 damage to each enemy creature across from it.",
+              "**Prime:** Armour 1"
+            ]
+          },
+          "6": {
+            "attack": 3,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "frenzy": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "eachEnemyAcross"
+            }
+          ]
+        },
+        "text": [
+          "Frenzy",
+          "**On Wounded:** 2 damage to each enemy creature across from it."
+        ],
+        "firstName": "Vix",
+        "title": "the Ashbound Cinderlord"
+      }
+    ]
+  },
+  {
+    "id": "cogforged-golem",
+    "cardType": "Monster",
+    "series": "Heavy",
+    "speed": "Slow",
+    "attackKind": "Martial",
+    "guard": "Shield",
+    "prime": 5,
+    "traits": {
+      "kind": "Construct",
+      "realm": "The Highpeaks"
+    },
+    "forms": [
+      {
+        "id": "cogforged-sentry",
+        "name": "Cogforged Sentry",
+        "art": "assets/cards/cogforged-sentry.jpg",
+        "artFull": "assets/cards-v3/cogforged-sentry.jpg",
+        "cardX": 740,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 5
+          },
+          "4": {
+            "attack": 2,
+            "health": 6
+          }
+        },
+        "keywords": {
+          "tinker": true
+        },
+        "trigger": null,
+        "text": [
+          "Tinker"
+        ]
+      },
+      {
+        "id": "cogforged-golem",
+        "name": "Cogforged Golem",
+        "art": "assets/cards/cogforged-golem.jpg",
+        "artFull": "assets/cards-v3/cogforged-golem.jpg",
+        "cardX": 750,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 7,
+            "prime": {
+              "trigger": {
+                "on": "summon",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "gold",
+                    "amount": 2
+                  }
+                ]
+              }
+            },
+            "text": [
+              "Tinker",
+              "Armour 1",
+              "**Prime: On Summon:** Gain 2 Gold."
+            ]
+          },
+          "6": {
+            "attack": 3,
+            "health": 6
+          }
+        },
+        "keywords": {
+          "tinker": true,
+          "armour": 1
+        },
+        "trigger": null,
+        "text": [
+          "Tinker",
+          "Armour 1"
+        ]
+      },
+      {
+        "id": "cogforged-colossus",
+        "name": "Cogforged Colossus",
+        "art": "assets/cards/cogforged-colossus.jpg",
+        "artFull": "assets/cards-v3/cogforged-colossus.jpg",
+        "cardX": 800,
+        "levels": {
+          "7": {
+            "attack": 3,
+            "health": 6
+          },
+          "8": {
+            "attack": 3,
+            "health": 7
+          }
+        },
+        "keywords": {
+          "tinker": true,
+          "armour": 1,
+          "cleave": true
+        },
+        "trigger": null,
+        "text": [
+          "Tinker",
+          "Armour 1",
+          "Cleave"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinderborn-flamewalker",
+    "cardType": "Monster",
+    "series": "Mid",
+    "speed": "Swift",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 6,
+    "traits": {
+      "kind": "Elemental",
+      "realm": "The Emberwastes"
+    },
+    "forms": [
+      {
+        "id": "cinderborn-spark",
+        "name": "Cinderborn Spark",
+        "art": "assets/cards/cinderborn-spark.jpg",
+        "artFull": "assets/cards-v3/cinderborn-spark.jpg",
+        "cardX": 700,
+        "levels": {
+          "2": {
+            "attack": 3,
+            "health": 3
+          },
+          "3": {
+            "attack": 4,
+            "health": 3
+          }
+        },
+        "keywords": {
+          "overrun": true
+        },
+        "trigger": null,
+        "text": [
+          "Overrun"
+        ]
+      },
+      {
+        "id": "cinderborn-flamewalker",
+        "name": "Cinderborn Flamewalker",
+        "art": "assets/cards/cinderborn-flamewalker.jpg",
+        "artFull": "assets/cards-v3/cinderborn-flamewalker.jpg",
+        "cardX": 700,
+        "levels": {
+          "4": {
+            "attack": 4,
+            "health": 3
+          },
+          "5": {
+            "attack": 4,
+            "health": 4
+          }
+        },
+        "keywords": {
+          "overrun": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "Overrun",
+          "**Triumph:** 1 damage to each enemy creature in its Location."
+        ]
+      },
+      {
+        "id": "cinderborn-inferno",
+        "name": "Cinderborn Inferno",
+        "art": "assets/cards/cinderborn-inferno.jpg",
+        "artFull": "assets/cards-v3/cinderborn-inferno.jpg",
+        "cardX": 768,
+        "levels": {
+          "6": {
+            "attack": 6,
+            "health": 5,
+            "prime": {
+              "keywords": {
+                "soaring": true
+              }
+            },
+            "text": [
+              "Overrun",
+              "**Triumph:** 2 damage to each enemy creature in its Location.",
+              "**Prime:** Soaring"
+            ]
+          },
+          "7": {
+            "attack": 5,
+            "health": 5
+          }
+        },
+        "keywords": {
+          "overrun": true
+        },
+        "trigger": {
+          "on": "triumph",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "Overrun",
+          "**Triumph:** 2 damage to each enemy creature in its Location."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-mere-queen",
+    "cardType": "Monster",
+    "series": "Legendary",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "location": "the-weeping-mere",
+    "traits": {
+      "kind": "Spirit",
+      "realm": "The Mistveil"
+    },
+    "forms": [
+      {
+        "id": "the-mere-queen",
+        "name": "The Mere-Queen",
+        "art": "assets/cards/the-mere-queen.jpg",
+        "artFull": "assets/cards-v3/the-mere-queen.jpg",
+        "cardX": 680,
+        "levels": {
+          "8": {
+            "attack": 5,
+            "health": 8
+          }
+        },
+        "keywords": {
+          "shroud": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": -1,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "Shroud",
+          "**On Summon:** −1 Attack to each enemy creature in its Location."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-weeping-mere",
+    "cardType": "Location",
+    "name": "The Weeping Mere",
+    "art": "assets/cards/the-weeping-mere.jpg",
+    "artFull": "assets/cards-v3/the-weeping-mere.jpg",
+    "cardX": 768,
+    "tileX": 780,
+    "tileY": 380,
+    "legendaryOf": "the-mere-queen",
+    "width": 2,
+    "rounds": null,
+    "passive": {
+      "ops": [
+        {
+          "op": "noHeal"
+        }
+      ]
+    },
+    "text": "Creatures here can't be healed."
+  },
+  {
+    "id": "siege-ladders",
+    "cardType": "Action",
+    "name": "Siege Ladders",
+    "art": "assets/cards/siege-ladders.jpg",
+    "artFull": "assets/cards-v3/siege-ladders.jpg",
+    "cardX": 800,
+    "traits": {
+      "class": "Fighter"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacker",
+        "ops": [
+          {
+            "op": "tempAttack",
+            "amount": -2
+          }
+        ],
+        "text": "−2 Attack until Dusk to the attacker."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "own",
+        "ops": [
+          {
+            "op": "tempKeyword",
+            "keyword": "siege",
+            "amount": 2
+          },
+          {
+            "op": "tempKeyword",
+            "keyword": "overrun"
+          }
+        ],
+        "text": "Siege 2 until Dusk to one of your creatures. Overrun until Dusk to it."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "ownLocation",
+        "ops": [
+          {
+            "op": "keyword",
+            "keyword": "siege",
+            "amount": 1
+          }
+        ],
+        "text": "Siege 1 for good to each of your creatures in a Location."
+      }
+    }
+  },
+  {
+    "id": "smoke-and-mirrors",
+    "cardType": "Action",
+    "name": "Smoke and Mirrors",
+    "art": "assets/cards/smoke-and-mirrors.jpg",
+    "artFull": "assets/cards-v3/smoke-and-mirrors.jpg",
+    "cardX": 768,
+    "traits": {
+      "class": "Rogue"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "tempKeyword",
+            "keyword": "shroud"
+          },
+          {
+            "op": "tempHealth",
+            "amount": 2
+          }
+        ],
+        "text": "Shroud until Dusk to your creature being attacked. +2 Health until Dusk to it."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "own",
+        "ops": [
+          {
+            "op": "veil"
+          }
+        ],
+        "text": "Make one of your creatures Veiled."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "ownLocation",
+        "ops": [
+          {
+            "op": "veil"
+          }
+        ],
+        "text": "Make each of your creatures in a Location Veiled."
+      }
+    }
+  },
+  {
+    "id": "eruption",
+    "cardType": "Event",
+    "name": "Eruption",
+    "art": "assets/cards/eruption.jpg",
+    "artFull": "assets/cards-v3/eruption.jpg",
+    "cardX": 768,
+    "release": 2,
+    "target": "anyLocation",
+    "ops": [
+      {
+        "op": "damage",
+        "amount": 2
+      }
+    ],
+    "text": "2 damage to each creature in a Location.",
+    "favour": {
+      "condition": {
+        "realm": "The Emberwastes"
+      },
+      "conditionText": "an Emberwastes creature",
+      "ops": [
+        {
+          "op": "damage",
+          "amount": 2,
+          "to": "eachEnemyThere"
+        }
+      ],
+      "text": "2 damage to each enemy creature in a Location."
+    }
+  },
+  {
+    "id": "banner-of-the-crownlands",
+    "cardType": "Item",
+    "name": "Banner of the Crownlands",
+    "art": "assets/cards/banner-of-the-crownlands.jpg",
+    "artFull": "assets/cards-v3/banner-of-the-crownlands.jpg",
+    "cardX": 760,
+    "price": 3,
+    "rarity": "Rare",
+    "kind": "Held",
+    "ops": [
+      {
+        "op": "health",
+        "amount": 1
+      },
+      {
+        "op": "keyword",
+        "keyword": "inspire",
+        "amount": 1
+      }
+    ],
+    "text": "+1 Health. Inspire 1."
+  },
+  {
+    "id": "the-glass-dunes",
+    "cardType": "Location",
+    "name": "The Glass Dunes",
+    "art": "assets/cards/the-glass-dunes.jpg",
+    "artFull": "assets/cards-v3/the-glass-dunes.jpg",
+    "cardX": 768,
+    "tileX": 880,
+    "tileY": 330,
+    "width": 3,
+    "rounds": 2,
+    "passive": {
+      "ops": [
+        {
+          "op": "keyword",
+          "keyword": "overrun"
+        }
+      ]
+    },
+    "text": "Creatures here have Overrun."
+  },
+  {
+    "id": "the-drowned-fleet",
+    "cardType": "Campaign",
+    "name": "The Drowned Fleet",
+    "art": "assets/cards/the-drowned-fleet.jpg",
+    "artFull": "assets/cards-v3/the-drowned-fleet.jpg",
+    "cardX": 790,
+    "length": "Mid-length",
+    "quest": {
+      "kind": "placeLocations",
+      "need": 3,
+      "text": "Place 3 Locations."
+    },
+    "order": {
+      "cost": 2,
+      "target": "own",
+      "ops": [
+        {
+          "op": "tempKeyword",
+          "keyword": "siege",
+          "amount": 2
+        }
+      ],
+      "text": "Siege 2 until Dusk to one of your creatures."
+    },
+    "campaignCreature": {
+      "id": "saelin-captain-of-the-drowned-fleet",
+      "cardType": "Character",
+      "name": "Saelin, Captain of the Drowned Fleet",
+      "art": "assets/cards/saelin-captain-of-the-drowned-fleet.jpg",
+      "artFull": "assets/cards-v3/saelin-captain-of-the-drowned-fleet.jpg",
+      "cardX": 768,
+      "traits": {
+        "race": "Tideborn",
+        "class": "Fighter",
+        "realm": "The Sunken Coast"
+      },
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "level": 6,
+      "attack": 4,
+      "health": 4,
+      "keywords": {
+        "overrun": true,
+        "siege": 2
+      },
+      "trigger": null,
+      "text": [
+        "Overrun",
+        "Siege 2"
+      ]
+    }
   }
 ];
 

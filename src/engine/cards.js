@@ -89,6 +89,7 @@ function primeExtrasAt(prime, stage) {
   if (prime.drainWarlord) out.drainWarlord = true;
   if (prime.inspireHealth) out.inspireHealth = prime.inspireHealth;
   if (prime.forGood) out.forGood = true;
+  if (prime.summonDamage) out.summonDamage = prime.summonDamage;
   return out;
 }
 

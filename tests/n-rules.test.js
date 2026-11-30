@@ -29,11 +29,11 @@ const placeAt = (s, id, start, owner = 'p1') => {
 const types = (s) => s.events.map((e) => e.type);
 
 // --- The data --------------------------------------------------------------------------------------------------
-test('the pool: 75 deck cards (29 + Batch 1\'s 31 + Batch 2 set 1\'s 15), both Legendaries\' Locations, every card valid and worded from its data', () => {
+test('the pool: 90 deck cards (29 + Batch 1\'s 31 + Batch 2 set 1\'s 15 and set 2\'s 15), the three Legendaries\' Locations, every card valid and worded from its data', () => {
   assert.deepEqual(validate(json), []);
   const deckable = CARDS.filter((d) => !d.legendaryOf);
-  assert.equal(deckable.length, 75);
-  assert.deepEqual(CARDS.filter((d) => d.legendaryOf).map((d) => d.id).sort(), ['the-ashfall', 'the-drowned-reach']);
+  assert.equal(deckable.length, 90);
+  assert.deepEqual(CARDS.filter((d) => d.legendaryOf).map((d) => d.id).sort(), ['the-ashfall', 'the-drowned-reach', 'the-weeping-mere']);
   for (const d of json.cards) assert.deepEqual(generateText(d), approvedText(d), `${d.id}: its text is the generated wording`);
   // Every deck card can be put in a deck (two copies; one of a Legendary or a Campaign) and dealt.
   for (const d of deckable) {
@@ -76,9 +76,12 @@ test('Realms (stage U, approved by Elliott, 29 November 2026): every creature ha
     'the-deepmaw': 'The Sunken Coast',
     // Stage B1 (New Cards Batch 2, set 1).
     Snikkit: 'The Red Steppe', Neris: 'The Sunken Coast', Hester: 'The Barrowmoor', Brakka: 'The Frostmarch', Tobin: 'The Hearthvales',
-    'frosthewn-giant': 'The Frostmarch', 'cairnlight-shade': 'The Barrowmoor', 'gloamtide-maw': 'The Mistveil' });
+    'frosthewn-giant': 'The Frostmarch', 'cairnlight-shade': 'The Barrowmoor', 'gloamtide-maw': 'The Mistveil',
+    // Stage B2 (New Cards Batch 2, set 2).
+    Maelis: 'The Sunken Coast', Grizzik: 'The Emberwastes', Faelan: 'The Thornwood', Caddoc: 'The Crownlands', Durgan: 'The Highpeaks', Vix: 'The Emberwastes',
+    'cogforged-golem': 'The Highpeaks', 'cinderborn-flamewalker': 'The Emberwastes', 'the-mere-queen': 'The Mistveil' });
   const lc = Object.fromEntries(CARDS.filter((d) => d.cardType === 'Campaign').map((d) => [d.campaignCreature.name.split(',')[0].split(' the ')[0], d.campaignCreature.traits.realm]));
-  assert.deepEqual(lc, { Aldric: 'The Crownlands', Rook: 'The Crownlands', Wren: 'The Sunken Coast', Brannoc: 'The Red Steppe', Oakheart: 'The Thornwood', Ysolde: 'The Emberwastes', Halden: 'The Barrowmoor' });
+  assert.deepEqual(lc, { Aldric: 'The Crownlands', Rook: 'The Crownlands', Wren: 'The Sunken Coast', Brannoc: 'The Red Steppe', Oakheart: 'The Thornwood', Ysolde: 'The Emberwastes', Halden: 'The Barrowmoor', Saelin: 'The Sunken Coast' });
   for (const r of [...Object.values(realm), ...Object.values(lc)]) assert.ok(REALMS.includes(r), r);
   assert.ok(CARDS.every((d) => !d.traits?.home && !d.campaignCreature?.traits?.home), 'no home groups left');
 });
