@@ -1103,3 +1103,27 @@ Built from `docs/55-stage-b2-prompt.md` and `docs/47`: the 15 cards, with The We
   - A 2-lane token's name steps down in size sooner: "Cogforged Golem" lost its last letters.
   - New seed for one AI test (`r-rules`, the Wyrm summoned: 9 → 5), since the larger Market pool changes the draws.
 - **Scenes** (dev aids): `b2-board`, `b2-overrun`, `b2-shroud`, `b2-grizzik` and `b2-fleet` (`&go=1` plays the moment). The contact sheet shows the new set.
+- **Also fixed:** a React moment's panel was offered no clear place beside a 2-lane target at the end of the row once the Warlord was lifted in a corner, so it covered the target and its DEFEATED chip (`src/ui/react.js`). It now also tries the space beside each card involved, and keeps the chips under a card clear.
+- **Seeds** for four older layout scenes, which no longer reach their moment with the larger Market pool: `react-adapt` 2 → 4, `react-strat` 2 → 4, `v5-tip-token` 1 → 4, `v5-dom-tie` 3 → 9. `tools/libinput.mjs` counts the 90-card pool.
+- **Checks:**
+  - tests: 57 of 57, including the new `b2-rules` (23 tests) and `b2-ai` (4 tests);
+  - layout at all three sizes: every B2 scene passes at each size, including the Shroud refusal by real clicks; the reseeded scenes and the React scenes pass at each size after the fixes above;
+  - real input (a whole match by clicks), Stage U and B1 real input, Library input, presenter, and the two-browser online match: all pass;
+  - card text: every render passes once a long keyword line closes up (the Cogforged Colossus's four keywords overran its box); card contrast passes;
+  - 300 random-deck matches: no crash, stall or illegal state; 8.2 Rounds on average; 89 of 90 cards played (never The Smuggler's Run).
+- **Differences from the prompt:**
+  - Grizzik in the Wilds hits the enemy creature in his own lane, as every "in its Location" effect does (reading 73). docs/55 could be read as every enemy creature in the Wilds.
+  - Card wording comes from the templates (reading 87).
+  - The Shroud mark uses the painted fog texture, tinted grey, rather than a new texture.
+  - A real-input check for Shroud is part of the layout scenes (clicks at three sizes), not a separate tool.
+- **Readings needing Elliott's approval:**
+  - rulebook "Readings from stage B2": 73–88;
+  - `docs/03-look-and-feel.md` section 29: 1–6.
+- **Screenshots** in `tools/screenshots/`:
+  - `b2-contact-sheet`;
+  - `b2-b2-board` (The Mere-Queen and The Weeping Mere);
+  - `b2-overrun-moment` and `b2-b2-overrun`;
+  - `b2-b2-shroud-refused`;
+  - `b2-b2-grizzik`;
+  - `b2-b2-fleet`;
+  - `b2-b2-codex-shroud`, `b2-b2-library` and `b2-react-strat`.
