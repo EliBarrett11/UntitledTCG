@@ -147,7 +147,8 @@ export const readySpaces = (s, who) => creaturesOf(s, who).filter(({ card }) => 
 // a Ward from Arcane. A guard also protects its Warlord from matching attackers in its own Location.
 // A card's guards: its own, plus any a Held Item gives it ("Its holder has a Shield").
 const guardFor = (attackKind) => (attackKind === 'Martial' ? 'Shield' : 'Ward');
-export const guardsOf = (card) => (isVeiled(card) ? [] : [card?.guard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
+// (Stage B3: Nessa's "loses Shield and Ward until Dusk" leaves it no guard; Sanctuary's "a Ward until Dusk" adds one.)
+export const guardsOf = (card) => (isVeiled(card) || card?.guardless ? [] : [card?.guard, card?.tempGuard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
 export const hasGuard = (card, kind) => guardsOf(card).includes(kind);
 // 12.1 Soaring (stage N): Shields can't guard against its attacks; Wards still can, if it's Arcane.
 const guardKindVs = (attacker) => (attacker && hasKeyword(attacker, 'soaring') && guardFor(attacker.attackKind) === 'Shield' ? null : guardFor(attacker?.attackKind));
@@ -267,6 +268,12 @@ export function specTargets(s, who, spec) {
     case 'enemyLocation': return areaTargets(s, foe);
     // Stage B2 (Eruption): a Location with a creature of either side in it.
     case 'anyLocation': return areaTargets(s, foe, () => true, true);
+    // Stage B3 (rule 2 of docs/49): a creature card in your Released Pile (a Campaign Creature isn't a deck card, so it
+    // can't come back: rulebook 12, Return to hand). One target per card; Mott's Prime takes two (summonTargets).
+    case 'ownReleasedCreature': return releasedOf(s, who).map((c) => ({ who, released: [c.uid] }));
+    case 'ownReleasedCharacter': return releasedOf(s, who).filter((c) => c.cardType === 'Character').map((c) => ({ who, released: [c.uid] }));
+    case 'enemyUpTo3': return creaturesOf(s, foe).filter(({ card }) => card.level <= 3).map(({ space }) => ({ who: foe, space }));
+    case 'enemyUpTo5': return creaturesOf(s, foe).filter(({ card }) => card.level <= 5).map(({ space }) => ({ who: foe, space }));
     case 'ownLocation': return areaTargets(s, who);
     // Stage N.
     case 'ownSpent': return creaturesOf(s, who).filter(({ card }) => card.spent).map(({ space }) => ({ who, space }));
@@ -297,6 +304,7 @@ export function specTargets(s, who, spec) {
     default: throw new Error(`Unknown target spec ${spec}`);
   }
 }
+const releasedOf = (s, who) => s.players[who].released.filter((c) => isCreature(c) && !c.campaignCreature && !c.reward);
 function areaTargets(s, side, which = () => true, eitherSide = false) {
   const seen = new Set();
   const out = [];
@@ -310,7 +318,7 @@ function areaTargets(s, side, which = () => true, eitherSide = false) {
   return out;
 }
 // Records the chosen card's uid, so a later resolution can tell whether it's gone. (Stage N: or the enemy Warlord.)
-const lockTarget = (s, t) => (t.none ? { none: true } : t.warlord ? { who: t.who, warlord: true } : t.area ? { who: t.who, space: t.space, area: true } : { who: t.who, space: t.space, uid: s.players[t.who].row[t.space].uid });
+const lockTarget = (s, t) => (t.none ? { none: true } : t.released ? { who: t.who, released: [...t.released] } : t.warlord ? { who: t.who, warlord: true } : t.area ? { who: t.who, space: t.space, area: true } : { who: t.who, space: t.space, uid: s.players[t.who].row[t.space].uid });
 
 const comboOf = (arr, k) => {
   if (k === 0) return [[]];
@@ -318,12 +326,15 @@ const comboOf = (arr, k) => {
   const [first, ...rest] = arr;
   return [...comboOf(rest, k - 1).map((c) => [first, ...c]), ...comboOf(rest, k)];
 };
+const permsOf = (arr) => (arr.length <= 1 ? [arr] : arr.flatMap((x, i) => permsOf([...arr.slice(0, i), ...arr.slice(i + 1)]).map((p) => [x, ...p])));
 const subsetsOf = (arr) => arr.reduce((acc, x) => [...acc, ...acc.map((c) => [...c, x])], [[]]);
 
 // --- Legal actions ---------------------------------------------------------------------------------------
 
 // Who must act now: the mulliganing player, the React window's reactor, or the player whose turn it is.
 export function actor(s) {
+  // (Stage B3: a choice waiting in the middle of an effect, Foresee's, comes before anything else.)
+  if (s.choices?.length) return s.choices[0].who;
   if (s.phase === 'mulligan') return PLAYERS.find((w) => !s.players[w].mulliganed) ?? null;
   if (s.reactWindow) return s.reactWindow.reactor;
   return s.phase === 'battle' ? s.turn : null;
@@ -342,6 +353,13 @@ export function legalActions(s, who, only = null) {
   const p = s.players[who];
   const out = [];
   const want = (type) => !only || only === type;
+  // Stage B3 (Foresee N, rule 1 of docs/49): every way to arrange the cards seen: each to the top or the bottom, in any
+  // order. (top and bottom: uids, the top one first; the bottom list goes under the pile in that order.)
+  if (s.choices?.length) {
+    const c = s.choices[0];
+    if (c.type === 'foresee' && want('foresee')) for (const perm of permsOf(c.uids)) for (let k = 0; k <= perm.length; k++) out.push({ type: 'foresee', who, top: perm.slice(0, k), bottom: perm.slice(k) });
+    return out;
+  }
   if (s.phase === 'mulligan') {
     // 5.1: once, in Round 1: put any number of cards back (to the Discard Pile) and draw as many.
     if (want('mulligan')) for (const cards of subsetsOf(p.hand.map((c) => c.uid))) out.push({ type: 'mulligan', who, cards });
@@ -374,7 +392,13 @@ export function legalActions(s, who, only = null) {
       // (Stage U, reading d: a Campaign reward in hand can't be Released.)
       const others = p.hand.filter((x) => x !== c && !x.reward).map((x) => x.uid);
       const targets = spellTargets(s, who, c.target);
-      for (const release of comboOf(others, c.release)) for (const target of targets) out.push({ type: 'event', who, uid: c.uid, release, target });
+      // (Stage B3: a Favour may name its own target, Spring Tide's "Level 5 or less instead".)
+      const favourTargets = c.favour?.target ? spellTargets(s, who, c.favour.target) : targets;
+      const byUid = Object.fromEntries(p.hand.map((x) => [x.uid, x]));
+      for (const release of comboOf(others, c.release)) {
+        const fav = !!c.favour && release.some((r) => meetsCondition(byUid[r], c.favour.condition));
+        for (const target of fav ? favourTargets : targets) out.push({ type: 'event', who, uid: c.uid, release, target });
+      }
     }
     if (c.cardType === 'Item' && want('buyItem')) out.push(...buyOptions(s, who, c, { from: 'hand', uid: c.uid }));
     if (c.cardType === 'Location' && want('placeLocation')) for (const start of locationStarts(s, c)) out.push({ type: 'placeLocation', who, uid: c.uid, start });
@@ -426,6 +450,12 @@ const targetsFor = (s, who, spec) => {
 export function summonTargets(s, who, card, { space = null, exert = false } = {}) {
   const t = summonChoiceTrigger(card, exert);
   if (!t || t.choose) return null;
+  // (Stage B3, Mott's Prime: "return two instead": two cards chosen together, or the one there is.)
+  if (card.recallCount > 1 && /^ownReleased/.test(t.target)) {
+    const list = specTargets(s, who, t.target).map((x) => x.released[0]);
+    if (list.length < 2) return targetsFor(s, who, t.target);
+    return comboOf(list, card.recallCount).map((uids) => ({ who, released: uids }));
+  }
   return t.target === 'acrossEnemy' ? acrossTargets(s, who, card, space) : targetsFor(s, who, t.target);
 }
 // Stage B1: "an enemy creature across from it", for an On Summon: an enemy creature in any lane it arrives in.
@@ -467,13 +497,14 @@ function buyOptions(s, who, item, src) {
 }
 
 // A stable key for an action, so a submitted action can be matched against the legal list.
-const tkey = (t) => (!t ? '-' : t.none ? 'none' : t.warlord ? `${t.who}:warlord` : t.kind ? `${t.kind}:${t.space ?? ''}` : `${t.who}:${t.space}${t.area ? ':area' : ''}`);
+const tkey = (t) => (!t ? '-' : t.none ? 'none' : t.released ? `${t.who}:rel:${t.released.join('+')}` : t.warlord ? `${t.who}:warlord` : t.kind ? `${t.kind}:${t.space ?? ''}` : `${t.who}:${t.space}${t.area ? ':area' : ''}`);
 export function actionKey(a) {
   const sorted = (xs) => [...(xs ?? [])].sort().join(',');
   switch (a.type) {
     case 'mulligan': return `mulligan|${a.who}|${sorted(a.cards)}`;
     case 'event': return `event|${a.who}|${a.uid}|${sorted(a.release)}|${tkey(a.target)}`;
     case 'attack': return `attack|${a.who}|${a.from}|${tkey(a.target)}${a.aux ? `|${tkey(a.aux)}` : ''}`;
+    case 'foresee': return `foresee|${a.who}|${(a.top ?? []).join(',')}|${(a.bottom ?? []).join(',')}`;
     default: return [a.type, a.who, a.uid ?? '', a.mode ?? '', a.space ?? '', a.start ?? '', a.from ?? '', tkey(a.target), a.exert ? 'exert' : ''].join('|');
   }
 }
@@ -540,6 +571,9 @@ const ACTIONS = {
       progressQuests(s, who, 'primeSummons');
       if (s.phase === 'gameOver') return;
     }
+    // Stage B3 (rule 1 of docs/51): a Quest "Summon creatures from N different Realms": each Realm once.
+    progressRealms(s, who, p.row[space].traits?.realm);
+    if (s.phase === 'gameOver') return;
     // (Stage B1: a presentation event, so Inspire's links can be seen as it arrives: no rule reads it.)
     if (keywordAmount(p.row[space], 'inspire') > 0) {
       const by = besideOf(s, who, space, p.row[space]);
@@ -551,7 +585,7 @@ const ACTIONS = {
     const summoned = p.row[space];
     for (const o of creaturesOf(s, who)) {
       if (o.card === summoned) continue;
-      for (const tr of triggersOfCard(o.card)) if (tr.on === 'rally' && meetsCondition(summoned, tr.group ?? {})) queueTrigger(s, who, o.space, o.card, 'rally', {}, tr);
+      for (const tr of triggersOfCard(o.card)) if (tr.on === 'rally' && meetsCondition(summoned, tr.group ?? {})) queueTrigger(s, who, o.space, o.card, 'rally', { rallied: { who, space, uid: summoned.uid } }, tr);
     }
     finishTurn(s, who);
   },
@@ -623,7 +657,7 @@ const ACTIONS = {
     const t = lockTarget(s, target);
     emit(s, 'event', { who, uid, name: card.name, released: released.map((c) => c.uid), favour });
     log(s, `${NAME[who]} played ${card.name}, Releasing ${released.map((c) => c.name).join(' and ') || 'nothing'}${favour ? ' (Favour)' : ''}.`);
-    runEffect(s, { who, name: card.name, kind: 'event', target: t, spec: card.target }, favour ? card.favour.ops : card.ops);
+    runEffect(s, { who, name: card.name, kind: 'event', target: t, spec: favour ? card.favour.target ?? card.target : card.target }, favour ? card.favour.ops : card.ops);
     p.released.push(card);
     if (favour) gainRenown(s, who, RULES.perFavour, 'favour', `${card.name}'s Favour`);
     finishTurn(s, who);
@@ -680,6 +714,21 @@ const ACTIONS = {
     p.discard.push(card);
     runEffect(s, { who, name: card.name, kind: 'order', target: t, spec: card.order.target }, card.order.ops);
     finishTurn(s, who);
+  },
+
+  // Stage B3 (Foresee N): the cards seen go back, the top list on top (its first card topmost) and the bottom list under the
+  // pile; then the rest of the effect that was waiting ("then draw 1 card") resolves.
+  foresee(s, { who, top, bottom }) {
+    const c = s.choices.shift();
+    if (!s.choices.length) delete s.choices;
+    const p = s.players[who];
+    const seen = new Set(c.uids);
+    const byUid = Object.fromEntries(p.drawPile.filter((x) => seen.has(x.uid)).map((x) => [x.uid, x]));
+    const restPile = p.drawPile.filter((x) => !seen.has(x.uid));
+    p.drawPile = [...top.map((u) => byUid[u]), ...restPile, ...bottom.map((u) => byUid[u])];
+    emit(s, 'foreseen', { who, top: top.length, bottom: bottom.length, name: c.name });
+    log(s, `${NAME[who]} put ${top.length} back on top and ${bottom.length} on the bottom of their Draw Pile.`);
+    if (c.rest?.length) runEffect(s, c.ctx, c.rest);
   },
 
   // 8: pay 1 Energy to keep a card in hand through Dusk; draw one fewer at the next Dawn.
@@ -808,7 +857,8 @@ const RESOLVE = {
     // damage (reading d: after any On Attack).
     const cleaved = hasKeyword(a, 'cleave') ? besideOf(s, foe, target.space, d) : [];
     const healthBefore = d.currentHealth;
-    const hit = damageCard(s, foe, target.space, dmg);
+    // (Stage B3, Sanctuary: "takes no damage from this attack": hitting back and Riposte still happen.)
+    const hit = pending.noDamage ? 0 : damageCard(s, foe, target.space, dmg);
     const took = trades ? damageCard(s, who, from, back) : 0;
     const cleaves = cleaved.map((o) => ({ who: foe, space: o.space, card: o.card, dealt: damageCard(s, foe, o.space, 1) }));
     a.spent = true;
@@ -866,7 +916,7 @@ const RESOLVE = {
   },
 };
 // A chosen target is gone if its card has left that space (even if another card now stands there). The Warlord never is.
-const gone = (s, t) => !t.none && !t.area && !t.warlord && s.players[t.who].row[t.space]?.uid !== t.uid;
+const gone = (s, t) => !t.none && !t.area && !t.warlord && !t.released && s.players[t.who].row[t.space]?.uid !== t.uid;
 
 // 12.2 On Attack (stage N): the attacker's On Attack triggers resolve now, before damage, one level deep like any
 // trigger. Its target: the creature attacked (or the enemy Warlord).
@@ -961,10 +1011,45 @@ export function runEffect(s, ctx, ops) {
   // (Stage N: the chosen card's creatures are found once per effect, so "Make each of your Spent creatures in a
   // Location Active. +1 Attack until Dusk to them." gives the Attack to the ones made Active.)
   ctx = { ...ctx, chosen: null };
-  for (const o of ops) {
+  for (let oi = 0; oi < ops.length; oi++) {
+    const o = ops[oi];
     if (s.phase === 'gameOver') return;
     const p = s.players[ctx.who];
     const n = o.amount ?? 0;
+    // Stage B3 (Foresee N, rule 1 of docs/49): its player looks at the top N cards of their Draw Pile (fewer if that's all
+    // there is) and arranges them, as a choice of their own; the rest of this effect waits for it (reading 89).
+    if (o.op === 'foresee') {
+      const k = Math.min(n, p.drawPile.length);
+      if (k > 0) {
+        const { pending, ...keep } = ctx;
+        (s.choices ??= []).push({ type: 'foresee', who: ctx.who, n: k, name: ctx.name, uids: p.drawPile.slice(0, k).map((c) => c.uid), cards: structuredClone(p.drawPile.slice(0, k)), rest: ops.slice(oi + 1), ctx: { ...keep, chosen: null } });
+        emit(s, 'foresee', { who: ctx.who, n: k, name: ctx.name });
+        log(s, `${NAME[ctx.who]} Foresees ${k}.`);
+        return;
+      }
+      continue;
+    }
+    // Stage B3 (Sanctuary's React, rule 2 of docs/51): the attack happens, but your creature takes no damage from it.
+    if (o.op === 'noDamage') {
+      if (ctx.pending?.type === 'attack') { ctx.pending.noDamage = true; emit(s, 'noDamage', { who: ctx.who, name: ctx.name, space: ctx.pending.target.space }); }
+      continue;
+    }
+    // Stage B3 (rule 2 of docs/49): the chosen creature card(s) come back from the Released Pile to the hand, at this Round's
+    // Level. With none there (or gone), nothing happens.
+    if (o.op === 'recall') {
+      const t = ctx.target;
+      for (const uid of t?.released ?? []) {
+        const pile = s.players[t.who].released;
+        const i = pile.findIndex((c) => c.uid === uid);
+        if (i < 0) continue;
+        const [c] = pile.splice(i, 1);
+        const back = cardAtRound(c.id, s.round, c.uid);
+        s.players[t.who].hand.push(back);
+        emit(s, 'recalled', { who: t.who, uid, name: back.name, by: ctx.name });
+        log(s, `${back.name} returns from ${NAME[t.who]}'s Released Pile to their hand.`);
+      }
+      continue;
+    }
     if (PLAYER_OPS.includes(o.op)) {
       if (o.op === 'draw') draw(s, ctx.who, n, { name: ctx.name, kind: ctx.kind });
       if (o.op === 'energy') { p.baseEnergy += n; emit(s, 'energy', { who: ctx.who, amount: n, name: ctx.name, kind: ctx.kind }); }
@@ -1023,6 +1108,9 @@ export function runEffect(s, ctx, ops) {
           c.permKw = { ...(c.permKw ?? {}), [o.keyword]: typeof o.amount === 'number' ? (typeof c.permKw?.[o.keyword] === 'number' ? c.permKw[o.keyword] : 0) + o.amount : true };
           if (o.keyword === 'veiled') delete c.unveiled;
           break;
+        // Stage B3: Nessa's "loses Shield and Ward until Dusk" (rule 3 of docs/49); Sanctuary's "a Ward until Dusk".
+        case 'stripGuard': c.guardless = true; emit(s, 'guardStripped', { who: t.who, space: t.space, uid: c.uid, by: ctx.name }); break;
+        case 'tempGuard': c.tempGuard = o.guard; break;
         // Stage B2 (Smoke and Mirrors): Veiled by stage B1's rules: it can't be attacked until it next attacks (reading c).
         case 'veil':
           c.permKw = { ...(c.permKw ?? {}), veiled: true };
@@ -1099,7 +1187,13 @@ function effectTargets(s, ctx, o) {
     case 'eachEnemyHere': return ctx.src ? lanesHere(s, ctx.src.space).filter((l) => s.players[foe].row[l]).map((l) => ({ who: foe, space: l })) : [];
     case 'eachOwnHere': return ctx.src ? lanesHere(s, ctx.src.space).filter((l) => s.players[ctx.who].row[l]).map((l) => ({ who: ctx.who, space: l })) : [];
     // On Defeat: the enemy in the lane it stood in (nothing if that space is empty).
-    case 'acrossEnemy': { const o = ctx.src ? occupantAt(s, foe, ctx.src.space) : null; return o ? [{ who: foe, space: o.space }] : []; }
+    // (Stage B3: for a 2-lane creature, the enemy across from its first lane, or else its second: reading 95.)
+    case 'acrossEnemy': {
+      if (!ctx.src) return [];
+      const me = s.players[ctx.src.who].row[ctx.src.space];
+      const o = (me ? lanesOfCard(ctx.src.space, me) : [ctx.src.space]).map((l) => occupantAt(s, foe, l)).find(Boolean);
+      return o ? [{ who: foe, space: o.space }] : [];
+    }
     // Stage B2 (Vix): each enemy creature across from it, in any lane it stands in.
     case 'eachEnemyAcross': {
       if (!ctx.src) return [];
@@ -1111,7 +1205,14 @@ function effectTargets(s, ctx, o) {
     case 'eachEnemyThere': return ctx.target?.area ? lanesHere(s, ctx.target.space).filter((l) => s.players[foe].row[l]).map((l) => ({ who: foe, space: l })) : [];
     case 'self': return ctx.src && s.players[ctx.src.who].row[ctx.src.space]?.uid === ctx.src.uid ? [ctx.src] : [];
     case 'eachEnemy': return each(foe);
-    case 'eachOwn': return each(ctx.who);
+    // (Stage B3: "each of your Rangers".)
+    case 'eachOwn': return grouped(each(ctx.who));
+    // Stage B3: Oriel's Rally: the creature whose summoning set it off.
+    case 'rallied': { const r = ctx.trig?.rallied; return r && s.players[r.who].row[r.space]?.uid === r.uid ? [{ who: r.who, space: r.space }] : []; }
+    // Stage B3: Aveline's On Dawn: its owner's creatures beside it, as Inspire defines "beside" (stage B1).
+    case 'eachBeside': { const me = ctx.src ? s.players[ctx.src.who].row[ctx.src.space] : null; return me ? besideOf(s, ctx.src.who, ctx.src.space, me).map((x) => ({ who: ctx.src.who, space: x.space })) : []; }
+    // Stage B3: Volley's React, Quill's Prime: the creatures beside the chosen one, on its side.
+    case 'besideChosen': { const t = ctx.target; if (!t || t.none || t.area || t.warlord || t.released) return []; return besideOf(s, t.who, t.space, s.players[t.who].row[t.space] ?? { width: 1 }).map((x) => ({ who: t.who, space: x.space })); }
     case 'attacker': {
       const pd = ctx.pending;
       return pd?.type === 'attack' && s.players[pd.who].row[pd.from]?.uid === pd.attackerUid ? live([{ who: pd.who, space: pd.from }]) : [];
@@ -1186,6 +1287,10 @@ function defeat(s, who, space, by) {
   log(s, `${NAME[who]}'s ${card.name} was defeated.`);
   removeOwnLocation(s, card.uid);
   queueTrigger(s, who, space, card, 'defeat', { by });
+  // Stage B3 (The Hollow Hills): when a creature here is defeated, its owner draws.
+  const hill = locationAt(s, space);
+  const dd = passiveOps(hill).filter((o) => o.op === 'defeatDraw').reduce((k, o) => k + o.amount, 0);
+  if (dd) draw(s, who, dd, { name: hill.name, kind: 'passive' });
   if (by === who) return true;
   gainGold(s, by, RULES.goldPerDefeat, `defeating ${card.name}`);
   gainRenown(s, by, RULES.perDefeat, 'defeat', `defeating ${card.name}`);
@@ -1253,7 +1358,14 @@ export function drainTriggers(s) {
         // (The chosen target belongs to the mode that asks for one.)
         const target = part.spec && part.spec !== 'none' ? t.ctx.target ?? null : null;
         // (Stage B2, Grizzik's Prime: "the On Summon deals N damage instead".)
-        const ops = card.summonDamage && t.point === 'summon' && !t.trig.prime ? part.ops.map((o) => (o.op === 'damage' ? { ...o, amount: card.summonDamage } : o)) : part.ops;
+        let ops = card.summonDamage && t.point === 'summon' && !t.trig.prime ? part.ops.map((o) => (o.op === 'damage' ? { ...o, amount: card.summonDamage } : o)) : part.ops;
+        // (Stage B3: Posy's "draw 2 cards instead", Kestra's "it also takes 2 damage", Quill's "it also hits each enemy
+        // creature beside that one".)
+        if (t.point === 'summon' && !t.trig.prime) {
+          if (card.summonDraw) ops = ops.map((o) => (o.op === 'draw' ? { ...o, amount: card.summonDraw } : o));
+          if (card.alsoDamage) ops = [...ops, { op: 'damage', amount: card.alsoDamage }];
+          if (card.besideToo) { const dm = ops.find((o) => o.op === 'damage' && (o.to ?? 'chosen') === 'chosen'); if (dm) ops = [...ops, { op: 'damage', amount: dm.amount, to: 'besideChosen' }]; }
+        }
         runEffect(s, { who: t.who, name: card.name, kind: 'trigger', src: { who: t.who, space: t.space, uid: t.uid }, trig: t.ctx, target, spec: part.spec, point: t.point, forGood: !!card.forGood && t.point === 'summon' }, ops);
       }
       s.triggerDepth = 0;
@@ -1290,6 +1402,8 @@ function useItem(s, who, item, target) {
   if (item.kind === 'Held') {
     const c = s.players[who].row[t.space];
     c.held = item;
+    // Stage B3 (Hoarfrost Wand, rule 4 of docs/49): while held, its holder's attacks are of that kind.
+    for (const o of item.ops) if (o.op === 'attackKind') c.attackKind = o.kind;
     log(s, `${NAME[who]}'s ${c.name} now holds ${item.name}.`);
     syncBonuses(s);
     return;
@@ -1349,6 +1463,18 @@ function progressQuests(s, who, kind, n = 1) {
     if (q.complete || q.quest.kind !== kind || s.phase === 'gameOver') continue;
     q.progress += n;
     emit(s, 'questProgress', { who, uid: q.uid, progress: q.progress, need: q.quest.need });
+    if (q.progress >= q.quest.need) completeQuest(s, who, q);
+  }
+}
+function progressRealms(s, who, realm) {
+  if (!realm) return;
+  for (const q of s.players[who].quests) {
+    if (q.complete || q.quest.kind !== 'realms' || s.phase === 'gameOver') continue;
+    q.realms = q.realms ?? [];
+    if (q.realms.includes(realm)) continue;
+    q.realms.push(realm);
+    q.progress = q.realms.length;
+    emit(s, 'questProgress', { who, uid: q.uid, progress: q.progress, need: q.quest.need, realm });
     if (q.progress >= q.quest.need) completeQuest(s, who, q);
   }
 }
@@ -1686,6 +1812,9 @@ function duskAfterArrivals(s) {
       card.tempHealth = 0;
     }
     delete card.tempKw;
+    // (Stage B3: a guard lost or gained until Dusk.)
+    delete card.guardless;
+    delete card.tempGuard;
   }
   // 6. Each player discards their hand, except Retained cards.
   for (const who of PLAYERS) {

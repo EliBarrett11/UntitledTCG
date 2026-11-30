@@ -71,14 +71,14 @@ export function validate(data) {
       for (const f of c.forms) {
         const primes = [f.prime, ...Object.values(f.levels).map((e) => e.prime)].filter(Boolean);
         for (const k of [f.keywords, ...primes.map((x) => x.keywords)].flatMap((x) => Object.keys(x ?? {}))) if (!KEYWORDS[k]) out.push(`${f.id}: keyword "${k}" isn't approved`);
-        for (const t of [f.trigger, ...Object.values(f.levels).map((e) => e.trigger), ...primes.map((x) => x.trigger)].filter(Boolean)) trig(f.id, t);
+        for (const t of [f.trigger, f.trigger2, ...Object.values(f.levels).flatMap((e) => [e.trigger, e.trigger2]), ...primes.map((x) => x.trigger)].filter(Boolean)) trig(f.id, t);
         // (Stage N: a Prime line at a Level belongs to the Prime Level only.)
         for (const [lv, e] of Object.entries(f.levels)) if (e.prime && Number(lv) !== c.prime) out.push(`${f.id}: Level ${lv} has "Prime:" lines but the Prime Level is ${c.prime}`);
         if (primes.some((x) => x.chooseBoth) && !f.trigger?.choose) out.push(`${f.id}: "Prime: Choose both" needs a choose-one On Summon`);
       }
     }
     if (c.cardType === 'Action') for (const [m, x] of Object.entries(c.modes)) { spec(`${c.id} ${m}`, x.target); ops(`${c.id} ${m}`, x.ops); ops(`${c.id} ${m} Exerted`, x.exerted?.ops); }
-    if (c.cardType === 'Event') { spec(c.id, c.target); ops(c.id, c.ops); ops(`${c.id} Favour`, c.favour?.ops); }
+    if (c.cardType === 'Event') { spec(c.id, c.target); spec(`${c.id} Favour`, c.favour?.target); ops(c.id, c.ops); ops(`${c.id} Favour`, c.favour?.ops); }
     if (c.cardType === 'Item' && c.kind === 'Consumed') { spec(c.id, c.target); ops(c.id, c.ops); }
     // (Stage U: every Item has a rarity, which sets its Stock: Common, Uncommon, Rare or Epic.)
     if (c.cardType === 'Item' && !RARITIES.includes(c.rarity)) out.push(`${c.id}: an Item's rarity should be one of ${RARITIES.join(', ')}`);
@@ -106,7 +106,7 @@ export function validate(data) {
 }
 
 // A Level with lines of its own: its own trigger, or (stage N) "Prime:" lines at the Prime Level.
-const hasOwnLines = (e) => !!(e.trigger || e.prime);
+const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime);
 
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {
@@ -115,12 +115,13 @@ export function generateText(c) {
       return {
         forms: c.forms.map((f) => ({
           id: f.id,
-          text: creatureLines(f.keywords, f.trigger, f.prime),
-          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime)])),
+          text: creatureLines(f.keywords, f.trigger, f.prime, f.trigger2),
+          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime, e.trigger2 ?? f.trigger2)])),
         })),
       };
     case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, modeText(x)])) };
-    case 'Event': return { text: effectText(c.ops, c.target), favour: effectText(c.favour.ops, c.target) };
+    // (Stage B3: a Favour may name its own target, Spring Tide's Level 5 or less.)
+    case 'Event': return { text: effectText(c.ops, c.target), favour: effectText(c.favour.ops, c.favour.target ?? c.target) };
     case 'Item': return { text: c.kind === 'Held' ? heldText(c.ops) : effectText(c.ops, c.target) };
     case 'Location': return { text: passiveText(c.passive.ops) };
     case 'Campaign': return { quest: questText(c.quest), order: effectText(c.order.ops, c.order.target), campaignCreature: creatureLines(c.campaignCreature.keywords, c.campaignCreature.trigger) };

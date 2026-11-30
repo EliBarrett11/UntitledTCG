@@ -171,7 +171,9 @@ test('the first deck: 40 cards, 18 creatures, the three new series once each', (
 // --- The curve ---
 // One point per ability (a keyword, or a trigger that isn't "Prime:"); guards (Shield, Ward) are free, and so are
 // "Prime:" lines. (Stage N: a choose-one On Summon costs its strongest mode plus 1, so 2.)
-const abilities = (c) => Object.keys(c.keywords ?? {}).filter((k) => !c.primeKeywords?.includes(k)).length
+// (Stage B3: a "Prime:" keyword that upgrades a printed one, the Bramblehog's Riposte 1 to Riposte 2, is still the printed ability.)
+const printed = (c) => cardDef(c.id).forms.find((f) => f.id === c.form)?.keywords ?? {};
+const abilities = (c) => Object.keys(c.keywords ?? {}).filter((k) => !c.primeKeywords?.includes(k) || k in printed(c)).length
   + (c.triggers ?? []).filter((t) => !t.prime).reduce((n, t) => n + (t.choose ? 2 : 1), 0);
 test('the curve: every non-Prime Level\'s Attack + Health = Level + 2 − 1 per ability; every Prime\'s is that + 2', () => {
   for (const def of SERIES) {

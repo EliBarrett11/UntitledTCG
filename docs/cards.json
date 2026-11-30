@@ -6488,6 +6488,2576 @@
           "Siege 2"
         ]
       }
+    },
+    {
+      "id": "tealeaf-diviner",
+      "cardType": "Character",
+      "series": "Light",
+      "firstName": "Posy",
+      "speed": "Steady",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 4,
+      "traits": {
+        "race": "Halfling",
+        "class": "Seer",
+        "realm": "The Hearthvales"
+      },
+      "forms": [
+        {
+          "id": "tealeaf-reader",
+          "name": "Tealeaf Reader",
+          "art": "assets/cards/tealeaf-reader.jpg",
+          "artFull": "assets/cards-v3/tealeaf-reader.jpg",
+          "cardX": 760,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 2
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Foresee 2."
+          ]
+        },
+        {
+          "id": "tealeaf-diviner",
+          "name": "Tealeaf Diviner",
+          "art": "assets/cards/tealeaf-diviner.jpg",
+          "artFull": "assets/cards-v3/tealeaf-diviner.jpg",
+          "cardX": 768,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2
+            },
+            "4": {
+              "attack": 3,
+              "health": 4,
+              "prime": {
+                "summonDraw": 2
+              },
+              "text": [
+                "**On Summon:** Foresee 3. Draw 1 card.",
+                "**Prime:** The On Summon draws 2 cards instead."
+              ]
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 3
+              },
+              {
+                "op": "draw",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Foresee 3. Draw 1 card."
+          ]
+        },
+        {
+          "id": "tealeaf-oracle",
+          "name": "Tealeaf Oracle",
+          "art": "assets/cards/tealeaf-oracle.jpg",
+          "artFull": "assets/cards-v3/tealeaf-oracle.jpg",
+          "cardX": 768,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3
+            },
+            "6": {
+              "attack": 3,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "patient": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 3
+              },
+              {
+                "op": "draw",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "Patient",
+            "**On Summon:** Foresee 3. Draw 1 card."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoarfrost-mage",
+      "cardType": "Character",
+      "series": "Mid",
+      "firstName": "Kestra",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "race": "Human",
+        "class": "Wizard",
+        "realm": "The Frostmarch"
+      },
+      "forms": [
+        {
+          "id": "hoarfrost-apprentice",
+          "name": "Hoarfrost Apprentice",
+          "art": "assets/cards/hoarfrost-apprentice.jpg",
+          "artFull": "assets/cards-v3/hoarfrost-apprentice.jpg",
+          "cardX": 768,
+          "levels": {
+            "2": {
+              "attack": 2,
+              "health": 1
+            },
+            "3": {
+              "attack": 3,
+              "health": 1
+            }
+          },
+          "keywords": {
+            "chill": true
+          },
+          "trigger": null,
+          "text": [
+            "Chill"
+          ]
+        },
+        {
+          "id": "hoarfrost-mage",
+          "name": "Hoarfrost Mage",
+          "art": "assets/cards/hoarfrost-mage.jpg",
+          "artFull": "assets/cards-v3/hoarfrost-mage.jpg",
+          "cardX": 768,
+          "levels": {
+            "4": {
+              "attack": 4,
+              "health": 2,
+              "prime": {
+                "alsoDamage": 2
+              },
+              "text": [
+                "Chill",
+                "**On Summon:** Make an enemy creature Frozen.",
+                "**Prime:** It also takes 2 damage."
+              ]
+            },
+            "5": {
+              "attack": 3,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "chill": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "freeze"
+              }
+            ]
+          },
+          "text": [
+            "Chill",
+            "**On Summon:** Make an enemy creature Frozen."
+          ]
+        },
+        {
+          "id": "hoarfrost-archmage",
+          "name": "Hoarfrost Archmage",
+          "art": "assets/cards/hoarfrost-archmage.jpg",
+          "artFull": "assets/cards-v3/hoarfrost-archmage.jpg",
+          "cardX": 768,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 2
+            },
+            "7": {
+              "attack": 4,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "chill": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemyLocation",
+            "ops": [
+              {
+                "op": "freeze"
+              }
+            ]
+          },
+          "text": [
+            "Chill",
+            "**On Summon:** Make each enemy creature in a Location Frozen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dustrunner-raider",
+      "cardType": "Character",
+      "series": "Light",
+      "firstName": "Ruk",
+      "speed": "Swift",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 6,
+      "traits": {
+        "race": "Orc",
+        "class": "Rogue",
+        "realm": "The Red Steppe"
+      },
+      "forms": [
+        {
+          "id": "dustrunner-scout",
+          "name": "Dustrunner Scout",
+          "art": "assets/cards/dustrunner-scout.jpg",
+          "artFull": "assets/cards-v3/dustrunner-scout.jpg",
+          "cardX": 780,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1
+            },
+            "2": {
+              "attack": 2,
+              "health": 1
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": null,
+          "text": [
+            "Ambush"
+          ]
+        },
+        {
+          "id": "dustrunner-raider",
+          "name": "Dustrunner Raider",
+          "art": "assets/cards/dustrunner-raider.jpg",
+          "artFull": "assets/cards-v3/dustrunner-raider.jpg",
+          "cardX": 760,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 1
+            },
+            "4": {
+              "attack": 3,
+              "health": 1
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "activate",
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "Ambush",
+            "**Triumph:** Make it Active."
+          ]
+        },
+        {
+          "id": "dustrunner-khan",
+          "name": "Dustrunner Khan",
+          "art": "assets/cards/dustrunner-khan.jpg",
+          "artFull": "assets/cards-v3/dustrunner-khan.jpg",
+          "cardX": 690,
+          "levels": {
+            "5": {
+              "attack": 3,
+              "health": 2
+            },
+            "6": {
+              "attack": 5,
+              "health": 3,
+              "prime": {
+                "keywords": {
+                  "overrun": true
+                }
+              },
+              "text": [
+                "Ambush",
+                "**Triumph:** Make it Active.",
+                "**Prime:** Overrun"
+              ]
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "activate",
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "Ambush",
+            "**Triumph:** Make it Active."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reedsong-cantor",
+      "cardType": "Character",
+      "series": "Mid",
+      "firstName": "Oriel",
+      "speed": "Steady",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 6,
+      "traits": {
+        "race": "Tideborn",
+        "class": "Bard",
+        "realm": "The Mistveil"
+      },
+      "forms": [
+        {
+          "id": "reedsong-piper",
+          "name": "Reedsong Piper",
+          "art": "assets/cards/reedsong-piper.jpg",
+          "artFull": "assets/cards-v3/reedsong-piper.jpg",
+          "cardX": 700,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 2
+            },
+            "3": {
+              "attack": 2,
+              "health": 2
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "rally",
+            "target": "none",
+            "ops": [
+              {
+                "op": "heal",
+                "amount": 2,
+                "to": "rallied"
+              }
+            ],
+            "group": {
+              "race": "Tideborn"
+            }
+          },
+          "text": [
+            "**Rally (Tideborn):** Heal 2 to that creature."
+          ]
+        },
+        {
+          "id": "reedsong-cantor",
+          "name": "Reedsong Cantor",
+          "art": "assets/cards/reedsong-cantor.jpg",
+          "artFull": "assets/cards-v3/reedsong-cantor.jpg",
+          "cardX": 768,
+          "levels": {
+            "4": {
+              "attack": 2,
+              "health": 3
+            },
+            "5": {
+              "attack": 3,
+              "health": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "rally",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 1,
+                "to": "rallied"
+              },
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "rallied"
+              }
+            ],
+            "group": {
+              "race": "Tideborn"
+            }
+          },
+          "text": [
+            "**Rally (Tideborn):** +1 Attack to that creature. +1 Health to that creature."
+          ]
+        },
+        {
+          "id": "reedsong-tidesinger",
+          "name": "Reedsong Tidesinger",
+          "art": "assets/cards/reedsong-tidesinger.jpg",
+          "artFull": "assets/cards-v3/reedsong-tidesinger.jpg",
+          "cardX": 640,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 4,
+              "prime": {
+                "trigger": {
+                  "on": "summon",
+                  "target": "none",
+                  "ops": [
+                    {
+                      "op": "attack",
+                      "amount": 1,
+                      "to": "eachOwnOther",
+                      "filter": {
+                        "race": "Tideborn"
+                      }
+                    },
+                    {
+                      "op": "health",
+                      "amount": 1,
+                      "to": "eachOwnOther",
+                      "filter": {
+                        "race": "Tideborn"
+                      }
+                    }
+                  ]
+                }
+              },
+              "text": [
+                "Inspire 1",
+                "**Rally (Tideborn):** +1 Attack to that creature. +1 Health to that creature.",
+                "**Prime: On Summon:** +1 Attack to each of your other Tideborn. +1 Health to each of your other Tideborn."
+              ]
+            },
+            "7": {
+              "attack": 3,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "inspire": 1
+          },
+          "trigger": {
+            "on": "rally",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 1,
+                "to": "rallied"
+              },
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "rallied"
+              }
+            ],
+            "group": {
+              "race": "Tideborn"
+            }
+          },
+          "text": [
+            "Inspire 1",
+            "**Rally (Tideborn):** +1 Attack to that creature. +1 Health to that creature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lichlamp-mourner",
+      "cardType": "Character",
+      "series": "Mid",
+      "firstName": "Mott",
+      "speed": "Slow",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 7,
+      "traits": {
+        "race": "Goblin",
+        "class": "Cleric",
+        "realm": "The Barrowmoor"
+      },
+      "forms": [
+        {
+          "id": "lichlamp-gravedigger",
+          "name": "Lichlamp Gravedigger",
+          "art": "assets/cards/lichlamp-gravedigger.jpg",
+          "artFull": "assets/cards-v3/lichlamp-gravedigger.jpg",
+          "cardX": 760,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 2
+            },
+            "3": {
+              "attack": 1,
+              "health": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "defeat",
+            "target": "none",
+            "ops": [
+              {
+                "op": "draw",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "**On Defeat:** Draw 1 card."
+          ]
+        },
+        {
+          "id": "lichlamp-mourner",
+          "name": "Lichlamp Mourner",
+          "art": "assets/cards/lichlamp-mourner.jpg",
+          "artFull": "assets/cards-v3/lichlamp-mourner.jpg",
+          "cardX": 700,
+          "levels": {
+            "4": {
+              "attack": 1,
+              "health": 4
+            },
+            "5": {
+              "attack": 2,
+              "health": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "ownReleasedCharacter",
+            "ops": [
+              {
+                "op": "recall"
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Return a Character card from your Released Pile to your hand."
+          ]
+        },
+        {
+          "id": "lichlamp-gravelord",
+          "name": "Lichlamp Gravelord",
+          "art": "assets/cards/lichlamp-gravelord.jpg",
+          "artFull": "assets/cards-v3/lichlamp-gravelord.jpg",
+          "cardX": 700,
+          "levels": {
+            "6": {
+              "attack": 2,
+              "health": 5
+            },
+            "7": {
+              "attack": 4,
+              "health": 6,
+              "prime": {
+                "recallCount": 2
+              },
+              "text": [
+                "**On Summon:** Return a creature card from your Released Pile to your hand.",
+                "**Prime:** The On Summon returns two instead."
+              ]
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "ownReleasedCreature",
+            "ops": [
+              {
+                "op": "recall"
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Return a creature card from your Released Pile to your hand."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepdelver-sapper",
+      "cardType": "Character",
+      "series": "Heavy",
+      "firstName": "Nessa",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "race": "Dwarf",
+        "class": "Rogue",
+        "realm": "The Highpeaks"
+      },
+      "forms": [
+        {
+          "id": "deepdelver-tunneller",
+          "name": "Deepdelver Tunneller",
+          "art": "assets/cards/deepdelver-tunneller.jpg",
+          "artFull": "assets/cards-v3/deepdelver-tunneller.jpg",
+          "cardX": 760,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2
+            },
+            "4": {
+              "attack": 3,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": null,
+          "text": [
+            "Ambush"
+          ]
+        },
+        {
+          "id": "deepdelver-sapper",
+          "name": "Deepdelver Sapper",
+          "art": "assets/cards/deepdelver-sapper.jpg",
+          "artFull": "assets/cards-v3/deepdelver-sapper.jpg",
+          "cardX": 640,
+          "levels": {
+            "5": {
+              "attack": 4,
+              "health": 3,
+              "prime": {
+                "keywords": {
+                  "soaring": true
+                }
+              },
+              "text": [
+                "Ambush",
+                "**On Summon:** The enemy across from it loses Shield and Ward until Dusk.",
+                "**Prime:** Soaring"
+              ]
+            },
+            "6": {
+              "attack": 3,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "stripGuard",
+                "to": "acrossEnemy"
+              }
+            ]
+          },
+          "text": [
+            "Ambush",
+            "**On Summon:** The enemy across from it loses Shield and Ward until Dusk."
+          ]
+        },
+        {
+          "id": "deepdelver-vaultbreaker",
+          "name": "Deepdelver Vaultbreaker",
+          "art": "assets/cards/deepdelver-vaultbreaker.jpg",
+          "artFull": "assets/cards-v3/deepdelver-vaultbreaker.jpg",
+          "cardX": 700,
+          "levels": {
+            "7": {
+              "attack": 4,
+              "health": 3
+            },
+            "8": {
+              "attack": 4,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "ambush": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "stripGuard",
+                "to": "eachEnemyHere"
+              }
+            ]
+          },
+          "text": [
+            "Ambush",
+            "**On Summon:** Each enemy creature in its Location loses Shield and Ward until Dusk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rimebound-barrow-knight",
+      "cardType": "Monster",
+      "series": "Heavy",
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 8,
+      "traits": {
+        "kind": "Undead",
+        "realm": "The Frostmarch"
+      },
+      "forms": [
+        {
+          "id": "rimebound-thrall",
+          "name": "Rimebound Thrall",
+          "art": "assets/cards/rimebound-thrall.jpg",
+          "artFull": "assets/cards-v3/rimebound-thrall.jpg",
+          "cardX": 700,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 3
+            },
+            "4": {
+              "attack": 1,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "undying": true
+          },
+          "trigger": null,
+          "text": [
+            "Undying"
+          ]
+        },
+        {
+          "id": "rimebound-barrow-knight",
+          "name": "Rimebound Barrow-Knight",
+          "art": "assets/cards/rimebound-barrow-knight.jpg",
+          "artFull": "assets/cards-v3/rimebound-barrow-knight.jpg",
+          "cardX": 768,
+          "levels": {
+            "5": {
+              "attack": 1,
+              "health": 4
+            },
+            "6": {
+              "attack": 2,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "undying": true,
+            "chill": true
+          },
+          "trigger": null,
+          "text": [
+            "Undying",
+            "Chill"
+          ]
+        },
+        {
+          "id": "rimebound-frost-king",
+          "name": "Rimebound Frost-King",
+          "art": "assets/cards/rimebound-frost-king.jpg",
+          "artFull": "assets/cards-v3/rimebound-frost-king.jpg",
+          "cardX": 768,
+          "levels": {
+            "7": {
+              "attack": 2,
+              "health": 5
+            },
+            "8": {
+              "attack": 4,
+              "health": 6,
+              "prime": {
+                "trigger": {
+                  "on": "summon",
+                  "target": "none",
+                  "ops": [
+                    {
+                      "op": "freeze",
+                      "to": "eachEnemyAcross"
+                    }
+                  ]
+                }
+              },
+              "text": [
+                "Undying",
+                "Chill",
+                "**Prime: On Summon:** Make each enemy creature across from it Frozen."
+              ]
+            }
+          },
+          "keywords": {
+            "undying": true,
+            "chill": true
+          },
+          "trigger": null,
+          "text": [
+            "Undying",
+            "Chill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bramblehog",
+      "cardType": "Monster",
+      "series": "Light",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 3,
+      "traits": {
+        "kind": "Beast",
+        "realm": "The Hearthvales"
+      },
+      "forms": [
+        {
+          "id": "bramblehog-hoglet",
+          "name": "Bramblehog Hoglet",
+          "art": "assets/cards/bramblehog-hoglet.jpg",
+          "artFull": "assets/cards-v3/bramblehog-hoglet.jpg",
+          "cardX": 760,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "riposte": 1
+          },
+          "trigger": null,
+          "text": [
+            "Riposte 1"
+          ]
+        },
+        {
+          "id": "bramblehog",
+          "name": "Bramblehog",
+          "art": "assets/cards/bramblehog.jpg",
+          "artFull": "assets/cards-v3/bramblehog.jpg",
+          "cardX": 760,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 3,
+              "prime": {
+                "keywords": {
+                  "riposte": 2
+                }
+              },
+              "text": [
+                "Riposte 1",
+                "Regrow 1",
+                "**Prime:** Riposte 2"
+              ]
+            },
+            "4": {
+              "attack": 2,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "riposte": 1,
+            "regrow": 1
+          },
+          "trigger": null,
+          "text": [
+            "Riposte 1",
+            "Regrow 1"
+          ]
+        },
+        {
+          "id": "bramblehog-tusker",
+          "name": "Bramblehog Tusker",
+          "art": "assets/cards/bramblehog-tusker.jpg",
+          "artFull": "assets/cards-v3/bramblehog-tusker.jpg",
+          "cardX": 820,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3
+            },
+            "6": {
+              "attack": 3,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "riposte": 2,
+            "regrow": 1
+          },
+          "trigger": null,
+          "text": [
+            "Riposte 2",
+            "Regrow 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stormcrest-drake",
+      "cardType": "Monster",
+      "series": "Mid",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 7,
+      "traits": {
+        "kind": "Dragon",
+        "realm": "The Highpeaks"
+      },
+      "forms": [
+        {
+          "id": "stormcrest-hatchling",
+          "name": "Stormcrest Hatchling",
+          "art": "assets/cards/stormcrest-hatchling.jpg",
+          "artFull": "assets/cards-v3/stormcrest-hatchling.jpg",
+          "cardX": 768,
+          "levels": {
+            "2": {
+              "attack": 2,
+              "health": 1
+            },
+            "3": {
+              "attack": 3,
+              "health": 1
+            }
+          },
+          "keywords": {
+            "soaring": true
+          },
+          "trigger": null,
+          "text": [
+            "Soaring"
+          ]
+        },
+        {
+          "id": "stormcrest-drake",
+          "name": "Stormcrest Drake",
+          "art": "assets/cards/stormcrest-drake.jpg",
+          "artFull": "assets/cards-v3/stormcrest-drake.jpg",
+          "cardX": 820,
+          "levels": {
+            "4": {
+              "attack": 3,
+              "health": 1
+            },
+            "5": {
+              "attack": 3,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "soaring": true,
+            "siege": 1
+          },
+          "trigger": null,
+          "text": [
+            "Soaring",
+            "Siege 1"
+          ]
+        },
+        {
+          "id": "stormcrest-dragon",
+          "name": "Stormcrest Dragon",
+          "art": "assets/cards/stormcrest-dragon.jpg",
+          "artFull": "assets/cards-v3/stormcrest-dragon.jpg",
+          "cardX": 900,
+          "levels": {
+            "6": {
+              "attack": 3,
+              "health": 2
+            },
+            "7": {
+              "attack": 5,
+              "health": 3,
+              "prime": {
+                "keywords": {
+                  "ambush": true
+                }
+              },
+              "text": [
+                "Soaring",
+                "Siege 1",
+                "**On Summon:** 2 damage to an enemy creature.",
+                "**Prime:** Ambush"
+              ]
+            }
+          },
+          "keywords": {
+            "soaring": true,
+            "siege": 1
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "Soaring",
+            "Siege 1",
+            "**On Summon:** 2 damage to an enemy creature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foresight",
+      "cardType": "Action",
+      "name": "Foresight",
+      "art": "assets/cards/foresight.jpg",
+      "artFull": "assets/cards-v3/foresight.jpg",
+      "cardX": 768,
+      "traits": {
+        "class": "Seer"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacked",
+          "ops": [
+            {
+              "op": "tempHealth",
+              "amount": 2
+            },
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ],
+          "text": "+2 Health until Dusk to your creature being attacked. Foresee 2."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "none",
+          "ops": [
+            {
+              "op": "foresee",
+              "amount": 3
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "text": "Foresee 3. Draw 2 cards."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 3
+            }
+          ],
+          "text": "Draw 3 cards."
+        }
+      }
+    },
+    {
+      "id": "frost-lance",
+      "cardType": "Action",
+      "name": "Frost Lance",
+      "art": "assets/cards/frost-lance.jpg",
+      "artFull": "assets/cards-v3/frost-lance.jpg",
+      "cardX": 820,
+      "traits": {
+        "class": "Wizard"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacker",
+          "ops": [
+            {
+              "op": "freeze"
+            }
+          ],
+          "text": "Make the attacker Frozen."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2
+            },
+            {
+              "op": "freeze"
+            }
+          ],
+          "text": "2 damage to an enemy creature. Make it Frozen."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 3
+            },
+            {
+              "op": "freeze",
+              "to": "eachOtherEnemyThere"
+            }
+          ],
+          "text": "3 damage to an enemy creature. Make each other enemy creature in its Location Frozen."
+        }
+      }
+    },
+    {
+      "id": "harvest-festival",
+      "cardType": "Event",
+      "name": "Harvest Festival",
+      "art": "assets/cards/harvest-festival.jpg",
+      "artFull": "assets/cards-v3/harvest-festival.jpg",
+      "cardX": 840,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "heal",
+          "amount": 3,
+          "to": "eachOwn"
+        }
+      ],
+      "text": "Heal 3 to each of your creatures.",
+      "favour": {
+        "condition": {
+          "race": "Halfling"
+        },
+        "conditionText": "a Halfling",
+        "ops": [
+          {
+            "op": "heal",
+            "amount": 3,
+            "to": "eachOwn"
+          },
+          {
+            "op": "draw",
+            "amount": 1
+          }
+        ],
+        "text": "Heal 3 to each of your creatures. Draw 1 card."
+      }
+    },
+    {
+      "id": "hoarfrost-wand",
+      "cardType": "Item",
+      "name": "Hoarfrost Wand",
+      "art": "assets/cards/hoarfrost-wand.jpg",
+      "artFull": "assets/cards-v3/hoarfrost-wand.jpg",
+      "cardX": 900,
+      "price": 4,
+      "rarity": "Epic",
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "attack",
+          "amount": 1
+        },
+        {
+          "op": "keyword",
+          "keyword": "chill"
+        },
+        {
+          "op": "attackKind",
+          "kind": "Arcane"
+        }
+      ],
+      "text": "+1 Attack. Chill. Its holder's attacks are Arcane."
+    },
+    {
+      "id": "scroll-of-recall",
+      "cardType": "Item",
+      "name": "Scroll of Recall",
+      "art": "assets/cards/scroll-of-recall.jpg",
+      "artFull": "assets/cards-v3/scroll-of-recall.jpg",
+      "cardX": 768,
+      "price": 3,
+      "rarity": "Rare",
+      "kind": "Consumed",
+      "target": "ownReleasedCreature",
+      "ops": [
+        {
+          "op": "recall"
+        }
+      ],
+      "text": "Return a creature card from your Released Pile to your hand."
+    },
+    {
+      "id": "the-hollow-hills",
+      "cardType": "Location",
+      "name": "The Hollow Hills",
+      "art": "assets/cards/the-hollow-hills.jpg",
+      "artFull": "assets/cards-v3/the-hollow-hills.jpg",
+      "cardX": 768,
+      "tileX": 780,
+      "tileY": 440,
+      "width": 2,
+      "rounds": 3,
+      "passive": {
+        "ops": [
+          {
+            "op": "defeatDraw",
+            "amount": 1
+          }
+        ]
+      },
+      "text": "When a creature here is defeated, its owner draws 1 card."
+    },
+    {
+      "id": "thornpact-hexblade",
+      "cardType": "Character",
+      "series": "Heavy",
+      "firstName": "Vaelith",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "race": "Elf",
+        "class": "Warlock",
+        "realm": "The Thornwood"
+      },
+      "forms": [
+        {
+          "id": "thornpact-oathtaker",
+          "name": "Thornpact Oathtaker",
+          "art": "assets/cards/thornpact-oathtaker.jpg",
+          "artFull": "assets/cards-v3/thornpact-oathtaker.jpg",
+          "cardX": 720,
+          "levels": {
+            "3": {
+              "attack": 3,
+              "health": 1
+            },
+            "4": {
+              "attack": 4,
+              "health": 3,
+              "prime": {
+                "trigger": {
+                  "on": "summon",
+                  "target": "enemy",
+                  "ops": [
+                    {
+                      "op": "damage",
+                      "amount": 2
+                    }
+                  ],
+                  "exerted": true
+                }
+              },
+              "text": [
+                "Drain",
+                "**Prime: Exerted: On Summon:** 2 damage to an enemy creature."
+              ]
+            }
+          },
+          "keywords": {
+            "drain": true
+          },
+          "trigger": null,
+          "text": [
+            "Drain"
+          ]
+        },
+        {
+          "id": "thornpact-hexblade",
+          "name": "Thornpact Hexblade",
+          "art": "assets/cards/thornpact-hexblade.jpg",
+          "artFull": "assets/cards-v3/thornpact-hexblade.jpg",
+          "cardX": 768,
+          "levels": {
+            "5": {
+              "attack": 3,
+              "health": 2
+            },
+            "6": {
+              "attack": 4,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "drain": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 2,
+                "to": "self"
+              },
+              {
+                "op": "health",
+                "amount": 2,
+                "to": "self"
+              }
+            ],
+            "exerted": true
+          },
+          "text": [
+            "Drain",
+            "**Exerted: On Summon:** +2 Attack to it. +2 Health to it."
+          ]
+        },
+        {
+          "id": "thornpact-briarlord",
+          "name": "Thornpact Briarlord",
+          "art": "assets/cards/thornpact-briarlord.jpg",
+          "artFull": "assets/cards-v3/thornpact-briarlord.jpg",
+          "cardX": 768,
+          "levels": {
+            "7": {
+              "attack": 4,
+              "health": 3
+            },
+            "8": {
+              "attack": 5,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "drain": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 3,
+                "to": "self"
+              },
+              {
+                "op": "health",
+                "amount": 3,
+                "to": "self"
+              }
+            ],
+            "exerted": true
+          },
+          "text": [
+            "Drain",
+            "**Exerted: On Summon:** +3 Attack to it. +3 Health to it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starglass-arcanist",
+      "cardType": "Character",
+      "series": "Mid",
+      "firstName": "Quill",
+      "speed": "Steady",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 6,
+      "traits": {
+        "race": "Gnome",
+        "class": "Wizard",
+        "realm": "The Hearthvales"
+      },
+      "forms": [
+        {
+          "id": "starglass-student",
+          "name": "Starglass Student",
+          "art": "assets/cards/starglass-student.jpg",
+          "artFull": "assets/cards-v3/starglass-student.jpg",
+          "cardX": 820,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 2
+            },
+            "3": {
+              "attack": 2,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "cleave": true
+          },
+          "trigger": null,
+          "text": [
+            "Cleave"
+          ]
+        },
+        {
+          "id": "starglass-arcanist",
+          "name": "Starglass Arcanist",
+          "art": "assets/cards/starglass-arcanist.jpg",
+          "artFull": "assets/cards-v3/starglass-arcanist.jpg",
+          "cardX": 700,
+          "levels": {
+            "4": {
+              "attack": 2,
+              "health": 2
+            },
+            "5": {
+              "attack": 2,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "cleave": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "Cleave",
+            "**On Summon:** 1 damage to an enemy creature."
+          ]
+        },
+        {
+          "id": "starglass-astromancer",
+          "name": "Starglass Astromancer",
+          "art": "assets/cards/starglass-astromancer.jpg",
+          "artFull": "assets/cards-v3/starglass-astromancer.jpg",
+          "cardX": 680,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 4,
+              "prime": {
+                "besideToo": true
+              },
+              "text": [
+                "Cleave",
+                "**On Summon:** 2 damage to an enemy creature.",
+                "**Prime:** It also hits each enemy creature beside that one."
+              ]
+            },
+            "7": {
+              "attack": 3,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "cleave": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "Cleave",
+            "**On Summon:** 2 damage to an enemy creature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hedgewarden-tracker",
+      "cardType": "Character",
+      "series": "Light",
+      "firstName": "Bramwell",
+      "speed": "Swift",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "race": "Halfling",
+        "class": "Ranger",
+        "realm": "The Hearthvales"
+      },
+      "forms": [
+        {
+          "id": "hedgewarden-slinger",
+          "name": "Hedgewarden Slinger",
+          "art": "assets/cards/hedgewarden-slinger.jpg",
+          "artFull": "assets/cards-v3/hedgewarden-slinger.jpg",
+          "cardX": 720,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1
+            },
+            "2": {
+              "attack": 2,
+              "health": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** 1 damage to an enemy creature."
+          ]
+        },
+        {
+          "id": "hedgewarden-tracker",
+          "name": "Hedgewarden Tracker",
+          "art": "assets/cards/hedgewarden-tracker.jpg",
+          "artFull": "assets/cards-v3/hedgewarden-tracker.jpg",
+          "cardX": 760,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 1
+            },
+            "4": {
+              "attack": 3,
+              "health": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** 1 damage to an enemy creature.",
+            "**Triumph:** Draw 1 card."
+          ],
+          "trigger2": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "draw",
+                "amount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "hedgewarden-marksman",
+          "name": "Hedgewarden Marksman",
+          "art": "assets/cards/hedgewarden-marksman.jpg",
+          "artFull": "assets/cards-v3/hedgewarden-marksman.jpg",
+          "cardX": 760,
+          "levels": {
+            "5": {
+              "attack": 4,
+              "health": 3,
+              "prime": {
+                "keywords": {
+                  "ambush": true
+                }
+              },
+              "text": [
+                "**On Summon:** 2 damage to an enemy creature.",
+                "**Triumph:** Draw 1 card.",
+                "**Prime:** Ambush"
+              ]
+            },
+            "6": {
+              "attack": 4,
+              "health": 2
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** 2 damage to an enemy creature.",
+            "**Triumph:** Draw 1 card."
+          ],
+          "trigger2": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "draw",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dawnlight-priestess",
+      "cardType": "Character",
+      "series": "Mid",
+      "firstName": "Aveline",
+      "speed": "Slow",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 3,
+      "traits": {
+        "race": "Human",
+        "class": "Cleric",
+        "realm": "The Crownlands"
+      },
+      "forms": [
+        {
+          "id": "dawnlight-novice",
+          "name": "Dawnlight Novice",
+          "art": "assets/cards/dawnlight-novice.jpg",
+          "artFull": "assets/cards-v3/dawnlight-novice.jpg",
+          "cardX": 640,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 2
+            },
+            "3": {
+              "attack": 2,
+              "health": 4,
+              "prime": {
+                "keywords": {
+                  "shroud": true
+                }
+              },
+              "text": [
+                "**On Dawn:** Heal 2 to each creature beside it.",
+                "**Prime:** Shroud"
+              ]
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "heal",
+                "amount": 2,
+                "to": "eachBeside"
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Heal 2 to each creature beside it."
+          ]
+        },
+        {
+          "id": "dawnlight-priestess",
+          "name": "Dawnlight Priestess",
+          "art": "assets/cards/dawnlight-priestess.jpg",
+          "artFull": "assets/cards-v3/dawnlight-priestess.jpg",
+          "cardX": 700,
+          "levels": {
+            "4": {
+              "attack": 1,
+              "health": 4
+            },
+            "5": {
+              "attack": 2,
+              "health": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "heal",
+                "amount": 2,
+                "to": "eachBeside"
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Heal 2 to each creature beside it."
+          ]
+        },
+        {
+          "id": "dawnlight-lightbearer",
+          "name": "Dawnlight Lightbearer",
+          "art": "assets/cards/dawnlight-lightbearer.jpg",
+          "artFull": "assets/cards-v3/dawnlight-lightbearer.jpg",
+          "cardX": 640,
+          "levels": {
+            "6": {
+              "attack": 2,
+              "health": 5
+            },
+            "7": {
+              "attack": 3,
+              "health": 5
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "heal",
+                "amount": 3,
+                "to": "eachBeside"
+              },
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "eachBeside"
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Heal 3 to each creature beside it. +1 Health to each creature beside it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ironhorn-engineer",
+      "cardType": "Character",
+      "series": "Heavy",
+      "firstName": "Gorza",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": "Shield",
+      "prime": 6,
+      "traits": {
+        "race": "Orc",
+        "class": "Artificer",
+        "realm": "The Red Steppe"
+      },
+      "forms": [
+        {
+          "id": "ironhorn-scrapper",
+          "name": "Ironhorn Scrapper",
+          "art": "assets/cards/ironhorn-scrapper.jpg",
+          "artFull": "assets/cards-v3/ironhorn-scrapper.jpg",
+          "cardX": 700,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "tinker": true
+          },
+          "trigger": null,
+          "text": [
+            "Tinker"
+          ]
+        },
+        {
+          "id": "ironhorn-engineer",
+          "name": "Ironhorn Engineer",
+          "art": "assets/cards/ironhorn-engineer.jpg",
+          "artFull": "assets/cards-v3/ironhorn-engineer.jpg",
+          "cardX": 700,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3
+            },
+            "6": {
+              "attack": 4,
+              "health": 4,
+              "prime": {
+                "keywords": {
+                  "armour": 1
+                }
+              },
+              "text": [
+                "Tinker",
+                "Siege 1",
+                "**Prime:** Armour 1"
+              ]
+            }
+          },
+          "keywords": {
+            "tinker": true,
+            "siege": 1
+          },
+          "trigger": null,
+          "text": [
+            "Tinker",
+            "Siege 1"
+          ]
+        },
+        {
+          "id": "ironhorn-warsmith",
+          "name": "Ironhorn Warsmith",
+          "art": "assets/cards/ironhorn-warsmith.jpg",
+          "artFull": "assets/cards-v3/ironhorn-warsmith.jpg",
+          "cardX": 768,
+          "levels": {
+            "7": {
+              "attack": 3,
+              "health": 4
+            },
+            "8": {
+              "attack": 4,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "tinker": true,
+            "siege": 2
+          },
+          "trigger": null,
+          "text": [
+            "Tinker",
+            "Siege 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boulderback-hurler",
+      "cardType": "Monster",
+      "series": "Mid",
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "kind": "Giant",
+        "realm": "The Red Steppe"
+      },
+      "forms": [
+        {
+          "id": "boulderback-runt",
+          "name": "Boulderback Runt",
+          "art": "assets/cards/boulderback-runt.jpg",
+          "artFull": "assets/cards-v3/boulderback-runt.jpg",
+          "cardX": 768,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 2
+            },
+            "3": {
+              "attack": 1,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "siege": 1
+          },
+          "trigger": null,
+          "text": [
+            "Siege 1"
+          ]
+        },
+        {
+          "id": "boulderback-hurler",
+          "name": "Boulderback Hurler",
+          "art": "assets/cards/boulderback-hurler.jpg",
+          "artFull": "assets/cards-v3/boulderback-hurler.jpg",
+          "cardX": 720,
+          "levels": {
+            "4": {
+              "attack": 1,
+              "health": 3
+            },
+            "5": {
+              "attack": 3,
+              "health": 4,
+              "prime": {
+                "keywords": {
+                  "overrun": true
+                }
+              },
+              "text": [
+                "Siege 1",
+                "**On Summon:** 2 damage to an enemy creature.",
+                "**Prime:** Overrun"
+              ]
+            }
+          },
+          "keywords": {
+            "siege": 1
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "Siege 1",
+            "**On Summon:** 2 damage to an enemy creature."
+          ]
+        },
+        {
+          "id": "boulderback-titan",
+          "name": "Boulderback Titan",
+          "art": "assets/cards/boulderback-titan.jpg",
+          "artFull": "assets/cards-v3/boulderback-titan.jpg",
+          "cardX": 820,
+          "levels": {
+            "6": {
+              "attack": 2,
+              "health": 4
+            },
+            "7": {
+              "attack": 2,
+              "health": 5
+            }
+          },
+          "keywords": {
+            "siege": 2
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "enemy",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "Siege 2",
+            "**On Summon:** 2 damage to an enemy creature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fathomless-stalker",
+      "cardType": "Monster",
+      "series": "Heavy",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 7,
+      "traits": {
+        "kind": "Horror",
+        "realm": "The Sunken Coast"
+      },
+      "forms": [
+        {
+          "id": "fathomless-spawn",
+          "name": "Fathomless Spawn",
+          "art": "assets/cards/fathomless-spawn.jpg",
+          "artFull": "assets/cards-v3/fathomless-spawn.jpg",
+          "cardX": 820,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": null,
+          "text": [
+            "Veiled"
+          ]
+        },
+        {
+          "id": "fathomless-stalker",
+          "name": "Fathomless Stalker",
+          "art": "assets/cards/fathomless-stalker.jpg",
+          "artFull": "assets/cards-v3/fathomless-stalker.jpg",
+          "cardX": 800,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3
+            },
+            "6": {
+              "attack": 3,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 1,
+                "to": "self"
+              },
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "**Triumph:** +1 Attack to it. +1 Health to it."
+          ]
+        },
+        {
+          "id": "fathomless-dread",
+          "name": "Fathomless Dread",
+          "art": "assets/cards/fathomless-dread.jpg",
+          "artFull": "assets/cards-v3/fathomless-dread.jpg",
+          "cardX": 900,
+          "levels": {
+            "7": {
+              "attack": 4,
+              "health": 4,
+              "prime": {
+                "trigger": {
+                  "on": "summon",
+                  "target": "none",
+                  "ops": [
+                    {
+                      "op": "spend",
+                      "to": "acrossEnemy"
+                    }
+                  ]
+                }
+              },
+              "text": [
+                "Veiled",
+                "Drain",
+                "**Triumph:** +1 Attack to it. +1 Health to it.",
+                "**Prime: On Summon:** Make the enemy across from it Spent."
+              ]
+            },
+            "8": {
+              "attack": 3,
+              "health": 4
+            }
+          },
+          "keywords": {
+            "veiled": true,
+            "drain": true
+          },
+          "trigger": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 1,
+                "to": "self"
+              },
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "Drain",
+            "**Triumph:** +1 Attack to it. +1 Health to it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brassbound-sentinel",
+      "cardType": "Monster",
+      "series": "Light",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": "Shield",
+      "prime": 3,
+      "traits": {
+        "kind": "Construct",
+        "realm": "The Hearthvales"
+      },
+      "forms": [
+        {
+          "id": "brassbound-windup",
+          "name": "Brassbound Windup",
+          "art": "assets/cards/brassbound-windup.jpg",
+          "artFull": "assets/cards-v3/brassbound-windup.jpg",
+          "cardX": 730,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "tinker": true
+          },
+          "trigger": null,
+          "text": [
+            "Tinker"
+          ]
+        },
+        {
+          "id": "brassbound-sentinel",
+          "name": "Brassbound Sentinel",
+          "art": "assets/cards/brassbound-sentinel.jpg",
+          "artFull": "assets/cards-v3/brassbound-sentinel.jpg",
+          "cardX": 700,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 3,
+              "prime": {
+                "trigger": {
+                  "on": "summon",
+                  "target": "none",
+                  "ops": [
+                    {
+                      "op": "gold",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "text": [
+                "Tinker",
+                "Shroud",
+                "**Prime: On Summon:** Gain 1 Gold."
+              ]
+            },
+            "4": {
+              "attack": 2,
+              "health": 2
+            }
+          },
+          "keywords": {
+            "tinker": true,
+            "shroud": true
+          },
+          "trigger": null,
+          "text": [
+            "Tinker",
+            "Shroud"
+          ]
+        },
+        {
+          "id": "brassbound-guardian",
+          "name": "Brassbound Guardian",
+          "art": "assets/cards/brassbound-guardian.jpg",
+          "artFull": "assets/cards-v3/brassbound-guardian.jpg",
+          "cardX": 700,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 2
+            },
+            "6": {
+              "attack": 2,
+              "health": 3
+            }
+          },
+          "keywords": {
+            "tinker": true,
+            "shroud": true,
+            "inspire": 1
+          },
+          "trigger": null,
+          "text": [
+            "Tinker",
+            "Shroud",
+            "Inspire 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volley",
+      "cardType": "Action",
+      "name": "Volley",
+      "art": "assets/cards/volley.jpg",
+      "artFull": "assets/cards-v3/volley.jpg",
+      "cardX": 800,
+      "traits": {
+        "class": "Ranger"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacker",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "amount": 1,
+              "to": "besideChosen"
+            }
+          ],
+          "text": "1 damage to the attacker. 1 damage to each enemy creature beside it."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "enemyLocation",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ],
+          "text": "1 damage to each enemy creature in a Location."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "to": "eachEnemy"
+            },
+            {
+              "op": "tempAttack",
+              "amount": 1,
+              "to": "eachOwn",
+              "filter": {
+                "class": "Ranger"
+              }
+            }
+          ],
+          "text": "1 damage to each enemy creature. +1 Attack until Dusk to each of your Rangers."
+        }
+      }
+    },
+    {
+      "id": "sanctuary",
+      "cardType": "Action",
+      "name": "Sanctuary",
+      "art": "assets/cards/sanctuary.jpg",
+      "artFull": "assets/cards-v3/sanctuary.jpg",
+      "cardX": 768,
+      "traits": {
+        "class": "Cleric"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacked",
+          "ops": [
+            {
+              "op": "noDamage"
+            }
+          ],
+          "text": "Your creature being attacked takes no damage from this attack."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "own",
+          "ops": [
+            {
+              "op": "tempKeyword",
+              "keyword": "shroud"
+            },
+            {
+              "op": "tempGuard",
+              "guard": "Ward"
+            }
+          ],
+          "text": "Shroud until Dusk to one of your creatures. A Ward until Dusk to it."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "ownLocation",
+          "ops": [
+            {
+              "op": "fullHeal"
+            },
+            {
+              "op": "tempKeyword",
+              "keyword": "shroud"
+            }
+          ],
+          "text": "Fully heal each of your creatures in a Location. Shroud until Dusk to them."
+        }
+      }
+    },
+    {
+      "id": "spring-tide",
+      "cardType": "Event",
+      "name": "Spring Tide",
+      "art": "assets/cards/spring-tide.jpg",
+      "artFull": "assets/cards-v3/spring-tide.jpg",
+      "cardX": 700,
+      "release": 1,
+      "target": "enemyUpTo3",
+      "ops": [
+        {
+          "op": "returnHand"
+        }
+      ],
+      "text": "Return an enemy creature of Level 3 or less to its owner's hand.",
+      "favour": {
+        "condition": {
+          "race": "Tideborn"
+        },
+        "conditionText": "a Tideborn",
+        "target": "enemyUpTo5",
+        "ops": [
+          {
+            "op": "returnHand"
+          }
+        ],
+        "text": "Return an enemy creature of Level 5 or less to its owner's hand."
+      }
+    },
+    {
+      "id": "stampede",
+      "cardType": "Event",
+      "name": "Stampede",
+      "art": "assets/cards/stampede.jpg",
+      "artFull": "assets/cards-v3/stampede.jpg",
+      "cardX": 768,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "tempKeyword",
+          "keyword": "overrun",
+          "to": "eachOwn"
+        }
+      ],
+      "text": "Overrun until Dusk to each of your creatures.",
+      "favour": {
+        "condition": {
+          "kind": "Beast"
+        },
+        "conditionText": "a Beast",
+        "ops": [
+          {
+            "op": "tempKeyword",
+            "keyword": "overrun",
+            "to": "eachOwn"
+          },
+          {
+            "op": "tempAttack",
+            "amount": 1,
+            "to": "eachOwn"
+          }
+        ],
+        "text": "Overrun until Dusk to each of your creatures. +1 Attack until Dusk to each of your creatures."
+      }
+    },
+    {
+      "id": "whetstone",
+      "cardType": "Item",
+      "name": "Whetstone",
+      "art": "assets/cards/whetstone.jpg",
+      "artFull": "assets/cards-v3/whetstone.jpg",
+      "cardX": 700,
+      "price": 1,
+      "rarity": "Common",
+      "kind": "Consumed",
+      "target": "own",
+      "ops": [
+        {
+          "op": "tempAttack",
+          "amount": 2
+        }
+      ],
+      "text": "+2 Attack until Dusk to one of your creatures."
+    },
+    {
+      "id": "the-thundering-plains",
+      "cardType": "Location",
+      "name": "The Thundering Plains",
+      "art": "assets/cards/the-thundering-plains.jpg",
+      "artFull": "assets/cards-v3/the-thundering-plains.jpg",
+      "cardX": 720,
+      "tileX": 740,
+      "tileY": 380,
+      "width": 4,
+      "rounds": 2,
+      "passive": {
+        "ops": [
+          {
+            "op": "keyword",
+            "keyword": "siege",
+            "amount": 1
+          }
+        ]
+      },
+      "text": "Creatures here have Siege 1."
+    },
+    {
+      "id": "the-realms-united",
+      "cardType": "Campaign",
+      "name": "The Realms United",
+      "art": "assets/cards/the-realms-united.jpg",
+      "artFull": "assets/cards-v3/the-realms-united.jpg",
+      "cardX": 768,
+      "length": "Long",
+      "quest": {
+        "kind": "realms",
+        "need": 5,
+        "text": "Summon creatures from 5 different Realms."
+      },
+      "order": {
+        "cost": 2,
+        "target": "none",
+        "ops": [
+          {
+            "op": "tempHealth",
+            "amount": 1,
+            "to": "eachOwn"
+          }
+        ],
+        "text": "+1 Health until Dusk to each of your creatures."
+      },
+      "campaignCreature": {
+        "id": "aelinor-voice-of-the-realms",
+        "cardType": "Character",
+        "name": "Aelinor, Voice of the Realms",
+        "art": "assets/cards/aelinor-voice-of-the-realms.jpg",
+        "artFull": "assets/cards-v3/aelinor-voice-of-the-realms.jpg",
+        "cardX": 680,
+        "traits": {
+          "race": "Elf",
+          "class": "Bard",
+          "realm": "The Crownlands"
+        },
+        "speed": "Steady",
+        "attackKind": "Arcane",
+        "guard": "Ward",
+        "level": 8,
+        "attack": 5,
+        "health": 5,
+        "keywords": {
+          "inspire": 2
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "eachOwnOther"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "eachOwnOther"
+            }
+          ]
+        },
+        "text": [
+          "Inspire 2",
+          "**On Summon:** +1 Attack to each of your other creatures. +1 Health to each of your other creatures."
+        ]
+      }
     }
   ]
 }

@@ -12,9 +12,9 @@ import { makeRng } from '../src/engine/random.js';
 defineCards(CARDS);
 const FIRST = idsToList(FIRST_DECK);
 
-test('the stable card list: the 90 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
+test('the stable card list: the 120 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
   assert.equal(CODE_VERSION, 2);
-  assert.equal(CODE_IDS.length, 90);
+  assert.equal(CODE_IDS.length, 120);
   assert.deepEqual(CODE_IDS.slice(0, 29), ['oathsworn-recruit', 'hollowfoot-cutpurse', 'ashen-spire-apprentice', 'deepforge-acolyte', 'thornwood-scout', 'ironhide-brawler', 'gloomfang-wolf',
     'barrow-shade', 'stonehide-basilisk', 'cinderwick-prodigy', 'duskmere-oracle', 'mossback-ancient', 'the-ashen-wyrm', 'firebolt', 'parry', 'night-raid', 'mending-prayer', 'call-to-arms',
     'rumour-of-treasure', 'desperate-gambit', 'healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'ironroot-pass', 'emberfall-ruins', 'mistveil-marshes',
@@ -26,7 +26,10 @@ test('the stable card list: the 90 deck cards in the order they were added (neve
   // (Stage B1: New Cards Batch 2, set 1, on the end.)
   assert.deepEqual(CODE_IDS.slice(60, 75), ['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw', 'blood-pact', 'wild-growth', 'the-long-winter', 'wraithbone-charm', 'tidebrew-tonic', 'the-rimefields', 'the-barrow-vigil']);
   // Stage B2 (Batch 2, set 2), on the end.
-  assert.deepEqual(CODE_IDS.slice(75), ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet']);
+  assert.deepEqual(CODE_IDS.slice(75, 90), ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet']);
+  // Stage B3 (Batch 2, sets 3 and 4), on the end.
+  assert.deepEqual(CODE_IDS.slice(90), ['tealeaf-diviner', 'hoarfrost-mage', 'dustrunner-raider', 'reedsong-cantor', 'lichlamp-mourner', 'deepdelver-sapper', 'rimebound-barrow-knight', 'bramblehog', 'stormcrest-drake', 'foresight', 'frost-lance', 'harvest-festival', 'hoarfrost-wand', 'scroll-of-recall', 'the-hollow-hills',
+    'thornpact-hexblade', 'starglass-arcanist', 'hedgewarden-tracker', 'dawnlight-priestess', 'ironhorn-engineer', 'boulderback-hurler', 'fathomless-stalker', 'brassbound-sentinel', 'volley', 'sanctuary', 'spring-tide', 'stampede', 'whetstone', 'the-thundering-plains', 'the-realms-united']);
 });
 
 test('version 2 codes round-trip and are short: under 100 characters for a 40-card deck with a short name', () => {
@@ -84,7 +87,7 @@ test('version 1 codes (stage L) still import; damaged, foreign and newer codes a
   assert.match(decodeDeck('UTCG9.AAAA').error, /newer version/);
   assert.match(decodeDeck('hello').error, /isn't a deck code/);
   // A card index past the list (from a newer game): refused, saying so.
-  const bytes = [2, 1, 77, 100];
+  const bytes = [2, 1, 77, 126];   // (stage B3: index 126; with 120 cards, 100 is a real one now)
   let h = 0x811c9dc5; for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
   const sum = (h ^ (h >>> 16)) & 0xffff;
   const raw = String.fromCharCode(...bytes, sum >> 8, sum & 0xff);

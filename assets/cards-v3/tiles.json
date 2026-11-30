@@ -10,5 +10,7 @@
  "the-drowned-reach": { "tileX": 800, "tileY": 420, "landmark": "the drowned lighthouse" },
  "the-rimefields": { "tileX": 820, "tileY": 400, "landmark": "the frozen siege engine under the ice spires" },
  "the-glass-dunes": { "tileX": 880, "tileY": 330, "landmark": "the great wave of black and amber glass" },
- "the-weeping-mere": { "tileX": 780, "tileY": 380, "landmark": "the sunken shrine weeping into the mere" }
+ "the-weeping-mere": { "tileX": 780, "tileY": 380, "landmark": "the sunken shrine weeping into the mere" },
+ "the-hollow-hills": { "tileX": 780, "tileY": 440, "landmark": "the barrow door glowing in the hillside" },
+ "the-thundering-plains": { "tileX": 740, "tileY": 380, "landmark": "the lightning-struck standing stone" }
 }

@@ -89,6 +89,12 @@ export const EFFECT_OPS = Object.freeze({
   freeze: 'Make it Frozen: Spent, and it stays Spent at the next Dawn, then thaws',
   // Stage B2 (Smoke and Mirrors): Veiled, by stage B1's rules: until it next attacks (reading c).
   veil: 'Make it Veiled (until it next attacks)',
+  // Stage B3 (Batch 2, sets 3 and 4; docs/49, docs/51, docs/57).
+  foresee: 'Foresee N: look at the top N cards of your Draw Pile; put any on the bottom and the rest back on top, in any order',
+  recall: 'Return the chosen creature card(s) from your Released Pile to your hand, at this Round\'s Level',
+  stripGuard: 'It loses Shield and Ward until Dusk',
+  noDamage: 'Your creature being attacked takes no damage from this attack',
+  tempGuard: 'It has a guard (Shield or Ward) until Dusk',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -111,6 +117,10 @@ export const EFFECT_TARGETS = Object.freeze({
   // Stage B2.
   eachEnemyAcross: 'each enemy creature across from it (in any lane it stands in)',
   eachEnemyThere: 'each enemy creature in the chosen Location (Eruption\'s Favour)',
+  // Stage B3.
+  rallied: 'the creature whose summoning set off this Rally',
+  eachBeside: 'each of its owner\'s creatures beside it (as Inspire defines "beside")',
+  besideChosen: 'each enemy creature beside the chosen creature',
 });
 
 // What a card asks you to choose when you play it.
@@ -134,7 +144,12 @@ export const TARGET_SPECS = Object.freeze({
   otherEnemyThere: 'another enemy creature in its target\'s Location (an On Attack: chosen as part of the Attack action)',
   // Stage B2 (Eruption): a Location with a creature of either side in it; it acts on the creatures of both sides there.
   anyLocation: 'a Location with a creature in it (either side)',
+  // Stage B3.
+  ownReleasedCreature: 'a creature card in your Released Pile',
+  ownReleasedCharacter: 'a Character card in your Released Pile',
+  enemyUpTo3: 'an enemy creature of Level 3 or less',
+  enemyUpTo5: 'an enemy creature of Level 5 or less',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage']);

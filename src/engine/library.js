@@ -34,6 +34,7 @@ function factsOf(def, extra = {}) {
   for (const f of forms) {
     Object.keys(f.keywords ?? {}).forEach((k) => keywords.add(k));
     if (f.trigger) { triggers.add(f.trigger.on); if (f.trigger.prime) triggers.add('prime'); }
+    if (f.trigger2) triggers.add(f.trigger2.on);
     for (const l of Object.values(f.levels ?? {})) {
       Object.keys(l.keywords ?? {}).forEach((k) => keywords.add(k));
       if (l.trigger) { triggers.add(l.trigger.on); if (l.trigger.prime) triggers.add('prime'); }

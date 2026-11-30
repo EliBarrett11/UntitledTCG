@@ -64,8 +64,8 @@ test('the 15 cards and Halden: valid, worded from their data, with docs/45\'s st
   // The Items at their rarities; the Market's pool now holds all 10 Items (reading 61).
   assert.deepEqual(['wraithbone-charm', 'tidebrew-tonic'].map((id) => [cardDef(id).rarity, cardDef(id).price, cardDef(id).kind]), [['Uncommon', 2, 'Held'], ['Common', 1, 'Consumed']]);
   const s = createGame(3, { decks: { p1: Array(40).fill('firebolt'), p2: Array(40).fill('parry') } });
-  assert.equal(s.market.pool.length + 1, 11);   // (stage B2: 11 with the Banner of the Crownlands)
-  assert.equal(gameItems(['firebolt']).length, 11);
+  assert.equal(s.market.pool.length + 1, 14);   // (stage B2: 11 with the Banner of the Crownlands)
+  assert.equal(gameItems(['firebolt']).length, 14);
 });
 
 // --- Veiled ------------------------------------------------------------------------------------------------------

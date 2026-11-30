@@ -30,6 +30,11 @@ const CHOSEN = {
   otherEnemyThere: "another enemy creature in its target's Location",
   // Stage B2 (Eruption).
   anyLocation: 'each creature in a Location',
+  // Stage B3.
+  ownReleasedCreature: 'a creature card from your Released Pile',
+  ownReleasedCharacter: 'a Character card from your Released Pile',
+  enemyUpTo3: 'an enemy creature of Level 3 or less',
+  enemyUpTo5: 'an enemy creature of Level 5 or less',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
 const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation']);
@@ -52,10 +57,14 @@ const TO = {
   // Stage B2: Vix's On Wounded; Eruption's Favour (the chosen Location).
   eachEnemyAcross: 'each enemy creature across from it',
   eachEnemyThere: 'each enemy creature in a Location',
+  // Stage B3: Oriel's Rally, Aveline's On Dawn, Quill's Prime and Volley's React.
+  rallied: 'that creature',
+  eachBeside: 'each creature beside it',
+  besideChosen: 'each enemy creature beside it',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
-const plurals = (word) => `${word}${/s$/.test(word) ? '' : 's'}`;
+const plurals = (word) => (['Tideborn'].includes(word) ? word : `${word}${/s$/.test(word) ? '' : 's'}`);
 // ctx: { named: the chosen target was named earlier in this effect, point: the trigger's point }
 const who = (o, spec, ctx = {}) => {
   const to = o.to ?? 'chosen';
@@ -66,6 +75,7 @@ const who = (o, spec, ctx = {}) => {
   }
   if (!TO[to]) throw new Error(`No wording for target "${to}"`);
   if (to === 'eachOwnOther' && o.filter) return `each of your other ${plurals(groupName(o.filter))}`;
+  if (to === 'eachOwn' && o.filter) return `each of your ${plurals(groupName(o.filter))}`;
   // (On Attack: the other enemies in its target's Location.)
   if (to === 'eachOtherEnemyThere' && ctx.point === 'attack') return "each other enemy creature in its target's Location";
   return TO[to];
@@ -108,6 +118,12 @@ export function opClause(o, spec = 'none', ctx = {}) {
     case 'freeze': return `make ${w()} Frozen`;
     // Stage B2 (Smoke and Mirrors).
     case 'veil': return `make ${w()} Veiled`;
+    // Stage B3.
+    case 'foresee': return `Foresee ${n}`;
+    case 'recall': return `return ${w()} to your hand`;
+    case 'stripGuard': return `${w()} loses Shield and Ward until Dusk`;
+    case 'noDamage': return `${w()} takes no damage from this attack`;
+    case 'tempGuard': return `a ${o.guard} until Dusk to ${w()}`;
     case 'cancel': return 'the attack does nothing';
     case 'attackBonus': {
       if (!WHEN[o.when]) throw new Error(`No wording for an attack bonus "${o.when}"`);
@@ -122,7 +138,7 @@ export function effectText(ops, spec = 'none', point = null) {
   let named = false;
   return ops.map((o) => {
     const line = sentence(opClause(o, spec, { named, point }));
-    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus'].includes(o.op)) named = true;
+    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage'].includes(o.op)) named = true;
     return line;
   }).join(' ');
 }
@@ -166,6 +182,12 @@ function primeExtras(prime, trigger) {
     if (!trigger?.ops?.some((x) => x.op === 'damage')) throw new Error('"Prime: the On Summon deals N damage instead" needs an On Summon that deals damage');
     out.push(`**${PRIME_PREFIX}:** The On Summon deals ${prime.summonDamage} damage instead.`);
   }
+  // Stage B3: Posy's "draw 2 cards instead", Kestra's "it also takes 2 damage", Mott's "return two instead", Quill's
+  // "it also hits each enemy creature beside that one".
+  if (prime?.summonDraw) out.push(`**${PRIME_PREFIX}:** The On Summon draws ${prime.summonDraw} cards instead.`);
+  if (prime?.alsoDamage) out.push(`**${PRIME_PREFIX}:** It also takes ${prime.alsoDamage} damage.`);
+  if (prime?.recallCount) out.push(`**${PRIME_PREFIX}:** The On Summon returns ${prime.recallCount === 2 ? 'two' : prime.recallCount} instead.`);
+  if (prime?.besideToo) out.push(`**${PRIME_PREFIX}:** It also hits each enemy creature beside that one.`);
   if (prime?.forGood) {
     const o = trigger?.ops?.find((x) => x.op === 'tempAttack');
     if (!o) throw new Error('"Prime: … is for good" needs an until-Dusk Attack change');
@@ -175,10 +197,12 @@ function primeExtras(prime, trigger) {
 }
 // A creature form's lines at a Level: its keywords, then its trigger (a Level may change the trigger), then its
 // "Prime:" abilities (stage N): Prime keywords ("**Prime:** Ambush"), a Prime trigger, and "**Prime:** Choose both".
-export function creatureLines(keywords = {}, trigger = null, prime = null) {
+export function creatureLines(keywords = {}, trigger = null, prime = null, trigger2 = null) {
   return [
     ...Object.entries(keywords).map(([k, v]) => keywordLine(k, v)),
     ...(trigger ? [triggerLine(trigger)] : []),
+    // (Stage B3: a second trigger of its own: Bramwell's On Summon and Triumph.)
+    ...(trigger2 ? [triggerLine(trigger2)] : []),
     ...Object.entries(prime?.keywords ?? {}).map(([k, v]) => `**${PRIME_PREFIX}:** ${keywordLine(k, v)}`),
     ...(prime?.trigger ? [triggerLine(prime.trigger, true)] : []),
     ...(prime?.chooseBoth ? [`**${PRIME_PREFIX}:** Choose both`] : []),
@@ -193,6 +217,8 @@ export function heldText(ops) {
     if (o.op === 'health') return `+${o.amount} Health.`;
     if (o.op === 'guard') return `Its holder has a ${o.guard}.`;
     if (o.op === 'keyword') return `${keywordLine(o.keyword, o.amount)}.`;
+    // Stage B3 (Hoarfrost Wand, rule 4 of docs/49).
+    if (o.op === 'attackKind') return `Its holder's attacks are ${o.kind}.`;
     throw new Error(`No wording for a Held op "${o.op}"`);
   }).join(' ');
 }
@@ -213,6 +239,8 @@ export function passiveText(ops) {
     else if (o.op === 'duskDamage') out.push(`At Dusk, each creature here takes ${o.amount} damage.`);
     // Stage B2 (The Weeping Mere, rule 2 of docs/47).
     else if (o.op === 'noHeal') out.push("Creatures here can't be healed.");
+    // Stage B3 (The Hollow Hills).
+    else if (o.op === 'defeatDraw') out.push(`When a creature here is defeated, its owner draws ${plural(o.amount, 'card')}.`);
     else throw new Error(`No wording for a passive op "${o.op}"`);
   }
   return out.join(' ');
@@ -226,5 +254,7 @@ export function questText(q) {
   if (q.kind === 'primeSummons') return `Summon ${q.need} ${q.need === 1 ? 'creature' : 'creatures'} at ${q.need === 1 ? 'its' : 'their'} Prime.`;
   // Stage B2 (rule 1 of docs/47): "Place N Locations."
   if (q.kind === 'placeLocations') return `Place ${plural(q.need, 'Location')}.`;
+  // Stage B3 (rule 1 of docs/51): "Summon creatures from N different Realms."
+  if (q.kind === 'realms') return `Summon creatures from ${q.need} different Realms.`;
   throw new Error(`No wording for a Quest "${q.kind}"`);
 }

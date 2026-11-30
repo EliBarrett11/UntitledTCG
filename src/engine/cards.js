@@ -52,8 +52,8 @@ export const primeRoundOf = (def) => (def.series === 'Legendary' || def.prime ==
 
 // Stage N: a card's triggers. Its main trigger (a Level may change it) and its "Prime:" trigger, if any (on the form, or
 // on the Prime Level's entry). A "Prime:" trigger works only if it was summoned at its Prime (game.js checks that).
-export function triggersOf(trigger, prime) {
-  return [trigger, prime?.trigger ? { ...prime.trigger, prime: true } : null].filter(Boolean).map((t) => structuredClone(t));
+export function triggersOf(trigger, prime, trigger2 = null) {
+  return [trigger, trigger2, prime?.trigger ? { ...prime.trigger, prime: true } : null].filter(Boolean).map((t) => structuredClone(t));
 }
 // Its keywords: the form's, plus its "Prime:" keywords when it's at its Prime Level (so they come with it when summoned).
 const keywordsAt = (keywords, prime, stage) => ({ ...structuredClone(keywords ?? {}), ...(stage === 'prime' ? structuredClone(prime?.keywords ?? {}) : {}) });
@@ -64,7 +64,9 @@ export function creatureAtLevel(def, level, uid) {
   const trigger = entry.trigger ?? form.trigger ?? null;
   const prime = entry.prime ?? form.prime ?? null;
   const stage = stageAt(def, level);
-  const triggers = triggersOf(trigger, prime);
+  // (Stage B3: a form or Level may have a second trigger of its own.)
+  const trigger2 = entry.trigger2 ?? form.trigger2 ?? null;
+  const triggers = triggersOf(trigger, prime, trigger2);
   return {
     uid, id: def.id, form: form.id, cardType: def.cardType, name: form.name, art: form.art ?? null, series: def.series, level,
     prime: def.series === 'Legendary' ? level : def.prime ?? null, primeRound: primeRoundOf(def), stage: stageAt(def, level),
@@ -90,6 +92,7 @@ function primeExtrasAt(prime, stage) {
   if (prime.inspireHealth) out.inspireHealth = prime.inspireHealth;
   if (prime.forGood) out.forGood = true;
   if (prime.summonDamage) out.summonDamage = prime.summonDamage;
+  for (const k of ['summonDraw', 'alsoDamage', 'recallCount', 'besideToo']) if (prime[k]) out[k] = prime[k];
   return out;
 }
 

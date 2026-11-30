@@ -53,9 +53,9 @@ test('the 15 cards, The Weeping Mere and Saelin: valid, worded from their data, 
   // The Banner: Held, price 3, Rare; the Market's pool now holds all 11 Items.
   const banner = cardDef('banner-of-the-crownlands');
   assert.deepEqual([banner.kind, banner.price, banner.rarity], ['Held', 3, 'Rare']);
-  assert.equal(gameItems(['firebolt']).length, 11);
+  assert.equal(gameItems(['firebolt']).length, 14);
   const s = createGame(1, { decks: { p1: ['firebolt'], p2: ['firebolt'] } });
-  assert.equal(s.market.pool.length + 1, 11);
+  assert.equal(s.market.pool.length + 1, 14);
   // The Glass Dunes: 3 lanes, 2 Rounds; The Weeping Mere: 2 lanes, no countdown, its Legendary's.
   assert.deepEqual([cardDef('the-glass-dunes').width, cardDef('the-glass-dunes').rounds], [3, 2]);
   assert.deepEqual([cardDef('the-weeping-mere').width, cardDef('the-weeping-mere').rounds, cardDef('the-weeping-mere').legendaryOf], [2, null, 'the-mere-queen']);
