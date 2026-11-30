@@ -112,6 +112,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 - **Traits:** every Character has a Class and a Race. Traits carry no rules of their own until a keyword, trigger or effect refers to them.
 - **Affiliations** (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and Realm. A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.
 - **Realm replaces Home Group** (decided by Elliott, 29 November 2026): every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm. Realm is the category Characters and Monsters share. Realms never limit a new Monster's design: a Monster is designed first, on its own merits, and then given the Realm it fits best.
+  - **Monster kinds** so far: Beast, Construct, Dragon, Elemental, Giant, Horror, Spirit, Treant and Undead. **Construct** (stage B2; the Cogforged, the first): built war engines rather than living things. Like every kind, it carries no rules of its own until a card names it.
   - **The Realms** (approved by Elliott for V1, 29 November 2026; docs/41 section 3): The Crownlands, The Hearthvales, The Thornwood, The Mistveil, The Highpeaks, The Red Steppe, The Barrowmoor, The Emberwastes, The Frostmarch and The Sunken Coast. Campaign Creatures have a Realm too.
 - **Stats:**
   - **Attack:** the damage it deals.
@@ -142,7 +143,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 
 ### 7.2 Legendaries are two lanes wide (stage R; 2 lanes since stage U, decided by Elliott, 29 November 2026)
 
-This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw). Campaign Creatures are not Legendaries (8.4).
+This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw, The Mere-Queen). Campaign Creatures are not Legendaries (8.4).
 - **Summoning:** a Legendary needs **2 adjacent empty spaces** on its owner's side, in lanes with no Location (the Wilds). Its player chooses where (with the placement preview). It takes both spaces. If no such place exists, it can't be summoned.
 - **Its Location** arrives on those 2 lanes, on both sides, at the same moment:
   - it never overlaps another Location, and no Location can be placed over it or over any of its lanes;
@@ -153,6 +154,7 @@ This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw). Campaign
   - it's never in a deck; when removed, it leaves the match.
 - **The Ashen Wyrm's Location:** **The Ashfall**, 2 lanes. "Creatures here have −1 Attack." Attack can't go below 0. (Approved by Elliott with New Cards Batch 1.)
 - **The Deepmaw's Location:** **The Drowned Reach**, 2 lanes. "At Dusk, each creature here takes 1 damage." The Deepmaw itself isn't affected. (Approved by Elliott with New Cards Batch 1, 23 November 2026.)
+- **The Mere-Queen's Location:** **The Weeping Mere**, 2 lanes. "Creatures here can't be healed": healing, Regrow and Drain do nothing to creatures there. The Mere-Queen herself isn't affected. (Approved by Elliott with New Cards Batch 2, set 2, 30 November 2026.)
 - **A Legendary is one creature.** It attacks and is attacked once. Its Shield or Ward, if any, guards its Location as normal. "In its Location" means its own Location's 2 lanes.
 - **Defeat, the Released Pile and Renown** work as for any creature.
 - **In the Last Battle,** its Location is removed like the others, and the Legendary stays 2 lanes wide. If the Last Battle starts while it's on the field, nothing moves.
@@ -233,6 +235,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - A defeated Campaign Creature goes to the Released Pile.
 - **Quests** the engine can count: defeats, Locations dominated (each Location at a Dusk is 1; the Last Battle is 1), damage to the enemy Warlord, and Items bought from the Market.
 - **Prime summons** (approved by Elliott, 30 November 2026): "Summon N creatures at their Prime" counts each creature its owner summons at its Prime Level. Campaign Creatures count: they're always Prime.
+- **Place Locations** (approved by Elliott, 30 November 2026; The Drowned Fleet): "Place N Locations" counts each Location its owner places. A Legendary's own Location doesn't count (it isn't placed).
 - **Campaign lengths** (approved by Elliott, 23 November 2026): every Campaign is a **Side-Quest** (meant for the early game), **mid-length** (the mid-game) or **long** (the late game, like Lady Corwen's Commission). Its Campaign Creature's Level follows its length: **Level 4** for a Side-Quest, **Level 6** for a mid-length Campaign, **Level 8** for a long one. Campaign Creatures always arrive at their Prime.
 
 ## 9. Locations
@@ -315,6 +318,9 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **Regrow X** | At each Dawn, it heals X (at the Dawn healing step). (Approved by Elliott, 30 November 2026.) |
 | **Inspire X** | The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends. (Approved by Elliott, 30 November 2026.) |
 | **Cleave** | When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target's side, as for Inspire). (Approved by Elliott, 30 November 2026.) |
+| **Overrun** | When its attack defeats a creature, the damage left over goes to the enemy Warlord, and earns Renown as Warlord damage does. (Approved by Elliott, 30 November 2026.) |
+| **Shroud** | Enemy Actions, Events and Items can't target it. Effects that don't target (for example "each enemy creature in a Location") still reach it. (Approved by Elliott, 30 November 2026.) |
+| **Siege X** | It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun's leftover damage. (Approved by Elliott, 30 November 2026.) |
 
 **Drain can heal your Warlord** (Hester's Prime, approved by Elliott, 30 November 2026): "heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.
 
@@ -470,6 +476,27 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 70. **"Another enemy creature in its target's Location"** (Cairnlight Shade's On Attack) is chosen as part of the Attack action, like an On Summon's target. With none there, or when it attacks the enemy Warlord, it does nothing; if the chosen creature has gone by then, it does nothing.
 71. **The card wording** follows the game's templates, as Batch 1's did: "this gets +1 Attack for good" reads "+1 Attack to it"; "Prime: Triumph: also draw 1 card" reads "Prime: Triumph: Draw 1 card." (it resolves after the main Triumph); "Gain 2 Gold and heal 2 to…" reads "Gain 2 Gold. Heal 2 to…"; "gets Regrow 1 for good" reads "Regrow 1 for good to…"; The Rimefields' second sentence is Chill's own tip. Neris's elder form is "Neris, the Deepmother" (docs/45; the art notes call her "Saltwhisper Deepmother").
 72. **The Long Winter's "in a Location"** works as every "in a Location" effect does (section 12): a placed Location, a single Wilds lane, or the whole battlefield in the Last Battle.
+
+### Readings from stage B2: needing Elliott's approval
+
+*Built from docs/55 and docs/47, with the readings found while building (73–88).*
+
+73. **Grizzik in the Wilds.** docs/55 says that summoned in the Wilds his On Summon "hits the enemy creatures in the Wilds". Built as every "in its Location" effect works (reading 3): in the Wilds it hits the enemy creature in his own lane only, as Deepforge Priest's heal and The Ashen Wyrm's On Summon do. If Elliott meant every enemy creature in all the Wilds lanes, that's a change for this card alone.
+74. **Overrun's leftover damage** is the damage its attack dealt (after Armour) beyond the Health the creature it attacked had left. Only the creature it attacked counts, not a Cleave defeat. An Undying creature left at 1 Health wasn't defeated, so nothing carries over. It goes to the Warlord whatever guards stand there, counts for "Deal N damage to the enemy Warlord" Quests, and applies even if the attacker falls in the same trade (the damage was already dealt).
+75. **Shroud** stops a player's Actions (React, Adapt and Strat), Events and Items from choosing it; a React can't name a Shroud attacker. An Adapt or Strat whose target has gained Shroud since it was chosen fizzles. Creatures' own triggers (an On Summon's target) and Campaign Orders aren't Actions, Events or Items, so they can still target it; Location targets ("each enemy creature in a Location") still reach it.
+76. **Siege** adds to the attack's damage on the Warlord before a React's "the attack deals N less damage" takes its share.
+77. **"Can't be healed"** covers heals, full heals, Regrow, Drain and a Location's Dawn heal. Gaining Health (+Health for good or until Dusk, Tinker) isn't healing and still works. A Drain creature there still deals its damage, and Hester's Prime still heals her Warlord.
+78. **Faelan's Prime** ("each of your creatures in its Location becomes Active") includes Faelan herself, so she arrives and is made Active; it thaws Frozen creatures (reading 52). In the Wilds it reaches only her own lane.
+79. **The Mere-Queen's −1 Attack for good** never takes Attack below 0, and it's lasting like any "for good" change.
+80. **Eruption** is offered on any Location with a creature of either side in it (once per Wilds lane). Without Favour it hits your own creatures there too; with Favour, only the enemy's. It doesn't target, so Shroud creatures there are hit.
+81. **Smoke and Mirrors' "Veiled (until it next attacks or uses an ability)"** follows stage B1's reading c: only attacking ends Veiled. Making a creature Veiled again restores the veil it lost.
+82. **Durgan's Rally (Dwarf)** counts every other Dwarf creature summoned on your side, Campaign Creatures (Halden) included, as docs/55 says; it doesn't count Durgan himself.
+83. **Vix's "each enemy creature across from it"** is the enemy creature in the lane it stands in; a 2-lane enemy across from it counts once.
+84. **Grizzik's "Prime: the On Summon deals 2 damage instead"** replaces the 1; the Mastermind's own On Summon deals 2 at any Level.
+85. **Placing Locations** counts when the Location is placed, even if it later expires; a Legendary's own Location never counts.
+86. **Overrun from The Glass Dunes** belongs to creatures standing there at the moment of the attack, like any Location passive.
+87. **The card wording** follows the game's templates (as reading 71): "this gets +1 Attack for good" reads "+1 Attack to it"; "becomes Active" reads "Make … Active"; "gets −1 Attack for good" reads "−1 Attack to …"; Siege Ladders' Adapt and Smoke and Mirrors' React are two sentences each; "becomes Veiled" reads "Make … Veiled"; the Banner's "Its holder has Inspire 1" reads "Inspire 1." (as Wraithbone Charm's "Drain."). Grizzik's Prime reads "**Prime:** The On Summon deals 2 damage instead."
+88. **Saelin's "Prime"** in docs/47 is the rule every Campaign Creature follows: always at its Prime (8.4).
 
 ### Open questions
 

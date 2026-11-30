@@ -788,10 +788,9 @@ const RESOLVE = {
     d = target.kind === 'creature' ? s.players[foe].row[target.space] : null;
     if (target.kind === 'creature' && d?.uid !== targetUid) { a.spent = true; return fizzle(s, who, `${a.name}'s attack`, 'its target is gone'); }
     // A React may make the attack deal less damage (minimum 0); an On Attack may make it deal more.
-    const dmg0 = Math.max(0, a.attack + (pending.bonus ?? 0) - (pending.reduce ?? 0));
-    // 12.1 Siege X (stage B2): +X damage when it attacks the enemy Warlord.
+    // 12.1 Siege X (stage B2): +X damage when it attacks the enemy Warlord (a React's "deals N less" still reduces it).
     const siege = !d ? keywordAmount(a, 'siege') : 0;
-    const dmg = dmg0 + siege;
+    const dmg = Math.max(0, a.attack + (pending.bonus ?? 0) + siege - (pending.reduce ?? 0));
     if (!d) {
       a.spent = true;
       if (siege > 0) emit(s, 'siege', { who, from, uid: a.uid, amount: siege });

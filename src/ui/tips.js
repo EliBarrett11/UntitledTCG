@@ -33,6 +33,12 @@ export const TIP_TERMS = [
   ...K('onWounded', ['On Wounded'], 'trigger', '#ffad6b'),
   ...K('conquest', ['Conquest'], 'trigger', '#ffad6b'),
   ...K('exerted', ['Exerted'], 'rule · Exert', '#ffcf5a'),
+  // (Stage B2: Batch 2, set 2's keywords, "can't be healed" and the Construct kind.)
+  ...K('overrun', ['Overrun'], 'keyword', '#f0c86e'),
+  ...K('shroud', ['Shroud'], 'keyword', '#f0c86e'),
+  ...K('siege', ['Siege'], 'keyword', '#f0c86e'),
+  ...K('cantBeHealed', ["can't be healed"], 'rule · Location', '#c8d0dc'),
+  ...K('construct', ['Construct'], 'Monster kind', '#c9b58e'),
   ...K('rally', ['Rally'], 'trigger', '#ffad6b'),
   ...K('onAttack', ['On Attack'], 'trigger', '#ffad6b'),
   ...K('onDawn', ['On Dawn'], 'trigger', '#ffad6b'),

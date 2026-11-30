@@ -201,6 +201,16 @@ export const GLOSSARY = Object.freeze({
     'when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.'], see: ['exert'] },
   primeSummons: { term: 'Prime summons', section: '8.4', names: ['at their Prime'], quotes: [
     '"Summon N creatures at their Prime" counts each creature its owner summons at its Prime Level. Campaign Creatures count: they\'re always Prime.'], see: ['quest', 'prime'] },
+  // Stage B2 (New Cards Batch 2, set 2: approved by Elliott, 30 November 2026).
+  overrun: { term: 'Overrun', section: '12.1', names: ['Overrun'], quotes: ['When its attack defeats a creature, the damage left over goes to the enemy Warlord, and earns Renown as Warlord damage does.'], see: ['warlord', 'siege'] },
+  shroud: { term: 'Shroud', section: '12.1', names: ['Shroud'], quotes: ["Enemy Actions, Events and Items can't target it. Effects that don't target (for example \"each enemy creature in a Location\") still reach it."], see: ['ward'] },
+  siege: { term: 'Siege X', section: '12.1', names: ['Siege'], quotes: ["It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun's leftover damage."], see: ['warlord', 'overrun'] },
+  placeLocations: { term: 'Place Locations', section: '8.4', names: ['Place 3 Locations', 'Place N Locations'], quotes: [
+    '"Place N Locations" counts each Location its owner places. A Legendary\'s own Location doesn\'t count (it isn\'t placed).'], see: ['quest', 'location'] },
+  cantBeHealed: { term: "Can't be healed", section: '7.2', names: ["can't be healed"], quotes: [
+    '"Creatures here can\'t be healed": healing, Regrow and Drain do nothing to creatures there. The Mere-Queen herself isn\'t affected.'], see: ['legendary'] },
+  construct: { term: 'Construct', section: '7', names: ['Construct', 'Constructs'], quotes: [
+    'Construct (stage B2; the Cogforged, the first): built war engines rather than living things. Like every kind, it carries no rules of its own until a card names it.'], see: ['affiliation'] },
   gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 
