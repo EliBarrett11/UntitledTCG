@@ -28,7 +28,7 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
-const STAGE = 'u2';
+const STAGE = 'b1';
 const SEED = 7;
 
 // Each scene: a URL, then optional real-input steps to reach it.
@@ -152,6 +152,21 @@ const SCENES = [
   { name: 'n-page', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Maren'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="lanternhall-minstrel"]', 0); await clickTop(p, '[data-lib-card="lanternhall-minstrel"] .lib-page', 0); await p.waitForSelector('#codex:not([hidden]) .cx-elv', { timeout: 5000 }).catch(() => {}); }, need: '#codex:not([hidden]) .cx-elv' },
   // Stage N2: Frozen on the board, its Codex line and tip; Knives in the Dark in the Library (Art Pending until its art).
   { name: 'n2-frozen', query: '?seed=10&scene=n2-frozen&pace=100000', need: '[data-cell="p1:6"] .tag-frozen' },
+  // Stage B1 (New Cards Batch 2, set 1): a board of the new cards with Inspire's links and Veiled; Hester's "Summon,
+  // Exerted"; Snikkit's veil falling away as it attacks; Cleave hitting three; the Shade's On Attack pick; The Barrow
+  // Vigil completing; a Veiled creature in the Codex; the Library filtered by a new affiliation and keyword.
+  { name: 'b1-board', query: '?seed=4&scene=b1-board&pace=100000', need: '.inspire-link' },
+  { name: 'b1-hester-menu', query: '?seed=4&scene=b1-hester&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await p.waitForTimeout(400); }, need: '.menu-item.exerted' },
+  { name: 'b1-hester-exerted', query: '?seed=4&scene=b1-hester&pace=300', steps: async (p) => { await clickTop(p, '.hand-card', 0); await clickTop(p, '.menu-item.exerted', 0); await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:2"]', 0); await p.waitForFunction(() => window.__match.state().players.p1.row[6] && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); }, need: '[data-cell="p1:6"] .slot-card' },
+  { name: 'b1-veiled', query: '?seed=4&scene=b1-veiled&pace=100000', need: '[data-cell="p1:0"] .mk-veil' },
+  { name: 'b1-veiled-after', query: '?seed=4&scene=b1-veiled&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.row[0]?.unveiled && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); }, need: '[data-cell="p1:0"] .slot-card' },
+  { name: 'b1-cleave', query: '?seed=4&scene=b1-cleave&go=1&pace=300', steps: async (p) => { await p.waitForFunction((t) => [...document.querySelectorAll('body *')].some((e) => e.childElementCount === 0 && e.textContent.trim() === t), 'CLEAVE', { timeout: 60000, polling: 30 }); await p.waitForTimeout(60); }, need: '.slot-card' },
+  { name: 'b1-shade-pick', query: '?seed=4&scene=b1-shade&pace=100000', steps: async (p) => { await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:4"]', 0); }, need: '[data-cell="p2:5"][data-pick]' },
+  { name: 'b1-vigil', query: '?seed=4&scene=b1-vigil&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.quests[0]?.complete && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(1500); }, need: '.hand-card.reward' },
+  { name: 'b1-codex-veiled', query: '?seed=4&scene=b1-veiled&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="0"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="veiled"]' },
+  { name: 'b1-library', query: '?screen=library', steps: async (p) => {
+    for (const v of ['ancestry:Goblin', 'ancestry:Tideborn', 'class:Warlock', 'class:Druid', 'kind:Giant', 'kind:Spirit', 'kind:Horror']) await scrollClick(p, `[data-lib="chip"][data-g="affiliation"][data-v="${v}"]`, 0);
+  }, need: '.lf-chip.on[data-v="kind:Horror"]' },
   { name: 'n2-frozen-codex', query: '?seed=10&scene=n2-frozen&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="6"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="frozen"]' },
   { name: 'n2-tip-chill', query: '?seed=10&scene=n2-frozen&pace=100000', steps: async (p) => { await hoverText(p, 'Chill', '.slot-card'); }, need: '.kw-tip' },
   { name: 'n2-knives', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Knives'); await p.waitForTimeout(300); await hoverTop(p, '[data-lib-card="knives-in-the-dark"]', 0); }, need: '[data-lib-card="knives-in-the-dark"]' },
@@ -159,7 +174,7 @@ const SCENES = [
 ];
 // The labels on the painted map, checked for contrast in these scenes.
 const CONTRAST = new Set(['opening-board', 'mid', 'lastbattle', 'tiles', 'a-tiles-2-4', 'a-tiles-3', 'r-wyrm', 'n-board', 'n-deepmaw', 'n2-frozen']);
-const SHOT_ALL_SIZES = new Set(['u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
+const SHOT_ALL_SIZES = new Set(['b1-board', 'b1-hester-menu', 'b1-hester-exerted', 'b1-veiled', 'b1-veiled-after', 'b1-cleave', 'b1-shade-pick', 'b1-vigil', 'b1-codex-veiled', 'b1-library', 'u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
 
 async function topPoint(p, sel, i) {
   return p.evaluate(([s, k]) => {

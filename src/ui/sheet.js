@@ -49,7 +49,13 @@ export function runSheet(params) {
   } else if (mode === 'full') {
     const firsts = [];
     const seen = new Set();
-    for (const c of cards) { const k = c.form ?? c.id; if (!seen.has(k)) { seen.add(k); firsts.push(c); } }   // one per form: its first Level
+    // (Stage B1: &ids=a,b,… limits it to those cards and their Campaign Creatures, each form at its Prime Level when
+    // that form holds it: the contact sheet of a new set.)
+    const ids = params.get('ids') ? new Set(params.get('ids').split(',')) : null;
+    const lcOf = new Map(CARDS.filter((d) => d.campaignCreature).map((d) => [d.campaignCreature.id, d.id]));
+    const pool = ids ? cards.filter((c) => ids.has(c.id) || ids.has(lcOf.get(c.id))) : cards;
+    const pick = (c) => (ids && c.prime && pool.some((x) => x.form === c.form && x.level === c.prime) ? pool.find((x) => x.form === c.form && x.level === c.prime) : c);
+    for (const c of pool) { const k = c.form ?? c.id; if (!seen.has(k)) { seen.add(k); firsts.push(pick(c)); } }   // one per form: its first Level
     // The Codex (opened from the title screen) shows each series' line of Levels under its card (stage F).
     const codex = params.get('from') === 'title';
     html = `<div class="sheet-grid">${firsts.map((c) => cell(`${c.name}${isCreature(c) ? ` · L${c.campaignCreature ? '★' : c.level}` : ''}`, `<div class="sheet-card" data-sheet-card>${renderCard(c, { size: 'full' })}</div>${codex ? `<div class="sheet-series">${seriesLine(c)}</div>` : ''}`)).join('')}</div>`;

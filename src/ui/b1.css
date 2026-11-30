@@ -28,3 +28,8 @@ body.low-motion .mk-veil { animation: none; opacity: .45; }
 .inspire-link.to-left i { animation-direction: reverse; }
 @keyframes inspire-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
 body.low-motion .inspire-link i { animation: none; }
+
+/* A Spent token's 4° tilt dips its lower corners about 6 px; in your row that met a hand card's PRIME tab just below the
+   board (found by stage B1's fuller boards). Lifted 4 px it clears the tab and still clears a Location's label above.
+   (A 2-lane token doesn't tilt.) */
+.cell:not(.top-row) .slot-card.spent:not(.wide) { transform: translateY(-4px) rotate(-4deg); }

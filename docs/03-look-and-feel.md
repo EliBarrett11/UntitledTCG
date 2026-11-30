@@ -941,3 +941,23 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
 5. **Crowded Prime tabs shorten**, left to right: a tab that would meet the next card's tab becomes "★ NEXT ROUND", then the star alone. The card's hover preview still shows the full "PRIME NEXT ROUND". The rightmost tab keeps its full words.
 6. **A refused placement says its reason once,** in the ghost's pill, which flashes as the ghost shakes; there's no toast. In your own row the pill sits inside the ghost, under its crown edge, clear of the prompt bar. A refused drop, where the preview goes with the card, says the reason in a toast.
 7. **The Market card's coin shows the price you pay now;** in Fresh Stock and Clearance the standard price sits beside it in a small dark pill, struck through in red. The card's hover preview shows the same.
+
+## 28. Readings from stage B1 (New Cards Batch 2, set 1): needing Elliott's approval
+
+1. **"Summon, Exerted"** is its own row in the hand menu, beside "Summon", with the Exert rune and an amber edge. Its line says what it costs ("2 Energy, 1 of it from Exert") and what the "Exerted:" line will do. An Action with an "Exerted:" mode offers "Adapt, Exerted" the same way. With a shortfall only the Exerted row is offered (the Exert is spent either way). A card with no "Exerted:" line never shows it.
+2. **On a card,** an Action mode's "Exerted:" alternative is in bold amber inside its mode ("Draw 2 cards. **Exerted:** Draw 3 cards instead."); a creature's "Exerted: On Summon" line reads like "Prime: On Summon".
+3. **Veiled** shows as a soft, slowly drifting shadow veil over the token, and the art is a little dimmed. The veil tears and blows away when the creature attacks. A Veiled enemy isn't lit as a target when you choose one.
+4. **Inspire** shows as a thin gold link across the gap from the inspirer to each creature beside it, carrying a small "+1" (or "+2") badge, with light flowing toward the creature it inspires. When the inspirer arrives, a gold beam runs to each neighbour and their Attack ticks up.
+5. **The other cues** (docs/52 section 5), all from the painted kit, within the budgets (700–900 ms):
+   - **Drain:** a dark crimson stream from the damaged creature into the drainer, which flushes and heals.
+   - **Regrow:** leaves and a soft green glow at Dawn.
+   - **Cleave:** a wide slash through the target that carries on into each creature beside it.
+   - **Triumph:** a gold burst with a few stars.
+   - **On Wounded:** a flash, a shockwave and a red surge.
+   - **Conquest:** gold rays and a laurel at Dusk.
+   - **Exerted:** amber lightning and runes on the card as it's played.
+   - **The Long Winter:** a frost crust closing over each target.
+
+   No new texture was needed.
+6. **Cairnlight Shade's On Attack:** after you click its target, the other enemies in that Location are lit and the prompt asks you to choose one. With only one there, it's chosen for you.
+7. **A Spent token in your row** sits 4 px higher than before. Its tilt dipped a corner onto the hand's PRIME tabs on a full board; 2-lane tokens don't tilt.
