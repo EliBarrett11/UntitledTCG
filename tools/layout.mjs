@@ -223,7 +223,15 @@ async function clickTop(p, sel, i) { const pt = await topPoint(p, sel, i); if (p
 // (Stage N: a Library chip or card may be below the fold: brought into view first, then clicked where it's on top.)
 async function seen(p, sel, i = 0) { await p.evaluate(([s, k]) => document.querySelectorAll(s)[k]?.scrollIntoView({ block: 'center' }), [sel, i]); await p.waitForTimeout(150); }
 // (Stage B1: wait out any camera shake or push-in, so the stage sits still when it is judged.)
-async function calm(p) { await p.waitForFunction(() => { const st = document.getElementById('stage'); return !st.style.translate && !st.style.scale; }, null, { timeout: 20000, polling: 50 }); }
+async function calm(p) {
+  // Your turn again (the enemy has finished answering), nothing playing, and the stage still for 1.5 s.
+  await p.waitForFunction(() => {
+    const m = window.__match, s = m.state(), st = document.getElementById('stage');
+    const quiet = s.phase === 'battle' && !s.reactWindow && s.turn === 'p1' && !m.presenting() && !st.style.translate && !st.style.scale;
+    window.__calmSince = quiet ? (window.__calmSince ?? performance.now()) : null;
+    return quiet && performance.now() - window.__calmSince > 1500;
+  }, null, { timeout: 60000, polling: 50 });
+}
 async function scrollClick(p, sel, i = 0) { await seen(p, sel, i); await clickTop(p, sel, i); }
 
 // Everything the page checks about itself (in stage pixels, so every size is judged the same way).
