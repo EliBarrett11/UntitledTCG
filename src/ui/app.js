@@ -739,7 +739,7 @@ export function startApp(params) {
     me.baseEnergy = Math.max(me.baseEnergy, energy);
     syncBonuses(s);
   };
-  const b3Go = (find) => { if (params.get('go')) { const a = find(); if (a) setTimeout(() => act(a), 600); } };
+  const b3Go = (find) => { if (params.get('go')) { const a = find(); if (a) setTimeout(() => act(a), 1500); } };
   const B3_SCENES = {
     'b3-foresee': () => {
       B2_SCENES['b2-board']();

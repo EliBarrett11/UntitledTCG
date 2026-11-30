@@ -247,6 +247,9 @@ function tabNum(cls, x, y, n, trend, px, title, label) {
 // --- The text panel -------------------------------------------------------------------------------------------
 // About how many lines a run of text takes in the rules box (Alegreya Sans 14.5 px, 288 px wide).
 const linesOfAt = (s, perLine = 44) => Math.max(1, Math.ceil(String(s).replace(/<[^>]+>/g, '').length / perLine));
+// (Stage B3: an Action's mode text is estimated by wrapping its words, as the browser does, at 34 letters a line in its
+// narrow column; the length alone ran high for some (Mending Prayer) and low for others (Frost Lance's long Strat).)
+const wrapLinesAt = (s, perLine) => { let n = 1; let cur = 0; for (const w of String(s).replace(/<[^>]+>/g, '').split(' ')) { const add = (cur ? 1 : 0) + w.length; if (cur + add > perLine && cur) { n += 1; cur = w.length; } else cur += add; } return n; };
 // (Stage B2: a long line, four keywords as on the Cogforged Colossus, closes up its letter-spacing to stay in the box.)
 const KW = (t) => `<div class="cv-kw nowrap${t.length > 30 ? ' kw-long' : ''}" data-z="text">${esc(t)}</div>`;
 const RULE = (html, cls = '') => `<div class="cv-rule ${cls}" data-z="text">${energyHtml(html)}</div>`;
@@ -275,7 +278,7 @@ function fullRules(c, opts, dense = false) {
   switch (c.cardType) {
     case 'Action': {
       const rows = Object.entries(c.modes).map(([m, x], i, all) => `<div class="cv-mode${i === all.length - 1 ? ' last' : ''}" data-z="text"><span class="cv-mode-name nowrap" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span><span class="cv-mode-text">${modeHtml(x.text)}</span><span class="cv-mode-cost nowrap">${CRYSTAL_ICON}${x.cost}</span></div>`);
-      const lines = Object.values(c.modes).reduce((n, x) => n + linesOf(x.text, 30), 0);
+      const lines = Object.values(c.modes).reduce((n, x) => n + wrapLinesAt(x.text, dense ? 41 : 34), 0);
       add(`<div class="cv-modes">${rows.join('')}</div>`, lines, Object.keys(c.modes).length * 12);
       // One target for every mode: its words, from the wording templates.
       const specs = [...new Set(Object.values(c.modes).map((x) => x.target))];
@@ -386,7 +389,8 @@ export function renderCard(c, opts = {}) {
     rules = fullRules(c, opts);
     // (Stage N: rules too tall for the room above the lowest panel line are set dense.)
     const room = H - (creature ? 64 : 24) - 80 - titleH - ((creature ? 250 : 236) - titleH);
-    if (rules.h > room + DENSE_SLACK) rules = { ...fullRules(c, opts, true), dense: true };
+    // (Stage B3: with the word-wrapped estimate, an Action needs no slack.)
+    if (rules.h > room + (c.cardType === 'Action' ? 0 : DENSE_SLACK)) rules = { ...fullRules(c, opts, true), dense: true };
   }
   let panel;
   if (token) panel = 336;

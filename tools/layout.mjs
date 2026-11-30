@@ -28,9 +28,15 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
-const STAGE = 'b2';
+const STAGE = 'b3';
 // (Stage B2: the contact sheet shows the new set: its 15 cards, The Weeping Mere and Saelin.)
-const SHEET_IDS = ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'the-weeping-mere', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet'];
+// (Stage B3: all 60 Batch 2 cards, sets 1 to 4, with their Campaign Creatures (Halden, Saelin, Aelinor) and The Weeping
+// Mere, the Mere-Queen's Location.)
+const BATCH2_IDS = ['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw', 'blood-pact', 'wild-growth', 'the-long-winter', 'wraithbone-charm', 'tidebrew-tonic', 'the-rimefields', 'the-barrow-vigil',
+  'wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'the-weeping-mere', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet',
+  'tealeaf-diviner', 'hoarfrost-mage', 'dustrunner-raider', 'reedsong-cantor', 'lichlamp-mourner', 'deepdelver-sapper', 'rimebound-barrow-knight', 'bramblehog', 'stormcrest-drake', 'foresight', 'frost-lance', 'harvest-festival', 'hoarfrost-wand', 'scroll-of-recall', 'the-hollow-hills',
+  'thornpact-hexblade', 'starglass-arcanist', 'hedgewarden-tracker', 'dawnlight-priestess', 'ironhorn-engineer', 'boulderback-hurler', 'fathomless-stalker', 'brassbound-sentinel', 'volley', 'sanctuary', 'spring-tide', 'stampede', 'whetstone', 'the-thundering-plains', 'the-realms-united'];
+const SHEET_IDS = BATCH2_IDS;
 const SEED = 7;
 
 // Each scene: a URL, then optional real-input steps to reach it.
@@ -168,6 +174,39 @@ const SCENES = [
   { name: 'b1-codex-veiled', query: '?seed=4&scene=b1-veiled&pace=100000', steps: async (p) => { await rightClickTop(p, '[data-hover="board"][data-who="p1"][data-space="0"]', 0); }, need: '#codex:not([hidden]) .cx-gl[data-gl="veiled"]' },
   // Stage B2: set 2 on the board; The Mere-Queen and The Weeping Mere; an Overrun into the Warlord; Shroud refused as a
   // spell's target; Grizzik's On Summon; The Drowned Fleet completing; Shroud's Codex entry; the Construct filter.
+  // Stage B3: a Foresee choice and a Released Pile return, both by real input; Nessa, Sanctuary and The Realms United.
+  { name: 'b3-foresee', query: '?seed=4&scene=b3-foresee&pace=300', steps: async (p) => {
+    await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await clickTop(p, '[data-cell="p1:7"]', 0);
+    await p.waitForSelector('[data-region="foresee"]', { timeout: 60000 }); await p.waitForFunction(() => !window.__match.presenting(), null, { timeout: 60000, polling: 100 });
+    await clickTop(p, '.fs-card .fs-face', 0); await clickTop(p, '[data-act="fs-right"]', 0); await p.mouse.move(5, 5); await p.waitForTimeout(300);
+  }, need: '[data-region="foresee"] .fs-card.to-bottom' },
+  { name: 'b3-foresee-done', query: '?seed=4&scene=b3-foresee&pace=300', steps: async (p) => {
+    await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await clickTop(p, '[data-cell="p1:7"]', 0);
+    await p.waitForSelector('[data-region="foresee"]', { timeout: 60000 }); await p.waitForFunction(() => !window.__match.presenting(), null, { timeout: 60000, polling: 100 });
+    const want = await p.evaluate(() => { const c = window.__match.state().choices[0]; return { top: [c.uids[2], c.uids[1]], bottom: c.uids[0] }; });
+    await clickTop(p, '.fs-card .fs-face', 0);                     // (the first card to the bottom)
+    await clickTop(p, '[data-act="fs-left"]', 2);                   // (the last back on top moves up: it is drawn first)
+    await clickTop(p, '[data-act="fs-done"]', 0);
+    await p.waitForFunction(() => !window.__match.state().choices?.length && !window.__match.presenting(), null, { timeout: 60000, polling: 100 });
+    const got = await p.evaluate(() => { const s = window.__match.state(); const me = s.players.p1; return { hand: me.hand.map((c) => c.uid), bottom: me.drawPile[me.drawPile.length - 1]?.uid }; });
+    if (got.bottom !== want.bottom || !want.top.every((u) => got.hand.includes(u))) throw new Error(`Foresee by real input went wrong: ${JSON.stringify({ want, got })}`);
+    await p.waitForTimeout(600); await calm(p);
+  }, need: '[data-cell="p1:7"] .slot-card' },
+  { name: 'b3-mott-menu', query: '?seed=4&scene=b3-mott&pace=300', steps: async (p) => { await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await p.mouse.move(5, 5); await p.waitForTimeout(300); }, need: '.menu-item' },   // (space 7 is the only empty space: the Released Pile menu comes straight after Summon)
+  { name: 'b3-mott-return', query: '?seed=4&scene=b3-mott&pace=300', steps: async (p) => {
+    await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 1);
+    await p.waitForFunction(() => document.body.dataset.effect === 'effect.recall', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(450);
+  }, need: '[data-cell="p1:7"] .slot-card' },
+  { name: 'b3-mott-after', query: '?seed=4&scene=b3-mott&pace=300', steps: async (p) => {
+    await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 1);
+    await p.waitForFunction(() => window.__match.state().players.p1.hand.some((c) => c.uid === 'b3-rel-kestra') && !window.__match.presenting(), null, { timeout: 60000, polling: 100 });
+    await p.waitForTimeout(600); await calm(p);
+  }, need: '.hand-card[data-uid="b3-rel-kestra"]' },
+  { name: 'b3-nessa', query: '?seed=4&scene=b3-nessa&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => document.body.dataset.effect === 'effect.guardStrip', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(420); }, need: '[data-cell="p1:7"] .slot-card' },
+  { name: 'b3-sanctuary', query: '?seed=4&scene=b3-sanctuary&pace=300&timer=off', steps: async (p) => { await p.waitForSelector('[data-region="react-moment"] .rx-plate', { timeout: 60000 }); await clickTop(p, '.rx-plate[data-i="0"]', 0); await p.waitForFunction(() => document.body.dataset.effect === 'effect.noDamage', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(500); }, need: '.slot-card' },
+  { name: 'b3-sanctuary-moment', query: '?seed=4&scene=b3-sanctuary&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="attack"]' },
+  { name: 'b3-realms-after', query: '?seed=4&scene=b3-realms&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.quests[0]?.complete && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(1500); await calm(p); }, need: '.hand-card.reward' },
+  { name: 'b3-library', query: '?screen=library', steps: async (p) => { await p.fill('.lib-search', 'Foresee'); await p.waitForTimeout(400); }, need: '[data-lib-card="tealeaf-diviner"]' },
   { name: 'b2-board', query: '?seed=4&scene=b2-board&pace=100000', need: '[data-cell="p1:0"] .mk-shroud' },
   { name: 'b2-overrun', query: '?seed=4&scene=b2-overrun&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => document.body.dataset.effect === 'kw.overrun', null, { timeout: 60000, polling: 20 }); await p.waitForTimeout(560); }, need: '.slot-card' },
   { name: 'b2-shroud-refused', query: '?seed=4&scene=b2-shroud&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await clickTop(p, '.menu-item', 0); await clickTop(p, '[data-cell="p2:7"]', 0); await p.mouse.move(5, 5); await p.waitForTimeout(200); }, need: '[data-cell="p2:7"] .tag-shroud' },
@@ -187,7 +226,7 @@ const SCENES = [
 ];
 // The labels on the painted map, checked for contrast in these scenes.
 const CONTRAST = new Set(['opening-board', 'mid', 'lastbattle', 'tiles', 'a-tiles-2-4', 'a-tiles-3', 'r-wyrm', 'n-board', 'n-deepmaw', 'n2-frozen']);
-const SHOT_ALL_SIZES = new Set(['b2-board', 'b2-overrun', 'b2-shroud-refused', 'b2-grizzik', 'b2-fleet', 'b2-codex-shroud', 'b2-library', 'b1-board', 'b1-hester-menu', 'b1-hester-exerted', 'b1-veiled', 'b1-veiled-after', 'b1-cleave', 'b1-shade-pick', 'b1-vigil', 'b1-codex-veiled', 'b1-library', 'u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
+const SHOT_ALL_SIZES = new Set(['b3-foresee', 'b3-foresee-done', 'b3-mott-menu', 'b3-mott-return', 'b3-mott-after', 'b3-nessa', 'b3-sanctuary', 'b3-sanctuary-moment', 'b3-realms-after', 'b3-library', 'b2-board', 'b2-overrun', 'b2-shroud-refused', 'b2-grizzik', 'b2-fleet', 'b2-codex-shroud', 'b2-library', 'b1-board', 'b1-hester-menu', 'b1-hester-exerted', 'b1-veiled', 'b1-veiled-after', 'b1-cleave', 'b1-shade-pick', 'b1-vigil', 'b1-codex-veiled', 'b1-library', 'u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
 
 async function topPoint(p, sel, i) {
   return p.evaluate(([s, k]) => {
