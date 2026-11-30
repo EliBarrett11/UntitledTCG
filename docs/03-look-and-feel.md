@@ -961,3 +961,18 @@ Built to `docs/archive/25-stage-l-prompt.md`. No rule changed. The rulebook's se
    No new texture was needed.
 6. **Cairnlight Shade's On Attack:** after you click its target, the other enemies in that Location are lit and the prompt asks you to choose one. With only one there, it's chosen for you.
 7. **A Spent token in your row** sits 4 px higher than before. Its tilt dipped a corner onto the hand's PRIME tabs on a full board; 2-lane tokens don't tilt.
+
+## 29. Readings from stage B2 (New Cards Batch 2, set 2): needing Elliott's approval
+
+1. **Shroud** shows as a pearl-grey mist drifting slowly round the token's edges, leaving its art and text clear. It's grey and silver on purpose: Ward is a cyan hex in the corner, and Veiled a blue shadow over the whole face. Built from the painted fog texture, so no new texture was needed. (docs/55 asks to be told if it still reads as Ward: in the screenshots it doesn't, but Elliott's eye decides.)
+2. **A Shroud creature as a spell's target:** while you choose a target for an Action, an Event or an Item, an enemy Shroud creature is dimmed and marked **SHROUD**. Clicking it shakes it and says why ("Maelis, the Wavecutter Stormhunter has Shroud: enemy Actions, Events and Items can't target it."), and the choice stays open.
+3. **The Mere-Queen's arrival** is her own cinematic, like the Wyrm's and the Deepmaw's: the board dims and greys round her two lanes, pale mist rolls in with a thin grey rain, her ghostlight veil rises and she lands; the water she leaves is a grey surge mark. Low motion: a grey mist, one soft flash and she fades in.
+4. **"Can't be healed":** a heal on a creature in The Weeping Mere blooms grey and withers, pale ash drifts down, and the token reads **NO HEALING**. The heal's "+N" isn't shown for it.
+5. **The other cues** (docs/55 section 4), from the painted kit, within the budgets:
+   - **Overrun:** a shockwave where the defeated creature stood, a streak and a slash carry on to the enemy Warlord, and it lands there with dust and debris; the Warlord's panel reads "−N".
+   - **Siege:** an earth burst, flying debris and a heavy slam on the Warlord, with SIEGE +X.
+   - **Grizzik's bombs:** a flaming bomb arcs to each creature hit, bursts in fire and debris, and leaves a scorch mark on the board. Vix's On Wounded and the Cinderborn's Triumph use a fire ring and flames with scorch marks.
+   - **Eruption:** a fire burst, debris and a scorch on the card (Favour: a ring of fire as well).
+   - **The war banner** (docs/54): raised over the holder of the Banner of the Crownlands, over Siege Ladders' creatures, for Conquest, and on an Inspire creature's arrival.
+   - **Smoke and Mirrors:** smoke puffs and a pale mist; **The Glass Dunes:** heat shimmer and amber glass shards; **The Weeping Mere:** grey mist and a dimming; **The Drowned Fleet:** a sea-green seal and a surge.
+6. **A Monster's name on its 2-lane token** steps down in size sooner: "Cogforged Golem" was judged to fit at full size and lost its last letters. The estimate of the name font's width was too small for lower-case letters.

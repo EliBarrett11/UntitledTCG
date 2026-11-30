@@ -1080,3 +1080,26 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - `b1-ri-exerted-menu`, `b1-ri-exerted-cue` and `b1-b1-hester-exerted`;
   - `b1-cleave-moment` (Cleave hitting three; the layout scene's own shot is taken once things settle), `b1-b1-vigil` and `b1-b1-shade-pick`;
   - `b1-b1-codex-veiled` and `b1-b1-library`.
+
+### B2: New Cards Batch 2, set 2 (30 November 2026)
+Built from `docs/55-stage-b2-prompt.md` and `docs/47`: the 15 cards, with The Weeping Mere and Saelin.
+- **Cards** (`docs/cards.json`, rebuilt into `src/data`; 93 cards, 90 for decks):
+  - Characters: Maelis (Wavecutter), Grizzik (Cinderfuse), Faelan (Thornheart), Caddoc (Gallant), Durgan (Hammerchant), Vix (Ashbound);
+  - Monsters: the Cogforged (the first **Construct**) and the Cinderborn;
+  - **The Mere-Queen,** Legendary Spirit, with her 2-lane Location **The Weeping Mere**;
+  - Siege Ladders, Smoke and Mirrors, Eruption, the Banner of the Crownlands (Rare), The Glass Dunes, The Drowned Fleet (with Saelin, Captain of the Drowned Fleet).
+  - The 33 crops are cut with `tools/artcrops.py` (only set 2's are kept: the art for sets 3 and 4 waits for its stage). The Glass Dunes and The Weeping Mere have their tile focus points.
+  - The Market pool holds 11 Items.
+- **Rules** (rulebook 7, 7.2, 8.4 and 12.1), each with tests:
+  - Overrun, Shroud and Siege;
+  - the place-Locations Quest;
+  - "can't be healed";
+  - the `veil` effect (Smoke and Mirrors), and Attack never below 0 for good.
+  - A React, an Adapt or a Strat that targets a creature can't choose an enemy Shroud creature, and fizzles if its target gains Shroud before it resolves.
+- **AI:** values Shroud, Overrun and Siege. Its look-ahead already sees the damage they and Grizzik's bombs do, and `legalActions` keeps its spells off Shroud creatures.
+- **Interface:** a pearl-mist Shroud mark; Shroud creatures refused as a spell's target, with the reason; tips and Codex entries for Overrun, Shroud, Siege, "can't be healed" and Construct; Library filters from the data.
+- **Effects:** Overrun, Siege, the greyed heal, the Mere-Queen's own cinematic, Grizzik's bombs, the Cinderborn's and Vix's fire, and every new card's signatures. The war banner is used for Siege Ladders, the Banner, Conquest and Inspire (the docs/54 textures were already in from stage B1).
+- **Other fixes:**
+  - A 2-lane token's name steps down in size sooner: "Cogforged Golem" lost its last letters.
+  - New seed for one AI test (`r-rules`, the Wyrm summoned: 9 → 5), since the larger Market pool changes the draws.
+- **Scenes** (dev aids): `b2-board`, `b2-overrun`, `b2-shroud`, `b2-grizzik` and `b2-fleet` (`&go=1` plays the moment). The contact sheet shows the new set.
