@@ -340,5 +340,65 @@
  },
  "knives-in-the-dark": {
   "cardX": 800
+ },
+ "halden-the-barrow-warden": {
+  "cardX": 820
+ },
+ "the-barrow-vigil": {
+  "cardX": 768
+ },
+ "wraithbone-charm": {
+  "cardX": 730
+ },
+ "tidebrew-tonic": {
+  "cardX": 750
+ },
+ "the-rimefields": {
+  "cardX": 768
+ },
+ "the-long-winter": {
+  "cardX": 820
+ },
+ "gloamtide-horror": {
+  "cardX": 660
+ },
+ "cairnlight-revenant": {
+  "cardX": 768
+ },
+ "cairnlight-wisp": {
+  "cardX": 720
+ },
+ "wild-growth": {
+  "cardX": 780
+ },
+ "gloamtide-lurker": {
+  "cardX": 800
+ },
+ "cairnlight-shade": {
+  "cardX": 730
+ },
+ "gloamtide-maw": {
+  "cardX": 720
+ },
+ "blood-pact": {
+  "cardX": 800
+ },
+ "hearthbell-abbot": {
+  "cardX": 700
+ },
+ "frosthewn-jarl": {
+  "cardX": 760
+ },
+ "frosthewn-youngling": {
+  "cardX": 760
+ },
+ "rimeguard-warchief": {
+  "cardX": 760
+ },
+ "rimeguard-shieldbearer": {
+  "cardX": 760
+ },
+ "hearthbell-acolyte": {
+  "cardX": 760
  }
 }
