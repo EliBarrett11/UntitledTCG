@@ -433,4 +433,16 @@ body.low-motion .map .lane-num, body.low-motion .map .lane-line, body.low-motion
 /* (A Location's or Legendary's ghost spans the whole map: its reason sits inside its lower edge.) */
 .place-layer.kind-location .pg-say, .place-layer.kind-legendary .pg-say { bottom: auto; top: 232px; }
 .place-layer.kind-summon .pg-say { bottom: auto; top: -40px; }
+/* (Stage U2, docs/44 B3: in your own row the pill sits inside the ghost, under its crown edge, clear of the prompt bar
+   above the row.) */
+.place-layer.kind-summon.who-p1 .pg-say { top: 46px; }
 body[data-place="location"] .prompt, body[data-place="legendary"] .prompt, body[data-place="summon"] .prompt { z-index: 60; }
+/* Stage U2 (docs/44 A2): a Monster's ghost (and a Legendary's creature over its tile) is cut to the Monster outline;
+   its rim and its hatching follow that edge, not a box around it. */
+.place-ghost .pg-rim { position: absolute; left: 0; overflow: visible; pointer-events: none; }
+.place-ghost.ok .pg-rim path { stroke: #ffd88a; filter: drop-shadow(0 0 8px rgba(255,200,90,.8)); }
+.place-ghost.bad .pg-rim path { stroke: #ff6b5a; filter: drop-shadow(0 0 7px rgba(255,70,50,.75)); }
+.place-ghost .pg-token { border-radius: 0; }
+.place-ghost.bad .pg-token::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,80,60,.16) 0 12px, transparent 12px 24px); }
+.place-layer.kind-summon .place-ghost.ok, .place-layer.kind-summon .place-ghost.bad { box-shadow: none; }
+.place-layer.kind-summon .place-ghost.bad::after { display: none; }

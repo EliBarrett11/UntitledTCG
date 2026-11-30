@@ -137,6 +137,87 @@ for (const [w, h] of SIZES) {
       await p.close();
     }
   }
+
+  // --- 3. Playing a Campaign reward (stage U2, Elliott's bug A1) ---------------------------------------------------
+  {
+    const ready = (p, uid) => p.waitForSelector(`.hand-card[data-uid="${uid}"][data-act="hand"]`, { timeout: 90000 }).then(() => p.waitForTimeout(500));
+    const onBoard = (p, uid) => p.evaluate((u) => { const el = document.querySelector(`.slot-card[data-uid="${u}"]`); return el ? `${el.dataset.who}:${el.dataset.space}` : ''; }, uid);
+    const clickCard = async (p, uid) => { const c = await centre(p, `.hand-card[data-uid="${uid}"]`); await p.mouse.move(c.x, c.y, { steps: 3 }); await p.mouse.click(c.x, c.y); await p.waitForTimeout(400); };
+    // a. The same Round: complete the Quest by an attack, then on your next turn click Rook and a space.
+    {
+      const p = await open('?seed=10&scene=u-quests&pace=200', '[data-act="attacker"]');
+      const atk = await centre(p, '[data-act="attacker"]');
+      await p.mouse.click(atk.x, atk.y); await p.waitForTimeout(400);
+      const tgt = await centre(p, '[data-cell="p2:7"]');
+      await p.mouse.click(tgt.x, tgt.y);
+      const uid = 'lc-quest-scene-p1-the-bounty-board';
+      const round = await p.evaluate(() => document.body.dataset.round ?? '');
+      await ready(p, uid);
+      await clickCard(p, uid);
+      const step = (await data(p)).step;
+      const cell = await centre(p, '[data-cell="p1:3"]');
+      await p.mouse.click(cell.x, cell.y); await p.waitForTimeout(3500);
+      const where = await onBoard(p, uid);
+      check(step.startsWith('sel:space') && where === 'p1:3', `${tag} the same Round, the next turn: Rook clicked, then a space: summoned at ${where || 'nowhere'} (step ${step}, Round ${round} → ${await p.evaluate(() => document.body.dataset.round ?? '')})`);
+      await p.screenshot({ path: join(shots, `u-ri-reward-played-${tag}.png`) });
+      await p.close();
+    }
+    // b. A Round later, by drag: Rook dragged onto a space.
+    {
+      const p = await open('?seed=10&scene=u-later', '.hand-card.reward');
+      const uid = 'lc-quest-scene-p1-the-bounty-board';
+      await ready(p, uid);
+      const c = await centre(p, `.hand-card[data-uid="${uid}"]`);
+      const cell = await centre(p, '[data-cell="p1:4"]');
+      await p.mouse.move(c.x, c.y); await p.mouse.down();
+      await p.mouse.move(c.x, c.y - 30, { steps: 4 }); await p.mouse.move(cell.x, cell.y, { steps: 12 }); await p.waitForTimeout(300);
+      await p.mouse.up(); await p.waitForTimeout(3500);
+      const where = await onBoard(p, uid);
+      check(where === 'p1:4', `${tag} a Round later, by drag: Rook summoned at ${where || 'nowhere'}`);
+      await p.close();
+    }
+    // c. A Round later, Oakheart (a Monster, 2 lanes): clicked, then placed into lanes 4–5 with the preview.
+    {
+      const p = await open('?seed=10&scene=u-later&camp=the-grove-accord', '.hand-card.reward');
+      const uid = 'lc-quest-scene-p1-the-bounty-board';
+      await ready(p, uid);
+      await clickCard(p, uid);
+      const pt = await S(p, laneX(4), 650);
+      await p.mouse.move(pt.x, pt.y, { steps: 5 }); await p.waitForTimeout(300);
+      const say = await p.evaluate(() => document.querySelector('.place-ghost:not([hidden]) .pg-say')?.textContent ?? '');
+      await p.screenshot({ path: join(shots, `u-ri-reward-oakheart-preview-${tag}.png`) });
+      await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(4000);
+      const where = await onBoard(p, uid);
+      check(where === 'p1:3', `${tag} a Round later, Oakheart clicked into lanes 4–5 ("${say}"): summoned at ${where || 'nowhere'}`);
+      await p.screenshot({ path: join(shots, `u-ri-reward-oakheart-placed-${tag}.png`) });
+      await p.close();
+    }
+  }
+
+  // --- 4. Every Item from the Market (stage U2, A3: the pool holds every Item in the game) -------------------------
+  for (const item of ['healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'venomglass-dagger', 'warhorn-of-the-vanguard', 'cinderfeather-amulet']) {
+    if (tag !== '1920x1080' && !process.env.ALL_ITEMS) break;   // (one size: the Market panel's own checks run at all three)
+    const p = await open(`?seed=10&scene=u-market&phase=market&item=${item}`, '[data-act="buy-market"]');
+    const heldNow = () => p.evaluate(() => [...document.querySelectorAll('.slot-card .cv-held, .slot-card .wide-held')].map((x) => x.textContent));
+    const heldBefore = await heldNow();
+    const b = await centre(p, '[data-act="buy-market"]');
+    await p.mouse.click(b.x, b.y); await p.waitForTimeout(500);
+    let d = await data(p);
+    // (Choose its target, if it asks: the first lit one.)
+    if (d.step.startsWith('sel:')) {
+      const t = await centre(p, '[data-pick]:not([data-pick^="place"])');
+      if (t) { await p.mouse.click(t.x, t.y); await p.waitForTimeout(400); }
+      d = await data(p);
+      if (d.step.startsWith('sel:') || d.step === 'menu') { const m = await centre(p, '.menu-item'); if (m) await p.mouse.click(m.x, m.y); }
+    }
+    await p.waitForTimeout(3000);
+    const sold = await p.evaluate((id) => ({ soldOut: /sold out/i.test(document.querySelector('[data-region="market"]')?.textContent ?? ''), stillOnSale: !!document.querySelector(`[data-region="market"] [data-card="${id}"]`), held: [...document.querySelectorAll('.slot-card .cv-held, .slot-card .wide-held')].map((x) => x.textContent) }), item);
+    const name = item.replace(/-/g, ' ').toUpperCase().replace('S SALVE', "'S SALVE");
+    const needHeld = ['tower-shield', 'runed-blade', 'venomglass-dagger', 'cinderfeather-amulet'].includes(item);
+    const count = (l) => l.filter((x) => x === name).length;
+    check(sold.soldOut && !sold.stillOnSale && (!needHeld || count(sold.held) === count(heldBefore) + 1), `${tag} ${item}: bought from the Market by clicks and used${needHeld ? `, now held (${count(heldBefore)} → ${count(sold.held)} on the board)` : ''}`);
+    await p.close();
+  }
 }
 await browser.close();
 server.close();

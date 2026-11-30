@@ -138,7 +138,7 @@ export const GLOSSARY = Object.freeze({
     'Fresh Stock (the first 2 turns): price +50%, rounded down.', 'Market Price (the middle turns): the standard price.', 'Clearance (the last 2 turns): price −50%, rounded down.',
     'Short Stock: with 3 or 4 turns, Fresh Stock and Clearance are 1 turn each, with Market Price between.', 'Minimum price 1: no Item is ever free.'], see: ['market', 'stock'] },
   market: { term: 'The Market', section: '10', names: ['Market'], quotes: [
-    'The Market: one shared pool, starting with one copy of each Item that appears in either deck, and one Item on sale, always shown with its Stock'], see: ['stock'] },
+    'The Market: one shared pool, starting with one copy of every Item in the game, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and one Item on sale, always shown with its Stock'], see: ['stock'] },
   stock: { term: 'Stock', section: '10', names: ['Stock'], quotes: [
     'Its Stock is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3.', 'Each turn taken by either player in the Battle Phase uses 1 Stock.'] },
   lastBattle: { term: 'The Last Battle', section: '11', names: ['Last Battle'], quotes: [

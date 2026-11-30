@@ -8,7 +8,7 @@ import { RULES } from '../engine/rules.js';
 import { wideRefusal, locationRefusal } from '../engine/game.js';
 import { esc, artOf } from './text.js';
 import { LANE_W, ROW_Y } from './view.js';
-import { TOKEN_H } from './cards.js';
+import { TOKEN_H, wideOutline } from './cards.js';
 
 export const MAP_X = 24;   // (the map's place on the stage: board.css .map)
 const TILE_TOP = 8;
@@ -54,9 +54,10 @@ export function placeLayerHtml(s, place, { dragging = false } = {}) {
   const marks = starts.map((st) => `<i class="place-start" data-pick="place:${st}" data-start="${st}" title="${lanesWord(st, place.width)}" style="left:${((st + place.width / 2) * LANE_W).toFixed(1)}px;top:${top + h - 22}px"></i>`).join('');
   const art = artOf(place.card);
   const tileArt = place.kind === 'location' ? art : place.ownLocation ? artOf({ id: place.ownLocation, cardType: 'Location' }) : null;
-  const token = place.kind !== 'location' ? `<div class="pg-token" style="top:${ROW_Y[place.who] - (tall ? TILE_TOP : top)}px;height:${TOKEN_H}px">${art ? `<span class="pg-art" style="background-image:url('${esc(art)}')"></span>` : '<span class="pg-art pending"></span>'}<span class="pg-name">${esc(place.name.split(',')[0])}</span></div>` : '';
+  const tokTop = ROW_Y[place.who] - (tall ? TILE_TOP : top);
+  const token = place.kind !== 'location' ? `<div class="pg-token" style="top:${tokTop}px;height:${TOKEN_H}px">${art ? `<span class="pg-art" style="background-image:url('${esc(art)}')"></span>` : '<span class="pg-art pending"></span>'}<span class="pg-name">${esc(place.name.split(',')[0])}</span></div>${place.width > 1 ? `<svg class="pg-rim" style="top:${tokTop}px" height="${TOKEN_H}" aria-hidden="true"><path d="" fill="none" stroke-width="3"/></svg>` : ''}` : '';
   const tile = tall ? `<div class="pg-tile">${tileArt ? `<span class="pg-art" style="background-image:url('${esc(tileArt)}')"></span>` : '<span class="pg-art pending"></span>'}${place.kind === 'location' ? `<span class="pg-name big">${esc(place.name.toUpperCase())}</span>` : ''}</div>` : '';
-  return `<div class="place-layer kind-${place.kind}${dragging ? ' dragging' : ''}" data-region="place" data-width="${place.width}">
+  return `<div class="place-layer kind-${place.kind} who-${place.who}${dragging ? ' dragging' : ''}" data-region="place" data-width="${place.width}">
     ${lanes}${marks}
     <div class="place-ghost" hidden style="top:${top}px;height:${h}px">${tile}${token}<div class="pg-say"></div></div>
   </div>`;
@@ -73,6 +74,18 @@ export function showGhost(layer, s, place, start) {
   g.classList.toggle('ok', !reason);
   g.classList.toggle('bad', !!reason);
   g.dataset.start = String(start);
+  // (Stage U2: a Monster's ghost has the Monster's own outline, made for its width, and its rim follows that edge.)
+  const tok = g.querySelector('.pg-token');
+  if (tok && place.width > 1) {
+    const tw = place.width * LANE_W - 8;
+    if (tok.dataset.w !== String(tw)) {
+      const o = wideOutline(tw, TOKEN_H);
+      tok.dataset.w = String(tw);
+      tok.style.clipPath = `path('${o}')`;
+      const rim = g.querySelector('.pg-rim');
+      if (rim) { rim.setAttribute('viewBox', `0 0 ${tw} ${TOKEN_H}`); rim.setAttribute('width', tw); rim.querySelector('path').setAttribute('d', o); }
+    }
+  }
   const say = g.querySelector('.pg-say');
   say.textContent = reason ? `✕ ${reason}` : `✓ ${place.kind === 'location' ? 'Place it over' : 'Summon it into'} ${lanesWord(start, place.width)}`;
   for (const m of layer.querySelectorAll('.place-start')) m.classList.toggle('on', Number(m.dataset.start) === start);

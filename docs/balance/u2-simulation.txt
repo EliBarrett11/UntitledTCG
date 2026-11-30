@@ -1,0 +1,53 @@
+Simulated 200 AI-vs-AI matches with the first deck (seeds 1–200) in 114.7 s.
+Finished: 200. Failed: 0.
+Wins by seat: Player 1 104 (52.0%), Player 2 96 (48.0%), draws 0.
+Won by the player with Round 1 initiative: 99 of 200 (49.5%).
+How matches ended: renown 200.
+Match length: average 7.79 Rounds (standard deviation 1.15, median 8, range 5–11).
+  By Round: 5: 3, 6: 21, 7: 57, 8: 70, 9: 34, 10: 13, 11: 2.
+The Last Battle triggered in 197 of 200 matches (98.5%).
+Summons at Prime: 1794 of 4767 (37.6%). Retains: 388, of which for a Prime next Round: 365.
+Quest (Lady Corwen's Commission): completed 150 times of 400 possible (37.5%).
+  Round completed: median 6, middle half 5–7, range 4–10.
+Renown by source:
+  Location dominance         10297  32.4%
+  Defeats                     7950  25.0%
+  Damage to the Warlord       6718  21.1%
+  Favours                     3104  9.8%
+  Prime summons               2181  6.9%
+  Last Battle dominance       1248  3.9%
+  Quests                       320  1.0%
+Cards played (both players, all matches; per match in brackets):
+  Garrick, the Oathsworn Recruit    410  (2.05)  summoned 410
+  Fennick, the Hollowfoot Cutpurse    212  (1.06)  summoned 212
+  Corvin, the Ashen Spire Apprentice    631  (3.15)  summoned 631
+  Brenna, the Deepforge Acolyte     452  (2.26)  summoned 452
+  Ilyra, the Thornwood Scout        554  (2.77)  summoned 554
+  Gorran, the Ironhide Brawler      201  (1.00)  summoned 201
+  Gloomfang Whelp                   607  (3.04)  summoned 607
+  Barrow Wisp                       304  (1.52)  summoned 304
+  Stonehide Hatchling               260  (1.30)  summoned 260
+  Tilda, the Cinderwick Prodigy     289  (1.45)  summoned 289
+  Elowen, the Duskmere Novice       195  (0.97)  summoned 195
+  Mossback Sapling                  302  (1.51)  summoned 302
+  The Ashen Wyrm                    228  (1.14)  summoned 228
+  Firebolt                          969  (4.84)  strat 310, react 282, adapt 377
+  Parry                             941  (4.71)  adapt 269, react 672
+  Night Raid                         36  (0.18)  adapt 36
+  Mending Prayer                    317  (1.58)  react 268, adapt 47, strat 2
+  Call to Arms                      697  (3.48)  played 697
+  Rumour of Treasure                329  (1.65)  played 329
+  Desperate Gambit                  363  (1.81)  played 363
+  Healer's Salve                    509  (2.54)  bought from the Market 342, bought from hand 167
+  Draught of Vigour                 466  (2.33)  bought from the Market 404, bought from hand 62
+  Flask of Wildfire                 834  (4.17)  bought from hand 295, bought from the Market 539
+  Tower Shield                      419  (2.10)  bought from the Market 251, bought from hand 168
+  Runed Blade                       408  (2.04)  bought from the Market 215, bought from hand 193
+  Ironroot Pass                     410  (2.05)  placed 410
+  Emberfall Ruins                   413  (2.06)  placed 413
+  Mistveil Marshes                   92  (0.46)  placed 92
+  Lady Corwen's Commission           17  (0.09)  Campaign Order 17
+  Cinderfeather Amulet              128  (0.64)  bought from the Market 128
+  Venomglass Dagger                 251  (1.25)  bought from the Market 251
+  Warhorn of the Vanguard           407  (2.04)  bought from the Market 407
+Every card was played.

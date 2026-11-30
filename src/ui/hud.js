@@ -146,7 +146,7 @@ function marketPanel(s, ui) {
   const item = m.onSale;
   const stock = item ? `<span class="stock" data-codex="term" data-term="stock" title="The Item stays in stock for this many more turns">STOCK · <b>${m.stock}</b> TURN${m.stock === 1 ? '' : 'S'} LEFT</span>` : '';
   const body = item
-    ? `<div class="market-fit"><div class="market-card" data-hover="market" data-uid="${esc(item.uid)}">${renderCard(item, { size: 'mini' })}</div></div>${buyButton(s, ui, item)}`
+    ? `<div class="market-fit"><div class="market-card" data-hover="market" data-uid="${esc(item.uid)}">${renderCard(item, { size: 'mini', priceNow: marketPhase(s)?.price })}</div></div>${buyButton(s, ui, item)}`
     : `<div class="market-fit"><div class="sold-out">${m.soldOut ? 'SOLD OUT' : 'NOTHING ON SALE'}<div class="sub">${m.soldOut ? `Restocks after ${m.soldOut.by === HUMAN ? 'your' : `${foe(false)}'s`} next turn` : ''}</div></div></div>`;
   return `<div class="hud market-panel" data-region="market">
     <div class="market-head"><span class="cap" data-codex="term" data-term="market">THE MARKET</span>${stock}</div>

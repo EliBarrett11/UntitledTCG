@@ -2,7 +2,7 @@
 // Plays seeded matches with the first deck (docs/cards.json) on both sides, through applyAction only.
 // Reports wins by seat and by initiative, match length, Renown by source, the Round the Quest completes,
 // and how often each card is played. Fails (exit 1) on any exception, illegal state or stall.
-import { defineCards, deckProblems, isCreature, nameOf, cardDef } from '../src/engine/cards.js';
+import { defineCards, deckProblems, isCreature, nameOf, cardDef, gameItems } from '../src/engine/cards.js';
 import { CARDS, FIRST_DECK } from '../src/data/cards.js';
 import { createGame, applyAction, legalActions, actor, PLAYERS } from '../src/engine/game.js';
 import { chooseAction } from '../src/ai/ai.js';
@@ -144,7 +144,8 @@ function main() {
   console.log('Renown by source:');
   for (const [k, v] of Object.entries(renown).sort((a, b) => b[1] - a[1])) console.log(`  ${(NAMES[k] ?? k).padEnd(24)} ${String(v).padStart(7)}  ${pct(v, total)}`);
   console.log('Cards played (both players, all matches; per match in brackets):');
-  const ids = [...new Set(FIRST_DECK)];
+  // (Stage U2: the Market sells every Item in the game, so the Items outside the deck are listed too.)
+  const ids = [...new Set([...FIRST_DECK, ...gameItems(FIRST_DECK)])];
   for (const id of ids) {
     const t = tally[id] ?? {};
     const n = Object.values(t).reduce((a, b) => a + b, 0);

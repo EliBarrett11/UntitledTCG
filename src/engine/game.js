@@ -9,7 +9,7 @@
 import { RULES, SPEED_ORDER, levelFor, dominanceRenown, marketPhaseAt, phasePrice, MARKET_PHASES } from './rules.js';
 import { nextRandom, shuffle } from './random.js';
 import { newEnergy, refreshEnergy, canPay, payCost, energyLeft } from './energy.js';
-import { cardDef, cardAtRound, isCreature, campaignCreatureOf } from './cards.js';
+import { cardDef, cardAtRound, isCreature, campaignCreatureOf, gameItems } from './cards.js';
 import { MAX_CHAIN, PLAYER_OPS } from './abilities.js';
 
 export const PLAYERS = Object.freeze(['p1', 'p2']);
@@ -40,8 +40,9 @@ export function createGame(seed, { decks }) {
     }
     s.players[who] = p;
   }
-  // Step 3: the Market's pool holds one copy of each Item in either deck; the first goes on sale.
-  const itemIds = [...new Set(PLAYERS.flatMap((w) => decks[w]).filter((id) => cardDef(id).cardType === 'Item'))].sort();
+  // Step 3: the Market's pool holds one copy of every Item in the game, whatever the decks hold (Elliott, 30 November
+  // 2026; until stage U2 it was the Items in either deck); the first goes on sale.
+  const itemIds = gameItems(PLAYERS.flatMap((w) => decks[w]));
   s.market.pool = itemIds.map((id) => cardAtRound(id, 1, `market-${id}`));
   stockMarket(s, 'start');
   // Step 4: Round 1 begins with its Dawn. Initiative for Round 1 is drawn at random.

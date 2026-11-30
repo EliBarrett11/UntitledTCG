@@ -5,7 +5,9 @@ import { placementFor, placeLayerHtml, showGhost, hideGhost, startAt, refusalAt,
 import { RULES } from '../engine/rules.js';
 import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel } from '../engine/cards.js';
 import { CARDS, FIRST_DECK } from '../data/cards.js';
-import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger } from '../engine/game.js';
+// (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
+const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
+import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase } from '../engine/game.js';
 import { effectText } from '../engine/wording.js';
 import { chooseAction } from '../ai/ai.js';
 import { makeRng } from '../engine/random.js';
@@ -476,7 +478,8 @@ export function startApp(params) {
       them.quests = [camp(AI, 'the-siege-of-greywater', 4), camp(AI, 'the-grove-accord', 3, true), camp(AI, 'the-smugglers-run', 1)];
       if (!them.hand.some((c) => c.reward)) them.hand.push({ ...campaignCreatureOf(cardDef('the-grove-accord'), 'scene-oak'), reward: true, campaignId: 'the-grove-accord' });
       me.row = me.row.map(() => null); them.row = them.row.map(() => null);
-      s.locations = s.locations.filter((l) => !l.legendaryUid);
+      // (Lane 8 stays in the Wilds, whatever the seed's AI placed: a Location's bonus there would change the attack.)
+      s.locations = s.locations.filter((l) => !l.legendaryUid && l.start + l.width <= 7);
       me.row[7] = L('ironhide-brawler', 5, 'scene-gorran', { spent: false });
       them.row[7] = L('oathsworn-recruit', 4, 'scene-foe', { spent: true, currentHealth: 1 });
       them.hand = them.hand.filter((c) => c.cardType !== 'Action');   // (no React to turn the attack aside)
@@ -486,6 +489,28 @@ export function startApp(params) {
       U_SCENES['u-quests']();
       const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 7 && x.target?.kind === 'creature' && x.target.space === 7);
       if (a) setTimeout(() => act(a), 600);
+    },
+    // u-later: (stage U2) u-quests, the attack made and The Bounty Board completed by the engine, then both sides pass
+    // into the next Round: Rook, earned a Round ago, waits in your hand on your turn. ?camp=the-grove-accord gives
+    // Oakheart (2 lanes) instead.
+    'u-later': () => {
+      U_SCENES['u-quests']();
+      if (params.get('camp') === 'the-grove-accord') {
+        const me = s.players[HUMAN];
+        me.quests = me.quests.map((q) => (q.id === 'the-bounty-board' ? { ...q, id: 'the-grove-accord', name: cardDef('the-grove-accord').name, quest: { ...q.quest } } : q));
+        s.players[AI].quests = s.players[AI].quests.filter((q) => q.id !== 'the-grove-accord');
+        s.players[AI].hand = s.players[AI].hand.filter((c) => !c.reward);
+      }
+      if (s.phase === 'battle' && !s.reactWindow) s.turn = HUMAN;   // (the scene starts on your turn, whenever it's set up)
+      const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 7 && x.target?.kind === 'creature' && x.target.space === 7);
+      if (a) apply(a);
+      const r0 = s.round;
+      for (let i = 0; i < 12 && (s.round === r0 || s.turn !== HUMAN); i++) {
+        const pass = legalActions(s, s.turn, 'pass')[0];
+        if (!pass) break;
+        apply(pass);
+      }
+      ui.log.length = 0;
     },
     // u-place: for the placement preview's checks. Your hand: Ironroot Pass (a Location, 2 lanes), the Gloomfang Wolf (a
     // Monster, 2 lanes) and The Deepmaw (a Legendary, 2 lanes, with The Drowned Reach); Emberfall Ruins over lanes 6–8
@@ -504,12 +529,13 @@ export function startApp(params) {
       s.lastBattle = null;
       syncBonuses(s);
     },
-    // u-market: the Market in one phase (?phase=fresh|market|clearance), a 2-Gold Item on sale with 6 Stock.
+    // u-market: the Market in one phase (?phase=fresh|market|clearance), a 2-Gold Item on sale with 6 Stock (?item=id
+    // sells that Item instead, at its own price: stage U2).
     'u-market': () => {
       s = structuredClone(s);
       const m = s.market;
-      const item = cardAtRound('healers-salve', s.round, 'scene-market-item');
-      m.onSale = { ...item, price: 2, stock: 6 }; m.full = 6; m.soldOut = null;
+      const item = cardAtRound(params.get('item') ?? 'healers-salve', s.round, 'scene-market-item');
+      m.onSale = params.has('item') ? { ...item, stock: 6 } : { ...item, price: 2, stock: 6 }; m.full = 6; m.soldOut = null;
       m.stock = { fresh: 6, market: 4, clearance: 1 }[params.get('phase') ?? 'market'] ?? 4;
       s.players[HUMAN].gold = Math.max(s.players[HUMAN].gold, 4);
     },
@@ -874,16 +900,18 @@ export function startApp(params) {
     const card = s.players[HUMAN].hand.find((c) => c.uid === uid);
     const acts = only ?? mine().filter((a) => a.uid === uid && !(a.type === 'buyItem' && a.from === 'market'));
     const groups = [];
-    const add = (label, sub, filter) => { const list = acts.filter(filter); if (list.length) groups.push({ label, sub, list }); };
-    add('Summon', `${card.cost} Energy`, (a) => a.type === 'summon');
-    for (const m of ['adapt', 'strat']) if (card.modes?.[m]) add(MODE[m], `${card.modes[m].cost} Energy · ${card.modes[m].text}`, (a) => a.type === 'action' && a.mode === m);
-    add('Play', `Release ${card.release} · ${card.text ?? cardDef(card.id).text}`, (a) => a.type === 'event');
-    add('Buy and use', `${card.price} Gold`, (a) => a.type === 'buyItem');
-    add('Place', `over ${card.width} lanes for ${card.rounds} Rounds`, (a) => a.type === 'placeLocation');
-    add('Campaign Order', `${card.order?.cost} Energy · ${card.order?.text}`, (a) => a.type === 'campaignOrder');
+    // (Stage U2: a row's text is built only when it has actions: a Campaign reward isn't a deck card, so looking its
+    // text up for rows it doesn't need threw and the click died.)
+    const add = (label, sub, filter) => { const list = acts.filter(filter); if (list.length) groups.push({ label, sub: sub(), list }); };
+    add('Summon', () => (card.reward ? 'Free · a Campaign reward' : `${card.cost} Energy`), (a) => a.type === 'summon');
+    for (const m of ['adapt', 'strat']) if (card.modes?.[m]) add(MODE[m], () => `${card.modes[m].cost} Energy · ${card.modes[m].text}`, (a) => a.type === 'action' && a.mode === m);
+    add('Play', () => `Release ${card.release} · ${card.text ?? safeDef(card)?.text ?? ''}`, (a) => a.type === 'event');
+    add('Buy and use', () => `${card.price} Gold`, (a) => a.type === 'buyItem');
+    add('Place', () => `over ${card.width} lanes for ${card.rounds} Rounds`, (a) => a.type === 'placeLocation');
+    add('Campaign Order', () => `${card.order?.cost} Energy · ${card.order?.text}`, (a) => a.type === 'campaignOrder');
     // Stage P: a creature whose Prime is next Round says so on its Retain choice.
     const primeNext = card.stage === 'rising' && card.primeRound === s.round + 1;
-    add('Retain', `1 Energy · keep it through Dusk${primeNext ? ' · Prime next Round' : ''}`, (a) => a.type === 'retain');
+    add('Retain', () => `1 Energy · keep it through Dusk${primeNext ? ' · Prime next Round' : ''}`, (a) => a.type === 'retain');
     if (!groups.length) { refuseCard(uid); return toast(`${card.name} can't be played now.`); }
     ui.handSel = uid;
     if (groups.length === 1) { choose(groups[0].list, `${groups[0].label} ${card.name}`); return; }
@@ -1036,11 +1064,13 @@ export function startApp(params) {
     document.body.dataset.phase = s.phase;
     document.body.dataset.actor = actor(s) ?? '';
     document.body.dataset.react = s.reactWindow ? s.reactWindow.reactor : '';
+    document.body.dataset.round = String(s.round);
     document.body.dataset.step = ui.sel ? `sel:${ui.sel.field ?? ''}:${ui.sel.cands.length}:${ui.sel.release.length}` : ui.menu ? 'menu' : ui.settingsOpen ? 'settings' : 'idle';
     document.body.dataset.skips = String(skips);
     drawMoment();
     drawAim(true);
     afterDraw();
+    fitHandTabs();
     mountPlace();
     // (Stage U: a redraw while a card is being dragged, a toast's timer for one, keeps the dragged card and its
     // placement preview.)
@@ -1662,7 +1692,7 @@ export function startApp(params) {
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
     if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
-    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: {}, strip: true } : null;
+    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: marketPhase(s)?.price }, strip: true } : null;
     if (k === 'location') {
       const l = s.locations.find((x) => x.uid === el.dataset.loc);
       return l ? one(l.card, { lanes: lanesOf(l), roundsLeft: l.roundsLeft }) : null;
@@ -1675,6 +1705,28 @@ export function startApp(params) {
   }
 
   // --- Stage U: the placement preview (src/ui/placement.js) --------------------------------------------------------
+  // Stage U2 (docs/44 B1): no Prime tab in the hand covers another. Going left to right, a tab that would meet the next
+  // card's tab steps down to its shorter form ("NEXT ROUND"), then to the star alone (the full words stay in its tip).
+  function fitHandTabs() {
+    const tabs = [...stage.querySelectorAll('.hand-card .prime-tab')];
+    if (tabs.length < 2) return;
+    const meet = (a, b) => { const x = a.getBoundingClientRect(); const y = b.getBoundingClientRect(); return x.right + 2 > y.left && y.right + 2 > x.left && x.bottom > y.top && y.bottom > x.top; };
+    const level = new Map(tabs.map((t) => [t, 0]));
+    const shorten = (t) => {
+      const forms = (t.dataset.forms ?? '').split('|');
+      const f = level.get(t) + 1;
+      if (f >= forms.length) return false;
+      level.set(t, f);
+      t.querySelector('.pt-text').textContent = forms[f];
+      t.classList.toggle('star-only', !forms[f]);
+      return true;
+    };
+    // (Of two tabs that meet, the left one, the one the next card overlaps, shortens first.)
+    for (let i = 0; i < tabs.length - 1; i++) {
+      for (let guard = 0; guard < 6 && meet(tabs[i], tabs[i + 1]); guard++) if (!shorten(tabs[i]) && !shorten(tabs[i + 1])) break;
+    }
+  }
+
   function mountPlace(place = ui?.place, opts = {}) {
     stage.querySelector('[data-region="place"]')?.remove();
     if (!place || screen !== 'match') { lastPlaceX = null; if (document.body.dataset.place) document.body.dataset.place = ''; return null; }
@@ -1708,7 +1760,10 @@ export function startApp(params) {
     const g = placeLayer()?.querySelector('.place-ghost');
     if (g && !settings.lowMotion) g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }], { duration: 320 });
     document.body.dataset.refused = reason;
-    toast(reason);
+    // (Stage U2, docs/44 B3: the reason is said once, in the ghost's pill, which stays: no toast as well. A refused
+    // drop, where the preview goes with the card, says it in a toast instead.)
+    const say = g?.querySelector('.pg-say');
+    if (say && !settings.lowMotion) say.animate([{ filter: 'brightness(1.9)' }, { filter: 'brightness(1)' }], { duration: 420 });
   }
   stage.addEventListener('pointermove', (e) => {
     if (drag || !ui?.place) return;

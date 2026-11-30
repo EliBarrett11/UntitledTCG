@@ -83,6 +83,25 @@ function outline(kind, i) {
   if (kind === 'campaign') return `M${i},${i + 18} L${W / 2 - 46},${i + 18} L${W / 2},${i - 4} L${W / 2 + 46},${i + 18} L${W - i},${i + 18} ${bot} Z`;
   return `M${i + 6},${i + 14} H${W - i - 6} V${H - i - 14} H${i + 6} Z`;   // location
 }
+// Stage U2 (docs/44 A2): the Monster outline made for a token w px wide (2 lanes), i px inside its edge. The corner
+// sockets keep the card's size (its scale is set by the height, as on a 1-lane token), and the jagged crown edge is
+// repeated along the top at the card's own tooth size, never stretched: one run of 3 teeth per lane.
+export function wideOutline(w, h, i = 0) {
+  const k = h / H;
+  const sk = 34 * k - i;
+  const r = Math.max(2, R * k + 2 - i);
+  const f = (n) => n.toFixed(1);
+  let top = `M${f(i)},${f(i + sk)} A${f(sk)},${f(sk)} 0 0 0 ${f(i + sk)},${f(i)}`;
+  const lanes = Math.max(1, Math.round(w / 180));
+  for (let l = 0; l < lanes; l++) {
+    const x0 = (w * (l + 0.5)) / lanes + 22 * k;   // (like the card: the teeth sit right of the lane's middle)
+    const T = [[0, 0], [14, 17], [18, 0], [26, 0], [40, 20], [44, 0], [52, 0], [66, 17], [70, 0]];
+    for (const [dx, dy] of T) top += ` ${dx === 0 ? 'H' : 'L'}${f(x0 - 35 * k + dx * k)}${dx === 0 ? '' : `,${f(i + dy * k)}`}`;
+  }
+  top += ` H${f(w - i - sk)} A${f(sk)},${f(sk)} 0 0 0 ${f(w - i)},${f(i + sk)}`;
+  const bot = `V${f(h - i - r)} Q${f(w - i)},${f(h - i)} ${f(w - i - r)},${f(h - i)} H${f(i + r)} Q${f(i)},${f(h - i)} ${f(i)},${f(h - i - r)}`;
+  return `${top} ${bot} Z`;
+}
 const KIND = { Character: 'character', Monster: 'monster', Action: 'action', Event: 'event', Item: 'item', Location: 'location', Campaign: 'campaign' };
 // The outline per card type (for the checks and for anything that needs the card's shape).
 export const FRAMES = Object.freeze(Object.fromEntries(Object.entries(KIND).map(([t, k]) => [t, outline(k, 0)])));
@@ -445,7 +464,11 @@ export function renderCard(c, opts = {}) {
       const [cx, cy] = { Action: [W / 2, 22], Item: [32, 32], Campaign: [36, 58] }[type] ?? [36, 50];
       const item = badge.kind === 'gold';
       s += item ? coin(cx, cy, 21, `cco${n}`) : crystal(cx, cy, 24, `cyc${n}`);
-      h += `<div class="cv-well nowrap ${item ? 'coin' : 'crystal'}" data-z="badge" ${type === 'Action' ? 'data-socket' : ''} style="${box(cx - 21, cy - 21, 42, 42)};font-size:${badge.text.length < 3 ? 22 : 16}px">${esc(badge.text)}</div>`;
+      // (Stage U2, docs/44 B4: in the Market, the coin shows the price you pay now; in Fresh Stock and Clearance the
+      // standard price sits beside it, struck through and smaller.)
+      const now = item && opts.priceNow != null ? String(opts.priceNow) : badge.text;
+      h += `<div class="cv-well nowrap ${item ? 'coin' : 'crystal'}" data-z="badge" ${type === 'Action' ? 'data-socket' : ''} style="${box(cx - 21, cy - 21, 42, 42)};font-size:${now.length < 3 ? 22 : 16}px">${esc(now)}</div>`;
+      if (item && now !== badge.text) h += `<div class="cv-was nowrap" data-z="badge" title="The standard price: ${esc(badge.text)} Gold" style="${box(cx + 23, cy - 16, 38, 32)}"><s>${esc(badge.text)}</s></div>`;
     }
   }
 
@@ -504,6 +527,14 @@ export const TOKEN_H = 252;
 // Stage R: a Legendary on the board: one wide token across its spaces (stage U: every Monster is 2 lanes and uses it too), drawn like a Location tile (its full-art
 // scene placed around its focus point, a gold rim), with its name, what it is, its stats and its Speed in the same
 // places as on a token. Without its scene, the Art Pending panel.
+// The wide token's name: its size and lines for the room it has (Cinzel 700, measured by a per-letter estimate on the
+// generous side, so it never overflows; the layout check measures the real thing).
+function fitWideName(text, room) {
+  const est = (t, f) => [...t].reduce((n, ch) => n + (ch === ' ' ? 0.32 : /[A-Z]/.test(ch) ? 0.8 : /[,.'’]/.test(ch) ? 0.3 : 0.62), 0) * f + t.length * 1;
+  for (const f of [22, 20, 18]) if (est(text, f) <= room) return { text, size: f, lines: 1 };
+  return { text, size: 18, lines: 2 };
+}
+
 export function renderWideToken(c, w, h, opts = {}) {
   const acc = accent(c);
   const full = fullArtOf(c);
@@ -525,19 +556,26 @@ export function renderWideToken(c, w, h, opts = {}) {
   const what = c.legendary ? 'Legendary' : c.campaignCreature ? 'Campaign Creature' : 'Monster';
   const special = !!(c.legendary || c.campaignCreature || c.stage === 'prime');
   const sub = [what, c.traits?.kind, ...kw, trig].filter(Boolean).join(' · ');
+  // (Stage U2, docs/44 B2: the full name always shows: a step down in size, then a second line; never an ellipsis.)
+  const nm = fitWideName(nameParts(c).first, w - 140);
   const sn = SPEEDN[c.speed] ?? 2;
   const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   const cw = 9 * (sn - 1) + 8;
   const num = (cls, n, trend, title, label) => `<div class="tab ${cls} cv-num nowrap" data-z="badge" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${trend === 'up' ? '<span class="mark">▲</span>' : trend === 'down' ? '<span class="mark">▼</span>' : ''}</span></div>`;
+  // (Stage U2: the Monster's own outline, made for its width: the art is cut to it and the rim follows it.)
+  const o = wideOutline(w, h, 0);
+  const br = special ? '#e8c47f' : '#b8914a';
+  const rim = `<svg class="wide-rim" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${o}" fill="none" stroke="#050302" stroke-width="3"/><path d="${o}" fill="none" stroke="${br}" stroke-width="${special ? 2.2 : 1.6}"/><path d="${wideOutline(w, h, 4)}" fill="none" stroke="${special ? 'rgba(255,226,150,.7)' : 'rgba(216,178,108,.45)'}" stroke-width="1"/></svg>`;
   return `<div class="card card-wide${special ? ' foil' : ''}${c.legendary ? ' legendary' : ''} ${opts.classes ?? ''}" style="--accent:${acc};width:${w}px;height:${h}px" data-card="${esc(c.id)}">
-    <div class="wide-clip">${art}<div class="wide-shade"></div><div class="holo"></div></div>
-    <div class="wide-rim" aria-hidden="true"></div>
+    <div class="wide-clip" style="clip-path:path('${o}')">${art}<div class="wide-shade"></div><div class="holo"></div></div>
+    ${rim}
     <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'Legendary' ? 'Legendary, ' : ''}Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
-    <div class="wide-title"><div class="wide-name nowrap" data-z="text">${esc(nameParts(c).first)}</div>
+    <div class="wide-title"><div class="wide-name${nm.lines > 1 ? ' two' : ' nowrap'}" data-z="text" style="font-size:${nm.size}px">${esc(nm.text)}</div>
     <div class="wide-sub" data-z="text" style="color:${acc}">${esc(sub)}</div></div>
     <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
     <div class="wide-hp">${num('tab-h', v.hp, v.ht, v.hTitle, `Health ${v.hp}`)}</div>
     ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}
+    ${c.held ? `<div class="wide-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}">${esc(c.held.name.toUpperCase())}</div>` : ''}
     <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg><span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>
   </div>`;
 }

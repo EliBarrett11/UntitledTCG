@@ -28,7 +28,7 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
-const STAGE = 'u';
+const STAGE = 'u2';
 const SEED = 7;
 
 // Each scene: a URL, then optional real-input steps to reach it.
@@ -112,6 +112,11 @@ const SCENES = [
   { name: 'u-wide-monster', query: '?seed=10&scene=u-place&pace=100000', need: '.slot-card.wide .card-wide' },
   { name: 'u-market-fresh', query: '?seed=10&scene=u-market&phase=fresh&pace=100000', need: '.market-phase' },
   { name: 'u-market-market', query: '?seed=10&scene=u-market&phase=market&pace=100000', need: '.market-phase' },
+  // Stage U2 (docs/44): a reward earned a Round ago, ready to play; Oakheart's ghost (the Monster outline, 2 lanes) and
+  // Oakheart summoned (its full name on 2 lines); a Monster holding an Item (u-market's board after a buy).
+  { name: 'u2-reward-later', query: '?seed=10&scene=u-later&pace=100000', need: '.hand-card.reward[data-act="hand"]' },
+  { name: 'u2-oak-preview', query: '?seed=10&scene=u-later&camp=the-grove-accord&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card.reward', 0); await stageMove(p, 24 + 4 * 191.5, 650); }, need: '.place-ghost.ok' },
+  { name: 'u2-oak-placed', query: '?seed=10&scene=u-later&camp=the-grove-accord&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card.reward', 0); await stageMove(p, 24 + 4 * 191.5, 650); await stageClick(p, 24 + 4 * 191.5, 650); await p.waitForTimeout(7000); }, need: '.slot-card.wide .card-wide' },
   { name: 'u-market-clearance', query: '?seed=10&scene=u-market&phase=clearance&pace=100000', need: '.market-phase' },
   { name: 'r-prime-next', query: '?seed=10&scene=prime-next&pace=100000', need: '.hand-card .prime-tab.next' },
   { name: 'r-prime-next-hover', query: '?seed=10&scene=prime-next&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', await p.evaluate(() => [...document.querySelectorAll('.hand-card')].findIndex((el) => el.querySelector('.prime-tab.next')))); }, need: '#preview:not([hidden]) .prime-tab.next', preview: true },
@@ -154,7 +159,7 @@ const SCENES = [
 ];
 // The labels on the painted map, checked for contrast in these scenes.
 const CONTRAST = new Set(['opening-board', 'mid', 'lastbattle', 'tiles', 'a-tiles-2-4', 'a-tiles-3', 'r-wyrm', 'n-board', 'n-deepmaw', 'n2-frozen']);
-const SHOT_ALL_SIZES = new Set(['u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
+const SHOT_ALL_SIZES = new Set(['u2-reward-later', 'u2-oak-preview', 'u2-oak-placed', 'u-quests', 'u-quests-hover', 'u-reward', 'u-place-loc', 'u-place-loc-refused', 'u-place-monster-refused', 'u-place-legendary', 'u-wide-monster', 'u-market-fresh', 'u-market-market', 'u-market-clearance', 'n2-frozen', 'n2-frozen-codex', 'n2-tip-chill', 'n2-knives', 'n-board', 'n-deepmaw', 'n-choose', 'n-undying', 'n-library', 'n-library-length', 'n-page', 'n-campaign-page', 'l-library', 'l-page', 'l-deck-full', 'l-deck-errors', 'l-deck-first', 'l-import-error', 'l-setup-menu', 'l-setup-refused', 'setup', 'm-lobby-waiting', 'm-lobby-join', 'm-setup-host', 'm-setup-guest', 'r-wyrm', 'r-prime-next', 'r-protect', 'a-codex-art', 'a-tiles-2-4', 'a-tiles-3', 'lastbattle', 'title', 'victory', 'defeat', 'mid', 'react', 'tiles', 'codex-hand', 'v5-energy-preview', 'v5-turn-enemy', 'v5-dom-tie', 'h-hand-7', 'h-hand-10', 'h-hand-10-hover', 'h-turn-enemy']);
 
 async function topPoint(p, sel, i) {
   return p.evaluate(([s, k]) => {
@@ -279,12 +284,12 @@ function inspect() {
     ['.hud:not(.full-log)', '.hud:not(.full-log)'], ['.hud:not(.full-log)', '[data-region="map"]'],
     // (Stage F: in a React moment, the plates and headline never cover a card involved, a mark or each other.)
     ['.rx-panel', '.rx-lift:not(.opt)'], ['.rx-panel', '.rx-lift.opt'], ['.rx-panel', '.rx-chip'], ['.rx-panel', '.rx-dmg'], ['.rx-chip', '.rx-chip'], ['.rx-plate', '.rx-plate'],
-    ['.caption', '.loc-label'], ['.prompt', '.loc-label'], ['.caption', '.prompt'], ['.caption', '.slot-card'], ['.prompt', '.slot-card'],
+    ['.caption', '.loc-label'], ['.prompt', '.loc-label'], ['.pg-say', '.prompt'], ['.caption', '.prompt'], ['.caption', '.slot-card'], ['.prompt', '.slot-card'],
     ['.loc-label', '[data-region="map"] .slot-card'], ['.menu', '[data-region="map"] .slot-card.ready'],
     ['.gear', '[data-region="piles-p2"]'], ['.gear', '[data-region="column"]'], ['.preview-badge', '.preview-badge'], ['.preview-badge', '.loc-label'],
     ['.end-panel', '.end-panel'], ['.end-panel', '.end-heroes'], ['.end-panel', '.end-heroes-label'], ['.end-how', '.end-panel'], ['.end-buttons', '.hero-note'],
     ['.loc-label', '[data-region="map"] .slot-card'], ['.preview .series-line', '.preview .card'],
-    ['.prime-tab', '.hand-card .cv-well'], ['.prime-tab', '.hand-card .cv-name'], ['.hand-card .prime-tab', '.slot-card'], ['.end-panel', '.end-head'], ['.end-heroes', '.end-buttons'], ['.hero', '.hero'],
+    ['.prime-tab', '.hand-card .cv-well'], ['.prime-tab', '.hand-card .cv-name'], ['.hand-card .prime-tab', '.slot-card'], ['.hand-card .prime-tab:not(.yield)', '.hand-card .prime-tab:not(.yield)'], ['.end-panel', '.end-head'], ['.end-heroes', '.end-buttons'], ['.hero', '.hero'],
     ['.setup-side', '.setup-mid'], ['.title-block', '.title-note'],
     // (V5: the Energy display beside the hand never meets the hand or its piles.)
     ['.my-energy', '.hand-card'], ['.my-energy', '.me-piles .piles'],
@@ -320,6 +325,10 @@ function inspect() {
     near(g.you.t - g.map.b, 16, 'the board to your panels'); near(g.en.t, g.you.t, 'your panels\' tops'); near(g.en.b, g.you.b, 'your panels\' bottoms');
     near(g.you.l, g.map.l, 'your Warlord panel\'s left edge'); near(g.en.r, g.map.r, 'your Energy panel\'s right edge');
   }
+  // (Stage U2, docs/44 B3: a refused placement says its reason once, in the ghost's pill, never in a toast as well.)
+  const pill = stage.querySelector('.place-ghost.bad:not([hidden]) .pg-say');
+  const toastEl = stage.querySelector('.toast');
+  if (pill && toastEl && toastEl.textContent.trim() && pill.textContent.includes(toastEl.textContent.trim())) out.push('a refused placement says its reason twice (the pill and a toast)');
   const labels = one('.loc-label');
   for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) if (overlap(labels[i], labels[j])) out.push('two Location labels overlap');
   return out;

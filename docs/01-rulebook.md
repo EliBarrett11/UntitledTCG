@@ -254,7 +254,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - **Held Items:** one per card. Lost when that card is defeated.
 - **Consumed Items:** resolve, then leave play.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).
-- **The Market:** one shared pool, starting with one copy of each Item that appears in either deck, and **one Item on sale**, always shown with its **Stock**:
+- **The Market:** one shared pool, starting with **one copy of every Item in the game**, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and **one Item on sale**, always shown with its **Stock**:
   - **Every Item has an equal chance** to come up, however many copies of it the pool holds. (Decided by Elliott, 29 November 2026.)
   - **Rarity sets only how long it stays:** each Item has a rarity, separate from its price. Its **Stock** is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3. To start, each Item's rarity follows its price: 1 Gold Common, 2 Uncommon, 3 Rare, 4 Epic.
   - **Three phases while in Stock:**
@@ -409,7 +409,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 
 - **a. A Campaign reward is a summon,** with everything that comes with one: its On Summon resolves (its target chosen as part of the Summon action), it's always at its Prime so its "Prime:" lines work, it earns the Prime summon's Renown, and it triggers Rally. It arrives Spent, like any summon.
 - **b. Its Level** stays at its Campaign's Level (4, 6 or 8), whatever the Round.
-- **c. Playing it is a normal Battle Phase action:** it ends the turn and uses 1 of the Market's Stock. If the Quest completes during your own action, you play the card on a later turn, not at once.
+- **c. Playing it is a normal Battle Phase action:** it ends the turn and uses 1 of the Market's Stock. If the Quest completes during your own action, you play the card on a later turn, not at once. **Elliott (30 November 2026): it can be played for free on the same Round its Campaign is completed** (on your next turn that Round) **or in any later Round.**
 - **d. It can't leave the hand any other way:** it can't be discarded, Retained by choice (so no On Retain) or affected by "from your hand" effects (today: an Event's Release).
 - **e. Both players can see it:** face up in its owner's hand, marked as the Campaign reward.
 - **f. Unchanged once played:** it can't be returned to hand, and when defeated it goes to the Released Pile.
@@ -424,6 +424,10 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 58. **A Market phase is judged by the Stock left when you buy:** the turn the Item arrives is Fresh Stock; when its Stock reaches the Clearance turns, the lower price applies at once.
 59. **The Exert maximum** is set at Dawn step 3 by the new table (0 in Round 1, 1 in Rounds 2–4, 2 in Rounds 5–7, 3 from Round 8). Exert already stored above the new maximum isn't lost (it can't happen today: the maximum only rises).
 60. **A Favour or condition naming a Realm** (none on today's cards) counts the creature's Realm, as Ancestry, Class and Kind are counted.
+
+### Readings from stage U2: needing Elliott's approval
+
+61. **"Every Item in the game"** is every Item card in `docs/cards.json` (8 today), one copy each, deck copies or not. An Item in a deck is still in that deck too, so a game can hold more than one copy of it (one in the Market's pool, the others in decks); used and lost Items go to the pool as before, so the pool can hold duplicates.
 
 ### Open questions
 

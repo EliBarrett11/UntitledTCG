@@ -92,6 +92,25 @@ test('rule 6 a/c: it\'s played with the normal Summon action on a later turn, fo
   assert.ok(!p.hand.some((c) => c.reward));
 });
 
+test('rule 6 (Elliott, stage U2): it can be played for free on the same Round its Campaign completes (the next turn) or in any later Round', () => {
+  let s = blank(1, { round: 3 });
+  withQuest(s, 'p1');
+  s = kill(s);
+  const lc = rewardOf(s);
+  s = act(s, { type: 'pass', who: 'p2' });
+  assert.equal(s.round, 3);
+  assert.ok(legalActions(s, 'p1', 'summon').some((a) => a.uid === lc.uid), 'the same Round, on the next turn');
+  s = act(s, { type: 'pass', who: s.turn });
+  assert.equal(s.round, 4);
+  if (s.turn !== 'p1') s = act(s, { type: 'pass', who: s.turn });
+  const later = legalActions(s, 'p1', 'summon').filter((a) => a.uid === lc.uid);
+  assert.ok(later.length, 'a Round later');
+  const energy = s.players.p1.baseEnergy;
+  s = act(s, later[0]);
+  assert.equal(s.players.p1.row[later[0].space].uid, lc.uid);
+  assert.equal(s.players.p1.baseEnergy, energy, 'still free');
+});
+
 test('rule 6 b/d: it keeps its Campaign\'s Level, stays through every Dusk at no cost, never reduces the Dawn draw, and can\'t be Retained, Released or discarded', () => {
   let s = blank(1, { round: 3 });
   withQuest(s, 'p1');

@@ -12,18 +12,18 @@
 /* A Legendary: one wide token across its 3 spaces, drawn like a Location tile (full art, focus point, gold rim). */
 .slot-card.wide { height: 252px; }
 .slot-card.wide.spent { transform: none; }
-.card-wide { position: relative; border-radius: 14px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
-.card-wide .wide-clip { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #140c07; }
+.card-wide { position: relative; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+.card-wide .wide-clip { position: absolute; inset: 0; overflow: hidden; background: #140c07; }
 .card-wide .wide-art { position: absolute; max-width: none; pointer-events: none; }
 .card-wide .wide-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,7,5,0) 38%, rgba(10,7,5,.55) 62%, rgba(10,7,5,.92) 84%, rgba(7,5,4,.97) 100%); }
 .card-wide .holo { position: absolute; inset: 0; opacity: .5; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%); }
-.card-wide .wide-rim { position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
-  box-shadow: inset 0 0 0 2px #050302, inset 0 0 0 3.5px #d9a84a, inset 0 0 0 5px rgba(5,3,2,.8), inset 0 0 0 6px rgba(255,226,150,.55), 0 0 14px rgba(255,190,90,.35); }
+.card-wide .wide-rim { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.card-wide.foil .wide-rim { filter: drop-shadow(0 0 6px rgba(255,190,90,.45)); }
 .card-wide .wide-pending { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 70%, transparent), #0c0805 75%); }
 .card-wide .wide-pending span { font: 700 14px/1 Cinzel, serif; letter-spacing: 3px; color: rgba(255,240,210,.8); }
-.card-wide .wide-lvl { position: absolute; right: 12px; top: 10px; height: 30px; padding: 0 10px 0 8px; display: flex; gap: 4px; align-items: center; border-radius: 15px;
+.card-wide .wide-lvl { position: absolute; right: 3px; top: 3px; z-index: 3; height: 28px; min-width: 28px; padding: 0 7px 0 5px; display: flex; gap: 2px; justify-content: center; align-items: center; border-radius: 15px;
   font: 700 17px/1 Cinzel, serif; color: #1a0f08; background: radial-gradient(circle at 40% 35%, #fff0bf, #e7b552 55%, #9c6a1e); box-shadow: 0 0 0 2px #1a0f08, 0 0 0 3px #fff1c4, 0 0 12px rgba(255,196,80,.6); }
-.card-wide .wide-lvl svg { width: 15px; height: 15px; fill: #fff3c8; stroke: #5a3a0c; stroke-width: 1.4; }
+.card-wide .wide-lvl svg { width: 12px; height: 12px; fill: #fff3c8; stroke: #5a3a0c; stroke-width: 1.4; }
 .card-wide .wide-name { position: static; max-width: 100%; text-align: center; font: 700 22px/1.1 Cinzel, serif; color: #ffe9b0; letter-spacing: 1px;
   text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.8); overflow: hidden; text-overflow: ellipsis; }
 .card-wide .wide-sub { text-transform: uppercase; position: static; max-width: 100%; white-space: normal; letter-spacing: 1.2px !important; text-align: center; font: 700 10.5px/1.2 Cinzel, serif; letter-spacing: 1.6px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95); overflow: hidden; text-overflow: ellipsis; }
@@ -69,3 +69,20 @@
 /* (Stage U: every Monster uses the wide token. Its name and its type line stack in one box above the stats, clear of the
    Attack and Health tabs; a long type line wraps to a second line and lifts the name with it.) */
 .card-wide .wide-title { position: absolute; left: 70px; right: 70px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2; }
+
+/* Stage U2 (docs/44 A2): a 2-lane token is cut to the Monster's own outline, so its Ready light follows that edge (the
+   jagged crown and the corner sockets) instead of a rounded box around it. */
+.slot-card.wide.ready::after { display: none; }
+.slot-card.wide.ready .card-wide { filter: drop-shadow(0 0 2px rgba(255,220,150,.95)) drop-shadow(0 0 9px rgba(255,196,100,.8)); animation: wide-ready 2.4s ease-in-out infinite; }
+@keyframes wide-ready { 50% { filter: drop-shadow(0 0 3px rgba(255,225,160,1)) drop-shadow(0 0 15px rgba(255,196,100,.95)); } }
+body.low-motion .slot-card.wide.ready .card-wide { animation: none; }
+.card-wide .wide-name.two { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.05; text-wrap: balance; }
+/* Stage U2: a 2-lane creature's Held Item, a band under the crown edge (a 1-lane token's .cv-held). */
+.card-wide .wide-held { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); z-index: 2; max-width: calc(100% - 120px); height: 24px; padding: 0 12px; display: flex; align-items: center;
+  border-radius: 12px; background: rgba(10,7,5,.88); box-shadow: inset 0 0 0 1.2px #d9a84a; font: 700 11px/1 Cinzel, serif; letter-spacing: 1.5px; color: #f3d48a; }
+/* Stage U2 (docs/44 B1): a Prime tab shortened to its star in a crowded hand. */
+.prime-tab.star-only { padding: 0 7px; gap: 0; }
+/* Stage U2 (docs/44 B4): an Item's standard price beside the coin, struck through, when the Market's phase changes it. */
+.card .cv-was { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: rgba(10,7,5,.85); box-shadow: inset 0 0 0 1px rgba(217,168,74,.7);
+  font: 700 20px/1 Cinzel, serif; color: #d8c398; }
+.card .cv-was s { text-decoration-thickness: 2px; text-decoration-color: #ff8a7a; }

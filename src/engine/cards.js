@@ -8,8 +8,17 @@ import { levelFor, costFor, stockFor, STOCK_BY_RARITY, RULES, SERIES_RANGE } fro
 
 const LIBRARY = new Map();
 
+// (Stage U2: which call defined each card, so "every Item in the game" means the game's own cards, never a test's.)
+const SET_OF = new Map();
+let sets = 0;
 export function defineCards(defs) {
-  for (const d of defs) LIBRARY.set(d.id, Object.freeze(structuredClone(d)));
+  sets += 1;
+  for (const d of defs) { LIBRARY.set(d.id, Object.freeze(structuredClone(d))); SET_OF.set(d.id, sets); }
+}
+// Every Item in the game the given deck cards come from (rule 10: the Market's pool starts with one copy of each).
+export function gameItems(deckIds) {
+  const from = new Set(deckIds.map((id) => SET_OF.get(id)));
+  return [...LIBRARY.values()].filter((d) => d.cardType === 'Item' && from.has(SET_OF.get(d.id))).map((d) => d.id).sort();
 }
 export const cardDef = (id) => {
   const d = LIBRARY.get(id);
