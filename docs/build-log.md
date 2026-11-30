@@ -1043,7 +1043,7 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - an effect cue for every new keyword and trigger, and signatures for the new Actions, Event, Items, Location and Campaign.
 - **Other fixes:**
   - A Spent token's tilt overlapped the hand's PRIME tabs; Spent tokens in the bottom row now lift 4 px.
-  - The subtitle line slid up 5 px into place as it appeared, briefly covering the top of the hand. It now slides down into place, the same way it leaves.
+  - The subtitle line slid 5 px into place as it appeared and left, briefly covering the hand's top or the map's bottom: its 17 px band has no room to spare. It now only fades in and out. The two B1 scenes that end on a summon also wait for the camera shake to settle before they are judged.
 - **Scenes** (dev aids):
   - new: `b1-board`, `b1-veiled` (`&go=1` attacks), `b1-hester`, `b1-cleave`, `b1-shade` and `b1-vigil`;
   - the contact sheet takes `&ids=`.
@@ -1065,7 +1065,7 @@ Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, wit
   - The new effect cues are checked by the B1 scenes and real-input tool, not added to the effects check's storyboard.
   - Card wording comes from the templates.
   - Neris's Prime form is named "Neris, the Deepmother".
-  - The Spent-tilt lift and the subtitle direction (above) are small visual changes.
+  - The Spent-tilt lift and the subtitle's fade (above) are small visual changes.
 - **Readings needing Elliott's approval:**
   - rulebook "Readings from stage B1": a–e and 62–72;
   - `docs/03-look-and-feel.md` section 28: 1–7.

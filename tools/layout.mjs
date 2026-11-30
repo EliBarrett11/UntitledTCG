@@ -157,9 +157,9 @@ const SCENES = [
   // Vigil completing; a Veiled creature in the Codex; the Library filtered by a new affiliation and keyword.
   { name: 'b1-board', query: '?seed=4&scene=b1-board&pace=100000', need: '.inspire-link' },
   { name: 'b1-hester-menu', query: '?seed=4&scene=b1-hester&pace=100000', steps: async (p) => { await clickTop(p, '.hand-card', 0); await p.mouse.move(5, 5); await p.waitForTimeout(400); }, need: '.menu-item.exerted' },
-  { name: 'b1-hester-exerted', query: '?seed=4&scene=b1-hester&pace=300', steps: async (p) => { await clickTop(p, '.hand-card', 0); await clickTop(p, '.menu-item.exerted', 0); await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:2"]', 0); await p.waitForFunction(() => window.__match.state().players.p1.row[6] && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); }, need: '[data-cell="p1:6"] .slot-card' },
+  { name: 'b1-hester-exerted', query: '?seed=4&scene=b1-hester&pace=300', steps: async (p) => { await clickTop(p, '.hand-card', 0); await clickTop(p, '.menu-item.exerted', 0); await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:2"]', 0); await p.waitForFunction(() => window.__match.state().players.p1.row[6] && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); await calm(p); }, need: '[data-cell="p1:6"] .slot-card' },
   { name: 'b1-veiled', query: '?seed=4&scene=b1-veiled&pace=100000', need: '[data-cell="p1:0"] .mk-veil' },
-  { name: 'b1-veiled-after', query: '?seed=4&scene=b1-veiled&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.row[0]?.unveiled && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); }, need: '[data-cell="p1:0"] .slot-card' },
+  { name: 'b1-veiled-after', query: '?seed=4&scene=b1-veiled&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.row[0]?.unveiled && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(800); await calm(p); }, need: '[data-cell="p1:0"] .slot-card' },
   { name: 'b1-cleave', query: '?seed=4&scene=b1-cleave&go=1&pace=300', steps: async (p) => { await p.waitForFunction((t) => [...document.querySelectorAll('body *')].some((e) => e.childElementCount === 0 && e.textContent.trim() === t), 'CLEAVE', { timeout: 60000, polling: 30 }); await p.waitForTimeout(60); }, need: '.slot-card' },
   { name: 'b1-shade-pick', query: '?seed=4&scene=b1-shade&pace=100000', steps: async (p) => { await clickTop(p, '[data-cell="p1:6"]', 0); await clickTop(p, '[data-cell="p2:4"]', 0); }, need: '[data-cell="p2:5"][data-pick]' },
   { name: 'b1-vigil', query: '?seed=4&scene=b1-vigil&go=1&pace=300', steps: async (p) => { await p.waitForFunction(() => window.__match.state().players.p1.quests[0]?.complete && !window.__match.presenting(), null, { timeout: 60000, polling: 100 }); await p.waitForTimeout(1500); }, need: '.hand-card.reward' },
@@ -222,6 +222,8 @@ async function placeStart(p, uid, item) { await clickTop(p, `.hand-card[data-uid
 async function clickTop(p, sel, i) { const pt = await topPoint(p, sel, i); if (pt) { await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(250); } }
 // (Stage N: a Library chip or card may be below the fold: brought into view first, then clicked where it's on top.)
 async function seen(p, sel, i = 0) { await p.evaluate(([s, k]) => document.querySelectorAll(s)[k]?.scrollIntoView({ block: 'center' }), [sel, i]); await p.waitForTimeout(150); }
+// (Stage B1: wait out any camera shake or push-in, so the stage sits still when it is judged.)
+async function calm(p) { await p.waitForFunction(() => { const st = document.getElementById('stage'); return !st.style.translate && !st.style.scale; }, null, { timeout: 20000, polling: 50 }); }
 async function scrollClick(p, sel, i = 0) { await seen(p, sel, i); await clickTop(p, sel, i); }
 
 // Everything the page checks about itself (in stage pixels, so every size is judged the same way).

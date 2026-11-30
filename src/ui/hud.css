@@ -286,8 +286,8 @@ body.low-motion .hand-card { transition: top .15s; }
   animation: sub-in .32s cubic-bezier(.2,.7,.2,1) both; transition: opacity .26s, transform .26s; }
 .subtitle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .subtitle.gold { color: #ffd98a; background: rgba(28,16,6,.82); box-shadow: 0 0 0 1px rgba(232,188,98,.55), 0 0 12px 2px rgba(255,190,90,.25); font-weight: 600; letter-spacing: .4px; }
-.subtitle.out { opacity: 0; transform: translateX(-50%) translateY(-4px); }
-@keyframes sub-in { from { opacity: 0; transform: translateX(-50%) translateY(-5px); } to { opacity: 1; transform: translateX(-50%); } }
+.subtitle.out { opacity: 0; transform: translateX(-50%); }
+@keyframes sub-in { from { opacity: 0; transform: translateX(-50%); } to { opacity: 1; transform: translateX(-50%); } }
 .subtitle.low { animation: sub-fade .2s linear both; }
 .subtitle.low.out { transform: translateX(-50%); }
 @keyframes sub-fade { from { opacity: 0; } to { opacity: 1; } }
