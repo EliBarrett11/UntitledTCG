@@ -990,3 +990,12 @@ Built from `docs/44-fixes-after-stage-u.md`: Elliott's three bugs first, then th
   - A completed Campaign's line ran past the Quest Log ("Complete · Aldric the Unbroken joined your hand"). It now takes the longest form that fits: "… in your hand", then "Complete · in your hand". The full name stays in the row's tip.
   - A dominance number read 4.2:1 on a bright patch of map. The dark halo in `skin.css` was overridden by `v5.css`, so it was never drawn. It is now in `v5.css`, and the lowest label is 6.2:1.
 - **Before and after** at three sizes: `tools/screenshots/u2/` (local).
+- **Checks:**
+  - tests: 53 of 53;
+  - layout: 293 scenes, all three sizes, all pass, with the lowest map label at 6.2:1;
+  - Stage U real input at three sizes (sections 1–4, all 8 Items bought by clicks at 1920);
+  - real input, Library input, presenter, card text (804 renders) and the two-browser online match all pass;
+  - effects check: every storyboard effect played;
+  - 300 random-deck matches: no crash, stall or illegal state, 7.7 Rounds on average; 59 of 60 cards played (never The Smuggler's Run, which docs/44 says to leave);
+  - 200-match simulation: no failures, 7.79 Rounds;
+  - `tools/u2items.mjs`: all 8 Items bought and used by both players.
