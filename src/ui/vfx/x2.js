@@ -333,6 +333,52 @@ export function x2Effects() {
     { at: 160, op: 'sprite', tex: 'vfx-fire-tongues', ...EACH, size: 200, h: 260, scale: [0.4, 1], curve: 'out', life: 620, alpha: 1, seq: { start: 0, count: 16, fps: 24 }, ...burn(0.4, 'vfx-noise-embers') },
     { at: 200, op: 'sprite', tex: 'vfx-scorch-mark', ...EACH, size: 160, flat: 0.5, dy: 90, life: 1300, alpha: 0.7, ...burn(0.6, 'vfx-noise-cells'), mark: true },
     { at: 220, op: 'call', fn: 'land' }] };
+  // Stage B3 (New Cards Batch 2, sets 3 and 4; docs/57 section 4, from the painted kit).
+  // Foresee: arcane glyphs turn above the Draw Pile as its top cards fan up (the presenter fans the cards).
+  E['effect.foresee'] = { duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-arcane-glyphring', on: 'dst', size: 260, flat: 0.5, scale: [0.4, 1.05], curve: 'out', spin: 40, life: 900, alpha: 0.9, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.6) },
+    { at: 60, op: 'burst', tex: 'vfx-rune-glyphs', on: 'dst', n: 8, area: [200, 80], speed: [20, 80], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.8) },
+    { at: 0, op: 'light', on: 'dst', col: '#9fc8ff', radius: 260, peak: 0.4, attack: 120, hold: 300, decay: 400 },
+    { at: 300, op: 'call', fn: 'land' }] };
+  // A card returns from the Released Pile: a pale ghostlight rises off the pile.
+  E['effect.recall'] = { duration: 1100, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-ghostlight-flames', on: 'src', size: 220, h: 300, scale: [0.4, 1.05], curve: 'out', life: 1000, alpha: 1, ...burn(0.45, 'vfx-noise-wisps', { flow: 0.2 }), ...P('ghostlight', 0.7) },
+    { at: 0, op: 'emit', ...mote('ghostlight'), on: 'src', area: [140, 60], rate: 70, dur: 700, speed: [60, 180], angle: 'up', spread: 30, life: [700, 1100], size: [4, 10], gravity: -120, curl: 80 },
+    { at: 80, op: 'sprite', tex: 'vfx-ghost-veil', on: 'src', dy: -100, size: 240, scale: [0.4, 1.05], curve: 'out', life: 800, alpha: 0.7, ...burn(0.45, 'vfx-noise-wisps'), ...P('ghostlight', 0.6) },
+    { at: 0, op: 'light', on: 'src', col: '#9fe8d8', radius: 300, peak: 0.45, attack: 120, hold: 300, decay: 500 },
+    { at: 200, op: 'call', fn: 'land' }] };
+  // Nessa: the Shield or Ward cracks and its pieces fall away.
+  E['effect.guardStrip'] = { duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-shield-sigil', on: 'dst', sizeK: 1.3, scale: [1, 1.05], life: 360, alpha: 1, ...burn(0.1, 'vfx-noise-cells'), ...P('steel', 0.35) },
+    { at: 0, op: 'sprite', tex: 'vfx-ward-hex', on: 'dst', sizeK: 1.5, scale: [1, 1.08], life: 360, alpha: 0.7, ...burn(0.1, 'vfx-noise-cells'), ...P('arcane', 0.5) },
+    { at: 260, op: 'sprite', tex: 'vfx-crack', on: 'dst', sizeK: 1.2, rot: 'random', scale: [0.6, 1.05], curve: 'out', life: 600, alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 340, op: 'burst', tex: 'vfx-armour-plates', on: 'dst', n: 12, speed: [160, 420], angle: 'up', spread: 200, life: [500, 800], size: [22, 38], gravity: 1300, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 340, op: 'burst', tex: 'vfx-arcane-shards', on: 'dst', n: 10, speed: [160, 420], angle: 'up', spread: 200, life: [500, 800], size: [18, 30], gravity: 1100, spin: [-400, 400], alpha: 0.9, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.5) },
+    { at: 340, op: 'flash', k: [0.15, 0.15], dur: 120 },
+    { at: 340, op: 'dom', name: 'shudder', el: 'dst', dur: 300 },
+    { at: 360, op: 'call', fn: 'land' }] };
+  // Sanctuary: a holy dome closes over the creature; the blow will land on the dome.
+  E['effect.noDamage'] = { duration: 1100, stageE: true, steps: [
+    { at: 0, op: 'sprite', tex: 'vfx-holy-dome', on: 'dst', sizeK: 1.6, scale: [0.4, 1.02], curve: 'out', life: 1050, alpha: 0.95, ...burn(0.7, 'vfx-noise-wisps', { flow: 0.1 }), ...P('holy', 0.5) },
+    { at: 0, op: 'sprite', tex: 'vfx-holy-rays', on: 'dst', dy: -120, sizeK: 1.4, scale: [0.6, 1], curve: 'out', life: 800, alpha: 0.8, ...burn(0.5, 'vfx-noise-wisps') },
+    { at: 120, op: 'burst', tex: 'vfx-holy-motes', on: 'dst', n: 14, area: 'card', speed: [20, 90], angle: 'up', spread: 80, life: [700, 1000], size: [10, 20], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 0, op: 'light', on: 'dst', col: GOLD, radius: 300, peak: 0.55, attack: 80, hold: 400, decay: 500 },
+    { at: 120, op: 'dom', name: 'lift', el: 'dst', dur: 360 },
+    { at: 200, op: 'call', fn: 'land' }] };
+  // Stormcrest's On Summon: a forked bolt from the Drake to its target.
+  E['stormcrest.fork'] = { duration: 900, stageE: true, steps: [
+    { at: 0, op: 'beam', tex: 'vfx-lightning-fork', from: 'src', to: 'each', life: 380, h: 160, alpha: 1.6, flicker: true, tint: '#9fd4ff', tintK: 0.5 },
+    { at: 80, op: 'beam', tex: 'vfx-lightning-fork', from: 'dstUp', to: 'each', life: 300, h: 140, alpha: 1.3, flicker: true, tint: '#c8e6ff', tintK: 0.4 },
+    { at: 0, op: 'flash', k: [0.25, 0.25], dur: 120 },
+    ...shift(impact('storm', 'medium', { each: true, hold: 'land' }), 120)] };
+  // Boulderback's On Summon: a boulder hurled at the target, earth bursting and debris flying.
+  E['boulderback.hurl'] = { duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'projectile', tex: 'vfx-debris', from: 'src', to: 'each', dur: 420, size: 90, arc: -420, spin: 600, alpha: 1 },
+    { at: 420, op: 'sprite', tex: 'vfx-earth-burst', ...EACH, size: 280, scale: [0.4, 1.1], curve: 'out', life: 600, alpha: 1, ...burn(0.35, 'vfx-noise-cells') },
+    { at: 420, op: 'burst', tex: 'vfx-debris', ...EACH, n: 14, speed: [240, 560], angle: 'up', spread: 160, life: [500, 800], size: [16, 32], gravity: 1400, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 420, op: 'burst', tex: 'vfx-dust-burst', ...EACH, n: 3, speed: [20, 60], spread: 180, life: [600, 900], size: [140, 200], scaleEnd: 1.4, alpha: 0.6, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: 420, op: 'shake', weight: 'medium' },
+    { at: 440, op: 'call', fn: 'land' }] };
   // The Mere-Queen rises from The Weeping Mere: the Location dims and greys, mist rolls in, her pale light breaks
   // through, and colour drains from the creatures around her.
   E['cine.merequeen'] = { budget: 'wyrm', duration: 2200, stageE: true, steps: [
@@ -980,5 +1026,85 @@ function cardSignatures() {
     { at: 0, op: 'light', on: 'dst', col: '#5a6478', radius: 500, peak: -0.3, attack: 200, hold: 300, decay: 400 }]);
   // The Drowned Fleet: a sea-green seal and a surge of water.
   campaign('the-drowned-fleet', '#1f5a5a', 'water', 'vfx-water-surge');
+
+  // Stage B3 (New Cards Batch 2, sets 3 and 4): each new card's own signatures.
+  // Foresight (a Seer's sight): glyphs ring the creature; Adapt and Strat the sight turns over the caster.
+  const glyphs = (on, at = 0) => [
+    { at, op: 'sprite', tex: 'vfx-arcane-glyphring', on, size: 260, flat: 0.5, scale: [0.4, 1.05], curve: 'out', spin: 40, life: 800, alpha: 0.9, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.6) },
+    { at: at + 60, op: 'burst', tex: 'vfx-rune-glyphs', on, n: 8, area: 'card', speed: [20, 80], angle: 'up', spread: 60, life: [600, 900], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.8) }];
+  add('foresight', 'react', [...glyphs('dst'), ...aura('arcane', { at: 120, tex: 'vfx-ward-hex', dom: 'lift' })], { duration: 1000 });
+  add('foresight', 'adapt', [...cast('arcane', { dur: 220 }), ...glyphs('src', 200), { at: 300, op: 'call', fn: 'land' }]);
+  add('foresight', 'strat', [...cast('arcane', { dur: 300 }), ...glyphs('src', 280), ...glyphs('src', 480), { at: 480, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Frost Lance (frost): an ice lance flies, shards burst and the frost crust closes over the target.
+  const crust = (at) => [
+    { at, op: 'sprite', tex: 'vfx-frost-crust', ...EACH, sizeK: 1.3, scale: [0.9, 1], life: 900, alpha: 1, ...reveal(), ...P('frost', 0.4) },
+    { at, op: 'burst', tex: 'vfx-ice-shards', ...EACH, n: 12, speed: [140, 380], spread: 360, life: [400, 700], size: [30, 60], drag: 3, align: true, alpha: 0.95, ...burn(0.3, 'vfx-noise-embers'), ...P('frost', 0.7) },
+    { at, op: 'light', ...EACH, col: '#bfefff', radius: 240, peak: 0.45, attack: 60, hold: 200, decay: 500 },
+    { at: at + 60, op: 'call', fn: 'land' }];
+  const lance = (at) => [{ at, op: 'projectile', tex: 'vfx-arcane-lance', from: 'src', to: 'each', dur: 300, size: 200, h: 60, align: true, alpha: 1, tint: '#bfefff', tintK: 0.7 }];
+  add('frost-lance', 'react', [...lance(0), ...crust(300)], { duration: 1100 });
+  add('frost-lance', 'adapt', [...cast('frost', { dur: 220 }), ...lance(220), ...crust(520)]);
+  add('frost-lance', 'strat', [...cast('frost', { dur: 300 }), ...lance(300), ...crust(600), ...shift(impact('frost', 'heavy', { each: true, hold: null }), 600)], { duration: 1600, budget: 'stratResolve' });
+  // Volley (a Ranger's arrows): a flight of arrows; the Strat darkens the sky with them.
+  const arrows = (at, n = 5) => [{ at, op: 'projectile', tex: 'vfx-arrow', from: 'src', to: 'each', dur: 320, size: 90, arc: -260, align: true, alpha: 1, stagger: 50, count: n },
+    ...shift(impact('steel', 'light', { each: true, hold: 'land', mark: 'crack' }), at + 320)];
+  add('volley', 'react', arrows(0, 3), { duration: 1000 });
+  add('volley', 'adapt', [...cast('nature', { dur: 200, ring: null }), ...arrows(200, 6)]);
+  add('volley', 'strat', [...cast('nature', { dur: 300, ring: null }),
+    { at: 300, op: 'burst', tex: 'vfx-arrow', on: 'span', n: 24, area: 'wide', speed: [600, 900], angle: 'down', spread: 20, life: [300, 450], size: [60, 90], align: true, alpha: 1 },
+    ...arrows(400, 6)], { duration: 1600, budget: 'stratResolve' });
+  // Sanctuary (a Cleric's holy dome): React the dome closes over the creature; Adapt a Ward settles under it; Strat a
+  // dome over the whole Location.
+  const dome = (on, at, size = 1.6) => [
+    { at, op: 'sprite', tex: 'vfx-holy-dome', on, sizeK: size, scale: [0.4, 1.02], curve: 'out', life: 1000, alpha: 0.9, ...burn(0.7, 'vfx-noise-wisps', { flow: 0.1 }), ...P('holy', 0.5) },
+    { at, op: 'light', on, col: GOLD, radius: 300, peak: 0.5, attack: 80, hold: 300, decay: 500 }];
+  add('sanctuary', 'react', [...dome('dst', 0).map((s) => ({ ...s, on: undefined, ...EACH })), { at: 120, op: 'dom', name: 'lift', el: 'dst', dur: 360 }, { at: 160, op: 'call', fn: 'land' }], { duration: 1100 });
+  add('sanctuary', 'adapt', [...cast('holy', { dur: 220 }), ...dome('dst', 220).map((s) => ({ ...s, on: undefined, ...EACH })), ...aura('holy', { at: 320, tex: 'vfx-ward-hex', dom: 'lift' })]);
+  add('sanctuary', 'strat', [...cast('holy', { dur: 300, on: 'span' }),
+    { at: 300, op: 'sprite', tex: 'vfx-holy-dome', on: 'span', sizeSpan: 1.1, h: 420, scale: [0.6, 1.02], curve: 'out', life: 1200, alpha: 0.85, ...burn(0.6, 'vfx-noise-wisps', { flow: 0.1 }), ...P('holy', 0.6) },
+    ...heal('holy', { at: 400, rays: true, size: 0.9 })], { duration: 1600, budget: 'stratResolve' });
+  // Harvest Festival: petals and leaves drift down in a warm light (Favour: a wreath of plenty).
+  ev('harvest-festival', [
+    { at: 0, op: 'burst', tex: 'vfx-leaves', on: 'card', n: 18, area: 'wide', speed: [40, 160], angle: 'down', spread: 160, life: [900, 1300], size: [16, 28], gravity: 200, drag: 1.5, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: '#e0a040', tintK: 0.4 },
+    { at: 0, op: 'burst', tex: 'vfx-petals', on: 'card', n: 14, area: 'wide', speed: [40, 160], angle: 'down', spread: 160, life: [900, 1300], size: [12, 22], gravity: 160, drag: 1.5, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    ...heal('nature', { at: 120, rays: false, tex: 'vfx-heal-bloom', petals: 'vfx-leaves', land: 'none' }).map((s) => ({ ...s, each: undefined, on: 'card' }))], 'nature',
+  [...coins('card', 'card', { at: 200, n: 10 })]);
+  // Spring Tide: a surge of water rolls over the targets and carries them back.
+  ev('spring-tide', [
+    { at: 0, op: 'sprite', tex: 'vfx-water-surge', on: 'card', size: 520, h: 300, scale: [0.4, 1.1], curve: 'out', life: 800, alpha: 1, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), ...P('water', 0.5) },
+    { at: 80, op: 'burst', tex: 'vfx-potion-splash', on: 'card', n: 14, speed: [200, 520], angle: 'up', spread: 160, life: [500, 800], size: [20, 40], gravity: 1100, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: '#6ac8e0', tintK: 0.8 },
+    { at: 0, op: 'wave', on: 'card', radius: 620, strength: 14, dur: 600, width: 50 }], 'water',
+  [{ at: 200, op: 'sprite', tex: 'vfx-water-surge', on: 'card', size: 700, h: 360, scale: [0.4, 1.15], curve: 'out', life: 900, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), ...P('water', 0.6) }]);
+  // Stampede: a dust burst and speed streaks thunder across (Favour: the ground shakes harder).
+  ev('stampede', [
+    { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'card', n: 5, area: 'wide', speed: [40, 140], spread: 180, life: [700, 1000], size: [180, 260], scaleEnd: 1.4, alpha: 0.7, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: 60, op: 'burst', tex: 'vfx-speed-streaks', on: 'card', n: 14, speed: [700, 1100], angle: 0, spread: 20, life: [220, 340], size: [180, 260], h: 26, align: true, alpha: 0.85, ...burn(0.2, 'vfx-noise-wisps'), ...P('beast', 0.3) },
+    { at: 0, op: 'shake', weight: 'medium' }], 'beast',
+  [{ at: 160, op: 'burst', tex: 'vfx-debris', on: 'card', n: 16, speed: [240, 560], angle: 'up', spread: 160, life: [500, 800], size: [16, 30], gravity: 1300, spin: [-500, 500], alpha: 1, ...burn(0.5, 'vfx-noise-cells') }, { at: 160, op: 'shake', weight: 'heavy' }]);
+  // Items.
+  bought('hoarfrost-wand', 'vfx-ice-shards', 'frost');
+  held('hoarfrost-wand', on1([...crust(0).filter((s) => s.op !== 'call'), { at: 60, op: 'burst', tex: 'vfx-rune-glyphs', ...EACH, n: 6, area: 'card', speed: [20, 80], angle: 'up', spread: 60, life: [600, 900], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), ...P('arcane', 0.8) }]));
+  bought('scroll-of-recall', 'vfx-ghostlight-flames', 'ghostlight');
+  add('scroll-of-recall', 'consumed', [
+    { at: 0, op: 'sprite', tex: 'vfx-wax-seal', on: 'src', size: 160, scale: [0.6, 1.1], curve: 'out', life: 500, alpha: 1, ...burn(0.3, 'vfx-noise-cells') },
+    { at: 120, op: 'sprite', tex: 'vfx-ghostlight-flames', on: 'src', size: 200, h: 280, scale: [0.4, 1.05], curve: 'out', life: 800, alpha: 1, ...burn(0.45, 'vfx-noise-wisps', { flow: 0.2 }), ...P('ghostlight', 0.7) },
+    { at: 200, op: 'call', fn: 'land' }], { duration: 1000 });
+  bought('whetstone', 'vfx-sparks', 'steel');
+  add('whetstone', 'consumed', [
+    { at: 0, op: 'sprite', tex: 'vfx-slash-crescent', ...EACH, sizeK: 1.6, rot: -20, scale: [0.8, 1.1], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.3) },
+    { at: 40, op: 'burst', tex: 'vfx-sparks', ...EACH, n: 30, speed: [300, 800], angle: 'up', spread: 200, life: [300, 600], size: [18, 34], gravity: 1400, align: true, stretch: 0.0016, alpha: 1, ...P('steel', 0.35) },
+    ...aura('fire', { at: 160, tex: 'vfx-rage-aura', dom: 'lift' })], { duration: 1000 });
+  // Locations.
+  placed('the-hollow-hills', [
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 3, area: 'wide', speed: [10, 30], spread: 360, life: [900, 1200], size: [240, 320], scaleEnd: 1.3, alpha: 0.4, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#9aa88a', tintK: 0.6 },
+    { at: 0, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 14, area: 'wide', speed: [40, 140], spread: 200, life: [800, 1100], size: [14, 24], gravity: 200, drag: 1.5, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 0, op: 'light', on: 'dst', col: '#c8d8a0', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
+  placed('the-thundering-plains', [
+    { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'dst', n: 5, area: 'wide', speed: [30, 120], spread: 180, life: [700, 1000], size: [180, 260], scaleEnd: 1.4, alpha: 0.6, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: 60, op: 'burst', tex: 'vfx-speed-streaks', on: 'dst', n: 10, area: 'wide', speed: [700, 1000], angle: 0, spread: 15, life: [220, 320], size: [160, 220], h: 24, align: true, alpha: 0.8, ...burn(0.2, 'vfx-noise-wisps') },
+    { at: 0, op: 'shake', weight: 'light' },
+    { at: 0, op: 'light', on: 'dst', col: '#e0c080', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
+  // The Realms United: Aelinor's seal and the light of many lands.
+  campaign('the-realms-united', '#3a5a8a', 'holy', 'vfx-holy-rays');
   return S;
 }

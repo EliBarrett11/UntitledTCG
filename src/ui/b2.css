@@ -15,3 +15,18 @@ body.low-motion .mk-shroud { animation: none; opacity: .5; }
 
 /* A long keyword line on the Full card (four keywords: the Cogforged Colossus) closes up so it stays in its box. */
 .cv-kw.kw-long { letter-spacing: 1px; }
+
+/* Stage B3: the Foresee dialog: the cards back on top (the first drawn first) and those going to the bottom. */
+.dialog.fs { max-width: 1400px; }
+.fs-rows { display: flex; gap: 36px; align-items: flex-start; }
+.fs-group { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.fs-head { font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #e2c88f; }
+.fs-cards { display: flex; gap: 12px; min-height: 120px; align-items: flex-start; }
+.fs-empty { color: rgba(232,220,192,.5); font-style: italic; padding-top: 40px; }
+.fs-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fs-face { position: relative; cursor: pointer; }
+.fs-card.to-bottom .card { filter: brightness(.65) saturate(.7); }
+.fs-label { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #e2c88f; color: #1f150b; font: 700 11px/1 Cinzel, serif; letter-spacing: 2px; padding: 4px 8px; border-radius: 3px; white-space: nowrap; }
+.fs-card.to-bottom .fs-label { background: #6d7686; color: #f2f4f8; }
+.fs-move { display: flex; gap: 6px; }
+.fs-move .btn.small { font-size: 14px; padding: 4px 12px; min-width: 40px; }

@@ -818,7 +818,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             // (Stage B1: a keyword for good; Frozen.)
             keyword: e.keyword ? `${e.keyword.replace(/^./, (c) => c.toUpperCase())}${e.amount ? ` ${e.amount}` : ''}` : null, freeze: 'Frozen',
             // (Stage B2: Smoke and Mirrors.)
-            veil: 'Veiled' }[o] ?? null);
+            veil: 'Veiled',
+            // (Stage B3: Sanctuary's Ward until Dusk.)
+            tempGuard: e.guard ? `${e.guard} until Dusk` : null }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
           const where = (who, space) => (space == null ? (warlordEl(who) ? box(warlordEl(who)) : centre) : whereCell(who, space));
           B('effect', `${e.name}: ${describeOp(e)}.`, async (ctx) => {
@@ -1059,6 +1061,80 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             await Promise.all([tag(ctx, 'OVERRUN', from), ink(ctx, `−${e.amount}`, wl, 'dmg')]);
           }, async (ctx) => {
             await fxRun(ctx, 'kw.overrun', { anchors: anchors({ src: from, dst: wl }), els: { dst: warlordEl(foe) }, hooks: { land: () => { tag(ctx, 'OVERRUN', from); ink(ctx, `−${e.amount}`, wl, 'dmg'); } } });
+          });
+          break;
+        }
+        // Stage B3: Foresee: the top cards fan up from the Draw Pile (who sees their faces is the choice's business, not
+        // the beat's: these are backs); when they go back, they settle on top and slip under.
+        case 'foresee': {
+          const pile = pileEl(e.who, 1);
+          const at = pile ? box(pile.closest('.pile')) : (e.who === HUMAN ? { ...myHand, w: 120, h: 160, x: myHand.cx - 60, y: myHand.cy - 80 } : foeHand());
+          B('trigger', `${e.name}: ${e.who === HUMAN ? 'you look' : `${POSS[e.who]} looks`} at the top ${e.n === 1 ? 'card' : `${e.n} cards`} of the Draw Pile.`, async (ctx) => {
+            await tag(ctx, `FORESEE ${e.n}`, at);
+          }, async (ctx) => {
+            focus = at;
+            const backs = [];
+            const lift = e.who === HUMAN ? -170 : 170;
+            for (let k = 0; k < e.n; k++) {
+              const el = add(cardBack(), at.cx, at.cy, 'ghost foresee-back');
+              backs.push(ctx.anim(el, [
+                { transform: 'translate(-50%, -50%) scale(0.35) rotate(0deg)', opacity: 0 },
+                { transform: `translate(calc(-50% + ${(k - (e.n - 1) / 2) * 70}px), calc(-50% + ${lift}px)) scale(0.55) rotate(${(k - (e.n - 1) / 2) * 12}deg)`, opacity: 1, offset: 0.55 },
+                { transform: `translate(calc(-50% + ${(k - (e.n - 1) / 2) * 70}px), calc(-50% + ${lift}px)) scale(0.55) rotate(${(k - (e.n - 1) / 2) * 12}deg)`, opacity: 0 },
+              ], { duration: 1300, delay: k * 90 }).then(() => el.remove()));
+            }
+            backs.push(fxRun(ctx, 'effect.foresee', { anchors: anchors({ dst: { ...at, cy: at.cy + lift * 0.6 } }), hooks: { land: () => tag(ctx, `FORESEE ${e.n}`, at) } }));
+            await Promise.all(backs);
+          });
+          break;
+        }
+        case 'foreseen': {
+          const pile = pileEl(e.who, 1);
+          const at = pile ? box(pile.closest('.pile')) : centre;
+          const say = [e.top ? `${e.top} back on top` : '', e.bottom ? `${e.bottom} to the bottom` : ''].filter(Boolean).join(', ');
+          B('trigger', `${e.name}: ${say || 'the cards go back'}.`, async (ctx) => { await ink(ctx, say ? say.toUpperCase() : 'BACK ON TOP', at, 'info'); });
+          break;
+        }
+        // Stage B3: a card returns from the Released Pile: a ghostlight rises off the pile and the card drifts to the hand.
+        case 'recalled': {
+          const pile = pileEl(e.who, 3);
+          const from = pile ? box(pile.closest('.pile')) : centre;
+          const to = e.who === HUMAN ? { ...myHand, w: 200, h: 280, x: myHand.cx - 100, y: myHand.cy - 140 } : { ...foeHand(), w: 120, h: 160 };
+          B('trigger', `${e.by}: ${e.name} returns from ${POSS[e.who].toLowerCase()} Released Pile to ${e.who === HUMAN ? 'your' : POSS[e.who].toLowerCase()} hand.`, async (ctx) => {
+            await tag(ctx, 'RETURNED', from);
+          }, async (ctx) => {
+            focus = from;
+            const card = e.who === HUMAN ? next.players[HUMAN].hand.find((c) => c.uid === e.uid) : null;
+            const el = add(card ? renderCard(card, { size: 'mini' }) : cardBack(), from.cx, from.cy, 'ghost recall-card');
+            await Promise.all([
+              fxRun(ctx, 'effect.recall', { anchors: anchors({ src: from, dst: from }), hooks: { land: () => tag(ctx, 'RETURNED', from) } }),
+              ctx.anim(el, [
+                { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0, filter: 'drop-shadow(0 0 24px #9fe8d8) brightness(1.6)' },
+                { transform: 'translate(-50%, calc(-50% - 120px)) scale(0.7)', opacity: 1, filter: 'drop-shadow(0 0 30px #9fe8d8) brightness(1.3)', offset: 0.45 },
+                { transform: `translate(calc(-50% + ${to.cx - from.cx}px), calc(-50% + ${to.cy - from.cy}px)) scale(0.6)`, opacity: 0, filter: 'drop-shadow(0 0 10px #9fe8d8) brightness(1)' },
+              ], { duration: 1400 }).then(() => el.remove()),
+            ]);
+          });
+          break;
+        }
+        // Stage B3: Nessa: the Shield or Ward cracks and falls away.
+        case 'guardStripped': {
+          const c = next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
+          const at = where(e.who, e.space);
+          const g = (c?.guard ?? (c?.tempGuard)) || 'guard';
+          B('trigger', `${e.by}: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} loses its Shield and Ward until Dusk.`, async (ctx) => { await tag(ctx, 'GUARD BROKEN', at); }, async (ctx) => {
+            focus = at;
+            await fxRun(ctx, 'effect.guardStrip', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => tag(ctx, `${String(g).toUpperCase()} BROKEN`, at) } });
+          });
+          break;
+        }
+        // Stage B3: Sanctuary: a holy dome closes over the creature being attacked; the blow will land on it.
+        case 'noDamage': {
+          const c = next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
+          const at = where(e.who, e.space);
+          B('trigger', `${e.name}: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} takes no damage from this attack.`, async (ctx) => { await tag(ctx, 'SANCTUARY', at); }, async (ctx) => {
+            focus = at;
+            await fxRun(ctx, 'effect.noDamage', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => tag(ctx, 'NO DAMAGE', at) } });
           });
           break;
         }
@@ -1916,6 +1992,10 @@ function describeOp(e) {
     case 'keyword': return `${e.keyword ? e.keyword.replace(/^./, (c) => c.toUpperCase()) : 'a keyword'}${n ? ` ${n}` : ''} for good`;
     case 'freeze': return 'made Frozen';
     case 'veil': return 'made Veiled';
+    // Stage B3.
+    case 'tempGuard': return `a ${e.guard ?? 'guard'} until Dusk`;
+    case 'stripGuard': return 'loses Shield and Ward until Dusk';
+    case 'recall': return 'returned from the Released Pile';
     default: return e.op;
   }
 }

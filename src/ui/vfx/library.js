@@ -108,6 +108,9 @@ export const CARD_STYLE = {
   'aldric-the-unbroken': { attack: 'attack.oathsworn', final: true, cinematic: 'aldric' },
   // Stage B2: Grizzik's bombs, the Cinderborn's and Vix's fire, the Mere-Queen's arrival.
   'cinderfuse-bombardier': { damage: 'grizzik.bombs' },
+  // Stage B3: Stormcrest's forked lightning; Boulderback's hurled boulder.
+  'stormcrest-drake': { damage: 'stormcrest.fork' },
+  'boulderback-hurler': { damage: 'boulderback.hurl' },
   'cinderborn-flamewalker': { damage: 'cinder.triumph' },
   'ashbound-pyrebinder': { damage: 'cinder.triumph' },
   'the-mere-queen': { cinematic: 'merequeen' },
@@ -201,6 +204,12 @@ export function effectFor(op, sourceName, kind = null) {
     // Stage B1: a keyword for good (Regrow 1), and Frozen (The Long Winter).
     case 'keyword': return 'effect.fortify';
     case 'freeze': return 'effect.freeze';
+    // Stage B3.
+    case 'tempGuard': return 'effect.fortify';
+    case 'stripGuard': return 'effect.guardStrip';
+    case 'noDamage': return 'effect.noDamage';
+    case 'foresee': return 'effect.foresee';
+    case 'recall': return 'effect.recall';
     default: return 'effect.damage';
   }
 }

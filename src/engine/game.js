@@ -1138,7 +1138,7 @@ export function runEffect(s, ctx, ops) {
     }
     // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
     const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}) });
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.guard ? { guard: o.guard } : {}) });
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.

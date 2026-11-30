@@ -256,6 +256,34 @@ function mulligan(s, ui) {
   </div></div>`;
 }
 
+// Stage B3 (Foresee N): the cards seen, the first one on top; click one to send it to the bottom (or back); the arrows
+// move it along; Done puts them back. (ui.foresee holds the order and the bottom set while you choose.)
+function foresee(s, ui) {
+  const c = s.choices?.[0];
+  if (!c || c.type !== 'foresee' || c.who !== HUMAN || actor(s) !== HUMAN || !c.cards) return '';
+  const key = c.uids.join(',');
+  if (!ui.foresee || ui.foresee.key !== key) ui.foresee = { key, order: [...c.uids], bottom: new Set() };
+  const f = ui.foresee;
+  const byUid = Object.fromEntries(c.cards.map((x) => [x.uid, x]));
+  const top = f.order.filter((u) => !f.bottom.has(u));
+  const bottom = f.order.filter((u) => f.bottom.has(u));
+  const cardHtml = (u, label) => {
+    const i = f.order.indexOf(u);
+    return `<div class="fs-card${f.bottom.has(u) ? ' to-bottom' : ''}" data-fs="${esc(u)}">
+      <div class="fs-face" data-act="fs-bottom" data-uid="${esc(u)}" title="${f.bottom.has(u) ? 'Put it back on top' : 'Send it to the bottom'}">${renderCard(byUid[u], { size: 'mini' })}<div class="fs-label">${esc(label)}</div></div>
+      <div class="fs-move"><button type="button" class="btn small" data-act="fs-left" data-uid="${esc(u)}" ${i === 0 ? 'disabled' : ''} aria-label="Move it left">◀</button><button type="button" class="btn small" data-act="fs-right" data-uid="${esc(u)}" ${i === f.order.length - 1 ? 'disabled' : ''} aria-label="Move it right">▶</button></div>
+    </div>`;
+  };
+  return `<div class="overlay" data-region="foresee"><div class="dialog fs">
+    <div class="dialog-title">FORESEE ${c.n} · ${esc((c.name ?? '').toUpperCase())}</div>
+    <div class="muted">The top ${c.n === 1 ? 'card' : `${c.n} cards`} of your Draw Pile. Click a card to send it to the bottom; the arrows change the order.</div>
+    <div class="fs-rows">
+      <div class="fs-group"><div class="fs-head">BACK ON TOP · the first one is drawn first</div><div class="fs-cards">${top.map((u, k) => cardHtml(u, `TOP ${k + 1}`)).join('') || '<div class="fs-empty">none</div>'}</div></div>
+      <div class="fs-group"><div class="fs-head">TO THE BOTTOM</div><div class="fs-cards">${bottom.map((u) => cardHtml(u, 'BOTTOM')).join('') || '<div class="fs-empty">none</div>'}</div></div>
+    </div>
+    <div class="dialog-buttons"><button type="button" class="btn primary" data-act="fs-done">Done</button></div>
+  </div></div>`;
+}
 
 // --- The whole stage ---------------------------------------------------------------------------------------------
 
@@ -280,6 +308,7 @@ export function render(s, ui) {
   ${menu(ui)}
 
   ${mulligan(s, ui)}
+  ${foresee(s, ui)}
   ${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}
   <div id="fx-cards" aria-hidden="true"></div>
   <div id="fx" aria-hidden="true"></div>

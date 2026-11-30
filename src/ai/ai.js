@@ -139,6 +139,10 @@ export function batch2Value(s, w, card) {
 export const primeNext = (s, c) => primeNextRound(s, c);
 export const PRIME_HOLD = 1.6;
 
+// Stage B3: a card's worth on top of the Draw Pile, for Foresee: as in hand, and more for a creature that will be at its
+// Prime when it's drawn next Round.
+export const FORESEE_KEEP = 1.5;
+const foreseeWorth = (s, c) => worth(c) + (isCreature(c) && primeNext(s, c) ? 1.5 : 0);
 // A card's worth in hand, for choosing what to Release or mulligan.
 const worth = (c) => (isCreature(c) ? 1 + c.level : c.cardType === 'Event' ? 0.5 : 2);
 
@@ -207,6 +211,16 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
     // Put back creatures that cost more than 1 now, keeping the rest.
     const back = real.players[who].hand.filter((c) => isCreature(c) && c.cost > 1).map((c) => c.uid);
     return legalActions(real, who, 'mulligan').find((a) => actionKey(a) === actionKey({ type: 'mulligan', who, cards: back }));
+  }
+  // Stage B3 (Foresee): its best cards back on top, best first; weak ones (a card worth less than a Level 1 creature) to
+  // the bottom. When the Foresee comes before a draw, the look-ahead below sees what that draw brings.
+  const ch = real.choices?.[0];
+  if (ch?.type === 'foresee' && ch.who === who && !ch.rest?.length) {
+    const sorted = [...ch.cards].sort((a, b) => foreseeWorth(real, b) - foreseeWorth(real, a));
+    const top = sorted.filter((c) => foreseeWorth(real, c) >= FORESEE_KEEP).map((c) => c.uid);
+    const bottom = sorted.filter((c) => foreseeWorth(real, c) < FORESEE_KEEP).map((c) => c.uid);
+    const want = actionKey({ type: 'foresee', who, top, bottom });
+    return legalActions(real, who, 'foresee').find((a) => actionKey(a) === want) ?? legalActions(real, who)[0];
   }
   const s = hiddenView(real, who);
   const options = candidates(s, who);

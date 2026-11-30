@@ -70,7 +70,7 @@ function saveSettings(v) {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(v)); } catch { /* storage unavailable: keep them for this visit */ }
 }
 
-const tkey = (t) => (!t ? '-' : t.none ? 'none' : t.warlord ? `${t.who}:warlord` : t.kind ? `${t.kind}:${t.space ?? ''}` : `${t.who}:${t.space}${t.area ? ':area' : ''}`);
+const tkey = (t) => (!t ? '-' : t.none ? 'none' : t.released ? `${t.who}:rel:${t.released.join('+')}` : t.warlord ? `${t.who}:warlord` : t.kind ? `${t.kind}:${t.space ?? ''}` : `${t.who}:${t.space}${t.area ? ':area' : ''}`);
 const MODE = { adapt: 'Adapt', strat: 'Strat', react: 'React' };
 
 export function startApp(params) {
@@ -725,6 +725,68 @@ export function startApp(params) {
   };
   Object.assign(R_SCENES, B2_SCENES);
 
+  // Stage B3's scenes (dev aids for the screenshots and checks, from B2's board; never part of play):
+  //   b3-foresee    Posy (Tealeaf Diviner) in your hand: summon her and Foresee 3 (?go=1 summons her);
+  //   b3-mott       Mott (Lichlamp Gravelord) in your hand and three creature cards in your Released Pile;
+  //   b3-nessa      Nessa (Deepdelver Sapper) in your hand, a Shielded enemy across from space 7;
+  //   b3-sanctuary  the enemy has attacked your creature and you hold Sanctuary (?go=1 plays its React);
+  //   b3-realms     The Realms United at 4 of 5 Realms, a Frostmarch creature in your hand.
+  const b3Hand = (card, energy = 6) => {
+    const me = s.players[HUMAN];
+    for (const x of me.row) if (x) x.spent = true;
+    me.row[7] = null;   // (the space the scene's creature is summoned to, across from the enemy in space 7)
+    me.hand = [card, ...me.hand.filter((c) => c.cardType !== 'Item' && c.cardType !== 'Action').slice(0, 4)];
+    me.baseEnergy = Math.max(me.baseEnergy, energy);
+    syncBonuses(s);
+  };
+  const b3Go = (find) => { if (params.get('go')) { const a = find(); if (a) setTimeout(() => act(a), 600); } };
+  const B3_SCENES = {
+    'b3-foresee': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN];
+      if (me.drawPile.length < 6) { me.drawPile.push(...me.discard.splice(0)); }
+      b3Hand(creatureAtLevel(cardDef('tealeaf-diviner'), 4, 'b3-hand-posy'));
+      b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-posy' && x.space === 7));
+    },
+    'b3-mott': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN];
+      me.released = [cardAtRound('gallant-knight', s.round, 'b3-rel-caddoc'), cardAtRound('hoarfrost-mage', s.round, 'b3-rel-kestra'), cardAtRound('tealeaf-diviner', s.round, 'b3-rel-posy'), ...me.released.filter((c) => c.cardType !== 'Character' && c.cardType !== 'Monster')];
+      b3Hand(creatureAtLevel(cardDef('lichlamp-mourner'), 6, 'b3-hand-mott'));
+      b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-mott' && x.space === 7 && x.target?.released?.[0] === 'b3-rel-caddoc'));
+    },
+    'b3-nessa': () => {
+      B2_SCENES['b2-board']();
+      const them = s.players[AI];
+      them.row[7] = { ...onBoard(s, creatureAtLevel(cardDef('oathsworn-recruit'), 5, 'b3-shield')), spent: true };
+      b3Hand(creatureAtLevel(cardDef('deepdelver-sapper'), 5, 'b3-hand-nessa'));
+      b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-nessa' && x.space === 7));
+    },
+    'b3-sanctuary': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      me.hand = [cardAtRound('sanctuary', s.round, 'b3-hand-sanctuary'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+      for (const x of [...me.row, ...them.row]) if (x) x.spent = true;
+      them.row[3].spent = false; them.row[3].attack = 5;
+      s.turn = AI;
+      syncBonuses(s);
+      const atk = legalActions(s, AI, 'attack').find((x) => x.from === 3 && x.target?.kind === 'creature');
+      if (!atk) console.warn('b3-sanctuary: no attack', JSON.stringify(legalActions(s, AI).slice(0, 8)), s.turn, s.phase);
+      if (atk) apply(atk);
+      if (params.get('go') && s.reactWindow?.reactor === HUMAN) b3Go(() => legalActions(s, HUMAN, 'react').find((x) => x.uid === 'b3-hand-sanctuary'));
+    },
+    'b3-realms': () => {
+      B2_SCENES['b2-board']();
+      const me = s.players[HUMAN];
+      const c = cardAtRound('the-realms-united', s.round, 'b3-realms-card');
+      me.quests = [{ uid: 'quest-b3-realms', cardUid: c.uid, id: 'the-realms-united', name: c.name, quest: c.quest, progress: 4, realms: ['The Crownlands', 'The Hearthvales', 'The Highpeaks', 'The Sunken Coast'], complete: false }];
+      b3Hand(creatureAtLevel(cardDef('hoarfrost-mage'), 4, 'b3-hand-kestra'));
+      b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-kestra' && x.space === 7));
+    },
+  };
+  Object.assign(R_SCENES, B3_SCENES);
+
   function apply(a) {
     const before = s.log.length;
     const prev = s;
@@ -983,6 +1045,8 @@ export function startApp(params) {
     const p = ui.picks;
     // Stage N: a choose-one On Summon: a small menu of its modes (then its target, if the mode has one).
     if (field === 'mode') return chooseMode(sel);
+    // Stage B3: a card to bring back from your Released Pile (Mott, the Scroll of Recall): a menu of the cards there.
+    if (field === 'target' && sel.cands.some((a) => a.target?.released)) return chooseReleased(sel);
     if (field === 'space') {
       // (Stage U: a creature wider than one lane, a Monster or a Legendary, is placed with the placement preview: a ghost
       // across its lanes follows the pointer, lit where it fits, refused with a reason where it doesn't.)
@@ -1047,6 +1111,23 @@ export function startApp(params) {
       list: sel.cands.filter((a) => a.mode === m), name: sel.label,
     })) };
     ui.prompt = `${sel.label}: choose one · Esc to cancel`;
+    draw();
+  }
+  // Stage B3: "return a creature card from your Released Pile to your hand": each card there that can come back, as a
+  // menu item (two together for Mott's Prime), with its Level now.
+  function chooseReleased(sel) {
+    const pileCards = s.players[HUMAN].released;
+    const nameOf = (uid) => { const c = pileCards.find((x) => x.uid === uid); return c ? c.name : 'a card'; };
+    const groups = new Map();
+    for (const a of sel.cands) { const k = tkey(a.target); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+    const hc = s.players[HUMAN].hand.find((c) => c.uid === sel.cands[0].uid);
+    const i = hc ? s.players[HUMAN].hand.indexOf(hc) : -1;
+    const el = i >= 0 ? stage.querySelectorAll('.hand-card')[i] : null;
+    ui.menu = { title: 'Return from your Released Pile', x: el ? parseFloat(el.style.left) : 600, released: true, items: [...groups.values()].map((list) => {
+      const t = list[0].target;
+      return { label: t.released ? t.released.map(nameOf).join(' and ') : 'Nothing to return', sub: t.released ? 'back to your hand, at this Round\'s Level' : '', list, name: sel.label };
+    }) };
+    ui.prompt = `${sel.label}: choose what comes back · Esc to cancel`;
     draw();
   }
   function favourCards(sel) {
@@ -1612,6 +1693,20 @@ export function startApp(params) {
         return choose(list, `Buy and use: ${item.name}`);
       }
       case 'decline': return act({ type: 'decline', who: HUMAN });
+      // Stage B3 (Foresee): send a card to the bottom (or back), move it along, then Done.
+      case 'fs-bottom': { const f = ui.foresee; const u = el.dataset.uid; if (f.bottom.has(u)) f.bottom.delete(u); else f.bottom.add(u); return draw(); }
+      case 'fs-left': case 'fs-right': {
+        const f = ui.foresee; const i = f.order.indexOf(el.dataset.uid); const j = el.dataset.act === 'fs-left' ? i - 1 : i + 1;
+        if (i >= 0 && j >= 0 && j < f.order.length) [f.order[i], f.order[j]] = [f.order[j], f.order[i]];
+        return draw();
+      }
+      case 'fs-done': {
+        const f = ui.foresee;
+        const top = f.order.filter((u) => !f.bottom.has(u));
+        const bottom = f.order.filter((u) => f.bottom.has(u));
+        ui.foresee = null;
+        return act({ type: 'foresee', who: HUMAN, top, bottom });
+      }
       // Stage B2: a Shroud creature clicked as a spell's target: refused, with its reason; the choice stays open.
       case 'refused': {
         const tok = el.querySelector('.slot-card');
