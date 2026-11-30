@@ -1,4 +1,6 @@
-# New Cards Batch 2, set 4 of 4 (proposal for Elliott's approval, 30 November 2026)
+# New Cards Batch 2, set 4 of 4: approved by Elliott (30 November 2026)
+
+All fifteen cards and the three new rules are approved. The art prompts are in `docs/53-art-prompts-batch2-set4.md`.
 
 Fifteen cards, to the same standards as sets 1–3: the stat curve (Level + 2, less 1 per ability; +1/+1 at Prime), Light 1–6, Mid 2–7, Heavy 3–8, and the Monster bonus (+1 Attack, +2 Health) added by the card data. With this set, Batch 2 is complete at 60 cards and the pool reaches 122.
 
@@ -9,7 +11,7 @@ Fifteen cards, to the same standards as sets 1–3: the stat curve (Level + 2, l
 - **Batch 2's long Campaign,** which rewards a deck that mixes Realms.
 - **Primes** run from Round 2 to Round 5.
 
-## New rules this set needs (each for approval)
+## New rules this set needs (approved)
 1. **A new Quest kind: Realms.** "Summon creatures from N different Realms." Each Realm counts once, whichever creature brought it. Campaign Creatures count. (The Realms United.)
 2. **"Takes no damage from this attack"** (Sanctuary's React): the attack happens, and the attacker still takes any damage it would (Riposte, for example), but your creature takes none.
 3. **"Heal fully":** heal up to the creature's full Health. (Sanctuary's Strat.)
