@@ -999,3 +999,79 @@ Built from `docs/44-fixes-after-stage-u.md`: Elliott's three bugs first, then th
   - 300 random-deck matches: no crash, stall or illegal state, 7.7 Rounds on average; 59 of 60 cards played (never The Smuggler's Run, which docs/44 says to leave);
   - 200-match simulation: no failures, 7.79 Rounds;
   - `tools/u2items.mjs`: all 8 Items bought and used by both players.
+
+### B1: New Cards Batch 2, set 1 (30 November 2026)
+Built from `docs/52-stage-b1-prompt.md`: the 15 cards of docs/45 and Halden, with their keywords, triggers and rules.
+- **Cards** (`docs/cards.json`, rebuilt into `src/data` by `tools/buildcards.mjs`; 77 cards, 75 for decks):
+  - creatures: Snikkit (Gutterknife Cutthroat), Neris (Saltwhisper Tidecaller), Hester (Cairnbound Hexer), Brakka (Rimeguard Huscarl), Tobin (Hearthbell Chaplain), the Frosthewn Giant, the Cairnlight Shade and the Gloamtide Maw;
+  - Actions: Blood Pact and Wild Growth; Event: The Long Winter; Items: Wraithbone Charm and Tidebrew Tonic; Location: The Rimefields; Campaign: The Barrow Vigil, with Halden as its Campaign Creature.
+  - New affiliations: Goblin and Tideborn; Warlock and Druid; Giant, Spirit and Horror. Every new creature has a Realm.
+  - Art crops from `tools/artcrops.py`; The Rimefields' tile focus is on the frozen siege engine.
+  - The Market pool now holds 10 Items.
+- **Keywords and triggers**, each with tests, a tip and a Codex entry: Veiled, Drain, Regrow X, Inspire X, Cleave, Triumph, On Wounded, Conquest, and the "Exerted:" prefix.
+- **Rules** (rulebook sections 6, 8.4, 12.1 and 12.2):
+  - Quests of the Prime-summons kind;
+  - Drain can heal your Warlord (Hester's Prime);
+  - "Exerted:" on Actions;
+  - keywords gained "for good".
+- **Readings a–e from the prompt**, in the rulebook:
+  - a. Exerting is a choice: "Play" and "Play, Exerted" are both offered.
+  - b. A Veiled creature doesn't guard.
+  - c. Only attacking ends Veiled.
+  - d. Cleave comes after On Attack.
+  - e. The trigger order.
+- **Engine** (`src/engine/`):
+  - Exert paid by choice, through `splitCost` and `payCost`;
+  - On Summon targets that depend on the space (across from it);
+  - an On Attack second pick (another enemy in its target's space);
+  - the `keyword` and `freeze` effects;
+  - Prime extras;
+  - On Wounded in depth order;
+  - Conquest after dominance scoring;
+  - Triumph on every defeat, Cleave's included.
+- **AI** (`src/ai/ai.js`):
+  - plays cards Exerted when it pays;
+  - places for Inspire;
+  - spreads out against an enemy with Cleave;
+  - values each new ability. It plays only through `applyAction`.
+- **Interface:**
+  - the hand menu offers "Summon" and "Summon, Exerted" (also for Adapt and Strat);
+  - a second pick for an On Attack;
+  - a veil mark on Veiled creatures, and Inspire's links between creatures;
+  - "Exerted:" in bold in Action text;
+  - a Library filter for Exerted;
+  - an effect cue for every new keyword and trigger, and signatures for the new Actions, Event, Items, Location and Campaign.
+- **Other fixes:**
+  - A Spent token's tilt overlapped the hand's PRIME tabs; Spent tokens in the bottom row now lift 4 px.
+  - The subtitle line slid up 5 px into place as it appeared, briefly covering the top of the hand. It now slides down into place, the same way it leaves.
+- **Scenes** (dev aids):
+  - new: `b1-board`, `b1-veiled` (`&go=1` attacks), `b1-hester`, `b1-cleave`, `b1-shade` and `b1-vigil`;
+  - the contact sheet takes `&ids=`.
+  - New seeds, because the larger Market pool changes the random draws and the old seeds no longer reach their moment: `react-adapt` 4 → 2, `defeat` 4 → 1, `v5-tip-token` 11 → 1 and `v5-dom-tie` 10 → 3.
+  - `tools/libinput.mjs` counts the 75-card pool.
+- **Checks:**
+  - tests: 55 of 55, including the new `b1-rules` (28 tests) and `b1-ai` (4 tests);
+  - Stage B1 real input (`tools/b1realinput.mjs`) at three sizes, 48 checks:
+    - Hester played Exerted and plain;
+    - Snikkit's veil;
+    - the Shade's second pick;
+  - real input, Stage U real input, Library input, presenter, and the two-browser online match: all pass;
+  - layout at all three sizes, all pass after the reseeds and the subtitle fix;
+  - card text: 1063 renders pass; card contrast: the lowest label is 4.87:1;
+  - effects check: every coverage run passes, with every targeted effect drawn on top of its target;
+  - 300 random-deck matches: no crash, stall or illegal state; 8.1 Rounds on average; 74 of 75 cards played (never The Smuggler's Run).
+- **Differences from the prompt:**
+  - "Play, Exerted" pays exactly 1 Exert.
+  - The new effect cues are checked by the B1 scenes and real-input tool, not added to the effects check's storyboard.
+  - Card wording comes from the templates.
+  - Neris's Prime form is named "Neris, the Deepmother".
+  - The Spent-tilt lift and the subtitle direction (above) are small visual changes.
+- **Readings needing Elliott's approval:**
+  - rulebook "Readings from stage B1": a–e and 62–72;
+  - `docs/03-look-and-feel.md` section 28: 1–7.
+- **Screenshots** in `tools/screenshots/`:
+  - `b1-contact-sheet.png`, the new cards;
+  - `b1-b1-board`, `b1-b1-veiled` and `b1-b1-veiled-after`;
+  - `b1-ri-exerted-menu`, `b1-ri-exerted-cue` and `b1-b1-hester-exerted`;
+  - `b1-b1-cleave`, `b1-b1-vigil` and `b1-b1-shade-pick`;
+  - `b1-b1-codex-veiled` and `b1-b1-library`.
