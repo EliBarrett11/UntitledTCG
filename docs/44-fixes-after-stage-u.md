@@ -29,3 +29,6 @@ Stage U2. Elliott's three bugs from play-testing come first, then four small fix
 4. **The Market card's price badge shows the standard price** (Healer's Salve shows 2 while Clearance sells it for 1). The badge shows the price you pay now; in Fresh Stock and Clearance, the standard price sits beside it, struck through and smaller. The same in the card's tip.
 
 Not a bug: **The Smuggler's Run was never played** in the 300 random-deck matches. Its Quest (buy 2 Items) usually completes before the card is drawn, so the card leaves the deck first. Leave as is; Balance Patch 1 will look at it.
+
+## C. Polish for a later stage (from the design chat's review of stage U2)
+- **The Market's phase strip:** the struck-through standard price beside "1 Gold" is so small it reads as "≠" at 1366×768. Give it the same size as the price, or drop it from the strip (the card's badge already shows it).
