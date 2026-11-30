@@ -94,10 +94,14 @@ function marks(stage, s, d, boxes, cls = '') {
 
 // Where the headline and the plates go: in free board space near the action, never over a card involved.
 export function placePanel(involved, h, focus) {
-  const keep = involved.map((b) => grow(b, 18));
+  // (Stage B2: the chips under a card, DEFEATED and its damage, are kept clear too; and the panel may stand just beside
+  // any one card involved, not only beside them all: with the Warlord lifted in a corner, a 2-lane target at the right
+  // end of the row had no clear place offered and the panel covered it.)
+  const keep = involved.map((b) => { const g = grow(b, 18); return { ...g, h: g.h + 56 }; });
   const minX = Math.min(...involved.map((b) => b.x));
   const maxX = Math.max(...involved.map((b) => b.x + b.w));
-  const xs = [maxX + 50, minX - 50 - PANEL_W, focus.x + 120, focus.x - PANEL_W - 120, BOARD.r - PANEL_W, BOARD.l];
+  const xs = [maxX + 50, minX - 50 - PANEL_W, focus.x + 120, focus.x - PANEL_W - 120, BOARD.r - PANEL_W, BOARD.l,
+    ...involved.flatMap((b) => [b.x - 50 - PANEL_W, b.x + b.w + 50])];
   const ys = [focus.y - 110, focus.y - h / 2, BOARD.t + 250, BOARD.t + 20, BOARD.b - h - 20];
   let best = null;
   for (const x0 of xs) {

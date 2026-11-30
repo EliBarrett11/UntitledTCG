@@ -82,7 +82,7 @@ const SCENES = [
   { name: 'x3-chronicle', query: '?seed=10&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelectorAll('.chr-row').length >= 1 && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 180000, polling: 100 }); await hoverTop(p, '.chr-row', 0); await p.waitForTimeout(150); }, need: '.chr-row' },
   { name: 'v5-dom-you', query: '?seed=2&scene=mid&pace=100000', need: '.dom-say.you' },
   { name: 'v5-dom-enemy', query: '?seed=10&scene=mid&pace=100000', need: '.dom-say.them' },
-  { name: 'v5-dom-tie', query: '?seed=3&scene=mid&pace=100000', need: '.dom-say.tie' },
+  { name: 'v5-dom-tie', query: '?seed=9&scene=mid&pace=100000', need: '.dom-say.tie' },
   { name: 'v5-might-hover', query: '?seed=11&scene=mid&pace=100000', steps: async (p) => { await hoverTop(p, '.dom-line', 0); }, need: '.might-hex.on' },
   { name: 'v5-energy-preview', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { const n = await p.locator('.hand-card').count(); for (let i = 1; i < n; i++) { await hoverTop(p, '.hand-card', i); await p.waitForTimeout(250); if (await p.$('[data-region="energy-preview"]')) break; } }, need: '[data-region="energy-preview"]' },
   // Stage M: playing a friend: the title with a match to resume, each lobby screen, and online match setup from both
