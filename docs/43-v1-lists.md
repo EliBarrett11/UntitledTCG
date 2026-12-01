@@ -2,7 +2,7 @@
 
 What V1 holds, so every batch fills gaps on purpose. **These numbers guide; they never limit a good design** (the same as for Realms). Every target, new ancestry, class, Monster kind, keyword and trigger below is approved, and Batch 2 is 60 cards in four sets.
 
-Today's pool is 62 cards.
+Today's pool is 62 cards. *(Correction, 1 December 2026: 60 deck cards; the 62 counted the two Legendary Locations, which never go in a deck. After Batch 2 the pool is 120 deck cards and the Market 14 Items.)*
 
 ## 1. Cards by type
 
