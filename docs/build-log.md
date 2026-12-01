@@ -1221,3 +1221,16 @@ Built from `docs/59-stage-bp1a-prompt.md`, with the value model of `docs/58-bala
   - Most creature forms sit within ±1 VP, so docs/58's starting values fit today's cards fairly well. The fit leans over budget: 80 lines over against 26 under. Several Round 1 forms fit cost 0.
   - The Snikkit and Lady Corwen worked examples in docs/58 use budgets of 7 and 6 where its formulas give 8 and 7 (reading 107).
 - **Readings needing Elliott's approval:** rulebook "Readings from stage BP1a", 107–113.
+
+### BP1b: Balance Patch 1 (1 December 2026)
+Built from the approved review docs 60–69 and `docs/balance/bp1-numbers.json` (prompt: `docs/70-stage-bp1b-prompt.md`).
+- **Rules** (rulebook section 2 "Cost", 7.3, readings 54 and 89):
+  - a creature's cost is set per Level on the card (`levels[L].cost`); Legendaries 5; Campaign Creatures 0;
+  - no Monster stat bonus: printed stats are the stats (Oakheart too); `RULES.monsterAttack/monsterHealth` and the build's bonus are gone;
+  - Foresee resolves at once: a React's Foresee is chosen before the attack it answered resolves (the attack waits in `choice.resume`).
+- **Cards** (`docs/cards.json`, patched by script, text regenerated): every Character and Monster Level's cost, Attack and Health from bp1-numbers.json; the bold-italic ability changes of docs/60–64; Prime extras removed where a form now keeps them (reading 118); Campaign Orders and Campaign Creatures (docs/65, with a new `renown` op); Actions (docs/66), Events (docs/67), Items (docs/68) and Locations (docs/69; The Hollow Hills is 4 lanes). New engine pieces: `renown` op, `enemyUpTo6`, standing and Prime `inspireHealth`, Hester's `drainRenown`.
+- **Audit** (`tools/balance-audit.mjs`, numbers in `values.json`): per-Level costs, printed Monster stats with the +3 budget, "choose one" = best + 0.5, Prime extras priced, minus at its size, damage beside 2.5 / side 2 a point, Exerted alternatives × 0.6, own return 0, Location budget 4 (per creature × 0.5 × width ÷ 2 × Rounds), Campaign Creature budget 2 + 2 × Level + 2 (+3 Monsters). Nothing unpriced. **5 lines outside ±0.5 VP:** Pell L4 +1, Brakka L7 and L8 −1, the Rime Colossus L7 −0.75, the Mere-Queen +3.5 (reading 120).
+- **Card statistics:** `tools/card-stats.mjs` now counts Campaign Quest completion; `tools/card-stats-compare.mjs` writes `docs/balance/bp1-stats-compare.md` (BP1a's run, same seeds and decks, is `card-stats-bp1a.json`). Matches 7.99 → 7.33 Rounds; seat 1 50.2% → 48.6%; edge spread (std. dev.) 5.5 → 6.0 overall: Monsters 4.6 → 3.7 and Events 3.9 → 3.0 tighter, Items 3.5 → 5.4 and Campaigns 5.0 → 8.4 wider; Locations all now positive (+3.7 to +11.3).
+- **Interface:** the Library tiles and the deck list show each creature at the Level and cost of the Round the cost filter shows (Round 1 otherwise); the Codex's every-Level table has a Cost column; the hand already re-levels each Round. The Hollow Hills tile crops its full scene at 4 lanes (scene `bp1-hills`). Dev aid: `?sheet=pick&cards=id@Level,…`.
+- **Tests:** `tests/bp1b-rules.test.js` (19: the data against bp1-numbers.json, no Monster bonus, Foresee before the waiting attack, each new effect); `tests/bp1a-audit.test.js` rewritten (8). Many older tests moved to the BP1 numbers.
+- **Readings needing Elliott's approval:** rulebook 114–120.
