@@ -41,7 +41,7 @@ The budget is spent on stats (1 VP each) and on abilities (section 3). **Lower c
 - Speed still sets the lean: Swift towards Attack, Slow towards Health.
 - A form may deliberately go up to **1 VP over or under budget**. The design note records why.
 - Each form shows its own cost, so a series can change price as it grows: a cheap young form and an expensive elder, or the other way round.
-- **Open:** whether the Monster bonus (+1 Attack, +2 Health) stays on top of the budget as Monsters' trademark, or is counted inside it.
+- **Monsters get +3 VP of budget** (Elliott, 1 December 2026), in place of the fixed +1 Attack / +2 Health. It's the same value as the old bonus, but spent freely: on stats, abilities or a lower cost. It pays for taking 2 lanes. Monster cards then store their final stats, and the build no longer adds a bonus.
 
 *Examples (from the design chat, 1 December 2026):* **Snikkit** (Light) stays cheap: cost 1, 1, 2, 2, 3, 3 across Levels 1–6, so he's always one of several plays in a turn. **Brakka** (Heavy) costs the Round's full Energy: cost 1 to 6 across Rounds 1–6, ending as a 5/5 with Shield and Inspire 2. When you play her, she's your turn.
 
@@ -152,7 +152,7 @@ Check prices against the Gold players actually earn: +1 at each Dawn, +1 for eac
 
 ## 9. Decisions for Elliott
 1. The exchange rates (section 1) and the ability values (section 3) as starting values.
-2. ~~The creature cost offset~~ Settled (1 December 2026): costs run from 0 to the Round's Base Energy + 1. **Still open:** does the Monster bonus sit on top of the budget or inside it?
+2. ~~The creature cost offset~~ Settled (1 December 2026): costs run from 0 to the Round's Base Energy + 1, and Monsters get +3 VP of budget instead of a stat bonus.
 3. Should Shield, Ward and "Prime:" lines carry a value from now on?
 4. Should Action mode costs be able to vary (section 4)?
 5. Should the Prime bonus stay at 2 VP?
