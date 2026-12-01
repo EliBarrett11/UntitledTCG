@@ -14,7 +14,7 @@ Example: Ironroot Pass today gives +2 Health (2 VP a creature), 2 lanes, 3 Round
 
 ## What I found
 
-Every placeable Location was under budget, most by 2–3 VP, so placing one gave little edge to the player choosing where it goes. Each now gets a stronger passive or stays longer, keeping its theme. Durations now run 2–4 Rounds; one width changes (The Hollow Hills, 2 → 4 lanes).
+Nine of the ten were under budget, most by 2–3 VP (only The Sunlit Shrine was on it), so placing one gave little edge to the player choosing where it goes. Each now gets a stronger passive or stays longer, keeping its theme. Durations now run 2–4 Rounds; one width changes (The Hollow Hills, 2 → 4 lanes).
 
 | Location | Today (width, passive, Rounds → value) | Proposed (width, passive, Rounds) | Value / budget |
 |---|---|---|---|
