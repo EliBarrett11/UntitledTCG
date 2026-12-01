@@ -94,21 +94,21 @@ test('Realms (stage U, approved by Elliott, 29 November 2026): every creature ha
 // --- Rally, Venom, Choose one ------------------------------------------------------------------------------------
 test('Rally (Fighter): Hilde gets +1 Health for good when another Fighter is summoned on her side; not for others or herself', () => {
   let s = blank(1, { round: 3 });
-  const hilde = put(s, 'p1', 0, 'stonewatch-bulwark');   // Level 3: 1/3
+  const hilde = put(s, 'p1', 0, 'stonewatch-bulwark');   // Level 3: 2/2 (BP1)
   s = summon(s, 'p1', 'oathsworn-recruit', 1);            // Garrick, a Fighter
-  assert.deepEqual([s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [4, 4]);
+  assert.deepEqual([s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [3, 3]);
   assert.ok(s.events.some((e) => e.type === 'trigger' && e.point === 'rally' && e.uid === hilde.uid));
   s.turn = 'p1';
   s = summon(s, 'p1', 'gloomfang-wolf', 2);               // a Beast: no Rally
-  assert.equal(s.players.p1.row[0].health, 4);
+  assert.equal(s.players.p1.row[0].health, 3);
   s.turn = 'p2';
   s = summon(s, 'p2', 'ironhide-brawler', 0);             // a Fighter on the other side: no Rally
-  assert.equal(s.players.p1.row[0].health, 4);
+  assert.equal(s.players.p1.row[0].health, 3);
   // Two Hildes: each Rallies for the other.
   let t = blank(1, { round: 3 });
-  put(t, 'p1', 0, 'stonewatch-bulwark');            // Level 3: 1/3
+  put(t, 'p1', 0, 'stonewatch-bulwark');            // Level 3: 2/2 (BP1)
   t = summon(t, 'p1', 'stonewatch-bulwark', 1);     // Level 5 this Round: 2/4, and no Rally for herself
-  assert.deepEqual([t.players.p1.row[0].health, t.players.p1.row[1].health], [4, 4]);
+  assert.deepEqual([t.players.p1.row[0].health, t.players.p1.row[1].health], [3, 4]);
 });
 
 test('Hilde\'s Prime: On Summon, her other Fighters get +1 Health for good', () => {
@@ -117,7 +117,7 @@ test('Hilde\'s Prime: On Summon, her other Fighters get +1 Health for good', () 
   put(s, 'p1', 3, 'gloomfang-wolf');   // (a Monster: lanes 4–5)
   s = summon(s, 'p1', 'stonewatch-bulwark', 2);
   assert.equal(s.players.p1.row[2].name, 'Hilde, the Stonewatch Thane');
-  assert.equal(s.players.p1.row[0].health, 3);   // Garrick 2/2 → 2/3
+  assert.equal(s.players.p1.row[0].health, 2);   // Garrick (Level 2) 1/1 → 1/2 (BP1)
   assert.equal(s.players.p1.row[3].health, cardAtRound('gloomfang-wolf', 1, 'w').health);
 });
 
@@ -132,13 +132,13 @@ test('Venom: after it deals damage to a creature, that creature becomes Spent (a
   // Venomglass Dagger: +1 Attack and Venom for its holder.
   let t = blank(1, { round: 1 });
   put(t, 'p1', 0, 'x-swift');
-  put(t, 'p2', 0, 'x-steady');
+  put(t, 'p2', 0, 'x-steady', { health: 9, currentHealth: 9 });
   t.players.p1.gold = 5;
   t = act(t, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(t, 'p1', 'venomglass-dagger'), then: 'use', target: { who: 'p1', space: 0 } });
-  assert.equal(t.players.p1.row[0].attack, 4);
+  assert.equal(t.players.p1.row[0].attack, 5, '+2 Attack (BP1)');
   t.turn = 'p1';
   t = attack(t, 'p1', 0, at(0));
-  assert.deepEqual([t.players.p2.row[0].currentHealth, t.players.p2.row[0].spent], [1, true]);
+  assert.deepEqual([t.players.p2.row[0].currentHealth, t.players.p2.row[0].spent], [4, true]);
 });
 
 test('Choose one: Maren\'s On Summon offers each mode as part of the Summon; at her Prime, "Choose both" does both', () => {
@@ -177,7 +177,7 @@ test('Choose one: Maren\'s On Summon offers each mode as part of the Summon; at 
 // --- On Attack, On Dawn, On Dusk ---------------------------------------------------------------------------------
 test('On Attack resolves after the target is chosen, before damage: Vessa deals +2 to a Spent target', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'nightglass-blade');   // the Cutthroat, 1/1
+  put(s, 'p1', 0, 'nightglass-blade', { attack: 1, health: 1 });   // the Cutthroat (stats set to 1/1)
   put(s, 'p2', 0, 'x-steady', { spent: true });
   put(s, 'p2', 1, 'x-steady');
   s = attack(s, 'p1', 0, at(0));
@@ -193,11 +193,11 @@ test('On Attack: Brannoc +2 against the Warlord; Wren gains 1 Gold; Ysolde hits 
   let s = blank(1, { round: 6 });
   putLc(s, 'p1', 0, 'the-siege-of-greywater');
   s = attack(s, 'p1', 0, { kind: 'warlord' });
-  assert.equal(s.players.p2.warlordDamage, 7);
+  assert.equal(s.players.p2.warlordDamage, 10, '6 + Siege 2 + 2 (BP1: 6/6, Siege 2)');
   let w = blank(1, { round: 4 });
   putLc(w, 'p1', 0, 'the-smugglers-run');
   w = attack(w, 'p1', 0, { kind: 'warlord' });
-  assert.deepEqual([w.players.p1.gold, w.players.p2.warlordDamage], [1, 4]);
+  assert.deepEqual([w.players.p1.gold, w.players.p2.warlordDamage], [1, 5]);   // (BP1: Wren 5/4)
   let y = blank(1, { round: 8 });
   placeAt(y, 'emberfall-ruins', 0, 'p2');   // 3 lanes, +1 Attack
   putLc(y, 'p1', 6, 'the-ember-crown');
@@ -213,7 +213,7 @@ test('On Attack: Brannoc +2 against the Warlord; Wren gains 1 Gold; Ysolde hits 
 test('On Dawn resolves at the Dawn healing step (before the draw): Tamsin heals her Location', () => {
   let s = blank(1, { round: 1 });
   placeAt(s, 'gallows-hill', 0);   // 2 lanes
-  put(s, 'p1', 0, 'hearthmoor-keeper', { currentHealth: 1, spent: true });   // the Novice 1/2
+  put(s, 'p1', 0, 'hearthmoor-keeper', { health: 2, currentHealth: 1, spent: true });   // the Novice (Health set to 2)
   put(s, 'p1', 1, 'x-steady', { currentHealth: 2, spent: true });
   s = endPhase(s);
   assert.equal(s.round, 2);
@@ -254,7 +254,7 @@ test('Undying: the first time it would be defeated it\'s left at 1 Health; the s
   put(t, 'p2', 0, 'x-steady', { spent: true });
   t.turn = 'p2'; t.players.p2.gold = 5;
   t = act(t, { type: 'buyItem', who: 'p2', from: 'hand', uid: give(t, 'p2', 'cinderfeather-amulet'), then: 'use', target: { who: 'p2', space: 0 } });
-  assert.equal(t.players.p2.row[0].health, 6);
+  assert.equal(t.players.p2.row[0].health, 7, '+2 Health (BP1)');
   t = attack(t, 'p1', 0, at(0));
   assert.equal(t.players.p2.row[0].currentHealth, 1);
 });
@@ -276,7 +276,7 @@ test('Soaring: Shields can\'t guard against its attacks; a Ward still does again
 
 test('Tinker: whenever its owner buys an Item, +1 Attack and +1 Health for good', () => {
   let s = blank(1, { round: 1 });
-  put(s, 'p1', 0, 'cogwright-inventor', { spent: true });   // the Apprentice 1/1
+  put(s, 'p1', 0, 'cogwright-inventor', { spent: true, attack: 1, health: 1 });   // the Apprentice (stats set to 1/1)
   s.players.p1.gold = 9;
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'healers-salve'), target: { who: 'p1', space: 0 } });
   assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [2, 2, 2]);
@@ -386,7 +386,7 @@ test('Frenzy: while damaged it has +2 Attack; healed, it loses it', () => {
 });
 
 // --- Locations and The Deepmaw ------------------------------------------------------------------------------------
-test('Location passives: The Sunlit Shrine heals 2 at Dawn (both sides); Gallows Hill gives Riposte 1', () => {
+test('Location passives: The Sunlit Shrine heals 2 at Dawn (both sides); Gallows Hill gives Riposte 2 (BP1)', () => {
   let s = blank(1, { round: 1 });
   s = act(s, { type: 'placeLocation', who: 'p1', uid: give(s, 'p1', 'the-sunlit-shrine'), start: 0 });
   put(s, 'p1', 0, 'x-steady', { currentHealth: 1 });
@@ -399,16 +399,16 @@ test('Location passives: The Sunlit Shrine heals 2 at Dawn (both sides); Gallows
   put(g, 'p1', 0, 'x-steady');
   g.turn = 'p2';
   g = attack(g, 'p2', 0, at(0));
-  assert.equal(g.players.p2.row[0].currentHealth, 3, 'Riposte 1 to the attacker');
+  assert.equal(g.players.p2.row[0].currentHealth, 2, 'Riposte 2 to the attacker');
 });
 
-test('Stormbreak Crags: +1 Attack and −1 Health, never below 1 Health; leaving it gives the Health back', () => {
+test('Stormbreak Crags: +2 Attack (BP1) and −1 Health, never below 1 Health; leaving it gives the Health back', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'x-swift', { attack: 1, health: 1 });   // 1/1
   put(s, 'p1', 1, 'x-steady');           // 2/5
   s = act(s, { type: 'placeLocation', who: 'p1', uid: give(s, 'p1', 'stormbreak-crags'), start: 0 });
-  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [2, 1, 1]);
-  assert.deepEqual([s.players.p1.row[1].attack, s.players.p1.row[1].health, s.players.p1.row[1].currentHealth], [3, 4, 4]);
+  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health, s.players.p1.row[0].currentHealth], [3, 1, 1]);
+  assert.deepEqual([s.players.p1.row[1].attack, s.players.p1.row[1].health, s.players.p1.row[1].currentHealth], [4, 4, 4]);
   s.locations = [];
   syncBonuses(s);
   assert.deepEqual([s.players.p1.row[1].attack, s.players.p1.row[1].health], [2, 5]);
@@ -434,7 +434,7 @@ test('the Dusk order: the player with initiative first, then left to right (Grus
     const s = blank(1, { round: 1, turn: initiative });
     const maw = put(s, 'p1', 0, 'the-deepmaw', { spent: true });
     s.locations.push({ uid: 'loc-dr', owner: 'p1', card: cardAtRound('the-drowned-reach', 1, 'dr'), name: 'The Drowned Reach', start: 0, width: 3, roundsLeft: null, passive: cardDef('the-drowned-reach').passive, legendaryUid: maw.uid });
-    put(s, 'p2', 1, 'redmaw-shaman', { spent: true });
+    put(s, 'p2', 1, 'redmaw-shaman', { spent: true, health: 3, currentHealth: 3 });   // (Health set: The Drowned Reach's 1 mustn't defeat her first)
     put(s, 'p2', 6, 'redmaw-shaman', { spent: true });
     syncBonuses(s);
     return s;
@@ -459,7 +459,7 @@ test('The Bounty Board: 3 defeats bring Rook (Level 4, Ambush) to the hand (stag
   s = attack(s, 'p1', 0, at(0));
   s = playReward(s, 3);
   const rook = s.players.p1.row[3];
-  assert.deepEqual([rook.name, rook.level, rook.attack, rook.health, rook.spent], ['Rook, the Bounty Hunter', 4, 4, 3, false]);
+  assert.deepEqual([rook.name, rook.level, rook.attack, rook.health, rook.spent], ['Rook, the Bounty Hunter', 4, 5, 3, false]);   // (BP1: 5/3)
 });
 
 test('Quests count what the engine tracks: Items bought (The Smuggler\'s Run) and Warlord damage (The Siege of Greywater)', () => {
@@ -499,7 +499,7 @@ test('Shield Wall: React gives Armour 2 until Dusk; Adapt +2 Health until Dusk i
   const { s, uid } = attacked('shield-wall');
   assert.equal(s.reactWindow?.reactor, 'p2');
   let r = act(s, { type: 'react', who: 'p2', uid, target: { who: 'p2', space: 0 } });
-  assert.equal(r.players.p2.row[0].currentHealth, 4, '3 − Armour 2');
+  assert.equal(r.players.p2.row[0].currentHealth, 5, '3 − Armour 3 (BP1): nothing');
   r.players.p1.row[0].spent = true;
   r = endPhase(r);
   assert.equal(r.players.p2.row[0].tempKw, undefined, 'gone at Dusk');
@@ -508,7 +508,7 @@ test('Shield Wall: React gives Armour 2 until Dusk; Adapt +2 Health until Dusk i
   put(a, 'p1', 0, 'x-steady'); put(a, 'p1', 1, 'x-steady'); put(a, 'p1', 2, 'x-steady');
   a = act(a, { type: 'action', who: 'p1', uid: give(a, 'p1', 'shield-wall'), mode: 'strat', target: { who: 'p1', space: 0, area: true } });
   a = act(a, { type: 'pass', who: 'p2' });
-  assert.deepEqual([0, 1, 2].map((i) => [a.players.p1.row[i].attack, a.players.p1.row[i].health]), [[3, 7], [3, 7], [2, 5]]);
+  assert.deepEqual([0, 1, 2].map((i) => [a.players.p1.row[i].attack, a.players.p1.row[i].health]), [[4, 7], [4, 7], [2, 5]]);   // (BP1: +2 Attack and +2 Health)
 });
 
 test('Glass Veil: React returns your creature being attacked to your hand, and the attack does nothing; Adapt only Level 4 or less', () => {
@@ -529,14 +529,14 @@ test('Glass Veil: React returns your creature being attacked to your hand, and t
 test('Hunter\'s Snare: React 2 to the attacker; Adapt Spent and −2 Attack until Dusk (never below 0)', () => {
   const { s, uid } = attacked('hunters-snare');
   const r = act(s, { type: 'react', who: 'p2', uid, target: { who: 'p1', space: 0 } });
-  assert.equal(r.players.p1.row[0].currentHealth, 2);
+  assert.equal(r.players.p1.row[0].currentHealth, 3, 'BP1: 1 damage and −1 Attack until Dusk');
   let a = blank(1, { round: 2 });
   put(a, 'p2', 0, 'x-steady');
   a = act(a, { type: 'action', who: 'p1', uid: give(a, 'p1', 'hunters-snare'), mode: 'adapt', target: { who: 'p2', space: 0 } });
   a.turn = 'p1';
   assert.deepEqual([a.players.p2.row[0].spent, a.players.p2.row[0].attack], [true, 0]);
   a = endPhase(a);
-  assert.equal(a.players.p2.row[0].attack, 2);
+  assert.equal(a.players.p2.row[0].attack, 0, 'BP1: −2 Attack for good');
 });
 
 test('Second Wind: React heals 3; Strat makes the Spent creatures in a Location Active with +1 Attack until Dusk (only those)', () => {
@@ -553,7 +553,7 @@ test('Second Wind: React heals 3; Strat makes the Spent creatures in a Location 
   assert.ok(legalActions(a, 'p1', 'action').some((x) => x.uid === u && x.mode === 'strat'));
   a = act(a, { type: 'action', who: 'p1', uid: u, mode: 'strat', target: { who: 'p1', space: 0, area: true } });
   a = act(a, { type: 'pass', who: 'p2' });
-  assert.deepEqual([a.players.p1.row[0].spent, a.players.p1.row[0].attack, a.players.p1.row[1].attack], [false, 4, 3]);
+  assert.deepEqual([a.players.p1.row[0].spent, a.players.p1.row[0].attack, a.players.p1.row[1].attack], [false, 5, 3]);   // (BP1: +2 Attack until Dusk)
 });
 
 test('Chain Lightning: React 1 to the attacker and 1 to another enemy; Adapt 2 and 1 to each other enemy in its Location', () => {
@@ -565,7 +565,7 @@ test('Chain Lightning: React 1 to the attacker and 1 to another enemy; Adapt 2 a
   const opts = legalActions(w, 'p2', 'react').filter((x) => x.uid === uid);
   assert.deepEqual(opts.map((x) => x.target.space), [1], 'not the attacker');
   const r = act(w, opts[0]);
-  assert.deepEqual([r.players.p1.row[0].currentHealth, r.players.p1.row[1].currentHealth], [3, 4]);
+  assert.deepEqual([r.players.p1.row[0].currentHealth, r.players.p1.row[1].currentHealth], [3, 3]);   // (BP1: 2 to another enemy)
   let a = blank(1, { round: 2 });
   placeAt(a, 'emberfall-ruins', 0, 'p2');
   put(a, 'p2', 0, 'x-steady'); put(a, 'p2', 1, 'x-steady'); put(a, 'p2', 5, 'x-steady');
@@ -580,11 +580,12 @@ test('Knives in the Dark (the Event, once called Night Raid): 2 damage and Spent
   const plain = give(s, 'p1', 'firebolt');
   const ev = give(s, 'p1', 'knives-in-the-dark');
   const a = act(s, { type: 'event', who: 'p1', uid: ev, release: [plain], target: { who: 'p2', space: 0 } });
-  assert.deepEqual([a.players.p2.row[0].currentHealth, a.players.p2.row[0].spent, a.players.p2.row[1].spent], [3, true, false]);
+  assert.deepEqual([a.players.p2.row[0].currentHealth, a.players.p2.row[0].spent, a.players.p2.row[1].spent], [4, true, false]);   // (BP1: 1 damage)
   const rogue = give(s, 'p1', 'hollowfoot-cutpurse');
   s.players.p1.hand = s.players.p1.hand.filter((c) => c.uid !== plain);
   const f = act(s, { type: 'event', who: 'p1', uid: ev, release: [rogue], target: { who: 'p2', space: 0 } });
-  assert.deepEqual([f.players.p2.row[0].spent, f.players.p2.row[1].spent, f.players.p2.row[5].spent], [true, true, false]);
+  assert.deepEqual([f.players.p2.row[0].spent, f.players.p2.row[1].spent, f.players.p2.row[5].spent], [true, false, false]);   // (BP1: the Favour is 2 damage and Spent, the target only)
+  assert.equal(f.players.p2.row[0].currentHealth, 3);
   assert.equal(f.players.p1.renown, 3, 'the Favour\'s +3');
   // (Stage N2: the Event has its own name now; the Action Night Raid is in "The first deck".)
   assert.deepEqual([cardDef('night-raid').cardType, cardDef('knives-in-the-dark').cardType, cardDef('knives-in-the-dark').name], ['Action', 'Event', 'Knives in the Dark']);
@@ -599,13 +600,13 @@ test('War Drums, Market Day and Warhorn of the Vanguard', () => {
   const g = blank(1, { round: 2 });
   const gnome = give(g, 'p1', 'cinderwick-prodigy');
   const m = act(g, { type: 'event', who: 'p1', uid: give(g, 'p1', 'market-day'), release: [gnome], target: { none: true } });
-  assert.equal(m.players.p1.gold, 5, 'Favour (a Gnome): 5 Gold');
+  assert.equal(m.players.p1.gold, 3, 'Favour (a Gnome): 3 Gold (BP1)');
   let h = blank(1, { round: 2 });
   placeAt(h, 'gallows-hill', 0);
   put(h, 'p1', 0, 'x-steady'); put(h, 'p1', 1, 'x-steady'); put(h, 'p1', 4, 'x-steady');
   h.players.p1.gold = 5;
-  h = act(h, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(h, 'p1', 'warhorn-of-the-vanguard'), then: 'use', target: { who: 'p1', space: 0, area: true } });
-  assert.deepEqual([0, 1, 4].map((i) => h.players.p1.row[i].attack), [4, 4, 2]);
+  h = act(h, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(h, 'p1', 'warhorn-of-the-vanguard'), then: 'use', target: { none: true } });
+  assert.deepEqual([0, 1, 4].map((i) => h.players.p1.row[i].attack), [4, 4, 4]);   // (BP1: each of your creatures, no target)
 });
 
 // --- The Prime revisions (docs/28) --------------------------------------------------------------------------------
@@ -619,11 +620,11 @@ test('Tilda\'s Prime: Ambush, and 2 damage to an enemy creature or the enemy War
   assert.equal(s.players.p2.warlordDamage, 2);
   assert.equal(s.players.p1.renown, 3, '+1 Prime summon, +2 Warlord damage');
   assert.equal(s.players.p1.row[0].spent, false, 'Ambush');
-  // Waning (Round 2): no Ambush, no target asked for.
+  // Waning (Round 2): no Ambush; the On Summon (hers in every form since BP1, docs/60) deals 1.
   const w = blank(1, { round: 2 });
   const u2 = give(w, 'p1', 'cinderwick-prodigy');
-  assert.ok(legalActions(w, 'p1', 'summon').filter((a) => a.uid === u2).every((a) => !a.target));
-  assert.equal(act(w, { type: 'summon', who: 'p1', uid: u2, space: 0 }).players.p1.row[0].spent, true);
+  const wa = act(w, { type: 'summon', who: 'p1', uid: u2, space: 0, target: { who: 'p2', warlord: true } });
+  assert.deepEqual([wa.players.p1.row[0].spent, wa.players.p2.warlordDamage], [true, 1]);
 });
 
 test('Vessa\'s, Tamsin\'s, Pell\'s and Grusha\'s Primes; a Prime keyword (Cairn\'s Armour 1) only at the Prime', () => {
@@ -643,8 +644,9 @@ test('Vessa\'s, Tamsin\'s, Pell\'s and Grusha\'s Primes; a Prime keyword (Cairn\
   put(g, 'p1', 1, 'x-steady');
   g = summon(g, 'p1', 'redmaw-shaman', 2);
   assert.deepEqual([g.players.p1.row[0].attack, g.players.p1.row[1].attack], [cardAtRound('ironhide-brawler', 1, 'i').attack + 1, 2]);
-  assert.deepEqual(cardAtRound('cairn-revenant', 4, 'c').keywords, { undying: true, armour: 1 });
-  assert.deepEqual(cardAtRound('cairn-revenant', 3, 'c').keywords, { undying: true }, 'Level 5: no Prime');
+  // (BP1: the Cairn Revenant's Armour is for good now; the Ironclaw Warbear's Prime gives Armour 1, docs/64.)
+  assert.deepEqual(cardAtRound('ironclaw-bear', 5, 'c').keywords, { frenzy: true, riposte: 2, armour: 1 });
+  assert.deepEqual(cardAtRound('ironclaw-bear', 6, 'c').keywords, { frenzy: true, riposte: 2 }, 'Level 7: no Prime');
   assert.deepEqual(cardAtRound('rime-elemental', 6, 'r').keywords, { chill: true }, 'Level 8: without the Prime line');
 });
 

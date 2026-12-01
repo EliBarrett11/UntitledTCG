@@ -93,7 +93,7 @@ test('its passive (−1 Attack) hits every creature there except the Legendary; 
   const z = put(s, 'p2', 2, 'x-slow', { spent: true, attack: 0, health: 9 });
   put(s, 'p2', 5, 'x-slow', { spent: true, attack: 3, health: 9 });
   s = summon(s, 'p1', WYRM, 1);
-  assert.equal(s.players.p1.row[1].attack, 7, 'the Wyrm keeps its 7 Attack (6 and a Monster\'s +1)');
+  assert.equal(s.players.p1.row[1].attack, 9, 'the Wyrm keeps its 9 Attack (BP1, printed)');
   assert.equal(s.players.p2.row[1].attack, 2);
   assert.equal(s.players.p2.row[2].attack, 0, 'not below 0');
   assert.equal(s.players.p2.row[5].attack, 3, 'outside it, unchanged');

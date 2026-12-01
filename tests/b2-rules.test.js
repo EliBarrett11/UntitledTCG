@@ -2,7 +2,7 @@
 // and the readings from stage B2). Overrun, Shroud and Siege, the place-Locations Quest, "can't be healed", the readings
 // and the cards, played through applyAction with the real cards.
 import { test, run, assert, blank, put, give, act, endPhase, legalActions } from './helpers.js';
-import { defineCards, cardDef, cardAtRound, campaignCreatureOf, gameItems } from '../src/engine/cards.js';
+import { defineCards, cardDef, cardAtRound, campaignCreatureOf, gameItems, creatureAtLevel } from '../src/engine/cards.js';
 import { CARDS } from '../src/data/cards.js';
 import { syncBonuses, attackTargets, isVeiled, createGame, locationAt, healBlocked, keywordAmount, hasKeyword } from '../src/engine/game.js';
 import { validate, generateText, approvedText } from '../tools/buildcards.mjs';
@@ -32,24 +32,21 @@ test('the 15 cards, The Weeping Mere and Saelin: valid, worded from their data, 
     assert.ok(d, id);
     assert.deepEqual(generateText(d), approvedText(d), `${id}: its text is the generated wording`);
   }
-  // Characters as printed (Prime stats included); Monsters on the curve, with the +1/+2 the build adds.
-  assert.deepEqual(stats('wavecutter-harpooner', 2).slice(0, 2), [3, 2]);
-  assert.deepEqual(stats('gallant-knight', 6).slice(0, 2), [5, 3]);
-  assert.deepEqual(stats('cogforged-golem', 3).slice(0, 2), [2, 5]);
-  assert.deepEqual(stats('cogforged-golem', 5).slice(0, 2), [3, 7]);
-  assert.deepEqual(stats('cinderborn-flamewalker', 6).slice(0, 2), [6, 5]);
-  assert.deepEqual(stats('ashbound-pyrebinder', 5).slice(0, 2), [3, 4]);
-  assert.deepEqual(stats('ashbound-pyrebinder', 6).slice(0, 2), [3, 3]);
+  // (Stage BP1b: Balance Patch 1's costs and printed stats, docs/balance/bp1-numbers.json; no Monster bonus.)
+  const BP1 = JSON.parse(readFileSync('docs/balance/bp1-numbers.json', 'utf8')).creatures;
+  for (const id of ['wavecutter-harpooner', 'gallant-knight', 'cogforged-golem', 'cinderborn-flamewalker', 'ashbound-pyrebinder', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'hammerchant-warsinger']) {
+    for (const [lv, n] of Object.entries(BP1[id])) { const c = creatureAtLevel(cardDef(id), Number(lv), 'x'); assert.deepEqual([c.cost, c.attack, c.health], [n.cost, n.attack, n.health], `${id} L${lv}`); }
+  }
   const q = cardDef('the-mere-queen');
-  assert.deepEqual([q.series, q.forms[0].levels[8].attack, q.forms[0].levels[8].health, q.guard, q.traits.kind, q.traits.realm, q.ownLocation ?? q.location], ['Legendary', 5, 8, 'Ward', 'Spirit', 'The Mistveil', 'the-weeping-mere']);
+  assert.deepEqual([q.series, q.forms[0].levels[8].attack, q.forms[0].levels[8].health, q.guard, q.traits.kind, q.traits.realm, q.ownLocation ?? q.location], ['Legendary', 9, 8, 'Ward', 'Spirit', 'The Mistveil', 'the-weeping-mere']);   // (9/8 printed in BP1)
   // Primes: Round 2 to Round 6.
   const primes = Object.fromEntries(['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker'].map((id) => [id, cardDef(id).prime]));
   assert.deepEqual(primes, { 'wavecutter-harpooner': 2, 'cinderfuse-bombardier': 5, 'thornheart-grovewarden': 8, 'gallant-knight': 6, 'hammerchant-warsinger': 3, 'ashbound-pyrebinder': 5, 'cogforged-golem': 5, 'cinderborn-flamewalker': 6 });
   assert.equal(cardDef('cogforged-golem').traits.kind, 'Construct', 'the first Construct');
-  // Saelin, Captain of the Drowned Fleet: Level 6, Prime, 4/4, Overrun, Siege 2.
+  // Saelin, Captain of the Drowned Fleet: Level 6, Prime, 7/6 (BP1), Overrun, Siege 2.
   const saelin = campaignCreatureOf(cardDef('the-drowned-fleet'), 'sa');
   assert.deepEqual([saelin.name, saelin.level, saelin.stage, saelin.attack, saelin.health, hasKeyword(saelin, 'overrun'), keywordAmount(saelin, 'siege'), saelin.traits.realm],
-    ['Saelin, Captain of the Drowned Fleet', 6, 'prime', 4, 4, true, 2, 'The Sunken Coast']);
+    ['Saelin, Captain of the Drowned Fleet', 6, 'prime', 7, 6, true, 2, 'The Sunken Coast']);
   // The Banner: Held, price 3, Rare; the Market's pool now holds all 11 Items.
   const banner = cardDef('banner-of-the-crownlands');
   assert.deepEqual([banner.kind, banner.price, banner.rarity], ['Held', 3, 'Rare']);
@@ -57,7 +54,7 @@ test('the 15 cards, The Weeping Mere and Saelin: valid, worded from their data, 
   const s = createGame(1, { decks: { p1: ['firebolt'], p2: ['firebolt'] } });
   assert.equal(s.market.pool.length + 1, 14);
   // The Glass Dunes: 3 lanes, 2 Rounds; The Weeping Mere: 2 lanes, no countdown, its Legendary's.
-  assert.deepEqual([cardDef('the-glass-dunes').width, cardDef('the-glass-dunes').rounds], [3, 2]);
+  assert.deepEqual([cardDef('the-glass-dunes').width, cardDef('the-glass-dunes').rounds], [3, 3]);   // (3 Rounds in BP1)
   assert.deepEqual([cardDef('the-weeping-mere').width, cardDef('the-weeping-mere').rounds, cardDef('the-weeping-mere').legendaryOf], [2, null, 'the-mere-queen']);
 });
 
@@ -131,7 +128,7 @@ test('The Glass Dunes: creatures there have Overrun (reading 86); Caddoc and the
   put(s, 'p2', 2, 'x-steady', { spent: true, health: 1 });
   assert.ok(hasKeyword(s.players.p1.row[0], 'overrun'));
   s = attack(s, 'p1', 0, at(2));
-  assert.equal(s.players.p2.warlordDamage, 3);
+  assert.equal(s.players.p2.warlordDamage, 4, '4 + 1 (BP1: +1 Attack there) − 1');
   let t = blank(1, { round: 5 });
   const knight = put(t, 'p1', 0, 'gallant-knight', { level: 5 });
   assert.ok(hasKeyword(knight, 'overrun') && keywordAmount(knight, 'siege') === 1);
@@ -236,7 +233,7 @@ test('"Can\'t be healed" (rule 2, reading 77): heals, Regrow and Drain do nothin
   s.players.p2.gold = 9;
   const banner = give(s, 'p2', 'banner-of-the-crownlands');
   s = act(s, legalActions(s, 'p2', 'buyItem').find((a) => a.uid === banner && a.target.space === 1));
-  assert.equal(s.players.p2.row[1].currentHealth, before + 1);
+  assert.equal(s.players.p2.row[1].currentHealth, before + 2);   // (the Banner gives +2 Health in BP1)
   // Drain: it still deals its damage, but doesn't heal.
   let t = blank(1, { round: 5 });
   const u2 = give(t, 'p2', 'the-mere-queen');
@@ -396,7 +393,7 @@ test('Siege Ladders: React −2 Attack to the attacker; Adapt Siege 2 and Overru
   give(s, 'p2', 'siege-ladders');
   s = attack(s, 'p1', 0, at(2));
   s = act(s, legalActions(s, 'p2', 'react').find((a) => a.target.who === 'p1'));
-  assert.equal(s.players.p2.row[2].currentHealth, 4, '3 − 2 = 1 damage');
+  assert.equal(s.players.p2.row[2].currentHealth, 5, '3 − 3 = no damage (BP1: −3)');
   let t = blank(1, { round: 1 });
   put(t, 'p1', 0, 'x-swift', { attack: 1 });
   const lad = give(t, 'p1', 'siege-ladders');
@@ -413,7 +410,8 @@ test('Siege Ladders: React −2 Attack to the attacker; Adapt Siege 2 and Overru
   u = act(u, legalActions(u, 'p1', 'action').find((a) => a.uid === lad2 && a.mode === 'strat'));
   u.turn = 'p2';
   u = act(u, { type: 'pass', who: 'p2' });
-  assert.equal(keywordAmount(u.players.p1.row[0], 'siege'), 1, 'for good, once the Strat resolves');
+  assert.equal(keywordAmount(u.players.p1.row[0], 'siege'), 2, 'for good, once the Strat resolves (BP1: Siege 2)');
+  assert.ok(hasKeyword(u.players.p1.row[0], 'overrun'));
 });
 
 test('Smoke and Mirrors: React Shroud and +2 Health; Adapt makes a creature Veiled (reading 81)', () => {
@@ -454,12 +452,13 @@ test('Eruption (reading 80): 2 damage to each creature in a Location, both sides
   const er2 = give(t, 'p1', 'eruption');
   const vix = give(t, 'p1', 'ashbound-pyrebinder');
   const other = give(t, 'p1', 'firebolt');
-  t = act(t, { type: 'event', who: 'p1', uid: er2, release: [vix, other], target: legalActions(t, 'p1', 'event').find((a) => a.uid === er2 && a.target.space === 0).target });
+  void other;
+  t = act(t, { type: 'event', who: 'p1', uid: er2, release: [vix], target: legalActions(t, 'p1', 'event').find((a) => a.uid === er2 && a.target.space === 0).target });
   assert.equal(t.players.p1.row[0].currentHealth, 6, 'Favour: yours untouched');
   assert.equal(t.players.p2.row[1].currentHealth, 3);
 });
 
-test('Banner of the Crownlands: +1 Health and Inspire 1 to its holder', () => {
+test('Banner of the Crownlands: +2 Health and Inspire 2 to its holder (BP1)', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'x-slow', { attack: 1 });
   put(s, 'p1', 1, 'x-steady', { attack: 2 });
@@ -467,8 +466,8 @@ test('Banner of the Crownlands: +1 Health and Inspire 1 to its holder', () => {
   const b = give(s, 'p1', 'banner-of-the-crownlands');
   const h = s.players.p1.row[1].health;
   s = act(s, legalActions(s, 'p1', 'buyItem').find((a) => a.uid === b && a.target.space === 1));
-  assert.equal(s.players.p1.row[1].health, h + 1);
-  assert.equal(s.players.p1.row[0].attack, 2, 'Inspire 1 to the creature beside it');
+  assert.equal(s.players.p1.row[1].health, h + 2);
+  assert.equal(s.players.p1.row[0].attack, 3, 'Inspire 2 to the creature beside it');
 });
 
 run('b2-rules');

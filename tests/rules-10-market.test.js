@@ -1,7 +1,7 @@
 // Rulebook section 10: Items, Gold and the Market.
 import { test, run, assert, blank, put, give, act, has, types, endPhase } from './helpers.js';
 import { legalActions, marketPhase, stockMarket } from '../src/engine/game.js';
-import { cardAtRound, defineCards } from '../src/engine/cards.js';
+import { cardAtRound, cardDef, defineCards } from '../src/engine/cards.js';
 import { STOCK_BY_PRICE, RARITIES, STOCK_BY_RARITY, marketPhaseAt, phasePrice } from '../src/engine/rules.js';
 import { CARDS } from '../src/data/cards.js';
 
@@ -144,8 +144,9 @@ test('10 (stage U): every Item has a rarity, and its rarity sets its Stock: Comm
   const items = CARDS.filter((d) => d.cardType === 'Item');
   assert.ok(items.length && items.every((d) => RARITIES.includes(d.rarity)), 'every Item has a rarity');
   for (const d of items) assert.equal(cardAtRound(d.id, 1, 'x').stock, STOCK_BY_RARITY[d.rarity]);
-  // (To start, each rarity follows the price: 1 Common, 2 Uncommon, 3 Rare, 4 Epic.)
-  for (const d of items) assert.equal(d.rarity, ['Common', 'Uncommon', 'Rare', 'Epic'][d.price - 1]);
+  // (Stage BP1b, docs/68: prices changed and rarity stayed, so rarity no longer follows price: the Cinderfeather Amulet
+  // and the Scroll of Recall are 2-Gold Rares.)
+  assert.deepEqual(['cinderfeather-amulet', 'scroll-of-recall'].map((id) => [cardDef(id).rarity, cardDef(id).price]), [['Rare', 2], ['Rare', 2]]);
 });
 test('10 (stage U): the phases: Fresh Stock the first 2 turns, Clearance the last 2; Short Stock (3 or 4) has 1 each', () => {
   const seq = (full) => Array.from({ length: full }, (_, i) => marketPhaseAt(full, full - i).phase[0]).join('');

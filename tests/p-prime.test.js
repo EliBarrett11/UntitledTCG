@@ -52,14 +52,12 @@ test('"Prime:" On Summon resolves only if summoned at the Prime Level (Cinderwic
   assert.ok(targets.every((a) => a.target), 'at Prime it asks for a target');
   s = act(s, targets.find((a) => a.target.space === 2));
   assert.equal(s.players.p2.row[2].currentHealth, 3, '2 damage');
-  let t = blank(1, { round: 2 });                // Level 2: Waning, the same "Prime:" line does nothing
+  let t = blank(1, { round: 2 });                // Level 2: Waning, the "Prime:" line does nothing: 1 damage, not 2 (BP1)
   put(t, 'p2', 2, 'x-steady', { spent: true });
   const u2 = give(t, 'p1', 'cinderwick-prodigy');
   const list = legalActions(t, 'p1', 'summon').filter((a) => a.uid === u2 && a.space === 0);
-  assert.equal(list.length, 1);
-  assert.equal(list[0].target, undefined, 'no target to choose');
-  t = act(t, list[0]);
-  assert.equal(t.players.p2.row[2].currentHealth, 5);
+  t = act(t, list.find((a) => a.target?.space === 2));
+  assert.equal(t.players.p2.row[2].currentHealth, 4);
 });
 
 test('"Prime:" On Summon: Duskmere Sibyl draws 3 and gains 1 Energy only at its Prime (Round 5), not Waning (Round 6)', () => {
@@ -69,14 +67,16 @@ test('"Prime:" On Summon: Duskmere Sibyl draws 3 and gains 1 Energy only at its 
   const energy = s.players.p1.baseEnergy;
   s = summon(s, 'p1', 'duskmere-oracle', 0);
   assert.equal(s.players.p1.row[0].name, 'Elowen, the Duskmere Sibyl');
-  // (Stage N: the revised Prime, docs/28: draw 3 cards and gain 1 Energy.)
-  assert.equal(s.players.p1.hand.length, before + 3);
-  assert.equal(s.players.p1.baseEnergy, energy - 3 + 1);
+  // (BP1, docs/60: Foresee 3, then draw 1; her Prime draws 2 instead and gains 1 Energy. She costs 4.)
+  s = act(s, legalActions(s, 'p1')[0]);
+  assert.equal(s.players.p1.hand.length, before + 2);
+  assert.equal(s.players.p1.baseEnergy, energy - 4 + 1);
   let t = blank(1, { round: 6 });
   t.players.p1.drawPile = Array.from({ length: 5 }, (_, i) => cardAtRound('parry', 6, `p1-d${i}`));
   const b2 = t.players.p1.hand.length;
   t = summon(t, 'p1', 'duskmere-oracle', 0);
-  assert.equal(t.players.p1.hand.length, b2);
+  t = act(t, legalActions(t, 'p1')[0]);
+  assert.equal(t.players.p1.hand.length, b2 + 1, 'Waning: draws 1 only');
 });
 
 test('"Prime:" On Summon: Mossback Ancient hits each enemy in its Location (2) and heals its own there (2), only at Level 8', () => {
@@ -152,7 +152,7 @@ test('a Legendary card is always Prime: summoning The Ashen Wyrm gives +1 Renown
   let s = blank(1, { round: 2 });
   s = summon(s, 'p1', 'the-ashen-wyrm', 0);
   assert.equal(primeLog(s, 'p1').length, 1);
-  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health], [7, 8]);   // (6/6 and a Monster's +1/+2)
+  assert.deepEqual([s.players.p1.row[0].attack, s.players.p1.row[0].health], [9, 6]);   // (BP1: 9/6 printed, no Monster bonus)
 });
 
 // --- The deck ---
@@ -175,24 +175,26 @@ test('the first deck: 40 cards, 18 creatures, the three new series once each', (
 const printed = (c) => cardDef(c.id).forms.find((f) => f.id === c.form)?.keywords ?? {};
 const abilities = (c) => Object.keys(c.keywords ?? {}).filter((k) => !c.primeKeywords?.includes(k) || k in printed(c)).length
   + (c.triggers ?? []).filter((t) => !t.prime).reduce((n, t) => n + (t.choose ? 2 : 1), 0);
-test('the curve: every non-Prime Level\'s Attack + Health = Level + 2 − 1 per ability; every Prime\'s is that + 2', () => {
+// (Stage BP1b: the old stat curve is replaced by Balance Patch 1's budgets; tests/bp1b-rules.test.js checks every Level
+// against docs/balance/bp1-numbers.json. Here, rule 1: each Level's cost is from 0 to its Round's Base Energy + 1.)
+test('each Level\'s cost is printed on the card, from 0 to its Round\'s Base Energy + 1; three forms of two Levels', () => {
+  const OFFSET = { Light: 0, Mid: 1, Heavy: 2 };
   for (const def of SERIES) {
     for (const level of levelsOf(def)) {
       const c = creatureAtLevel(def, level, 'x');
-      // (Stage U: a Monster has +1 Attack and +2 Health over the curve, added by tools/buildcards.mjs.)
-      const curve = level + 2 - abilities(c) + (def.cardType === 'Monster' ? 3 : 0);
-      assert.equal(c.attack + c.health, level === def.prime ? curve + 2 : curve, `${c.name}, Level ${level}`);
+      const round = Math.max(1, level - OFFSET[def.series]);
+      assert.ok(Number.isInteger(c.cost) && c.cost >= 0 && c.cost <= Math.min(round, 10) + 1, `${c.name}, Level ${level}: cost ${c.cost}`);
     }
     assert.equal(def.forms.length, 3, `${def.id}: three forms`);
     for (const f of def.forms) assert.equal(Object.keys(f.levels).length, 2, `${f.id}: two Levels`);
   }
 });
 
-test('the Legendaries: The Ashen Wyrm 7/8 (6/6 and a Monster\'s +1/+2), Aldric the Unbroken 6/6 with Shield and Armour 1', () => {
+test('the Legendaries: The Ashen Wyrm 9/6, Aldric the Unbroken 8/7 with Shield, Armour 1, Inspire 1 and Riposte 1 (BP1)', () => {
   const w = cardAtRound('the-ashen-wyrm', 1, 'w');
-  assert.deepEqual([w.attack, w.health, w.cost, w.width], [7, 8, 5, 2]);
+  assert.deepEqual([w.attack, w.health, w.cost, w.width], [9, 6, 5, 2]);
   const a = campaignCreatureOf(cardDef('lady-corwens-commission'), 'a');
-  assert.deepEqual([a.attack, a.health, a.guard, a.keywords], [6, 6, 'Shield', { armour: 1 }]);
+  assert.deepEqual([a.attack, a.health, a.guard, a.keywords], [8, 7, 'Shield', { armour: 1, inspire: 1, riposte: 1 }]);
 });
 
 run('p-prime');

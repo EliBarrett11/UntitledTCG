@@ -76,7 +76,7 @@ test('one Level well (stages F and G): the Level and "LVL"; gold with a star at 
 test('stage G: Energy costs are crystals, an Item\'s price a gold coin; Events and Locations show no cost', () => {
   const wells = (html) => [...html.matchAll(/<div class="cv-well nowrap ?([a-z ]*)"[^>]*>([^<]*)<\/div>/g)].map((m) => [m[1].trim(), m[2]]);
   const at = (id) => renderCard(cardAtRound(id, 1, id), { size: 'full' });
-  assert.deepEqual(wells(renderCard(creatureAtLevel(cardDef('oathsworn-recruit'), 4, 'a'), { size: 'full' })).filter(([k]) => k === 'crystal'), [['crystal', '2']]);
+  assert.deepEqual(wells(renderCard(creatureAtLevel(cardDef('oathsworn-recruit'), 4, 'a'), { size: 'full' })).filter(([k]) => k === 'crystal'), [['crystal', '3']]);   // (BP1: its Level 4 costs 3)
   assert.deepEqual(wells(at('firebolt')), [['crystal', '1–3']]);
   assert.deepEqual(wells(at('tower-shield')), [['coin', '2']]);
   assert.deepEqual(wells(at('lady-corwens-commission')), [['crystal', String(cardDef('lady-corwens-commission').order.cost)]], 'the Campaign\'s crystal is its Order\'s cost');
@@ -125,11 +125,11 @@ test('a Campaign Creature shows ★ for cost and Level; a board creature shows i
   const lc = campaignCreatureOf(cardDef('lady-corwens-commission'), 'lc');
   const html = renderCard(lc, { size: 'full' });
   assert.ok(html.includes('>★</div>') && html.includes('LEGEND'));
-  const wolf = { ...creatureAtLevel(cardDef('gloomfang-wolf'), 1, 'w'), health: 3, currentHealth: 1, bonusAttack: 1, attack: 4, tempAttack: 0 };
+  const wolf = { ...creatureAtLevel(cardDef('gloomfang-wolf'), 1, 'w'), health: 2, currentHealth: 1, bonusAttack: 1, attack: 5, tempAttack: 0 };
   const t = renderCard(wolf, { size: 'token', live: true });
-  assert.ok(t.includes('4<span class="mark">▲</span>'));
+  assert.ok(t.includes('5<span class="mark">▲</span>'));
   assert.ok(t.includes('1<span class="mark">▼</span>'));
-  assert.ok(/title="Attack 4 = 3 printed/.test(t));   // Gloomfang Whelp, Level 1: 3 printed (2 and a Monster's +1, stage U)
+  assert.ok(/title="Attack 5 = 4 printed/.test(t));   // Gloomfang Whelp, Level 1: 4/2 printed (BP1, no Monster bonus)
 });
 
 run('cards-render');

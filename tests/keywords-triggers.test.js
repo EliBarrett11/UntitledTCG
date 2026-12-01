@@ -13,7 +13,7 @@ test('Ambush: it arrives Active rather than Spent', () => {
   let s = blank(1, { round: 1 });
   s = summon(s, 'p1', 'hollowfoot-cutpurse', 0);
   assert.equal(s.players.p1.row[0].spent, false);
-  s = summon(s, 'p2', 'gloomfang-wolf', 0);
+  s = summon(s, 'p2', 'thornwood-scout', 0);   // (BP1: the Gloomfang Whelp has Ambush now)
   assert.equal(s.players.p2.row[0].spent, true, 'without Ambush: Spent');
 });
 
@@ -50,20 +50,20 @@ test('Armour X: an attack deals X less (minimum 0)', () => {
 
 test('Armour X works against Action damage (any source)', () => {
   let s = blank();
-  put(s, 'p2', 0, 'stonehide-basilisk', { level: 8, attack: 4, health: 5 });   // Elder Stonehide 4/5 (stats set), Armour 1
+  put(s, 'p2', 0, 'stonehide-basilisk', { level: 8, attack: 4, health: 5 });   // Elder Stonehide 4/5 (stats set), Armour 2 (BP1)
   s = act(s, { type: 'action', who: 'p1', uid: give(s, 'p1', 'firebolt'), mode: 'adapt', target: { who: 'p2', space: 0 } });
-  assert.equal(s.players.p2.row[0].currentHealth, 3, 'Firebolt 3 − Armour 1');
+  assert.equal(s.players.p2.row[0].currentHealth, 4, 'Firebolt 3 − Armour 2');
 });
 
-test('Armour from different sources adds up (Runed Blade: Armour 1)', () => {
+test('Armour from different sources adds up (Runed Blade: Armour 2, BP1)', () => {
   let s = blank();
   s.players.p1.gold = 5;
   put(s, 'p1', 0, 'stonehide-basilisk', { level: 5, spent: true, attack: 2, health: 4 });   // 2/4 (stats set), Armour 1
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'runed-blade'), then: 'use', target: { who: 'p1', space: 0 } });
-  assert.equal(keywordAmount(s.players.p1.row[0], 'armour'), 2);
-  assert.equal(s.players.p1.row[0].attack, 4, 'and +2 Attack');
+  assert.equal(keywordAmount(s.players.p1.row[0], 'armour'), 3);
+  assert.equal(s.players.p1.row[0].attack, 5, 'and +3 Attack');
   s = act(s, { type: 'action', who: 'p2', uid: give(s, 'p2', 'firebolt'), mode: 'adapt', target: { who: 'p1', space: 0 } });
-  assert.equal(s.players.p1.row[0].currentHealth, 3);
+  assert.equal(s.players.p1.row[0].currentHealth, 4, 'Firebolt 3 − Armour 3: nothing');
 });
 
 // --- Riposte X ---
@@ -184,7 +184,7 @@ test('On Summon: 2 damage to each enemy creature in its Location (The Ashen Wyrm
 });
 
 test('On Summon: draw 1 card (Thornwood Scout)', () => {
-  let s = blank();
+  let s = blank(1, { round: 1 });   // (BP1: from Level 3 she Foresees first)
   const before = s.players.p1.hand.length;
   s = summon(s, 'p1', 'thornwood-scout', 0);
   assert.equal(s.players.p1.hand.length, before + 1, 'the Scout left the hand; 1 card drawn');
@@ -278,18 +278,19 @@ test('Desperate Gambit: Energy this Round (lost at the end of the Round)', () =>
   let s = blank(1, { round: 3 });
   s.players.p1.baseEnergy = 3;
   s = act(s, { type: 'event', who: 'p1', uid: give(s, 'p1', 'desperate-gambit'), release: [give(s, 'p1', 'parry'), give(s, 'p1', 'firebolt')], target: { none: true } });
-  assert.equal(s.players.p1.baseEnergy, 6);
+  assert.equal(s.players.p1.baseEnergy, 5, '+2 (BP1)');
+  s = act(s, legalActions(s, 'p1')[0]);   // (BP1: then Foresee 2)
   s = endPhase(s);
   assert.equal(s.players.p1.baseEnergy, 4);
 });
 
-test('Tower Shield: +2 Health and its holder has a Shield', () => {
+test('Tower Shield: +3 Health (BP1) and its holder has a Shield', () => {
   let s = blank();
   s.players.p1.gold = 5;
   put(s, 'p1', 3, 'gloomfang-wolf', { spent: true, health: 3 });   // (a Monster: lanes 4–5)
   put(s, 'p1', 5, 'thornwood-scout', { spent: true });
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'tower-shield'), then: 'use', target: { who: 'p1', space: 3 } });
-  assert.equal(s.players.p1.row[3].health, 5);
+  assert.equal(s.players.p1.row[3].health, 6);
   put(s, 'p2', 0, 'gloomfang-wolf');
   const t = attackTargets(s, 'p2', 0);
   assert.ok(!t.some((x) => x.space === 5), 'it guards the others in its Location (the Wilds)');

@@ -20,22 +20,20 @@ test('rule 2: every Monster is 2 lanes wide at every Level and form, Legendaries
   assert.equal(RULES.monsterWidth, 2);
 });
 
-test('rule 2: Monsters get +1 Attack and +2 Health over the stat curve, generated into the card data (never typed)', () => {
+// (Stage BP1b, rule 2: the Monster stat bonus is removed. A Monster's printed stats are its stats; its strength comes from
+// its larger budget, already in the numbers. Oakheart too.)
+test('rule 2 (BP1b): no Monster gains a stat bonus at build: built stats are the printed ones, Monsters and Characters alike', () => {
   const json = JSON.parse((await_read()));
-  for (const d of CARDS.filter((x) => x.cardType === 'Monster')) {
+  for (const d of CARDS.filter((x) => x.cardType === 'Monster' || x.cardType === 'Character')) {
     const src = json.cards.find((x) => x.id === d.id);
     for (const [fi, f] of d.forms.entries()) for (const [lv, e] of Object.entries(f.levels)) {
       const raw = src.forms[fi].levels[lv];
-      assert.deepEqual([e.attack, e.health], [raw.attack + 1, raw.health + 2], `${f.id} Level ${lv}`);
+      assert.deepEqual([e.attack, e.health, e.cost], [raw.attack, raw.health, raw.cost], `${f.id} Level ${lv}`);
     }
   }
   const oak = CARDS.find((x) => x.id === 'the-grove-accord').campaignCreature;
   const raw = json.cards.find((x) => x.id === 'the-grove-accord').campaignCreature;
-  assert.deepEqual([oak.attack, oak.health], [raw.attack + 1, raw.health + 2], 'Oakheart too');
-  for (const d of CARDS.filter((x) => x.cardType === 'Character')) {
-    const src = json.cards.find((x) => x.id === d.id);
-    for (const [fi, f] of d.forms.entries()) for (const [lv, e] of Object.entries(f.levels)) assert.deepEqual([e.attack, e.health], [src.forms[fi].levels[lv].attack, src.forms[fi].levels[lv].health], `${f.id} Level ${lv}: a Character is unchanged`);
-  }
+  assert.deepEqual([oak.attack, oak.health], [raw.attack, raw.health], 'Oakheart too');
 });
 import { readFileSync } from 'node:fs';
 function await_read() { return readFileSync('docs/cards.json', 'utf8'); }

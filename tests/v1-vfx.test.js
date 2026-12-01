@@ -177,7 +177,7 @@ test('a lower quality step draws fewer particles; full quality is the default', 
 
 test('a damage effect is reported (for the presenter) before the defeat it causes; nothing else changes', () => {
   const s = blank();
-  put(s, 'p2', 3, 'oathsworn-recruit', { spent: true, currentHealth: 2 });
+  put(s, 'p2', 3, 'x-steady', { spent: true, currentHealth: 2 });   // (BP1: Garrick has Armour now)
   const fire = give(s, 'p1', 'firebolt');
   const a = legalActions(s, 'p1', 'action').find((x) => x.uid === fire && x.mode === 'adapt' && x.target.who === 'p2');
   const t = act(s, a);

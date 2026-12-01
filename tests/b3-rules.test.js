@@ -81,8 +81,8 @@ test('Foresee with fewer cards looks at what is there; with none it does nothing
   give(u, 'p2', 'x-react-enemy');
   u = act(u, legalActions(u, 'p1', 'action').find((q) => q.uid === fs && q.mode === 'adapt'));
   if (u.reactWindow) u = act(u, { type: 'decline', who: 'p2' });
-  u = act(u, { type: 'foresee', who: 'p1', top: [z, y], bottom: [x] });
-  assert.deepEqual(u.players.p1.hand.slice(-2).map((q) => q.uid), [z, y], 'Foresee 3, then draw 2');
+  u = act(u, { type: 'foresee', who: 'p1', top: [y], bottom: [x] });
+  assert.deepEqual(u.players.p1.hand.slice(-2).map((q) => q.uid), [y, z], 'Foresee 2 (BP1), then draw 2');
   assert.deepEqual(u.players.p1.drawPile.map((q) => q.uid), [w, x]);
 });
 
@@ -159,7 +159,7 @@ test('Sanctuary: React takes no damage from the attack (hitting back still happe
   assert.equal(u.players.p1.row[0].currentHealth, u.players.p1.row[0].health, 'healed fully');
 });
 
-test('Hoarfrost Wand: +1 Attack and Chill, and while held its holder\'s attacks are Arcane (rule 4)', () => {
+test('Hoarfrost Wand: +3 Attack, +2 Health and Chill (BP1), and while held its holder\'s attacks are Arcane (rule 4)', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'x-swift', { attack: 2 });
   put(s, 'p2', 2, 'x-steady', { spent: true });
@@ -169,7 +169,7 @@ test('Hoarfrost Wand: +1 Attack and Chill, and while held its holder\'s attacks 
   const w = give(s, 'p1', 'hoarfrost-wand');
   s = act(s, legalActions(s, 'p1', 'buyItem').find((a) => a.uid === w && a.target.space === 0));
   const h = s.players.p1.row[0];
-  assert.deepEqual([h.attackKind, h.attack, hasKeyword(h, 'chill')], ['Arcane', 3, true]);
+  assert.deepEqual([h.attackKind, h.attack, hasKeyword(h, 'chill')], ['Arcane', 5, true]);
   s.turn = 'p1';
   assert.ok(attackTargets(s, 'p1', 0).some((t) => t.kind === 'creature' && t.space === 2), 'Arcane: the Shield no longer guards');
 });
@@ -180,7 +180,7 @@ test('The Realms United: creatures from 5 different Realms, each Realm once; a C
   const c = cardAtRound('the-realms-united', 5, 'ru');
   s.players.p1.quests.push({ uid: 'quest-ru', cardUid: 'ru', id: 'the-realms-united', name: c.name, quest: c.quest, progress: 0, complete: false });
   const q = () => s.players.p1.quests.find((x) => x.uid === 'quest-ru');
-  const go = (id, space) => { s.turn = 'p1'; s.players.p1.baseEnergy = 10; const uid = give(s, 'p1', id); s = act(s, legalActions(s, 'p1', 'summon').find((a) => a.uid === uid && a.space === space)); };
+  const go = (id, space) => { s.turn = 'p1'; s.players.p1.baseEnergy = 10; const uid = give(s, 'p1', id); s = act(s, legalActions(s, 'p1', 'summon').find((a) => a.uid === uid && a.space === space)); while (s.choices?.length) s = act(s, legalActions(s, s.choices[0].who)[0]); };   // (BP1: Ilyra's Warden Foresees)
   go('oathsworn-recruit', 0);   // the Crownlands
   go('oathsworn-recruit', 1);   // the Crownlands again
   assert.equal(q().progress, 1);
@@ -196,16 +196,17 @@ test('The Realms United: creatures from 5 different Realms, each Realm once; a C
 });
 
 // --- Events and Actions ------------------------------------------------------------------------------------------
-test('Spring Tide: an enemy of Level 3 or less to its owner\'s hand; with Favour (a Tideborn) Level 5 or less (reading 98)', () => {
+test('Spring Tide: an enemy of Level 3 or less to its owner\'s hand; with Favour (a Tideborn) Level 4 or less (reading 98, BP1)', () => {
   let s = blank(1, { round: 4 });
-  put(s, 'p2', 0, 'oathsworn-recruit', { level: 5, spent: true });
+  put(s, 'p2', 0, 'oathsworn-recruit', { level: 4, spent: true });
   put(s, 'p2', 1, 'hollowfoot-cutpurse', { level: 3, spent: true });
+  put(s, 'p2', 4, 'oathsworn-recruit', { level: 5, spent: true });
   const tide = give(s, 'p1', 'spring-tide');
   const neris = give(s, 'p1', 'saltwhisper-tidecaller');
   const bolt = give(s, 'p1', 'firebolt');
   const ev = legalActions(s, 'p1', 'event').filter((a) => a.uid === tide);
   assert.deepEqual([...new Set(ev.filter((a) => a.release.includes(bolt)).map((a) => a.target.space))], [1], 'without Favour: Level 3 or less');
-  assert.deepEqual([...new Set(ev.filter((a) => a.release.includes(neris)).map((a) => a.target.space))].sort(), [0, 1], 'with Favour: Level 5 or less');
+  assert.deepEqual([...new Set(ev.filter((a) => a.release.includes(neris)).map((a) => a.target.space))].sort(), [0, 1], 'with Favour: Level 4 or less');
   s = act(s, ev.find((a) => a.release.includes(neris) && a.target.space === 0));
   assert.equal(s.players.p2.row[0], null);
   assert.ok(s.players.p2.hand.some((c) => c.id === 'oathsworn-recruit'));

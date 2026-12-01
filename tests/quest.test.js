@@ -50,7 +50,7 @@ test('at 8, the Quest completes: +2 Renown and Aldric the Unbroken arrives (Leve
   s = act(s, { type: 'summon', who: 'p1', uid: s.players.p1.hand.find((c) => c.reward).uid, space: 3 });
   const aldric = s.players.p1.row[3];
   assert.equal(aldric.name, 'Aldric the Unbroken');
-  assert.deepEqual([aldric.level, aldric.attack, aldric.health, aldric.speed, aldric.attackKind], [8, 6, 6, 'Steady', 'Martial']);
+  assert.deepEqual([aldric.level, aldric.attack, aldric.health, aldric.speed, aldric.attackKind], [8, 8, 7, 'Steady', 'Martial']);   // (BP1: 8/7, docs/65)
   assert.ok(hasGuard(aldric, 'Shield'));
   assert.ok(hasKeyword(aldric, 'armour'));
   assert.ok(s.players.p1.renownLog.some((r) => r.kind === 'quest' && r.base === 2));

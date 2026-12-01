@@ -40,7 +40,7 @@ test('the AI never attacks a Veiled creature, and keeps apart against Cleave', (
   const t = blank(1, { round: 5 });
   put(t, 'p2', 0, 'frosthewn-giant', { level: 7, spent: true });
   put(t, 'p1', 3, 'x-slow', { spent: true });
-  give(t, 'p1', 'oathsworn-recruit');
+  give(t, 'p1', 'hollowfoot-cutpurse');   // (stage BP1b: Garrick now gives Armour beside him, so a card with no beside effect)
   t.players.p1.baseEnergy = 3;
   const b = only(t, 'p1');
   if (b.type === 'summon') assert.ok(![2, 4].includes(b.space), `space ${b.space}`);

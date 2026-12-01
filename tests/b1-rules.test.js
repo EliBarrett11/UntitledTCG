@@ -34,19 +34,11 @@ test('the 15 cards and Halden: valid, worded from their data, with docs/45\'s st
     assert.ok(d, id);
     assert.deepEqual(generateText(d), approvedText(d), `${id}: its text is the generated wording`);
   }
-  const stats = (id, lv) => { const c = creatureAtLevel(cardDef(id), lv, 'x'); return [c.attack, c.health]; };
-  // Characters as printed; Monsters on the curve plus +1 Attack and +2 Health (added by the build).
-  assert.deepEqual(stats('gutterknife-cutthroat', 3), [3, 2]);
-  assert.deepEqual(stats('saltwhisper-tidecaller', 7), [4, 5]);
-  assert.deepEqual(stats('cairnbound-hexer', 6), [5, 3]);
-  assert.deepEqual(stats('rimeguard-huscarl', 7), [5, 5]);
-  assert.deepEqual(stats('hearthbell-chaplain', 4), [3, 4]);
-  assert.deepEqual(stats('frosthewn-giant', 6), [4, 8]);
-  assert.deepEqual(stats('frosthewn-giant', 3), [2, 5]);
-  assert.deepEqual(stats('cairnlight-shade', 4), [5, 4]);
-  assert.deepEqual(stats('cairnlight-shade', 1), [2, 3]);
-  assert.deepEqual(stats('gloamtide-maw', 5), [4, 6]);
-  assert.deepEqual(stats('gloamtide-maw', 2), [2, 4]);
+  // (Stage BP1b: the stats and costs are Balance Patch 1's, docs/balance/bp1-numbers.json; Monsters as printed.)
+  const BP1 = JSON.parse(readFileSync('docs/balance/bp1-numbers.json', 'utf8')).creatures;
+  for (const id of ['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw']) {
+    for (const [lv, n] of Object.entries(BP1[id])) { const c = creatureAtLevel(cardDef(id), Number(lv), 'x'); assert.deepEqual([c.cost, c.attack, c.health], [n.cost, n.attack, n.health], `${id} L${lv}`); }
+  }
   const tr = (id) => cardDef(id).traits;
   assert.deepEqual(tr('gutterknife-cutthroat'), { race: 'Goblin', class: 'Rogue', realm: 'The Red Steppe' });
   assert.deepEqual(tr('saltwhisper-tidecaller'), { race: 'Tideborn', class: 'Druid', realm: 'The Sunken Coast' });
@@ -58,7 +50,7 @@ test('the 15 cards and Halden: valid, worded from their data, with docs/45\'s st
   assert.deepEqual(tr('gloamtide-maw'), { kind: 'Horror', realm: 'The Mistveil' });
   assert.deepEqual(['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw'].map((id) => cardDef(id).prime), [3, 7, 6, 7, 4, 6, 4, 5]);
   const halden = campaignCreatureOf(cardDef('the-barrow-vigil'), 'h');
-  assert.deepEqual([halden.name, halden.level, halden.stage, halden.attack, halden.health, halden.speed, halden.guard, halden.traits.realm], ['Halden, the Barrow Warden', 4, 'prime', 3, 4, 'Slow', 'Ward', 'The Barrowmoor']);
+  assert.deepEqual([halden.name, halden.level, halden.stage, halden.attack, halden.health, halden.speed, halden.guard, halden.traits.realm], ['Halden, the Barrow Warden', 4, 'prime', 4, 5, 'Slow', 'Ward', 'The Barrowmoor']);   // (BP1: 4/5, docs/65)
   assert.equal(cardDef('the-barrow-vigil').quest.text, 'Summon 3 creatures at their Prime.');
   assert.equal(cardDef('saltwhisper-tidecaller').forms[2].name, 'Neris, the Deepmother');
   // The Items at their rarities; the Market's pool now holds all 10 Items (reading 61).
@@ -115,15 +107,15 @@ test('Veiled (reading 63): an attack that is stopped still ends it; an effect ca
 test('Drain: damage it deals heals it, hitting back too; it heals at the same moment, so it can survive a trade (reading 64)', () => {
   let s = blank(1, { round: 1 });
   put(s, 'p1', 0, 'x-swift', { attack: 3, health: 4, currentHealth: 4 });
-  const lurker = put(s, 'p2', 2, 'gloamtide-maw', { spent: false, currentHealth: 2 });   // Gloamtide Lurker 2/4, Drain, Steady (not Ready)
+  const lurker = put(s, 'p2', 2, 'gloamtide-maw', { spent: false, currentHealth: 2 });   // Gloamtide Lurker 3/3 (BP1), Drain, Steady (not Ready)
   // Make the Lurker Ready to hit back: only Steady Active cards on the board.
   s.players.p1.row[0].speed = 'Steady';
   s = attack(s, 'p1', 0, at(2));
   const l = s.players.p2.row[2];
-  assert.ok(l, 'the Lurker survives: 2 − 3 + 2 (its Drain) = 1');
-  assert.equal(l.currentHealth, 1);
-  assert.ok(s.events.some((e) => e.type === 'drain' && e.uid === lurker.uid && e.healed === 2));
-  assert.equal(s.players.p1.row[0].currentHealth, 2);
+  assert.ok(l, 'the Lurker survives: 2 − 3 + 3 (its Drain) = 2');
+  assert.equal(l.currentHealth, 2);
+  assert.ok(s.events.some((e) => e.type === 'drain' && e.uid === lurker.uid && e.healed === 3));
+  assert.equal(s.players.p1.row[0].currentHealth, 1);
   // Attacking: the Lurker heals what it deals (up to its Health).
   let t = blank(1, { round: 1 });
   put(t, 'p1', 0, 'gloamtide-maw', { currentHealth: 1 });
@@ -133,25 +125,27 @@ test('Drain: damage it deals heals it, hitting back too; it heals at the same mo
   assert.equal(t.players.p1.row[0].currentHealth, 3);
 });
 
-test('Drain heals your Warlord with Hester\'s Prime (rule 2): that much damage removed, never below 0; Wraithbone Charm gives Drain', () => {
+test('Hester\'s Prime (stage BP1b, docs/61): each time Drain heals her, you gain that much Renown; Wraithbone Charm gives Drain', () => {
   let s = blank(1, { round: 5 });
-  const hester = put(s, 'p1', 0, 'cairnbound-hexer', { level: 6 });   // Witch-Queen at her Prime: 5/3, Drain, heals the Warlord
-  assert.equal(hester.drainWarlord, true);
+  const hester = put(s, 'p1', 0, 'cairnbound-hexer', { level: 6 });   // Witch-Queen at her Prime: 4/3, Drain
+  assert.equal(hester.drainRenown, true);
+  assert.equal(hester.drainWarlord, undefined);
   put(s, 'p2', 2, 'x-steady', { spent: true, attack: 0, health: 9, currentHealth: 9 });
-  s.players.p1.warlordDamage = 3;
   hester.currentHealth = 1;
+  const renown = s.players.p1.renown;
   s = attack(s, 'p1', 0, at(2));
-  assert.equal(s.players.p1.warlordDamage, 0, '5 dealt: 3 damage removed, never below 0');
-  assert.equal(s.players.p1.row[0].currentHealth, 3);
-  // At Level 7 (Waning), no Warlord healing.
-  assert.equal(creatureAtLevel(cardDef('cairnbound-hexer'), 7, 'q').drainWarlord, undefined);
-  // Wraithbone Charm: +1 Attack and Drain for its holder.
+  assert.equal(s.players.p1.row[0].currentHealth, 3, '4 dealt: healed 2, up to her Health');
+  assert.equal(s.players.p1.renown, renown + 2, 'that much Renown');
+  assert.ok(s.events.some((e) => e.type === 'renown' && e.kind === 'drain' && e.amount === 2));
+  // At Level 7 (Waning), no Renown.
+  assert.equal(creatureAtLevel(cardDef('cairnbound-hexer'), 7, 'q').drainRenown, undefined);
+  // Wraithbone Charm: +2 Attack (BP1) and Drain for its holder.
   let t = blank(1, { round: 1 });
   put(t, 'p1', 0, 'x-swift', { currentHealth: 1 });
   put(t, 'p2', 2, 'x-steady', { spent: true });
   t.players.p1.gold = 5;
   t = act(t, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(t, 'p1', 'wraithbone-charm'), target: { who: 'p1', space: 0 } });
-  assert.equal(t.players.p1.row[0].attack, 4);
+  assert.equal(t.players.p1.row[0].attack, 5);
   t.turn = 'p1';
   t = attack(t, 'p1', 0, at(2));
   assert.equal(t.players.p1.row[0].currentHealth, 4);
@@ -167,7 +161,7 @@ test('Regrow X: at Dawn it heals X; a lasting Regrow from Tidebrew Tonic stacks 
   s.turn = 'p1';
   s.players.p1.gold = 5;
   s = act(s, { type: 'buyItem', who: 'p1', from: 'hand', uid: give(s, 'p1', 'tidebrew-tonic'), target: { who: 'p1', space: 0 } });
-  assert.equal(s.players.p1.row[0].currentHealth, 5, 'Heal 3');
+  assert.equal(s.players.p1.row[0].currentHealth, 4, 'Heal 2 (BP1)');
   s.players.p1.row[0].currentHealth = 1;
   s.players.p1.row[0].spent = true;
   s.turn = 'p1';
@@ -201,31 +195,36 @@ test('Inspire X: the creatures beside it on its side have +X Attack; beside a 2-
   put(t, 'p1', 2, 'rimeguard-huscarl');
   const m = put(t, 'p1', 3, 'gloamtide-maw');
   const beyond = put(t, 'p1', 5, 'x-slow');
-  assert.deepEqual([m.attack, beyond.attack], [3, 2]);
+  assert.deepEqual([m.attack, beyond.attack], [4, 2]);   // (the Lurker is 3/3 in BP1)
   assert.deepEqual(besideOf(t, 'p1', 3, m).map((o) => o.space), [2, 5]);
   // Leaving: the bonus goes.
   t.players.p1.row[2] = null;
   syncBonuses(t);
-  assert.equal(m.attack, 2);
+  assert.equal(m.attack, 3);
 });
 
-test('Brakka\'s Prime: Inspire 2, and the creatures beside him also have +1 Health (losing it never defeats)', () => {
+test('Brakka\'s Warchief: Inspire 2 and +1 Health beside her; +2 Health at her Prime (BP1, docs/61)', () => {
   let s = blank(1, { round: 5 });
   const a = put(s, 'p1', 1, 'x-slow');
   s = summon(s, 'p1', 'rimeguard-huscarl', 2);   // Round 5: Level 7, his Prime
   const n = s.players.p1.row[1];
-  assert.deepEqual([n.attack, n.health, n.currentHealth], [a.attack + 2, a.health + 1, a.health + 1]);
+  assert.deepEqual([n.attack, n.health, n.currentHealth], [a.attack + 2, a.health + 2, a.health + 2]);
+  // At Level 8 (Waning) she keeps +1 Health beside her, for good on her form.
+  let t = blank(1, { round: 6 });
+  const b = put(t, 'p1', 1, 'x-slow');
+  t = summon(t, 'p1', 'rimeguard-huscarl', 2);   // Round 6: Level 8
+  assert.deepEqual([t.players.p1.row[1].attack, t.players.p1.row[1].health], [b.attack + 2, b.health + 1]);
 });
 
 // --- Cleave ---------------------------------------------------------------------------------------------------------
 test('Cleave: the Jarl hits its target and 1 to each enemy creature beside it, at the same moment', () => {
   let s = blank(1, { round: 5 });
-  put(s, 'p1', 0, 'frosthewn-giant', { level: 7 });   // Frosthewn Jarl 3/7, Cleave (Slow)
+  put(s, 'p1', 0, 'frosthewn-giant', { level: 7 });   // Frosthewn Jarl 5/7 (BP1), Cleave (Slow)
   put(s, 'p2', 1, 'x-slow', { spent: true, health: 9, currentHealth: 9 });
   put(s, 'p2', 2, 'x-slow', { spent: true, health: 9, currentHealth: 9 });
   put(s, 'p2', 3, 'x-slow', { spent: true, health: 9, currentHealth: 9 });
   s = attack(s, 'p1', 0, at(2));
-  assert.deepEqual([1, 2, 3].map((i) => s.players.p2.row[i].currentHealth), [8, 6, 8]);
+  assert.deepEqual([1, 2, 3].map((i) => s.players.p2.row[i].currentHealth), [8, 4, 8]);
   assert.ok(s.events.some((e) => e.type === 'cleave' && e.targets.length === 2));
 });
 
@@ -283,9 +282,9 @@ test('On Wounded: each time it takes damage and survives, the Frosthewn gets +1 
   put(t, 'p2', 2, 'frosthewn-giant', { spent: true, currentHealth: 2 });
   t = attack(t, 'p1', 0, at(2));
   assert.ok(!t.events.some((e) => e.point === 'wounded'));
-  // Damage Armour stops entirely isn't taken (reading 66): the Giant at its Prime has Armour 1.
+  // Damage Armour stops entirely isn't taken (reading 66): here the Giant has Armour 1 for good.
   let u = blank(1, { round: 4 });
-  put(u, 'p2', 2, 'frosthewn-giant', { level: 6, spent: true });
+  put(u, 'p2', 2, 'frosthewn-giant', { level: 6, spent: true, permKw: { armour: 1 } });
   const uid = give(u, 'p1', 'x-react-enemy');
   u = act(u, { type: 'action', who: 'p1', uid, mode: 'adapt', target: { who: 'p2', space: 2 } });
   assert.ok(!u.events.some((e) => e.point === 'wounded'));
@@ -333,7 +332,7 @@ test('Tobin the Abbot\'s Conquest heals 2 in its Location; the Chaplain\'s Prime
 
 // --- "Exerted:" (reading a) -----------------------------------------------------------------------------------------------
 test('Exerted (reading a): Hester can be played plainly or "Exerted"; Exerted pays 1 with Exert and her On Summon deals 2', () => {
-  let s = blank(1, { round: 3 });   // Level 4 Hexer, cost 2
+  let s = blank(1, { round: 3 });   // Level 4 Hexer, cost 3 (BP1)
   put(s, 'p2', 4, 'x-steady', { spent: true });
   const uid = give(s, 'p1', 'cairnbound-hexer');
   const opts = legalActions(s, 'p1', 'summon').filter((a) => a.uid === uid && a.space === 0);
@@ -342,12 +341,12 @@ test('Exerted (reading a): Hester can be played plainly or "Exerted"; Exerted pa
   assert.deepEqual(opts.filter((a) => a.exert).map((a) => a.target), [{ who: 'p2', space: 4 }], 'Exerted: the target with it');
   const before = { base: s.players.p1.baseEnergy, exert: availableExert(s.players.p1) };
   const ex = act(s, opts.find((a) => a.exert));
-  assert.deepEqual([ex.players.p1.baseEnergy, availableExert(ex.players.p1)], [before.base - 1, before.exert - 1]);
+  assert.deepEqual([ex.players.p1.baseEnergy, availableExert(ex.players.p1)], [before.base - 2, before.exert - 1]);
   assert.equal(ex.players.p2.row[4].currentHealth, 3);
   assert.ok(ex.events.some((e) => e.type === 'exerted'));
   assert.equal(ex.players.p1.exhaust.length, 1, 'the Exert goes to Exhaust');
   const plain = act(s, opts.find((a) => !a.exert));
-  assert.deepEqual([plain.players.p1.baseEnergy, availableExert(plain.players.p1)], [before.base - 2, before.exert]);
+  assert.deepEqual([plain.players.p1.baseEnergy, availableExert(plain.players.p1)], [before.base - 3, before.exert]);
   assert.equal(plain.players.p2.row[4].currentHealth, 5, 'not Exerted: nothing');
 });
 
@@ -370,14 +369,14 @@ test('Exerted: a shortfall paid with Exert counts (only that play is offered); n
   assert.ok(legalActions(t, 'p1', 'summon').filter((a) => a.uid === u3).every((a) => !a.exert));
 });
 
-test('"Exerted:" on Actions (rule 3): Blood Pact\'s Adapt draws 2, or 3 when played Exerted', () => {
+test('"Exerted:" on Actions (rule 3): Blood Pact\'s Adapt draws 1, or 3 when played Exerted (BP1)', () => {
   let s = blank(1, { round: 3 });
   for (let i = 0; i < 6; i++) s.players.p1.drawPile.push(cardAtRound('firebolt', 3, `d${i}`));
   const uid = give(s, 'p1', 'blood-pact');
   const opts = legalActions(s, 'p1', 'action').filter((a) => a.uid === uid && a.mode === 'adapt');
   assert.equal(opts.length, 2);
   const hand = s.players.p1.hand.length - 1;
-  assert.equal(act(s, opts.find((a) => !a.exert)).players.p1.hand.length, hand + 2);
+  assert.equal(act(s, opts.find((a) => !a.exert)).players.p1.hand.length, hand + 1);
   assert.equal(act(s, opts.find((a) => a.exert)).players.p1.hand.length, hand + 3);
   assert.notEqual(actionKey(opts[0]), actionKey(opts[1]));
 });
@@ -403,7 +402,7 @@ test('Blood Pact: React gives Drain and +2 Health until Dusk; Strat 3 damage and
   t.turn = 'p1';
   t = act(t, { type: 'pass', who: 'p1' });   // p2's turn, then the Strat resolves on p1's next turn
   t = act(t, { type: 'retain', who: 'p2', uid: give(t, 'p2', 'parry') });
-  assert.equal(t.players.p2.row[1].currentHealth, 6);
+  assert.equal(t.players.p2.row[1].currentHealth, 5, '4 damage (BP1)');
   assert.equal(t.players.p1.row[0].tempKw?.drain, true);
 });
 
@@ -413,10 +412,10 @@ test('Wild Growth: React heals 3 and gives Regrow 1 for good; Adapt Regrow 1 for
   put(s, 'p1', 1, 'x-slow', { spent: true });
   const uid = give(s, 'p1', 'wild-growth');
   const a = act(s, { type: 'action', who: 'p1', uid, mode: 'adapt', target: { who: 'p1', space: 0, area: true } });
-  assert.equal(a.players.p1.row[0].permKw?.regrow, 1);
+  assert.equal(a.players.p1.row[0].permKw?.regrow, 2, 'Regrow 2 (BP1)');
   let t = blank(1, { round: 3, turn: 'p2' });
   put(t, 'p2', 0, 'x-swift');
-  put(t, 'p1', 2, 'x-steady', { currentHealth: 1 });
+  put(t, 'p1', 2, 'x-steady', { currentHealth: 4 });   // (BP1: the React no longer heals)
   give(t, 'p1', 'wild-growth');
   t = attack(t, 'p2', 0, at(2));
   t = act(t, legalActions(t, 'p1', 'react')[0]);
@@ -431,10 +430,11 @@ test('The Long Winter: each enemy creature in a Location becomes Frozen; its Fav
   const uid = give(s, 'p1', 'the-long-winter');
   const r1 = give(s, 'p1', 'firebolt');
   const r2 = give(s, 'p1', 'parry');
-  const plain = act(s, { type: 'event', who: 'p1', uid, release: [r1, r2], target: { who: 'p2', space: 0, area: true } });
+  const plain = act(s, { type: 'event', who: 'p1', uid, release: [r2], target: { who: 'p2', space: 0, area: true } });   // (Release 1 in BP1)
   assert.deepEqual([0, 1].map((i) => [plain.players.p2.row[i].frozen, plain.players.p2.row[i].spent, plain.players.p2.row[i].currentHealth]), [[true, true, 9], [true, true, 9]]);
   const f = give(s, 'p1', 'rimeguard-huscarl');   // Brakka: the Frostmarch
-  const fav = act(s, { type: 'event', who: 'p1', uid, release: [r1, f], target: { who: 'p2', space: 0, area: true } });
+  const fav = act(s, { type: 'event', who: 'p1', uid, release: [f], target: { who: 'p2', space: 0, area: true } });
+  void r1;
   assert.deepEqual([0, 1].map((i) => fav.players.p2.row[i].currentHealth), [8, 8]);
   assert.ok(fav.events.some((e) => e.type === 'event' && e.favour));
 });
@@ -449,7 +449,7 @@ test('The Rimefields: creatures there have Chill (both sides); damaging one free
 });
 
 // --- The Gloamtide and the Cairnlight Shade ------------------------------------------------------------------------------------
-test('The Gloamtide Maw: −2 Attack until Dusk to an enemy across from it, chosen with the Summon (reading 69); at its Prime, for good', () => {
+test('The Gloamtide Maw: −2 Attack until Dusk to an enemy across from it, chosen with the Summon (reading 69); the Horror, for good (BP1)', () => {
   let s = blank(1, { round: 3 });   // Level 4 Maw
   put(s, 'p2', 3, 'x-swift', { spent: true });        // across from lane 3
   put(s, 'p2', 6, 'x-swift', { spent: true });        // not across
@@ -460,7 +460,7 @@ test('The Gloamtide Maw: −2 Attack until Dusk to an enemy across from it, chos
   assert.equal(s.players.p2.row[3].attack, 1);
   s = endPhase(s);
   assert.equal(s.players.p2.row[3].attack, 3, 'until Dusk');
-  let t = blank(1, { round: 4 });   // Level 5: its Prime
+  let t = blank(1, { round: 5 });   // Level 6: the Gloamtide Horror
   put(t, 'p2', 3, 'x-swift', { spent: true });
   const u2 = give(t, 'p1', 'gloamtide-maw');
   t = act(t, legalActions(t, 'p1', 'summon').find((a) => a.uid === u2 && a.space === 2 && a.target?.space === 3));
@@ -483,10 +483,10 @@ test('Cairnlight Shade: its On Attack hits another enemy in its target\'s Locati
   const t = blank(1, { round: 3 });
   put(t, 'p1', 4, 'cairnlight-shade', { level: 3 });
   assert.ok(legalActions(t, 'p1', 'attack').every((a) => !a.aux));
-  // At its Prime (Level 4) it arrives Active.
+  // (BP1, docs/64: no "Prime: Ambush" any more; at Level 4 it arrives Spent like any creature.)
   let u = blank(1, { round: 4 });
   u = summon(u, 'p1', 'cairnlight-shade', 0);
-  assert.equal(u.players.p1.row[0].spent, false);
+  assert.equal(u.players.p1.row[0].spent, true);
 });
 
 // --- The Barrow Vigil (rule 1) -------------------------------------------------------------------------------------------------
