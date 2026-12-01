@@ -160,3 +160,5 @@ Check prices against the Gold players actually earn: +1 at each Dawn, +1 for eac
 **Campaign Creatures' budget** (Elliott, 1 December 2026, docs/65): a creature at its Prime costing its Level's full Base Energy, with Round = Level: Side-Quest (Level 4) 12 VP, Mid-length (Level 6) 16 VP, Long (Level 8) 20 VP; Monsters +3. Tolerance ±0.5.
 
 **Pricing points** (Elliott, 1 December 2026, docs/66): a minus counts at its size; damage to each enemy creature beside one 2.5 a point; damage to each enemy creature on a side 2 a point; an Exerted alternative counts its extra × 0.6; returning your own creature to hand is priced 0.
+
+**Locations' creature count** (Elliott, 1 December 2026, docs/69): a Location holds half its lanes' worth of your creatures, so value = passive per creature × 0.5 × (width ÷ 2) × Rounds, against a budget of 4.

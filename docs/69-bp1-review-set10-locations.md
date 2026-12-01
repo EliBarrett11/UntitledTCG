@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 10: Locations (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 10: Locations (approved by Elliott, 1 December 2026)
 
 The 10 placeable Locations. The three Legendaries' Locations (The Ashfall, The Drowned Reach, The Weeping Mere) arrive with their Legendary and are never placed, so they count as part of that Legendary and stay unchanged.
 
