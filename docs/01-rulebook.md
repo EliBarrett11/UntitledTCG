@@ -545,7 +545,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
      - "heal … fully" reads "Fully heal …".
 106. **Counts:** sets 3 and 4 bring the pool to 120 deck cards (docs/57 says 122: 29 + 31 + 60) and the Market to 14 Items (docs/57 says 15: the 8 before Batch 2 and its 6).
 
-### Readings from stage BP1a (the balance audit): needing Elliott's approval
+### Readings from stage BP1a (the balance audit): approved by Elliott, 1 December 2026
 
 *How `tools/balance-audit.mjs` reads docs/58 where it is silent or its examples differ from its formulas. No card or rule changed.*
 
