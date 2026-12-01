@@ -547,6 +547,10 @@ export function startApp(params) {
       m.onSale = params.has('item') ? { ...item, stock: 6 } : { ...item, price: 2, stock: 6 }; m.full = 6; m.soldOut = null;
       m.stock = { fresh: 6, market: 4, clearance: 1 }[params.get('phase') ?? 'market'] ?? 4;
       s.players[HUMAN].gold = Math.max(s.players[HUMAN].gold, 4);
+      // (Stage BP1b: a Held Item needs a creature of yours with free hands; with the new cards the AI's play-through
+      // can leave every one holding an Item, so the first gives its up.)
+      const mine = s.players[HUMAN].row.filter(Boolean);
+      if (item.kind === 'Held' && mine.length && mine.every((c) => c.held)) { mine[0].held = null; syncBonuses(s); }
     },
   };
   Object.assign(R_SCENES, U_SCENES);
