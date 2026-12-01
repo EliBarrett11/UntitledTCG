@@ -23,4 +23,4 @@ All 14 Market Items. Budget = 1.5 × price; a Held Item's bonuses count for good
 | Scroll of Recall | Rare, Consumed | 3: Return a creature card from your Released Pile to your hand. (2.5 / 4.5) | **2: Return a creature card from your Released Pile to your hand.** | 2.5 / 3 |
 | Whetstone | Common, Consumed | 1: +2 Attack until Dusk to one of your creatures. (1 / 1.5) | unchanged | 1 / 1.5 |
 
-**Prices after the patch:** 1 Gold ×5, 2 Gold ×6, 3 Gold ×2, 4 Gold ×1.
+**Prices after the patch:** 1 Gold ×4, 2 Gold ×7, 3 Gold ×2, 4 Gold ×1.
