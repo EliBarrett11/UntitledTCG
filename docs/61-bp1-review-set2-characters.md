@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 2: Characters (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 2: Characters (approved by Elliott, 1 December 2026)
 
 The next ten Character series, to the same standards as set 1 (`docs/60`): the cost model, and **effect identity established in the first form, developed in the second and mastered in the third**.
 
