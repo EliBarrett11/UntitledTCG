@@ -58,9 +58,13 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   const myHand = { cx: 803, cy: 930 };
 
   // --- One beat: animations and waits that a click finishes at once --------------------------------------
-  function beatCtx() {
+  // (Stage FX1, part 2: about 30% quicker. Normal is 0.7 of stage X3's times; slow and fast stay 1.5x and 0.6x of it.
+  // The big moments (a cinematic, a Legendary's arrival, the Last Battle) are cut by 15% at most: SPEED_BIG.)
+  const SPEED = { slow: 1.05, normal: 0.7, fast: 0.42 };
+  const SPEED_BIG = { slow: 1.36, normal: 0.85, fast: 0.38 };
+  function beatCtx(big = false) {
     const ctx = { skipping: false, anims: [], timers: [], wakers: [] };
-    const factor = () => ({ slow: 1.6, normal: 1, fast: 0.45 }[settings().speed] ?? 1) * (settings().lowMotion ? 0.6 : 1);
+    const factor = () => ((big ? SPEED_BIG : SPEED)[settings().speed] ?? (big ? 0.85 : 0.7)) * (settings().lowMotion ? 0.6 : 1);
     ctx.ms = (n) => Math.round(n * factor());
     ctx.anim = (el, frames, opts) => {
       if (!el) return Promise.resolve();
@@ -2016,7 +2020,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     const beats = beatsFor(prev, next, events);
     if (beats.length) prepare(prev, next, events);
     for (const b of beats) {
-      const ctx = beatCtx();
+      const ctx = beatCtx(!!b.cine || ['legendary', 'lastBattle'].includes(b.kind));
       // A cinematic: skipped (a click) or in low motion, its later beats only land their results.
       if (vfx?.on && b.cine) {
         if (b.cineFirst) cine = { name: b.cine, skip: false };
