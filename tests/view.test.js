@@ -31,7 +31,9 @@ function secrets(s, seat) {
   const out = [`"rng":${s.rng}`];
   // (Stage U, reading e: a Campaign reward in hand is public.)
   for (const c of s.players[foe].hand) if (!c.reward) out.push(`"uid":"${c.uid}"`);
-  for (const who of ['p1', 'p2']) for (const c of s.players[who].drawPile) out.push(`"uid":"${c.uid}"`);
+  // (Stage B3: the cards a seat's own Foresee choice is looking at are shown to that seat while it chooses.)
+  const foreseen = new Set((s.choices ?? []).filter((c) => c.who === seat).flatMap((c) => c.uids));
+  for (const who of ['p1', 'p2']) for (const c of s.players[who].drawPile) if (!foreseen.has(c.uid)) out.push(`"uid":"${c.uid}"`);
   for (const x of s.strats.filter((y) => y.owner === foe)) out.push(`"uid":"${x.card.uid}"`);
   return out;
 }

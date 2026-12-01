@@ -70,7 +70,8 @@ export function creatureAtLevel(def, level, uid) {
   return {
     uid, id: def.id, form: form.id, cardType: def.cardType, name: form.name, art: form.art ?? null, series: def.series, level,
     prime: def.series === 'Legendary' ? level : def.prime ?? null, primeRound: primeRoundOf(def), stage: stageAt(def, level),
-    cost: costFor(level, def.series === 'Legendary'), legendary: def.series === 'Legendary',
+    // (Stage BP1b, rule 1: each Level of each form has its own cost on the card; ⌈Level ÷ 2⌉ only if a card has none.)
+    cost: entry.cost ?? costFor(level, def.series === 'Legendary'), legendary: def.series === 'Legendary',
     // Stage R (7.2): a Legendary brings its own Location. Stage U (7.3): every Monster (Legendaries included) takes 2
     // spaces; a Character takes one.
     width: def.cardType === 'Monster' ? RULES.monsterWidth : 1, ownLocation: def.series === 'Legendary' ? def.location ?? null : null,
@@ -82,6 +83,8 @@ export function creatureAtLevel(def, level, uid) {
     trigger: triggers[0] ?? null, triggers, chooseBoth: stage === 'prime' && !!prime?.chooseBoth,
     // (Stage B1: the "Prime:" abilities that are neither keywords nor triggers: Hester's Drain heals her Warlord too;
     // Brakka's Inspire gives +1 Health; the Gloamtide's −2 Attack is for good.)
+    // (Stage BP1b, Brakka, docs/61: a standing bonus to the creatures beside it, on a form; her Prime raises it.)
+    ...((entry.inspireHealth ?? form.inspireHealth) ? { inspireHealth: entry.inspireHealth ?? form.inspireHealth } : {}),
     ...primeExtrasAt(prime, stage),
   };
 }
@@ -89,6 +92,7 @@ function primeExtrasAt(prime, stage) {
   if (stage !== 'prime' || !prime) return {};
   const out = {};
   if (prime.drainWarlord) out.drainWarlord = true;
+  if (prime.drainRenown) out.drainRenown = true;
   if (prime.inspireHealth) out.inspireHealth = prime.inspireHealth;
   if (prime.forGood) out.forGood = true;
   if (prime.summonDamage) out.summonDamage = prime.summonDamage;

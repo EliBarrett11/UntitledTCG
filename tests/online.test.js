@@ -140,7 +140,9 @@ test('a whole match between a host and a guest: a winner, the guest always holdi
     updates += 1;
     const real = log.snapshots[m.seq];
     // (A Campaign reward is face up for both players: rule 6 e.)
-    const secret = [...real.players[HOST_SEAT].hand.filter((c) => !c.reward), ...real.players.p1.drawPile, ...real.players.p2.drawPile, ...real.strats.filter((x) => x.owner === HOST_SEAT).map((x) => x.card)];
+    // (Stage B3: the guest's own Foresee choice shows it the cards it is looking at.)
+    const foreseen = new Set((real.choices ?? []).filter((c) => c.who === GUEST_SEAT).flatMap((c) => c.uids));
+    const secret = [...real.players[HOST_SEAT].hand.filter((c) => !c.reward), ...[...real.players.p1.drawPile, ...real.players.p2.drawPile].filter((c) => !foreseen.has(c.uid)), ...real.strats.filter((x) => x.owner === HOST_SEAT).map((x) => x.card)];
     for (const c of secret) assert.ok(!text.includes(`"${c.uid}"`), `seq ${m.seq}: ${c.uid} was sent`);
     assert.ok(!text.includes(`"rng":${real.rng}`) || real.rng === 0);
   }

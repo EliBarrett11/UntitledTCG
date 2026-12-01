@@ -3,7 +3,7 @@
 //
 // An entry is one card a player can look up: every card that can go in a deck (a series is one entry), and, in a
 // separate section, the cards that only arrive in play (a Legendary's own Location, each Campaign Creature).
-import { allDefs, isCreature, nameOf, levelsOf } from './cards.js';
+import { allDefs, isCreature, nameOf, levelsOf, formAt } from './cards.js';
 import { SERIES_RANGE, RULES, levelFor, costFor, SPEED_ORDER, CAMPAIGN_LENGTHS } from './rules.js';
 import { KEYWORDS, TRIGGERS } from './abilities.js';
 import { affiliationsOf, rewardsOf, groupLabel, AFFILIATION_GROUPS } from './decks.js';
@@ -67,7 +67,8 @@ function factsOf(def, extra = {}) {
 export function costsAtRound(entry, round) {
   const d = entry.def;
   if (!entry.deckable) return [];
-  if (isCreature(d)) return [d.series === 'Legendary' ? RULES.legendaryCost : costFor(levelFor(d.series, round))];
+  // (Stage BP1b: the cost printed on the Level it would arrive at this Round.)
+  if (isCreature(d)) { const lv = d.series === 'Legendary' ? RULES.legendaryLevel : levelFor(d.series, round); return [formAt(d, lv).entry.cost ?? costFor(lv, d.series === 'Legendary')]; }
   if (d.cardType === 'Action') return [...new Set(Object.values(d.modes).map((m) => m.cost))];
   if (d.cardType === 'Event' || d.cardType === 'Location') return [0];
   if (d.cardType === 'Campaign') return [d.order.cost];

@@ -11,7 +11,6 @@ import { fileURLToPath } from 'node:url';
 import { KEYWORDS, TRIGGERS, EFFECT_OPS, EFFECT_TARGETS, TARGET_SPECS } from '../src/engine/abilities.js';
 import { creatureLines, effectText, heldText, passiveText, questText, modeText } from '../src/engine/wording.js';
 import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, RULES } from '../src/engine/rules.js';
-export const MONSTER_BONUS = Object.freeze({ attack: RULES.monsterAttack, health: RULES.monsterHealth });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'docs', 'cards.json');
@@ -106,7 +105,7 @@ export function validate(data) {
 }
 
 // A Level with lines of its own: its own trigger, or (stage N) "Prime:" lines at the Prime Level.
-const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime);
+const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime || e.inspireHealth);
 
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {
@@ -115,8 +114,8 @@ export function generateText(c) {
       return {
         forms: c.forms.map((f) => ({
           id: f.id,
-          text: creatureLines(f.keywords, f.trigger, f.prime, f.trigger2),
-          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime, e.trigger2 ?? f.trigger2)])),
+          text: creatureLines(f.keywords, f.trigger, f.prime, f.trigger2, { inspireHealth: f.inspireHealth }),
+          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime, e.trigger2 ?? f.trigger2, { inspireHealth: e.inspireHealth ?? f.inspireHealth })])),
         })),
       };
     case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, modeText(x)])) };
@@ -124,7 +123,7 @@ export function generateText(c) {
     case 'Event': return { text: effectText(c.ops, c.target), favour: effectText(c.favour.ops, c.favour.target ?? c.target) };
     case 'Item': return { text: c.kind === 'Held' ? heldText(c.ops) : effectText(c.ops, c.target) };
     case 'Location': return { text: passiveText(c.passive.ops) };
-    case 'Campaign': return { quest: questText(c.quest), order: effectText(c.order.ops, c.order.target), campaignCreature: creatureLines(c.campaignCreature.keywords, c.campaignCreature.trigger) };
+    case 'Campaign': return { quest: questText(c.quest), order: effectText(c.order.ops, c.order.target), campaignCreature: creatureLines(c.campaignCreature.keywords, c.campaignCreature.trigger, null, c.campaignCreature.trigger2) };
     default: throw new Error(`Unknown card type ${c.cardType}`);
   }
 }
@@ -146,11 +145,7 @@ export function approvedText(c) {
 function withGeneratedText(c) {
   const g = generateText(c);
   const x = structuredClone(c);
-  // (Stage U, rule 2, decided by Elliott, 29 November 2026: every Monster has +1 Attack and +2 Health over the stat
-  // curve at every Level, Legendaries and Monster Campaign Creatures included. docs/cards.json keeps the curve; the
-  // bonus is added here, never typed by hand.)
-  if (c.cardType === 'Monster') for (const f of x.forms) for (const e of Object.values(f.levels)) { e.attack += MONSTER_BONUS.attack; e.health += MONSTER_BONUS.health; }
-  if (c.cardType === 'Campaign' && x.campaignCreature.cardType === 'Monster') { x.campaignCreature.attack += MONSTER_BONUS.attack; x.campaignCreature.health += MONSTER_BONUS.health; }
+  // (Stage BP1b, rule 2: no Monster stat bonus. A Monster's printed stats are its stats.)
   switch (c.cardType) {
     case 'Character': case 'Monster':
       x.forms.forEach((f, i) => {

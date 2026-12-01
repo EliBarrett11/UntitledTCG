@@ -25,17 +25,23 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           }
         },
-        "keywords": {},
+        "keywords": {
+          "armour": 1
+        },
         "trigger": null,
-        "text": [],
+        "text": [
+          "Armour 1"
+        ],
         "firstName": "Garrick",
         "title": "the Oathsworn Recruit"
       },
@@ -47,17 +53,23 @@ export const CARDS = [
         "cardX": 800,
         "levels": {
           "4": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           },
           "5": {
-            "attack": 4,
-            "health": 5
+            "attack": 3,
+            "health": 3,
+            "cost": 3
           }
         },
-        "keywords": {},
+        "keywords": {
+          "armour": 2
+        },
         "trigger": null,
-        "text": [],
+        "text": [
+          "Armour 2"
+        ],
         "firstName": "Garrick",
         "title": "the Oathsworn Captain"
       },
@@ -69,20 +81,34 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "6": {
-            "attack": 3,
-            "health": 4
+            "attack": 2,
+            "health": 3,
+            "cost": 5
           },
           "7": {
             "attack": 4,
-            "health": 4
+            "health": 3,
+            "cost": 6
           }
         },
         "keywords": {
-          "armour": 1
+          "armour": 2
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "keyword",
+              "amount": 1,
+              "keyword": "armour",
+              "to": "eachBeside"
+            }
+          ]
+        },
         "text": [
-          "Armour 1"
+          "Armour 2",
+          "**On Summon:** Armour 1 for good to each creature beside it."
         ],
         "firstName": "Garrick",
         "title": "the Oathsworn Lord-Commander"
@@ -113,11 +139,13 @@ export const CARDS = [
         "levels": {
           "1": {
             "attack": 1,
-            "health": 1
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 3,
-            "health": 2
+            "health": 2,
+            "cost": 1
           }
         },
         "keywords": {
@@ -138,12 +166,14 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "4": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -164,15 +194,19 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "6": {
             "attack": 4,
-            "health": 3
+            "health": 2,
+            "cost": 3
           }
         },
-        "keywords": {},
+        "keywords": {
+          "ambush": true
+        },
         "trigger": {
           "on": "retain",
           "target": "none",
@@ -184,6 +218,7 @@ export const CARDS = [
           ]
         },
         "text": [
+          "Ambush",
           "**On Retain:** Gain 1 Gold."
         ],
         "firstName": "Fennick",
@@ -214,12 +249,14 @@ export const CARDS = [
         "cardX": 640,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -248,11 +285,13 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 2,
-            "health": 4
+            "health": 2,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 3,
+            "health": 5,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -281,11 +320,13 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 3,
-            "health": 5
+            "health": 4,
+            "cost": 5
           },
           "8": {
             "attack": 4,
-            "health": 5
+            "health": 5,
+            "cost": 6
           }
         },
         "keywords": {},
@@ -331,11 +372,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -364,11 +407,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 1,
+            "cost": 2
           },
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -398,11 +443,13 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 4,
-            "health": 5
+            "health": 3,
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 4
+            "attack": 2,
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -414,11 +461,16 @@ export const CARDS = [
               "op": "heal",
               "amount": 3,
               "to": "eachOwnHere"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "eachOwnHere"
             }
           ]
         },
         "text": [
-          "**On Summon:** Heal 3 to each of your creatures in its Location."
+          "**On Summon:** Heal 3 to each of your creatures in its Location. +1 Health to each of your creatures in its Location."
         ],
         "firstName": "Brenna",
         "title": "the Deepforge High Priest"
@@ -449,11 +501,13 @@ export const CARDS = [
         "levels": {
           "1": {
             "attack": 1,
-            "health": 1
+            "health": 1,
+            "cost": 1
           },
           "2": {
-            "attack": 2,
-            "health": 1
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -482,11 +536,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -495,13 +551,17 @@ export const CARDS = [
           "target": "none",
           "ops": [
             {
+              "op": "foresee",
+              "amount": 2
+            },
+            {
               "op": "draw",
               "amount": 1
             }
           ]
         },
         "text": [
-          "**On Summon:** Draw 1 card."
+          "**On Summon:** Foresee 2. Draw 1 card."
         ],
         "firstName": "Ilyra",
         "title": "the Thornwood Pathfinder"
@@ -514,12 +574,14 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 1,
+            "cost": 3
           },
           "6": {
-            "attack": 5,
-            "health": 4
+            "attack": 3,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -528,13 +590,17 @@ export const CARDS = [
           "target": "none",
           "ops": [
             {
+              "op": "foresee",
+              "amount": 3
+            },
+            {
               "op": "draw",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
         "text": [
-          "**On Summon:** Draw 1 card."
+          "**On Summon:** Foresee 3. Draw 2 cards."
         ],
         "firstName": "Ilyra",
         "title": "the Thornwood Warden"
@@ -564,12 +630,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 3,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 5,
+            "cost": 3
           }
         },
         "keywords": {
@@ -590,12 +658,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 5,
+            "cost": 4
           },
           "6": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {
@@ -616,20 +686,22 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 7,
+            "cost": 6
           },
           "8": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 8,
+            "cost": 7
           }
         },
         "keywords": {
-          "riposte": 2
+          "riposte": 3
         },
         "trigger": null,
         "text": [
-          "Riposte 2"
+          "Riposte 3"
         ],
         "firstName": "Gorran",
         "title": "the Ironhide Warchief"
@@ -657,17 +729,23 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "1": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           },
           "2": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           }
         },
-        "keywords": {},
+        "keywords": {
+          "ambush": true
+        },
         "trigger": null,
-        "text": []
+        "text": [
+          "Ambush"
+        ]
       },
       {
         "id": "gloomfang-wolf",
@@ -678,16 +756,24 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 5,
-            "health": 5
+            "health": 4,
+            "cost": 2
           },
           "4": {
             "attack": 4,
-            "health": 5
+            "health": 3,
+            "cost": 2
           }
         },
-        "keywords": {},
+        "keywords": {
+          "ambush": true,
+          "frenzy": true
+        },
         "trigger": null,
-        "text": []
+        "text": [
+          "Ambush",
+          "Frenzy"
+        ]
       },
       {
         "id": "gloomfang-alpha",
@@ -698,19 +784,25 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 4,
-            "health": 5
+            "health": 3,
+            "cost": 3
           },
           "6": {
             "attack": 5,
-            "health": 5
+            "health": 4,
+            "cost": 4
           }
         },
         "keywords": {
-          "ambush": true
+          "ambush": true,
+          "frenzy": true,
+          "inspire": 1
         },
         "trigger": null,
         "text": [
-          "Ambush"
+          "Ambush",
+          "Frenzy",
+          "Inspire 1"
         ]
       }
     ]
@@ -736,12 +828,14 @@ export const CARDS = [
         "cardX": 640,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 3,
+            "cost": 1
           },
           "3": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -768,12 +862,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "4": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 3,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -800,12 +896,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "6": {
-            "attack": 5,
-            "health": 7
+            "attack": 6,
+            "health": 6,
+            "cost": 4
           },
           "7": {
-            "attack": 5,
-            "health": 6
+            "attack": 6,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {},
@@ -848,31 +946,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 3,
-            "health": 5
+            "health": 5,
+            "cost": 2
           },
           "4": {
             "attack": 3,
-            "health": 6
-          }
-        },
-        "keywords": {},
-        "trigger": null,
-        "text": []
-      },
-      {
-        "id": "stonehide-basilisk",
-        "name": "Stonehide Basilisk",
-        "art": "assets/cards/stonehide-basilisk.jpg",
-        "artFull": "assets/cards-v3/stonehide-basilisk.jpg",
-        "cardX": 800,
-        "levels": {
-          "5": {
-            "attack": 3,
-            "health": 6
-          },
-          "6": {
-            "attack": 5,
-            "health": 7
+            "health": 5,
+            "cost": 2
           }
         },
         "keywords": {
@@ -884,6 +964,41 @@ export const CARDS = [
         ]
       },
       {
+        "id": "stonehide-basilisk",
+        "name": "Stonehide Basilisk",
+        "art": "assets/cards/stonehide-basilisk.jpg",
+        "artFull": "assets/cards-v3/stonehide-basilisk.jpg",
+        "cardX": 800,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 5,
+            "cost": 3
+          },
+          "6": {
+            "attack": 5,
+            "health": 7,
+            "cost": 4
+          }
+        },
+        "keywords": {
+          "armour": 1
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "freeze"
+            }
+          ]
+        },
+        "text": [
+          "Armour 1",
+          "**On Summon:** Make an enemy creature Frozen."
+        ]
+      },
+      {
         "id": "elder-stonehide",
         "name": "Elder Stonehide",
         "art": "assets/cards/elder-stonehide.jpg",
@@ -892,19 +1007,30 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 4,
-            "health": 7
+            "health": 7,
+            "cost": 5
           },
           "8": {
             "attack": 5,
-            "health": 7
+            "health": 8,
+            "cost": 6
           }
         },
         "keywords": {
-          "armour": 1
+          "armour": 2
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "freeze"
+            }
+          ]
+        },
         "text": [
-          "Armour 1"
+          "Armour 2",
+          "**On Summon:** Make an enemy creature Frozen."
         ]
       }
     ]
@@ -932,34 +1058,37 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "1": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 2,
-            "health": 2
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "enemyOrWarlord",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ]
+        },
         "text": [
+          "**On Summon:** 1 damage to an enemy creature or the enemy Warlord.",
           "**Prime:** Ambush",
-          "**Prime: On Summon:** 2 damage to an enemy creature or the enemy Warlord."
+          "**Prime:** The On Summon deals 2 damage instead."
         ],
         "prime": {
           "keywords": {
             "ambush": true
           },
-          "trigger": {
-            "on": "summon",
-            "target": "enemyOrWarlord",
-            "ops": [
-              {
-                "op": "damage",
-                "amount": 2
-              }
-            ]
-          }
+          "summonDamage": 2
         },
         "firstName": "Tilda",
         "title": "the Cinderwick Prodigy"
@@ -972,17 +1101,33 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 1,
+            "cost": 2
           }
         },
-        "keywords": {},
-        "trigger": null,
-        "text": [],
+        "keywords": {
+          "ambush": true
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "enemyOrWarlord",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "Ambush",
+          "**On Summon:** 1 damage to an enemy creature or the enemy Warlord."
+        ],
         "firstName": "Tilda",
         "title": "the Cinderwick Adept"
       },
@@ -994,27 +1139,32 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           }
         },
-        "keywords": {},
+        "keywords": {
+          "ambush": true
+        },
         "trigger": {
           "on": "summon",
-          "target": "enemy",
+          "target": "enemyOrWarlord",
           "ops": [
             {
               "op": "damage",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
         "text": [
-          "**On Summon:** 1 damage to an enemy creature."
+          "Ambush",
+          "**On Summon:** 2 damage to an enemy creature or the enemy Warlord."
         ],
         "firstName": "Tilda",
         "title": "the Cinderwick Pyromancer"
@@ -1045,19 +1195,31 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
           "patient": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
         "text": [
-          "Patient"
+          "Patient",
+          "**On Summon:** Foresee 2."
         ],
         "firstName": "Elowen",
         "title": "the Duskmere Novice"
@@ -1071,19 +1233,35 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 3
           },
           "5": {
             "attack": 2,
-            "health": 4
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
           "patient": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "foresee",
+              "amount": 3
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
         "text": [
-          "Patient"
+          "Patient",
+          "**On Summon:** Foresee 3. Draw 1 card."
         ],
         "firstName": "Elowen",
         "title": "the Duskmere Oracle"
@@ -1096,12 +1274,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 2,
+            "health": 4,
+            "cost": 4
           },
           "7": {
             "attack": 3,
-            "health": 5
+            "health": 5,
+            "cost": 5
           }
         },
         "keywords": {
@@ -1109,23 +1289,37 @@ export const CARDS = [
         },
         "trigger": {
           "on": "summon",
-          "prime": true,
           "target": "none",
           "ops": [
             {
-              "op": "draw",
+              "op": "foresee",
               "amount": 3
             },
             {
-              "op": "energy",
+              "op": "draw",
               "amount": 1
             }
           ]
         },
         "text": [
           "Patient",
-          "**Prime: On Summon:** Draw 3 cards. Gain 1 Energy this Round."
+          "**On Summon:** Foresee 3. Draw 1 card.",
+          "**Prime: On Summon:** Gain 1 Energy this Round.",
+          "**Prime:** The On Summon draws 2 cards instead."
         ],
+        "prime": {
+          "summonDraw": 2,
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "energy",
+                "amount": 1
+              }
+            ]
+          }
+        },
         "firstName": "Elowen",
         "title": "the Duskmere Sibyl"
       }
@@ -1153,16 +1347,22 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 3,
-            "health": 5
+            "health": 4,
+            "cost": 2
           },
           "4": {
             "attack": 3,
-            "health": 6
+            "health": 4,
+            "cost": 2
           }
         },
-        "keywords": {},
+        "keywords": {
+          "regrow": 1
+        },
         "trigger": null,
-        "text": []
+        "text": [
+          "Regrow 1"
+        ]
       },
       {
         "id": "mossback-treant",
@@ -1172,17 +1372,23 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "5": {
-            "attack": 4,
-            "health": 6
+            "attack": 3,
+            "health": 5,
+            "cost": 3
           },
           "6": {
             "attack": 4,
-            "health": 7
+            "health": 6,
+            "cost": 4
           }
         },
-        "keywords": {},
+        "keywords": {
+          "regrow": 2
+        },
         "trigger": null,
-        "text": []
+        "text": [
+          "Regrow 2"
+        ]
       },
       {
         "id": "mossback-ancient",
@@ -1193,15 +1399,18 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 4,
-            "health": 7
+            "health": 7,
+            "cost": 5
           },
           "8": {
-            "attack": 6,
-            "health": 8
+            "attack": 5,
+            "health": 8,
+            "cost": 6
           }
         },
         "keywords": {
-          "patient": true
+          "patient": true,
+          "regrow": 3
         },
         "trigger": {
           "on": "summon",
@@ -1222,6 +1431,7 @@ export const CARDS = [
         },
         "text": [
           "Patient",
+          "Regrow 3",
           "**Prime: On Summon:** 2 damage to each enemy creature in its Location. Heal 2 to each of your creatures in its Location."
         ]
       }
@@ -1248,8 +1458,9 @@ export const CARDS = [
         "cardX": 740,
         "levels": {
           "8": {
-            "attack": 7,
-            "health": 8
+            "attack": 9,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {},
@@ -1367,9 +1578,14 @@ export const CARDS = [
           {
             "op": "tempAttack",
             "amount": 2
+          },
+          {
+            "op": "tempKeyword",
+            "amount": 2,
+            "keyword": "riposte"
           }
         ],
-        "text": "+2 Attack until Dusk to one of your creatures."
+        "text": "+2 Attack until Dusk to one of your creatures. Riposte 2 until Dusk to it."
       }
     }
   },
@@ -1400,9 +1616,13 @@ export const CARDS = [
         "ops": [
           {
             "op": "spend"
+          },
+          {
+            "op": "damage",
+            "amount": 2
           }
         ],
-        "text": "Make each enemy creature in a Location Spent."
+        "text": "Make each enemy creature in a Location Spent. 2 damage to them."
       }
     }
   },
@@ -1434,10 +1654,10 @@ export const CARDS = [
         "ops": [
           {
             "op": "heal",
-            "amount": 4
+            "amount": 5
           }
         ],
-        "text": "Heal 4 to each of your creatures in a Location."
+        "text": "Heal 5 to each of your creatures in a Location."
       },
       "strat": {
         "cost": 3,
@@ -1445,11 +1665,11 @@ export const CARDS = [
         "ops": [
           {
             "op": "heal",
-            "amount": 5,
+            "amount": 4,
             "to": "eachOwn"
           }
         ],
-        "text": "Heal 5 to each of your creatures."
+        "text": "Heal 4 to each of your creatures."
       }
     }
   },
@@ -1460,15 +1680,19 @@ export const CARDS = [
     "art": "assets/cards/call-to-arms.jpg",
     "artFull": "assets/cards-v3/call-to-arms.jpg",
     "cardX": 820,
-    "release": 1,
+    "release": 2,
     "target": "none",
     "ops": [
       {
         "op": "draw",
-        "amount": 3
+        "amount": 2
+      },
+      {
+        "op": "gold",
+        "amount": 1
       }
     ],
-    "text": "Draw 3 cards.",
+    "text": "Draw 2 cards. Gain 1 Gold.",
     "favour": {
       "condition": {
         "class": "Fighter"
@@ -1477,10 +1701,14 @@ export const CARDS = [
       "ops": [
         {
           "op": "draw",
-          "amount": 4
+          "amount": 3
+        },
+        {
+          "op": "gold",
+          "amount": 1
         }
       ],
-      "text": "Draw 4 cards."
+      "text": "Draw 3 cards. Gain 1 Gold."
     }
   },
   {
@@ -1495,14 +1723,14 @@ export const CARDS = [
     "ops": [
       {
         "op": "gold",
-        "amount": 2
+        "amount": 1
       },
       {
-        "op": "draw",
-        "amount": 1
+        "op": "foresee",
+        "amount": 3
       }
     ],
-    "text": "Gain 2 Gold. Draw 1 card.",
+    "text": "Gain 1 Gold. Foresee 3.",
     "favour": {
       "condition": {
         "cardType": "Item"
@@ -1511,14 +1739,14 @@ export const CARDS = [
       "ops": [
         {
           "op": "gold",
-          "amount": 3
+          "amount": 2
         },
         {
-          "op": "draw",
-          "amount": 2
+          "op": "foresee",
+          "amount": 3
         }
       ],
-      "text": "Gain 3 Gold. Draw 2 cards."
+      "text": "Gain 2 Gold. Foresee 3."
     }
   },
   {
@@ -1533,14 +1761,14 @@ export const CARDS = [
     "ops": [
       {
         "op": "energy",
-        "amount": 3
+        "amount": 2
       },
       {
-        "op": "draw",
-        "amount": 1
+        "op": "foresee",
+        "amount": 2
       }
     ],
-    "text": "Gain 3 Energy this Round. Draw 1 card.",
+    "text": "Gain 2 Energy this Round. Foresee 2.",
     "favour": {
       "condition": {
         "cardType": "Character"
@@ -1549,14 +1777,14 @@ export const CARDS = [
       "ops": [
         {
           "op": "energy",
-          "amount": 4
+          "amount": 3
         },
         {
-          "op": "draw",
+          "op": "foresee",
           "amount": 2
         }
       ],
-      "text": "Gain 4 Energy this Round. Draw 2 cards."
+      "text": "Gain 3 Energy this Round. Foresee 2."
     }
   },
   {
@@ -1573,10 +1801,10 @@ export const CARDS = [
     "ops": [
       {
         "op": "heal",
-        "amount": 5
+        "amount": 3
       }
     ],
-    "text": "Heal 5 to one of your creatures."
+    "text": "Heal 3 to one of your creatures."
   },
   {
     "id": "draught-of-vigour",
@@ -1610,10 +1838,15 @@ export const CARDS = [
     "ops": [
       {
         "op": "damage",
-        "amount": 3
+        "amount": 2
+      },
+      {
+        "op": "damage",
+        "amount": 1,
+        "to": "eachOtherEnemyThere"
       }
     ],
-    "text": "3 damage to an enemy creature."
+    "text": "2 damage to an enemy creature. 1 damage to each other enemy creature in its Location."
   },
   {
     "id": "tower-shield",
@@ -1628,14 +1861,14 @@ export const CARDS = [
     "ops": [
       {
         "op": "health",
-        "amount": 2
+        "amount": 3
       },
       {
         "op": "guard",
         "guard": "Shield"
       }
     ],
-    "text": "+2 Health. Its holder has a Shield."
+    "text": "+3 Health. Its holder has a Shield."
   },
   {
     "id": "runed-blade",
@@ -1650,15 +1883,15 @@ export const CARDS = [
     "ops": [
       {
         "op": "attack",
-        "amount": 2
+        "amount": 3
       },
       {
         "op": "keyword",
-        "keyword": "armour",
-        "amount": 1
+        "amount": 2,
+        "keyword": "armour"
       }
     ],
-    "text": "+2 Attack. Armour 1."
+    "text": "+3 Attack. Armour 2."
   },
   {
     "id": "ironroot-pass",
@@ -1670,7 +1903,7 @@ export const CARDS = [
     "tileX": 760,
     "tileY": 330,
     "width": 2,
-    "rounds": 3,
+    "rounds": 4,
     "passive": {
       "ops": [
         {
@@ -1697,10 +1930,15 @@ export const CARDS = [
         {
           "op": "attack",
           "amount": 1
+        },
+        {
+          "op": "keyword",
+          "amount": 1,
+          "keyword": "riposte"
         }
       ]
     },
-    "text": "Creatures here have +1 Attack."
+    "text": "Creatures here have +1 Attack and Riposte 1."
   },
   {
     "id": "mistveil-marshes",
@@ -1718,10 +1956,14 @@ export const CARDS = [
         {
           "op": "dawnHeal",
           "amount": 1
+        },
+        {
+          "op": "keyword",
+          "keyword": "shroud"
         }
       ]
     },
-    "text": "At Dawn, heal 1 to each creature here."
+    "text": "At Dawn, heal 1 to each creature here. Creatures here have Shroud."
   },
   {
     "id": "lady-corwens-commission",
@@ -1742,9 +1984,13 @@ export const CARDS = [
         {
           "op": "draw",
           "amount": 2
+        },
+        {
+          "op": "renown",
+          "amount": 2
         }
       ],
-      "text": "Draw 2 cards."
+      "text": "Draw 2 cards. Gain 2 Renown."
     },
     "campaignCreature": {
       "id": "aldric-the-unbroken",
@@ -1761,14 +2007,18 @@ export const CARDS = [
       "speed": "Steady",
       "attackKind": "Martial",
       "guard": "Shield",
-      "attack": 6,
-      "health": 6,
+      "attack": 8,
+      "health": 7,
       "keywords": {
-        "armour": 1
+        "armour": 1,
+        "inspire": 1,
+        "riposte": 1
       },
       "trigger": null,
       "text": [
-        "Armour 1"
+        "Armour 1",
+        "Inspire 1",
+        "Riposte 1"
       ],
       "level": 8
     },
@@ -1798,11 +2048,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 1
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -1843,7 +2095,7 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "4": {
-            "attack": 3,
+            "attack": 2,
             "health": 3,
             "prime": {
               "chooseBoth": true
@@ -1851,11 +2103,13 @@ export const CARDS = [
             "text": [
               "**On Summon, choose one:** +2 Attack until Dusk to one of your creatures; or draw 1 card.",
               "**Prime:** Choose both"
-            ]
+            ],
+            "cost": 2
           },
           "5": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -1896,12 +2150,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "6": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           },
           "7": {
             "attack": 3,
-            "health": 4
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -1959,12 +2215,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "4": {
-            "attack": 1,
-            "health": 4
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -1997,11 +2255,13 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 2,
-            "health": 4
+            "health": 4,
+            "cost": 3
           },
           "6": {
-            "attack": 2,
-            "health": 5
+            "attack": 3,
+            "health": 5,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -2013,6 +2273,11 @@ export const CARDS = [
               "op": "health",
               "amount": 1,
               "to": "self"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "rallied"
             }
           ],
           "group": {
@@ -2020,7 +2285,7 @@ export const CARDS = [
           }
         },
         "text": [
-          "**Rally (Fighter):** +1 Health to it."
+          "**Rally (Fighter):** +1 Health to it. +1 Health to that creature."
         ],
         "firstName": "Hilde",
         "title": "the Stonewatch Bulwark"
@@ -2033,7 +2298,7 @@ export const CARDS = [
         "cardX": 790,
         "levels": {
           "7": {
-            "attack": 4,
+            "attack": 3,
             "health": 6,
             "prime": {
               "trigger": {
@@ -2052,13 +2317,15 @@ export const CARDS = [
               }
             },
             "text": [
-              "**Rally (Fighter):** +1 Health to it.",
+              "**Rally (Fighter):** +2 Health to it. +1 Health to that creature.",
               "**Prime: On Summon:** +1 Health to each of your other Fighters."
-            ]
+            ],
+            "cost": 5
           },
           "8": {
-            "attack": 3,
-            "health": 6
+            "attack": 4,
+            "health": 7,
+            "cost": 6
           }
         },
         "keywords": {},
@@ -2068,8 +2335,13 @@ export const CARDS = [
           "ops": [
             {
               "op": "health",
-              "amount": 1,
+              "amount": 2,
               "to": "self"
+            },
+            {
+              "op": "health",
+              "amount": 1,
+              "to": "rallied"
             }
           ],
           "group": {
@@ -2077,7 +2349,7 @@ export const CARDS = [
           }
         },
         "text": [
-          "**Rally (Fighter):** +1 Health to it."
+          "**Rally (Fighter):** +2 Health to it. +1 Health to that creature."
         ],
         "firstName": "Hilde",
         "title": "the Stonewatch Thane"
@@ -2105,12 +2377,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "1": {
-            "attack": 2,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           },
           "2": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           }
         },
         "keywords": {
@@ -2130,28 +2404,23 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 5,
-            "health": 4,
-            "prime": {
-              "keywords": {
-                "ambush": true
-              }
-            },
-            "text": [
-              "Venom",
-              "**Prime:** Ambush"
-            ]
+            "health": 3,
+            "cost": 2
           },
           "4": {
             "attack": 4,
-            "health": 4
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
-          "venom": true
+          "venom": true,
+          "ambush": true
         },
         "trigger": null,
         "text": [
-          "Venom"
+          "Venom",
+          "Ambush"
         ]
       },
       {
@@ -2163,21 +2432,25 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 4,
-            "health": 4
+            "health": 3,
+            "cost": 3
           },
           "6": {
             "attack": 5,
-            "health": 4
+            "health": 4,
+            "cost": 4
           }
         },
         "keywords": {
           "venom": true,
-          "ambush": true
+          "ambush": true,
+          "veiled": true
         },
         "trigger": null,
         "text": [
           "Venom",
-          "Ambush"
+          "Ambush",
+          "Veiled"
         ]
       }
     ]
@@ -2199,22 +2472,27 @@ export const CARDS = [
         "ops": [
           {
             "op": "tempKeyword",
-            "amount": 2,
+            "amount": 3,
             "keyword": "armour"
           }
         ],
-        "text": "Armour 2 until Dusk to your creature being attacked."
+        "text": "Armour 3 until Dusk to your creature being attacked."
       },
       "adapt": {
         "cost": 2,
         "target": "ownLocation",
         "ops": [
           {
-            "op": "tempHealth",
+            "op": "health",
             "amount": 2
+          },
+          {
+            "op": "tempKeyword",
+            "amount": 1,
+            "keyword": "armour"
           }
         ],
-        "text": "+2 Health until Dusk to each of your creatures in a Location."
+        "text": "+2 Health to each of your creatures in a Location. Armour 1 until Dusk to them."
       },
       "strat": {
         "cost": 3,
@@ -2222,14 +2500,14 @@ export const CARDS = [
         "ops": [
           {
             "op": "attack",
-            "amount": 1
+            "amount": 2
           },
           {
             "op": "health",
             "amount": 2
           }
         ],
-        "text": "+1 Attack to each of your creatures in a Location. +2 Health to them."
+        "text": "+2 Attack to each of your creatures in a Location. +2 Health to them."
       }
     }
   },
@@ -2245,7 +2523,7 @@ export const CARDS = [
     },
     "modes": {
       "react": {
-        "cost": 1,
+        "cost": 2,
         "target": "attacked",
         "ops": [
           {
@@ -2269,13 +2547,13 @@ export const CARDS = [
       },
       "strat": {
         "cost": 3,
-        "target": "enemy",
+        "target": "enemyUpTo6",
         "ops": [
           {
             "op": "returnHand"
           }
         ],
-        "text": "Return an enemy creature to its owner's hand."
+        "text": "Return an enemy creature of Level 6 or less to its owner's hand."
       }
     }
   },
@@ -2293,9 +2571,14 @@ export const CARDS = [
         "op": "tempAttack",
         "amount": 1,
         "to": "eachOwn"
+      },
+      {
+        "op": "tempHealth",
+        "amount": 1,
+        "to": "eachOwn"
       }
     ],
-    "text": "+1 Attack until Dusk to each of your creatures.",
+    "text": "+1 Attack until Dusk to each of your creatures. +1 Health until Dusk to each of your creatures.",
     "favour": {
       "condition": {
         "race": "Orc"
@@ -2306,9 +2589,14 @@ export const CARDS = [
           "op": "tempAttack",
           "amount": 2,
           "to": "eachOwn"
+        },
+        {
+          "op": "tempHealth",
+          "amount": 1,
+          "to": "eachOwn"
         }
       ],
-      "text": "+2 Attack until Dusk to each of your creatures."
+      "text": "+2 Attack until Dusk to each of your creatures. +1 Health until Dusk to each of your creatures."
     }
   },
   {
@@ -2326,14 +2614,18 @@ export const CARDS = [
     },
     "order": {
       "cost": 1,
-      "target": "none",
+      "target": "enemy",
       "ops": [
+        {
+          "op": "damage",
+          "amount": 2
+        },
         {
           "op": "gold",
           "amount": 1
         }
       ],
-      "text": "Gain 1 Gold."
+      "text": "2 damage to an enemy creature. Gain 1 Gold."
     },
     "campaignCreature": {
       "id": "rook-the-bounty-hunter",
@@ -2351,14 +2643,24 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": null,
       "level": 4,
-      "attack": 4,
+      "attack": 5,
       "health": 3,
       "keywords": {
         "ambush": true
       },
-      "trigger": null,
+      "trigger": {
+        "on": "triumph",
+        "target": "none",
+        "ops": [
+          {
+            "op": "gold",
+            "amount": 2
+          }
+        ]
+      },
       "text": [
-        "Ambush"
+        "Ambush",
+        "**Triumph:** Gain 2 Gold."
       ]
     }
   },
@@ -2385,12 +2687,14 @@ export const CARDS = [
         "cardX": 740,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -2419,12 +2723,14 @@ export const CARDS = [
         "cardX": 740,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -2434,13 +2740,13 @@ export const CARDS = [
           "ops": [
             {
               "op": "attackBonus",
-              "amount": 2,
+              "amount": 3,
               "when": "targetSpent"
             }
           ]
         },
         "text": [
-          "**On Attack:** If its target is Spent, it deals +2 damage."
+          "**On Attack:** If its target is Spent, it deals +3 damage."
         ],
         "firstName": "Vessa",
         "title": "the Nightglass Blade"
@@ -2453,27 +2759,24 @@ export const CARDS = [
         "cardX": 770,
         "levels": {
           "5": {
-            "attack": 5,
-            "health": 3,
+            "attack": 4,
+            "health": 2,
             "prime": {
-              "trigger": {
-                "on": "summon",
-                "target": "enemy",
-                "ops": [
-                  {
-                    "op": "spend"
-                  }
-                ]
+              "keywords": {
+                "ambush": true
               }
             },
             "text": [
-              "**On Attack:** If its target is Spent, it deals +2 damage.",
-              "**Prime: On Summon:** Make an enemy creature Spent."
-            ]
+              "**On Attack:** If its target is Spent, it deals +3 damage.",
+              "**On Summon:** Make an enemy creature Spent.",
+              "**Prime:** Ambush"
+            ],
+            "cost": 3
           },
           "6": {
             "attack": 4,
-            "health": 3
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -2483,14 +2786,24 @@ export const CARDS = [
           "ops": [
             {
               "op": "attackBonus",
-              "amount": 2,
+              "amount": 3,
               "when": "targetSpent"
             }
           ]
         },
         "text": [
-          "**On Attack:** If its target is Spent, it deals +2 damage."
+          "**On Attack:** If its target is Spent, it deals +3 damage.",
+          "**On Summon:** Make an enemy creature Spent."
         ],
+        "trigger2": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "spend"
+            }
+          ]
+        },
         "firstName": "Vessa",
         "title": "the Nightglass Shadowmaster"
       }
@@ -2520,11 +2833,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -2554,11 +2869,12 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 1,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 4,
+            "attack": 2,
+            "health": 2,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -2572,43 +2888,10 @@ export const CARDS = [
               }
             },
             "text": [
-              "**On Dawn:** Heal 1 to each of your creatures in its Location.",
+              "**On Dawn:** Heal 2 to each of your creatures in its Location.",
               "**Prime: On Summon:** Fully heal each of your other creatures."
-            ]
-          }
-        },
-        "keywords": {},
-        "trigger": {
-          "on": "dawn",
-          "target": "none",
-          "ops": [
-            {
-              "op": "heal",
-              "amount": 1,
-              "to": "eachOwnHere"
-            }
-          ]
-        },
-        "text": [
-          "**On Dawn:** Heal 1 to each of your creatures in its Location."
-        ],
-        "firstName": "Tamsin",
-        "title": "the Hearthmoor Keeper"
-      },
-      {
-        "id": "hearthmoor-matriarch",
-        "name": "Tamsin, the Hearthmoor Matriarch",
-        "art": "assets/cards/hearthmoor-matriarch.jpg",
-        "artFull": "assets/cards-v3/hearthmoor-matriarch.jpg",
-        "cardX": 800,
-        "levels": {
-          "6": {
-            "attack": 3,
-            "health": 4
-          },
-          "7": {
-            "attack": 4,
-            "health": 4
+            ],
+            "cost": 4
           }
         },
         "keywords": {},
@@ -2625,6 +2908,42 @@ export const CARDS = [
         },
         "text": [
           "**On Dawn:** Heal 2 to each of your creatures in its Location."
+        ],
+        "firstName": "Tamsin",
+        "title": "the Hearthmoor Keeper"
+      },
+      {
+        "id": "hearthmoor-matriarch",
+        "name": "Tamsin, the Hearthmoor Matriarch",
+        "art": "assets/cards/hearthmoor-matriarch.jpg",
+        "artFull": "assets/cards-v3/hearthmoor-matriarch.jpg",
+        "cardX": 800,
+        "levels": {
+          "6": {
+            "attack": 2,
+            "health": 2,
+            "cost": 3
+          },
+          "7": {
+            "attack": 3,
+            "health": 3,
+            "cost": 4
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "dawn",
+          "target": "none",
+          "ops": [
+            {
+              "op": "heal",
+              "amount": 3,
+              "to": "eachOwnHere"
+            }
+          ]
+        },
+        "text": [
+          "**On Dawn:** Heal 3 to each of your creatures in its Location."
         ],
         "firstName": "Tamsin",
         "title": "the Hearthmoor Matriarch"
@@ -2653,11 +2972,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 5
+            "health": 4,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 5
+            "attack": 2,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -2677,28 +2998,23 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 3,
-            "health": 6
+            "health": 4,
+            "cost": 3
           },
           "6": {
-            "attack": 5,
+            "attack": 4,
             "health": 7,
-            "prime": {
-              "keywords": {
-                "armour": 1
-              }
-            },
-            "text": [
-              "Undying",
-              "**Prime:** Armour 1"
-            ]
+            "cost": 4
           }
         },
         "keywords": {
-          "undying": true
+          "undying": true,
+          "armour": 1
         },
         "trigger": null,
         "text": [
-          "Undying"
+          "Undying",
+          "Armour 1"
         ]
       },
       {
@@ -2710,20 +3026,24 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 4,
-            "health": 6
+            "health": 6,
+            "cost": 5
           },
           "8": {
-            "attack": 4,
-            "health": 7
+            "attack": 5,
+            "health": 7,
+            "cost": 6
           }
         },
         "keywords": {
           "undying": true,
+          "armour": 1,
           "riposte": 1
         },
         "trigger": null,
         "text": [
           "Undying",
+          "Armour 1",
           "Riposte 1"
         ]
       }
@@ -2750,12 +3070,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "2": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           },
           "3": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -2775,35 +3097,31 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 5,
-            "health": 5,
-            "prime": {
-              "trigger": {
-                "on": "summon",
-                "target": "enemy",
-                "ops": [
-                  {
-                    "op": "damage",
-                    "amount": 1
-                  }
-                ]
-              }
-            },
-            "text": [
-              "Soaring",
-              "**Prime: On Summon:** 1 damage to an enemy creature."
-            ]
+            "health": 4,
+            "cost": 2
           },
           "5": {
             "attack": 5,
-            "health": 4
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {
           "soaring": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ]
+        },
         "text": [
-          "Soaring"
+          "Soaring",
+          "**On Summon:** 1 damage to an enemy creature."
         ]
       },
       {
@@ -2814,12 +3132,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "6": {
-            "attack": 5,
-            "health": 4
+            "attack": 6,
+            "health": 4,
+            "cost": 4
           },
           "7": {
-            "attack": 5,
-            "health": 5
+            "attack": 7,
+            "health": 5,
+            "cost": 5
           }
         },
         "keywords": {
@@ -2859,10 +3179,14 @@ export const CARDS = [
         "ops": [
           {
             "op": "damage",
-            "amount": 2
+            "amount": 1
+          },
+          {
+            "op": "tempAttack",
+            "amount": -1
           }
         ],
-        "text": "2 damage to the attacker."
+        "text": "1 damage to the attacker. −1 Attack until Dusk to it."
       },
       "adapt": {
         "cost": 2,
@@ -2872,21 +3196,25 @@ export const CARDS = [
             "op": "spend"
           },
           {
-            "op": "tempAttack",
+            "op": "attack",
             "amount": -2
           }
         ],
-        "text": "Make an enemy creature Spent. −2 Attack until Dusk to it."
+        "text": "Make an enemy creature Spent. −2 Attack to it."
       },
       "strat": {
-        "cost": 3,
+        "cost": 2,
         "target": "enemyLocation",
         "ops": [
           {
             "op": "spend"
+          },
+          {
+            "op": "tempAttack",
+            "amount": -2
           }
         ],
-        "text": "Make each enemy creature in a Location Spent."
+        "text": "Make each enemy creature in a Location Spent. −2 Attack until Dusk to them."
       }
     }
   },
@@ -2913,17 +3241,21 @@ export const CARDS = [
         "text": "Heal 3 to your creature being attacked."
       },
       "adapt": {
-        "cost": 2,
+        "cost": 1,
         "target": "ownSpent",
         "ops": [
           {
             "op": "activate"
+          },
+          {
+            "op": "heal",
+            "amount": 2
           }
         ],
-        "text": "Make one of your Spent creatures Active."
+        "text": "Make one of your Spent creatures Active. Heal 2 to it."
       },
       "strat": {
-        "cost": 3,
+        "cost": 2,
         "target": "ownSpentLocation",
         "ops": [
           {
@@ -2931,10 +3263,10 @@ export const CARDS = [
           },
           {
             "op": "tempAttack",
-            "amount": 1
+            "amount": 2
           }
         ],
-        "text": "Make each of your Spent creatures in a Location Active. +1 Attack until Dusk to them."
+        "text": "Make each of your Spent creatures in a Location Active. +2 Attack until Dusk to them."
       }
     }
   },
@@ -2951,14 +3283,14 @@ export const CARDS = [
     "ops": [
       {
         "op": "attack",
-        "amount": 1
+        "amount": 2
       },
       {
         "op": "keyword",
         "keyword": "venom"
       }
     ],
-    "text": "+1 Attack. Venom."
+    "text": "+2 Attack. Venom."
   },
   {
     "id": "gallows-hill",
@@ -2970,17 +3302,17 @@ export const CARDS = [
     "tileX": 740,
     "tileY": 400,
     "width": 2,
-    "rounds": 3,
+    "rounds": 4,
     "passive": {
       "ops": [
         {
           "op": "keyword",
-          "amount": 1,
+          "amount": 2,
           "keyword": "riposte"
         }
       ]
     },
-    "text": "Creatures here have Riposte 1."
+    "text": "Creatures here have Riposte 2."
   },
   {
     "id": "the-smugglers-run",
@@ -3001,10 +3333,14 @@ export const CARDS = [
       "ops": [
         {
           "op": "gold",
-          "amount": 1
+          "amount": 2
+        },
+        {
+          "op": "foresee",
+          "amount": 2
         }
       ],
-      "text": "Gain 1 Gold."
+      "text": "Gain 2 Gold. Foresee 2."
     },
     "campaignCreature": {
       "id": "wren-the-smuggler",
@@ -3022,9 +3358,11 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": null,
       "level": 4,
-      "attack": 4,
-      "health": 3,
-      "keywords": {},
+      "attack": 5,
+      "health": 4,
+      "keywords": {
+        "veiled": true
+      },
       "trigger": {
         "on": "attack",
         "target": "none",
@@ -3036,6 +3374,7 @@ export const CARDS = [
         ]
       },
       "text": [
+        "Veiled",
         "**On Attack:** Gain 1 Gold."
       ]
     }
@@ -3054,16 +3393,26 @@ export const CARDS = [
       "text": "Deal 6 damage to the enemy Warlord."
     },
     "order": {
-      "cost": 2,
+      "cost": 1,
       "target": "none",
       "ops": [
         {
           "op": "tempAttack",
           "amount": 1,
           "to": "eachOwn"
+        },
+        {
+          "op": "tempKeyword",
+          "amount": 1,
+          "keyword": "siege",
+          "to": "eachOwn"
+        },
+        {
+          "op": "renown",
+          "amount": 1
         }
       ],
-      "text": "+1 Attack until Dusk to each of your creatures."
+      "text": "+1 Attack until Dusk to each of your creatures. Siege 1 until Dusk to each of your creatures. Gain 1 Renown."
     },
     "campaignCreature": {
       "id": "brannoc-the-siegebreaker",
@@ -3081,9 +3430,12 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": null,
       "level": 6,
-      "attack": 5,
-      "health": 4,
-      "keywords": {},
+      "attack": 6,
+      "health": 6,
+      "keywords": {
+        "armour": 1,
+        "siege": 2
+      },
       "trigger": {
         "on": "attack",
         "target": "none",
@@ -3096,6 +3448,8 @@ export const CARDS = [
         ]
       },
       "text": [
+        "Armour 1",
+        "Siege 2",
         "**On Attack:** If it attacks the enemy Warlord, it deals +2 damage."
       ]
     }
@@ -3114,15 +3468,19 @@ export const CARDS = [
       "text": "Dominate at Dusk 3 times."
     },
     "order": {
-      "cost": 2,
+      "cost": 1,
       "target": "ownLocation",
       "ops": [
         {
           "op": "heal",
-          "amount": 3
+          "amount": 4
+        },
+        {
+          "op": "health",
+          "amount": 1
         }
       ],
-      "text": "Heal 3 to each of your creatures in a Location."
+      "text": "Heal 4 to each of your creatures in a Location. +1 Health to them."
     },
     "campaignCreature": {
       "id": "oakheart-the-grove-guardian",
@@ -3139,9 +3497,11 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": "Shield",
       "level": 6,
-      "attack": 4,
-      "health": 8,
-      "keywords": {},
+      "attack": 5,
+      "health": 9,
+      "keywords": {
+        "regrow": 2
+      },
       "trigger": {
         "on": "dawn",
         "target": "none",
@@ -3154,6 +3514,7 @@ export const CARDS = [
         ]
       },
       "text": [
+        "Regrow 2",
         "**On Dawn:** Heal 2 to each of your creatures in its Location."
       ]
     }
@@ -3177,10 +3538,14 @@ export const CARDS = [
       "ops": [
         {
           "op": "damage",
-          "amount": 2
+          "amount": 4
+        },
+        {
+          "op": "renown",
+          "amount": 1
         }
       ],
-      "text": "2 damage to an enemy creature."
+      "text": "4 damage to an enemy creature. Gain 1 Renown."
     },
     "campaignCreature": {
       "id": "ysolde-the-ember-queen",
@@ -3198,8 +3563,8 @@ export const CARDS = [
       "attackKind": "Arcane",
       "guard": "Ward",
       "level": 8,
-      "attack": 6,
-      "health": 4,
+      "attack": 9,
+      "health": 6,
       "keywords": {
         "armour": 1
       },
@@ -3230,14 +3595,15 @@ export const CARDS = [
     "price": 2,
     "rarity": "Uncommon",
     "kind": "Consumed",
-    "target": "ownLocation",
+    "target": "none",
     "ops": [
       {
         "op": "tempAttack",
-        "amount": 2
+        "amount": 2,
+        "to": "eachOwn"
       }
     ],
-    "text": "+2 Attack until Dusk to each of your creatures in a Location."
+    "text": "+2 Attack until Dusk to each of your creatures."
   },
   {
     "id": "cinderfeather-amulet",
@@ -3246,20 +3612,20 @@ export const CARDS = [
     "art": "assets/cards/cinderfeather-amulet.jpg",
     "artFull": "assets/cards-v3/cinderfeather-amulet.jpg",
     "cardX": 740,
-    "price": 3,
+    "price": 2,
     "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {
         "op": "health",
-        "amount": 1
+        "amount": 2
       },
       {
         "op": "keyword",
         "keyword": "undying"
       }
     ],
-    "text": "+1 Health. Undying."
+    "text": "+2 Health. Undying."
   },
   {
     "id": "the-sunlit-shrine",
@@ -3292,12 +3658,12 @@ export const CARDS = [
     "tileX": 840,
     "tileY": 360,
     "width": 4,
-    "rounds": 2,
+    "rounds": 4,
     "passive": {
       "ops": [
         {
           "op": "attack",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "health",
@@ -3305,7 +3671,7 @@ export const CARDS = [
         }
       ]
     },
-    "text": "Creatures here have +1 Attack and −1 Health (never below 1 Health)."
+    "text": "Creatures here have +2 Attack and −1 Health (never below 1 Health)."
   },
   {
     "id": "redmaw-shaman",
@@ -3330,12 +3696,14 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -3365,11 +3733,12 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 1,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 4,
+            "attack": 3,
+            "health": 3,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -3387,43 +3756,10 @@ export const CARDS = [
               }
             },
             "text": [
-              "**On Dusk:** 1 damage to each enemy creature in its Location.",
+              "**On Dusk:** 2 damage to each enemy creature in its Location.",
               "**Prime: On Summon:** +1 Attack to each of your other Orcs."
-            ]
-          }
-        },
-        "keywords": {},
-        "trigger": {
-          "on": "dusk",
-          "target": "none",
-          "ops": [
-            {
-              "op": "damage",
-              "amount": 1,
-              "to": "eachEnemyHere"
-            }
-          ]
-        },
-        "text": [
-          "**On Dusk:** 1 damage to each enemy creature in its Location."
-        ],
-        "firstName": "Grusha",
-        "title": "the Redmaw Shaman"
-      },
-      {
-        "id": "redmaw-stormcaller",
-        "name": "Grusha, the Redmaw Stormcaller",
-        "art": "assets/cards/redmaw-stormcaller.jpg",
-        "artFull": "assets/cards-v3/redmaw-stormcaller.jpg",
-        "cardX": 760,
-        "levels": {
-          "6": {
-            "attack": 3,
-            "health": 4
-          },
-          "7": {
-            "attack": 4,
-            "health": 4
+            ],
+            "cost": 3
           }
         },
         "keywords": {},
@@ -3441,6 +3777,57 @@ export const CARDS = [
         "text": [
           "**On Dusk:** 2 damage to each enemy creature in its Location."
         ],
+        "firstName": "Grusha",
+        "title": "the Redmaw Shaman"
+      },
+      {
+        "id": "redmaw-stormcaller",
+        "name": "Grusha, the Redmaw Stormcaller",
+        "art": "assets/cards/redmaw-stormcaller.jpg",
+        "artFull": "assets/cards-v3/redmaw-stormcaller.jpg",
+        "cardX": 760,
+        "levels": {
+          "6": {
+            "attack": 2,
+            "health": 2,
+            "cost": 4
+          },
+          "7": {
+            "attack": 3,
+            "health": 3,
+            "cost": 5
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "dusk",
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "eachEnemyHere"
+            }
+          ]
+        },
+        "text": [
+          "**On Dusk:** 2 damage to each enemy creature in its Location.",
+          "**On Summon:** +1 Attack to each of your other Orcs."
+        ],
+        "trigger2": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "eachOwnOther",
+              "filter": {
+                "race": "Orc"
+              }
+            }
+          ]
+        },
         "firstName": "Grusha",
         "title": "the Redmaw Stormcaller"
       }
@@ -3469,12 +3856,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {
@@ -3495,36 +3884,46 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "4": {
             "attack": 3,
-            "health": 4,
-            "prime": {
-              "trigger": {
-                "on": "summon",
-                "target": "none",
-                "ops": [
-                  {
-                    "op": "gold",
-                    "amount": 2
-                  }
-                ]
-              }
-            },
+            "health": 2,
             "text": [
               "Tinker",
-              "**Prime: On Summon:** Gain 2 Gold."
-            ]
+              "**On Summon:** Gain 2 Gold."
+            ],
+            "cost": 2,
+            "trigger": {
+              "on": "summon",
+              "target": "none",
+              "ops": [
+                {
+                  "op": "gold",
+                  "amount": 2
+                }
+              ]
+            }
           }
         },
         "keywords": {
           "tinker": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "gold",
+              "amount": 1
+            }
+          ]
+        },
         "text": [
-          "Tinker"
+          "Tinker",
+          "**On Summon:** Gain 1 Gold."
         ],
         "firstName": "Pell",
         "title": "the Cogwright Inventor"
@@ -3538,11 +3937,13 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 3
           },
           "6": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -3588,12 +3989,14 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 5
+            "attack": 3,
+            "health": 4,
+            "cost": 2
           },
           "4": {
-            "attack": 2,
-            "health": 6
+            "attack": 3,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -3613,19 +4016,30 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 3,
-            "health": 6
+            "health": 5,
+            "cost": 3
           },
           "6": {
-            "attack": 3,
-            "health": 7
+            "attack": 4,
+            "health": 6,
+            "cost": 4
           }
         },
         "keywords": {
           "chill": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "spend"
+            }
+          ]
+        },
         "text": [
-          "Chill"
+          "Chill",
+          "**On Summon:** Make an enemy creature Spent."
         ]
       },
       {
@@ -3636,22 +4050,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 4,
-            "health": 8,
-            "prime": {
-              "keywords": {
-                "armour": 1
-              }
-            },
-            "text": [
-              "Chill",
-              "**On Summon:** Make each enemy creature in its Location Spent.",
-              "**Prime:** Armour 1"
-            ]
+            "attack": 5,
+            "health": 7,
+            "cost": 5
           },
           "8": {
-            "attack": 4,
-            "health": 7
+            "attack": 5,
+            "health": 8,
+            "cost": 6
           }
         },
         "keywords": {
@@ -3695,12 +4101,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 3,
+            "cost": 1
           },
           "3": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -3719,20 +4127,24 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "4": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 3,
+            "cost": 2
           },
           "5": {
-            "attack": 3,
-            "health": 6
+            "attack": 5,
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {
-          "frenzy": true
+          "frenzy": true,
+          "riposte": 1
         },
         "trigger": null,
         "text": [
-          "Frenzy"
+          "Frenzy",
+          "Riposte 1"
         ]
       },
       {
@@ -3743,29 +4155,34 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "6": {
-            "attack": 5,
-            "health": 7,
+            "attack": 6,
+            "health": 5,
             "prime": {
               "keywords": {
-                "riposte": 2
+                "armour": 1
               }
             },
             "text": [
               "Frenzy",
-              "**Prime:** Riposte 2"
-            ]
+              "Riposte 2",
+              "**Prime:** Armour 1"
+            ],
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 7
+            "attack": 6,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {
-          "frenzy": true
+          "frenzy": true,
+          "riposte": 2
         },
         "trigger": null,
         "text": [
-          "Frenzy"
+          "Frenzy",
+          "Riposte 2"
         ]
       }
     ]
@@ -3782,7 +4199,7 @@ export const CARDS = [
     },
     "modes": {
       "react": {
-        "cost": 1,
+        "cost": 2,
         "target": "otherEnemy",
         "ops": [
           {
@@ -3792,10 +4209,10 @@ export const CARDS = [
           },
           {
             "op": "damage",
-            "amount": 1
+            "amount": 2
           }
         ],
-        "text": "1 damage to the attacker. 1 damage to another enemy creature."
+        "text": "1 damage to the attacker. 2 damage to another enemy creature."
       },
       "adapt": {
         "cost": 2,
@@ -3815,14 +4232,19 @@ export const CARDS = [
       },
       "strat": {
         "cost": 3,
-        "target": "enemyLocation",
+        "target": "enemy",
         "ops": [
           {
             "op": "damage",
-            "amount": 2
+            "amount": 3
+          },
+          {
+            "op": "damage",
+            "amount": 2,
+            "to": "eachOtherEnemyThere"
           }
         ],
-        "text": "2 damage to each enemy creature in a Location."
+        "text": "3 damage to an enemy creature. 2 damage to each other enemy creature in its Location."
       }
     }
   },
@@ -3838,10 +4260,10 @@ export const CARDS = [
     "ops": [
       {
         "op": "gold",
-        "amount": 3
+        "amount": 2
       }
     ],
-    "text": "Gain 3 Gold.",
+    "text": "Gain 2 Gold.",
     "favour": {
       "condition": {
         "race": "Gnome"
@@ -3850,10 +4272,10 @@ export const CARDS = [
       "ops": [
         {
           "op": "gold",
-          "amount": 5
+          "amount": 3
         }
       ],
-      "text": "Gain 5 Gold."
+      "text": "Gain 3 Gold."
     }
   },
   {
@@ -3868,13 +4290,13 @@ export const CARDS = [
     "ops": [
       {
         "op": "damage",
-        "amount": 2
+        "amount": 1
       },
       {
         "op": "spend"
       }
     ],
-    "text": "2 damage to an enemy creature. Make it Spent.",
+    "text": "1 damage to an enemy creature. Make it Spent.",
     "favour": {
       "condition": {
         "class": "Rogue"
@@ -3887,13 +4309,9 @@ export const CARDS = [
         },
         {
           "op": "spend"
-        },
-        {
-          "op": "spend",
-          "to": "eachOtherEnemyThere"
         }
       ],
-      "text": "2 damage to an enemy creature. Make it Spent. Make each other enemy creature in its Location Spent."
+      "text": "2 damage to an enemy creature. Make it Spent."
     }
   },
   {
@@ -3917,8 +4335,9 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "8": {
-            "attack": 5,
-            "health": 10
+            "attack": 6,
+            "health": 9,
+            "cost": 5
           }
         },
         "keywords": {},
@@ -3983,12 +4402,14 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {
@@ -4027,11 +4448,13 @@ export const CARDS = [
               "Veiled",
               "**Triumph:** Gain 1 Gold.",
               "**Prime: Triumph:** Draw 1 card."
-            ]
+            ],
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -4063,11 +4486,13 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 3,
-            "health": 2
+            "health": 2,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
-            "health": 2
+            "attack": 3,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -4116,11 +4541,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {
@@ -4142,11 +4569,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 2
+            "health": 1,
+            "cost": 2
           },
           "5": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -4179,11 +4608,12 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 3,
-            "health": 3
+            "health": 3,
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 5,
+            "attack": 5,
+            "health": 4,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -4202,7 +4632,8 @@ export const CARDS = [
               "Regrow 2",
               "**On Summon:** Heal 2 to each of your creatures in its Location.",
               "**Prime: On Summon:** Regrow 1 for good to each of your creatures in its Location."
-            ]
+            ],
+            "cost": 5
           }
         },
         "keywords": {
@@ -4252,11 +4683,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 3,
-            "health": 1
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -4278,11 +4711,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 3,
-            "health": 1
+            "health": 2,
+            "cost": 3
           },
           "5": {
             "attack": 3,
-            "health": 2
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -4314,20 +4749,22 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "6": {
-            "attack": 5,
+            "attack": 4,
             "health": 3,
             "prime": {
-              "drainWarlord": true
+              "drainRenown": true
             },
             "text": [
               "Drain",
               "**Exerted: On Summon:** 3 damage to an enemy creature.",
-              "**Prime:** Drain also heals your Warlord."
-            ]
+              "**Prime:** Each time Drain heals it, you gain that much Renown."
+            ],
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 5
           }
         },
         "keywords": {
@@ -4376,12 +4813,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -4402,20 +4841,22 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           },
           "6": {
             "attack": 3,
-            "health": 4
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {
-          "inspire": 1
+          "inspire": 2
         },
         "trigger": null,
         "text": [
-          "Inspire 1"
+          "Inspire 2"
         ],
         "firstName": "Brakka",
         "title": "the Rimeguard Huscarl"
@@ -4428,19 +4869,22 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 5,
-            "health": 5,
+            "attack": 3,
+            "health": 3,
             "prime": {
-              "inspireHealth": 1
+              "inspireHealth": 2
             },
             "text": [
               "Inspire 2",
-              "**Prime:** The creatures beside it also have +1 Health."
-            ]
+              "The creatures beside it also have +1 Health.",
+              "**Prime:** +2 Health instead."
+            ],
+            "cost": 5
           },
           "8": {
             "attack": 4,
-            "health": 5
+            "health": 3,
+            "cost": 6
           }
         },
         "keywords": {
@@ -4448,8 +4892,10 @@ export const CARDS = [
         },
         "trigger": null,
         "text": [
-          "Inspire 2"
+          "Inspire 2",
+          "The creatures beside it also have +1 Health."
         ],
+        "inspireHealth": 1,
         "firstName": "Brakka",
         "title": "the Rimeguard Warchief"
       }
@@ -4479,11 +4925,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 1,
-            "health": 3
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -4511,8 +4959,8 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "4": {
-            "attack": 3,
-            "health": 4,
+            "attack": 2,
+            "health": 2,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -4529,11 +4977,13 @@ export const CARDS = [
             "text": [
               "**Conquest:** Gain 2 Gold.",
               "**Prime: On Summon:** Heal 3 to each of your creatures in its Location."
-            ]
+            ],
+            "cost": 2
           },
           "5": {
             "attack": 2,
-            "health": 4
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -4562,11 +5012,13 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 2,
-            "health": 5
+            "health": 2,
+            "cost": 3
           },
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 2,
+            "health": 4,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -4615,11 +5067,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 5
+            "health": 4,
+            "cost": 1
           },
           "4": {
-            "attack": 2,
-            "health": 6
+            "attack": 3,
+            "health": 5,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -4646,21 +5100,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 6
+            "attack": 4,
+            "health": 6,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
+            "attack": 5,
             "health": 8,
-            "prime": {
-              "keywords": {
-                "armour": 1
-              }
-            },
-            "text": [
-              "**On Wounded:** +1 Attack to it.",
-              "**Prime:** Armour 1"
-            ]
+            "cost": 4
           }
         },
         "keywords": {},
@@ -4670,13 +5117,13 @@ export const CARDS = [
           "ops": [
             {
               "op": "attack",
-              "amount": 1,
+              "amount": 2,
               "to": "self"
             }
           ]
         },
         "text": [
-          "**On Wounded:** +1 Attack to it."
+          "**On Wounded:** +2 Attack to it."
         ]
       },
       {
@@ -4687,12 +5134,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 7
+            "attack": 5,
+            "health": 7,
+            "cost": 5
           },
           "8": {
-            "attack": 4,
-            "health": 7
+            "attack": 6,
+            "health": 8,
+            "cost": 6
           }
         },
         "keywords": {
@@ -4704,14 +5153,14 @@ export const CARDS = [
           "ops": [
             {
               "op": "attack",
-              "amount": 1,
+              "amount": 2,
               "to": "self"
             }
           ]
         },
         "text": [
           "Cleave",
-          "**On Wounded:** +1 Attack to it."
+          "**On Wounded:** +2 Attack to it."
         ]
       }
     ]
@@ -4737,12 +5186,14 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "1": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 2,
+            "cost": 1
           },
           "2": {
             "attack": 3,
-            "health": 3
+            "health": 2,
+            "cost": 1
           }
         },
         "keywords": {
@@ -4762,21 +5213,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 3,
-            "health": 3
+            "health": 2,
+            "cost": 2
           },
           "4": {
-            "attack": 5,
-            "health": 4,
-            "prime": {
-              "keywords": {
-                "ambush": true
-              }
-            },
-            "text": [
-              "Veiled",
-              "**On Attack:** 1 damage to another enemy creature in its target's Location.",
-              "**Prime:** Ambush"
-            ]
+            "attack": 4,
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -4806,21 +5249,33 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 4,
-            "health": 4
+            "health": 2,
+            "cost": 3
           },
           "6": {
             "attack": 5,
-            "health": 4
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {
           "veiled": true,
           "drain": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "attack",
+          "target": "otherEnemyThere",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 1
+            }
+          ]
+        },
         "text": [
           "Veiled",
-          "Drain"
+          "Drain",
+          "**On Attack:** 1 damage to another enemy creature in its target's Location."
         ]
       }
     ]
@@ -4846,12 +5301,14 @@ export const CARDS = [
         "cardX": 800,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 3,
+            "cost": 1
           },
           "3": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -4870,20 +5327,14 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "4": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 6,
-            "prime": {
-              "forGood": true
-            },
-            "text": [
-              "Drain",
-              "**On Summon:** −2 Attack until Dusk to an enemy creature across from it.",
-              "**Prime:** The −2 Attack is for good."
-            ]
+            "attack": 6,
+            "health": 5,
+            "cost": 3
           }
         },
         "keywords": {
@@ -4912,12 +5363,14 @@ export const CARDS = [
         "cardX": 660,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 5,
+            "health": 5,
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 6
+            "attack": 6,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {
@@ -4928,14 +5381,14 @@ export const CARDS = [
           "target": "acrossEnemy",
           "ops": [
             {
-              "op": "tempAttack",
+              "op": "attack",
               "amount": -2
             }
           ]
         },
         "text": [
           "Drain",
-          "**On Summon:** −2 Attack until Dusk to an enemy creature across from it."
+          "**On Summon:** −2 Attack to an enemy creature across from it."
         ]
       }
     ]
@@ -4972,7 +5425,7 @@ export const CARDS = [
         "ops": [
           {
             "op": "draw",
-            "amount": 2
+            "amount": 1
           }
         ],
         "exerted": {
@@ -4983,7 +5436,7 @@ export const CARDS = [
             }
           ]
         },
-        "text": "Draw 2 cards. **Exerted:** Draw 3 cards instead."
+        "text": "Draw 1 card. **Exerted:** Draw 3 cards instead."
       },
       "strat": {
         "cost": 3,
@@ -4991,7 +5444,7 @@ export const CARDS = [
         "ops": [
           {
             "op": "damage",
-            "amount": 3
+            "amount": 4
           },
           {
             "op": "tempKeyword",
@@ -4999,7 +5452,7 @@ export const CARDS = [
             "to": "eachOwnThere"
           }
         ],
-        "text": "3 damage to an enemy creature. Drain until Dusk to each of your creatures in its Location."
+        "text": "4 damage to an enemy creature. Drain until Dusk to each of your creatures in its Location."
       }
     }
   },
@@ -5019,16 +5472,12 @@ export const CARDS = [
         "target": "attacked",
         "ops": [
           {
-            "op": "heal",
-            "amount": 3
-          },
-          {
             "op": "keyword",
-            "keyword": "regrow",
-            "amount": 1
+            "amount": 1,
+            "keyword": "regrow"
           }
         ],
-        "text": "Heal 3 to your creature being attacked. Regrow 1 for good to it."
+        "text": "Regrow 1 for good to your creature being attacked."
       },
       "adapt": {
         "cost": 2,
@@ -5036,11 +5485,15 @@ export const CARDS = [
         "ops": [
           {
             "op": "keyword",
-            "keyword": "regrow",
-            "amount": 1
+            "amount": 2,
+            "keyword": "regrow"
+          },
+          {
+            "op": "heal",
+            "amount": 2
           }
         ],
-        "text": "Regrow 1 for good to each of your creatures in a Location."
+        "text": "Regrow 2 for good to each of your creatures in a Location. Heal 2 to them."
       },
       "strat": {
         "cost": 3,
@@ -5049,9 +5502,14 @@ export const CARDS = [
           {
             "op": "health",
             "amount": 2
+          },
+          {
+            "op": "keyword",
+            "amount": 2,
+            "keyword": "regrow"
           }
         ],
-        "text": "+2 Health to each of your creatures in a Location."
+        "text": "+2 Health to each of your creatures in a Location. Regrow 2 for good to them."
       }
     }
   },
@@ -5062,7 +5520,7 @@ export const CARDS = [
     "art": "assets/cards/the-long-winter.jpg",
     "artFull": "assets/cards-v3/the-long-winter.jpg",
     "cardX": 820,
-    "release": 2,
+    "release": 1,
     "target": "enemyLocation",
     "ops": [
       {
@@ -5100,14 +5558,14 @@ export const CARDS = [
     "ops": [
       {
         "op": "attack",
-        "amount": 1
+        "amount": 2
       },
       {
         "op": "keyword",
         "keyword": "drain"
       }
     ],
-    "text": "+1 Attack. Drain."
+    "text": "+2 Attack. Drain."
   },
   {
     "id": "tidebrew-tonic",
@@ -5123,15 +5581,15 @@ export const CARDS = [
     "ops": [
       {
         "op": "heal",
-        "amount": 3
+        "amount": 2
       },
       {
         "op": "keyword",
-        "keyword": "regrow",
-        "amount": 1
+        "amount": 1,
+        "keyword": "regrow"
       }
     ],
-    "text": "Heal 3 to one of your creatures. Regrow 1 for good to it."
+    "text": "Heal 2 to one of your creatures. Regrow 1 for good to it."
   },
   {
     "id": "the-rimefields",
@@ -5149,10 +5607,15 @@ export const CARDS = [
         {
           "op": "keyword",
           "keyword": "chill"
+        },
+        {
+          "op": "keyword",
+          "amount": 1,
+          "keyword": "armour"
         }
       ]
     },
-    "text": "Creatures here have Chill."
+    "text": "Creatures here have Chill and Armour 1."
   },
   {
     "id": "the-barrow-vigil",
@@ -5169,14 +5632,17 @@ export const CARDS = [
     },
     "order": {
       "cost": 1,
-      "target": "none",
+      "target": "ownReleasedCreature",
       "ops": [
         {
-          "op": "draw",
+          "op": "recall"
+        },
+        {
+          "op": "renown",
           "amount": 1
         }
       ],
-      "text": "Draw 1 card."
+      "text": "Return a creature card from your Released Pile to your hand. Gain 1 Renown."
     },
     "campaignCreature": {
       "id": "halden-the-barrow-warden",
@@ -5194,8 +5660,8 @@ export const CARDS = [
       "attackKind": "Arcane",
       "guard": "Ward",
       "level": 4,
-      "attack": 3,
-      "health": 4,
+      "attack": 4,
+      "health": 5,
       "keywords": {},
       "trigger": {
         "on": "summon",
@@ -5236,11 +5702,12 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
-            "attack": 3,
+            "attack": 2,
             "health": 2,
             "prime": {
               "keywords": {
@@ -5250,7 +5717,8 @@ export const CARDS = [
             "text": [
               "Shroud",
               "**Prime:** Ambush"
-            ]
+            ],
+            "cost": 1
           }
         },
         "keywords": {
@@ -5271,12 +5739,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 1
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "4": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -5308,12 +5778,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "6": {
             "attack": 4,
-            "health": 2
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -5367,12 +5839,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -5394,7 +5868,8 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 2
           },
           "5": {
             "attack": 4,
@@ -5406,7 +5881,8 @@ export const CARDS = [
               "Tinker",
               "**On Summon:** 1 damage to each enemy creature in its Location.",
               "**Prime:** The On Summon deals 2 damage instead."
-            ]
+            ],
+            "cost": 3
           }
         },
         "keywords": {
@@ -5438,12 +5914,14 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "6": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 3,
+            "cost": 4
           },
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 5,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -5493,11 +5971,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 1,
-            "health": 3
+            "health": 1,
+            "cost": 1
           },
           "4": {
-            "attack": 1,
-            "health": 4
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -5526,12 +6006,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "5": {
-            "attack": 1,
-            "health": 4
+            "attack": 2,
+            "health": 3,
+            "cost": 3
           },
           "6": {
             "attack": 2,
-            "health": 4
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {
@@ -5564,11 +6046,12 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 2,
-            "health": 5
+            "health": 4,
+            "cost": 4
           },
           "8": {
             "attack": 4,
-            "health": 6,
+            "health": 7,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -5585,7 +6068,8 @@ export const CARDS = [
               "Regrow 1",
               "**Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location.",
               "**Prime: On Summon:** Make each of your creatures in its Location Active."
-            ]
+            ],
+            "cost": 6
           }
         },
         "keywords": {
@@ -5639,12 +6123,14 @@ export const CARDS = [
         "cardX": 800,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 2,
+            "cost": 1
           },
           "4": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -5665,12 +6151,13 @@ export const CARDS = [
         "cardX": 790,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 3,
+            "cost": 3
           },
           "6": {
-            "attack": 5,
-            "health": 3,
+            "attack": 6,
+            "health": 4,
             "prime": {
               "keywords": {
                 "ambush": true
@@ -5680,7 +6167,8 @@ export const CARDS = [
               "Overrun",
               "Siege 1",
               "**Prime:** Ambush"
-            ]
+            ],
+            "cost": 4
           }
         },
         "keywords": {
@@ -5703,12 +6191,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "7": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 4
           },
           "8": {
-            "attack": 5,
-            "health": 3
+            "attack": 6,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -5749,11 +6239,12 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 3,
-            "health": 3,
+            "health": 2,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -5769,7 +6260,8 @@ export const CARDS = [
             "text": [
               "Inspire 1",
               "**Prime: On Summon:** Draw 1 card."
-            ]
+            ],
+            "cost": 2
           }
         },
         "keywords": {
@@ -5790,12 +6282,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "4": {
-            "attack": 2,
-            "health": 2
+            "attack": 3,
+            "health": 2,
+            "cost": 3
           },
           "5": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -5831,11 +6325,13 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 3,
-            "health": 3
+            "health": 2,
+            "cost": 4
           },
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 5
           }
         },
         "keywords": {
@@ -5887,12 +6383,14 @@ export const CARDS = [
         "cardX": 730,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {
@@ -5913,12 +6411,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           },
           "4": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -5950,8 +6450,8 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 4,
+            "attack": 4,
+            "health": 3,
             "prime": {
               "keywords": {
                 "armour": 1
@@ -5961,11 +6461,13 @@ export const CARDS = [
               "Frenzy",
               "**On Wounded:** 2 damage to each enemy creature across from it.",
               "**Prime:** Armour 1"
-            ]
+            ],
+            "cost": 3
           },
           "6": {
             "attack": 3,
-            "health": 3
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {
@@ -6013,11 +6515,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 5
+            "health": 3,
+            "cost": 1
           },
           "4": {
-            "attack": 2,
-            "health": 6
+            "attack": 3,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -6037,7 +6541,7 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 3,
-            "health": 7,
+            "health": 5,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -6054,11 +6558,13 @@ export const CARDS = [
               "Tinker",
               "Armour 1",
               "**Prime: On Summon:** Gain 2 Gold."
-            ]
+            ],
+            "cost": 3
           },
           "6": {
             "attack": 3,
-            "health": 6
+            "health": 5,
+            "cost": 3
           }
         },
         "keywords": {
@@ -6080,11 +6586,13 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 3,
-            "health": 6
+            "health": 5,
+            "cost": 4
           },
           "8": {
-            "attack": 3,
-            "health": 7
+            "attack": 4,
+            "health": 6,
+            "cost": 5
           }
         },
         "keywords": {
@@ -6122,12 +6630,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "2": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           },
           "3": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -6147,11 +6657,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 4,
-            "health": 3
+            "health": 3,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 4
+            "attack": 5,
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {
@@ -6181,7 +6693,7 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "6": {
-            "attack": 6,
+            "attack": 7,
             "health": 5,
             "prime": {
               "keywords": {
@@ -6192,11 +6704,13 @@ export const CARDS = [
               "Overrun",
               "**Triumph:** 2 damage to each enemy creature in its Location.",
               "**Prime:** Soaring"
-            ]
+            ],
+            "cost": 4
           },
           "7": {
-            "attack": 5,
-            "health": 5
+            "attack": 8,
+            "health": 5,
+            "cost": 5
           }
         },
         "keywords": {
@@ -6241,8 +6755,9 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "8": {
-            "attack": 5,
-            "health": 8
+            "attack": 9,
+            "health": 8,
+            "cost": 5
           }
         },
         "keywords": {
@@ -6304,38 +6819,50 @@ export const CARDS = [
         "ops": [
           {
             "op": "tempAttack",
-            "amount": -2
+            "amount": -3
           }
         ],
-        "text": "−2 Attack until Dusk to the attacker."
+        "text": "−3 Attack until Dusk to the attacker."
       },
       "adapt": {
-        "cost": 2,
+        "cost": 1,
         "target": "own",
         "ops": [
           {
             "op": "tempKeyword",
-            "keyword": "siege",
-            "amount": 2
+            "amount": 2,
+            "keyword": "siege"
           },
           {
             "op": "tempKeyword",
             "keyword": "overrun"
+          },
+          {
+            "op": "tempAttack",
+            "amount": 1
           }
         ],
-        "text": "Siege 2 until Dusk to one of your creatures. Overrun until Dusk to it."
+        "text": "Siege 2 until Dusk to one of your creatures. Overrun until Dusk to it. +1 Attack until Dusk to it."
       },
       "strat": {
-        "cost": 3,
+        "cost": 2,
         "target": "ownLocation",
         "ops": [
           {
             "op": "keyword",
-            "keyword": "siege",
+            "amount": 2,
+            "keyword": "siege"
+          },
+          {
+            "op": "keyword",
+            "keyword": "overrun"
+          },
+          {
+            "op": "tempAttack",
             "amount": 1
           }
         ],
-        "text": "Siege 1 for good to each of your creatures in a Location."
+        "text": "Siege 2 for good to each of your creatures in a Location. Overrun for good to them. +1 Attack until Dusk to them."
       }
     }
   },
@@ -6366,24 +6893,33 @@ export const CARDS = [
         "text": "Shroud until Dusk to your creature being attacked. +2 Health until Dusk to it."
       },
       "adapt": {
-        "cost": 2,
+        "cost": 1,
         "target": "own",
         "ops": [
           {
             "op": "veil"
+          },
+          {
+            "op": "tempKeyword",
+            "keyword": "shroud"
           }
         ],
-        "text": "Make one of your creatures Veiled."
+        "text": "Make one of your creatures Veiled. Shroud until Dusk to it."
       },
       "strat": {
-        "cost": 3,
-        "target": "ownLocation",
+        "cost": 2,
+        "target": "own",
         "ops": [
           {
-            "op": "veil"
+            "op": "veil",
+            "to": "eachOwn"
+          },
+          {
+            "op": "tempKeyword",
+            "keyword": "shroud"
           }
         ],
-        "text": "Make each of your creatures in a Location Veiled."
+        "text": "Make each of your creatures Veiled. Shroud until Dusk to one of your creatures."
       }
     }
   },
@@ -6394,7 +6930,7 @@ export const CARDS = [
     "art": "assets/cards/eruption.jpg",
     "artFull": "assets/cards-v3/eruption.jpg",
     "cardX": 768,
-    "release": 2,
+    "release": 1,
     "target": "anyLocation",
     "ops": [
       {
@@ -6431,15 +6967,15 @@ export const CARDS = [
     "ops": [
       {
         "op": "health",
-        "amount": 1
+        "amount": 2
       },
       {
         "op": "keyword",
-        "keyword": "inspire",
-        "amount": 1
+        "amount": 2,
+        "keyword": "inspire"
       }
     ],
-    "text": "+1 Health. Inspire 1."
+    "text": "+2 Health. Inspire 2."
   },
   {
     "id": "the-glass-dunes",
@@ -6451,16 +6987,20 @@ export const CARDS = [
     "tileX": 880,
     "tileY": 330,
     "width": 3,
-    "rounds": 2,
+    "rounds": 3,
     "passive": {
       "ops": [
+        {
+          "op": "attack",
+          "amount": 1
+        },
         {
           "op": "keyword",
           "keyword": "overrun"
         }
       ]
     },
-    "text": "Creatures here have Overrun."
+    "text": "Creatures here have +1 Attack and Overrun."
   },
   {
     "id": "the-drowned-fleet",
@@ -6476,16 +7016,24 @@ export const CARDS = [
       "text": "Place 3 Locations."
     },
     "order": {
-      "cost": 2,
+      "cost": 1,
       "target": "own",
       "ops": [
         {
           "op": "tempKeyword",
-          "keyword": "siege",
+          "amount": 2,
+          "keyword": "siege"
+        },
+        {
+          "op": "tempKeyword",
+          "keyword": "overrun"
+        },
+        {
+          "op": "gold",
           "amount": 2
         }
       ],
-      "text": "Siege 2 until Dusk to one of your creatures."
+      "text": "Siege 2 until Dusk to one of your creatures. Overrun until Dusk to it. Gain 2 Gold."
     },
     "campaignCreature": {
       "id": "saelin-captain-of-the-drowned-fleet",
@@ -6503,16 +7051,26 @@ export const CARDS = [
       "attackKind": "Martial",
       "guard": null,
       "level": 6,
-      "attack": 4,
-      "health": 4,
+      "attack": 7,
+      "health": 6,
       "keywords": {
         "overrun": true,
         "siege": 2
       },
-      "trigger": null,
+      "trigger": {
+        "on": "triumph",
+        "target": "none",
+        "ops": [
+          {
+            "op": "gold",
+            "amount": 1
+          }
+        ]
+      },
       "text": [
         "Overrun",
-        "Siege 2"
+        "Siege 2",
+        "**Triumph:** Gain 1 Gold."
       ]
     }
   },
@@ -6539,12 +7097,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
-            "attack": 1,
-            "health": 2
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -6572,19 +7132,21 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 2
           },
           "4": {
             "attack": 3,
-            "health": 4,
+            "health": 2,
             "prime": {
               "summonDraw": 2
             },
             "text": [
               "**On Summon:** Foresee 3. Draw 1 card.",
               "**Prime:** The On Summon draws 2 cards instead."
-            ]
+            ],
+            "cost": 3
           }
         },
         "keywords": {},
@@ -6617,11 +7179,13 @@ export const CARDS = [
         "levels": {
           "5": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 4
           },
           "6": {
-            "attack": 3,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 4
           }
         },
         "keywords": {
@@ -6633,17 +7197,17 @@ export const CARDS = [
           "ops": [
             {
               "op": "foresee",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "draw",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
         "text": [
           "Patient",
-          "**On Summon:** Foresee 3. Draw 1 card."
+          "**On Summon:** Foresee 4. Draw 2 cards."
         ],
         "firstName": "Posy",
         "title": "the Tealeaf Oracle"
@@ -6674,11 +7238,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 3,
-            "health": 1
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -6699,7 +7265,7 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "4": {
-            "attack": 4,
+            "attack": 2,
             "health": 2,
             "prime": {
               "alsoDamage": 2
@@ -6708,11 +7274,13 @@ export const CARDS = [
               "Chill",
               "**On Summon:** Make an enemy creature Frozen.",
               "**Prime:** It also takes 2 damage."
-            ]
+            ],
+            "cost": 2
           },
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -6743,11 +7311,13 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 4,
-            "health": 2
+            "health": 3,
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -6794,12 +7364,14 @@ export const CARDS = [
         "cardX": 780,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {
@@ -6821,11 +7393,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 2
           },
           "4": {
             "attack": 3,
-            "health": 1
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -6856,26 +7430,38 @@ export const CARDS = [
         "cardX": 690,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 4,
+            "health": 2,
+            "cost": 4
           },
           "6": {
             "attack": 5,
             "health": 3,
             "prime": {
-              "keywords": {
-                "overrun": true
+              "trigger": {
+                "on": "triumph",
+                "target": "none",
+                "ops": [
+                  {
+                    "op": "attack",
+                    "amount": 1,
+                    "to": "self"
+                  }
+                ]
               }
             },
             "text": [
               "Ambush",
+              "Overrun",
               "**Triumph:** Make it Active.",
-              "**Prime:** Overrun"
-            ]
+              "**Prime: Triumph:** +1 Attack to it."
+            ],
+            "cost": 4
           }
         },
         "keywords": {
-          "ambush": true
+          "ambush": true,
+          "overrun": true
         },
         "trigger": {
           "on": "triumph",
@@ -6889,6 +7475,7 @@ export const CARDS = [
         },
         "text": [
           "Ambush",
+          "Overrun",
           "**Triumph:** Make it Active."
         ],
         "firstName": "Ruk",
@@ -6920,11 +7507,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -6933,8 +7522,8 @@ export const CARDS = [
           "target": "none",
           "ops": [
             {
-              "op": "heal",
-              "amount": 2,
+              "op": "health",
+              "amount": 1,
               "to": "rallied"
             }
           ],
@@ -6943,7 +7532,7 @@ export const CARDS = [
           }
         },
         "text": [
-          "**Rally (Tideborn):** Heal 2 to that creature."
+          "**Rally (Tideborn):** +1 Health to that creature."
         ],
         "firstName": "Oriel",
         "title": "the Reedsong Piper"
@@ -6957,11 +7546,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           },
           "5": {
             "attack": 3,
-            "health": 3
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -6998,8 +7589,8 @@ export const CARDS = [
         "cardX": 640,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 4,
+            "attack": 3,
+            "health": 2,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -7028,11 +7619,13 @@ export const CARDS = [
               "Inspire 1",
               "**Rally (Tideborn):** +1 Attack to that creature. +1 Health to that creature.",
               "**Prime: On Summon:** +1 Attack to each of your other Tideborn. +1 Health to each of your other Tideborn."
-            ]
+            ],
+            "cost": 4
           },
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -7090,11 +7683,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
-            "attack": 1,
-            "health": 3
+            "attack": 2,
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -7123,11 +7718,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 1,
-            "health": 4
+            "health": 2,
+            "cost": 3
           },
           "5": {
             "attack": 2,
-            "health": 4
+            "health": 3,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -7141,8 +7738,19 @@ export const CARDS = [
           ]
         },
         "text": [
-          "**On Summon:** Return a Character card from your Released Pile to your hand."
+          "**On Summon:** Return a Character card from your Released Pile to your hand.",
+          "**On Defeat:** Draw 1 card."
         ],
+        "trigger2": {
+          "on": "defeat",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
         "firstName": "Mott",
         "title": "the Lichlamp Mourner"
       },
@@ -7155,18 +7763,21 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 2,
-            "health": 5
+            "health": 3,
+            "cost": 4
           },
           "7": {
-            "attack": 4,
-            "health": 6,
+            "attack": 3,
+            "health": 5,
             "prime": {
               "recallCount": 2
             },
             "text": [
               "**On Summon:** Return a creature card from your Released Pile to your hand.",
+              "**On Defeat:** Draw 1 card.",
               "**Prime:** The On Summon returns two instead."
-            ]
+            ],
+            "cost": 5
           }
         },
         "keywords": {},
@@ -7180,8 +7791,19 @@ export const CARDS = [
           ]
         },
         "text": [
-          "**On Summon:** Return a creature card from your Released Pile to your hand."
+          "**On Summon:** Return a creature card from your Released Pile to your hand.",
+          "**On Defeat:** Draw 1 card."
         ],
+        "trigger2": {
+          "on": "defeat",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
         "firstName": "Mott",
         "title": "the Lichlamp Gravelord"
       }
@@ -7211,11 +7833,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "4": {
             "attack": 3,
-            "health": 2
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -7247,11 +7871,13 @@ export const CARDS = [
               "Ambush",
               "**On Summon:** The enemy across from it loses Shield and Ward until Dusk.",
               "**Prime:** Soaring"
-            ]
+            ],
+            "cost": 3
           },
           "6": {
             "attack": 3,
-            "health": 3
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {
@@ -7283,11 +7909,13 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 4,
-            "health": 3
+            "health": 3,
+            "cost": 4
           },
           "8": {
-            "attack": 4,
-            "health": 4
+            "attack": 5,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -7333,12 +7961,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 5
+            "attack": 3,
+            "health": 4,
+            "cost": 2
           },
           "4": {
-            "attack": 2,
-            "health": 6
+            "attack": 3,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -7357,12 +7987,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 6
+            "attack": 3,
+            "health": 5,
+            "cost": 3
           },
           "6": {
-            "attack": 3,
-            "health": 6
+            "attack": 4,
+            "health": 6,
+            "cost": 4
           }
         },
         "keywords": {
@@ -7383,39 +8015,34 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 7
+            "attack": 4,
+            "health": 6,
+            "cost": 5
           },
           "8": {
-            "attack": 5,
+            "attack": 6,
             "health": 8,
-            "prime": {
-              "trigger": {
-                "on": "summon",
-                "target": "none",
-                "ops": [
-                  {
-                    "op": "freeze",
-                    "to": "eachEnemyAcross"
-                  }
-                ]
-              }
-            },
-            "text": [
-              "Undying",
-              "Chill",
-              "**Prime: On Summon:** Make each enemy creature across from it Frozen."
-            ]
+            "cost": 6
           }
         },
         "keywords": {
           "undying": true,
           "chill": true
         },
-        "trigger": null,
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "freeze",
+              "to": "eachEnemyAcross"
+            }
+          ]
+        },
         "text": [
           "Undying",
-          "Chill"
+          "Chill",
+          "**On Summon:** Make each enemy creature across from it Frozen."
         ]
       }
     ]
@@ -7441,12 +8068,14 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "1": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 3,
+            "cost": 1
           },
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 3,
+            "cost": 1
           }
         },
         "keywords": {
@@ -7465,8 +8094,8 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 5,
+            "attack": 4,
+            "health": 4,
             "prime": {
               "keywords": {
                 "riposte": 2
@@ -7476,11 +8105,13 @@ export const CARDS = [
               "Riposte 1",
               "Regrow 1",
               "**Prime:** Riposte 2"
-            ]
+            ],
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -7501,12 +8132,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 4,
+            "cost": 3
           },
           "6": {
             "attack": 4,
-            "health": 5
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {
@@ -7542,12 +8175,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "2": {
-            "attack": 3,
-            "health": 3
+            "attack": 4,
+            "health": 2,
+            "cost": 1
           },
           "3": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -7566,12 +8201,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "4": {
-            "attack": 4,
-            "health": 3
+            "attack": 5,
+            "health": 3,
+            "cost": 2
           },
           "5": {
-            "attack": 4,
-            "health": 4
+            "attack": 6,
+            "health": 4,
+            "cost": 3
           }
         },
         "keywords": {
@@ -7592,11 +8229,12 @@ export const CARDS = [
         "cardX": 900,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 4
+            "attack": 5,
+            "health": 4,
+            "cost": 4
           },
           "7": {
-            "attack": 6,
+            "attack": 7,
             "health": 5,
             "prime": {
               "keywords": {
@@ -7608,7 +8246,8 @@ export const CARDS = [
               "Siege 1",
               "**On Summon:** 2 damage to an enemy creature.",
               "**Prime:** Ambush"
-            ]
+            ],
+            "cost": 5
           }
         },
         "keywords": {
@@ -7665,14 +8304,14 @@ export const CARDS = [
         "ops": [
           {
             "op": "foresee",
-            "amount": 3
+            "amount": 2
           },
           {
             "op": "draw",
             "amount": 2
           }
         ],
-        "text": "Foresee 3. Draw 2 cards."
+        "text": "Foresee 2. Draw 2 cards."
       },
       "strat": {
         "cost": 3,
@@ -7751,11 +8390,11 @@ export const CARDS = [
     "ops": [
       {
         "op": "heal",
-        "amount": 3,
+        "amount": 2,
         "to": "eachOwn"
       }
     ],
-    "text": "Heal 3 to each of your creatures.",
+    "text": "Heal 2 to each of your creatures.",
     "favour": {
       "condition": {
         "race": "Halfling"
@@ -7766,13 +8405,9 @@ export const CARDS = [
           "op": "heal",
           "amount": 3,
           "to": "eachOwn"
-        },
-        {
-          "op": "draw",
-          "amount": 1
         }
       ],
-      "text": "Heal 3 to each of your creatures. Draw 1 card."
+      "text": "Heal 3 to each of your creatures."
     }
   },
   {
@@ -7788,7 +8423,11 @@ export const CARDS = [
     "ops": [
       {
         "op": "attack",
-        "amount": 1
+        "amount": 3
+      },
+      {
+        "op": "health",
+        "amount": 2
       },
       {
         "op": "keyword",
@@ -7799,7 +8438,7 @@ export const CARDS = [
         "kind": "Arcane"
       }
     ],
-    "text": "+1 Attack. Chill. Its holder's attacks are Arcane."
+    "text": "+3 Attack. +2 Health. Chill. Its holder's attacks are Arcane."
   },
   {
     "id": "scroll-of-recall",
@@ -7808,7 +8447,7 @@ export const CARDS = [
     "art": "assets/cards/scroll-of-recall.jpg",
     "artFull": "assets/cards-v3/scroll-of-recall.jpg",
     "cardX": 768,
-    "price": 3,
+    "price": 2,
     "rarity": "Rare",
     "kind": "Consumed",
     "target": "ownReleasedCreature",
@@ -7828,8 +8467,8 @@ export const CARDS = [
     "cardX": 768,
     "tileX": 780,
     "tileY": 440,
-    "width": 2,
-    "rounds": 3,
+    "width": 4,
+    "rounds": 4,
     "passive": {
       "ops": [
         {
@@ -7863,12 +8502,13 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "4": {
             "attack": 4,
-            "health": 3,
+            "health": 2,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -7885,7 +8525,8 @@ export const CARDS = [
             "text": [
               "Drain",
               "**Prime: Exerted: On Summon:** 2 damage to an enemy creature."
-            ]
+            ],
+            "cost": 2
           }
         },
         "keywords": {
@@ -7906,12 +8547,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 2
+            "attack": 2,
+            "health": 2,
+            "cost": 3
           },
           "6": {
             "attack": 4,
-            "health": 2
+            "health": 2,
+            "cost": 4
           }
         },
         "keywords": {
@@ -7950,11 +8593,13 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 4,
-            "health": 3
+            "health": 3,
+            "cost": 5
           },
           "8": {
             "attack": 5,
-            "health": 3
+            "health": 4,
+            "cost": 6
           }
         },
         "keywords": {
@@ -8010,11 +8655,13 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 1
           },
           "3": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -8036,11 +8683,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 2
+            "health": 2,
+            "cost": 3
           },
           "5": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {
@@ -8071,8 +8720,8 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "6": {
-            "attack": 4,
-            "health": 4,
+            "attack": 3,
+            "health": 3,
             "prime": {
               "besideToo": true
             },
@@ -8080,11 +8729,13 @@ export const CARDS = [
               "Cleave",
               "**On Summon:** 2 damage to an enemy creature.",
               "**Prime:** It also hits each enemy creature beside that one."
-            ]
+            ],
+            "cost": 4
           },
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 5
           }
         },
         "keywords": {
@@ -8132,12 +8783,14 @@ export const CARDS = [
         "cardX": 720,
         "levels": {
           "1": {
-            "attack": 1,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 1
           },
           "2": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 1
           }
         },
         "keywords": {},
@@ -8166,11 +8819,13 @@ export const CARDS = [
         "levels": {
           "3": {
             "attack": 2,
-            "health": 1
+            "health": 1,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 1
+            "attack": 2,
+            "health": 1,
+            "cost": 2
           }
         },
         "keywords": {},
@@ -8209,8 +8864,8 @@ export const CARDS = [
         "cardX": 760,
         "levels": {
           "5": {
-            "attack": 4,
-            "health": 3,
+            "attack": 3,
+            "health": 2,
             "prime": {
               "keywords": {
                 "ambush": true
@@ -8220,11 +8875,13 @@ export const CARDS = [
               "**On Summon:** 2 damage to an enemy creature.",
               "**Triumph:** Draw 1 card.",
               "**Prime:** Ambush"
-            ]
+            ],
+            "cost": 3
           },
           "6": {
             "attack": 4,
-            "health": 2
+            "health": 2,
+            "cost": 4
           }
         },
         "keywords": {},
@@ -8281,11 +8938,12 @@ export const CARDS = [
         "levels": {
           "2": {
             "attack": 1,
-            "health": 2
+            "health": 1,
+            "cost": 2
           },
           "3": {
             "attack": 2,
-            "health": 4,
+            "health": 2,
             "prime": {
               "keywords": {
                 "shroud": true
@@ -8294,7 +8952,8 @@ export const CARDS = [
             "text": [
               "**On Dawn:** Heal 2 to each creature beside it.",
               "**Prime:** Shroud"
-            ]
+            ],
+            "cost": 2
           }
         },
         "keywords": {},
@@ -8324,11 +8983,13 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 1,
-            "health": 4
+            "health": 2,
+            "cost": 3
           },
           "5": {
-            "attack": 2,
-            "health": 4
+            "attack": 1,
+            "health": 2,
+            "cost": 3
           }
         },
         "keywords": {},
@@ -8338,13 +8999,13 @@ export const CARDS = [
           "ops": [
             {
               "op": "heal",
-              "amount": 2,
+              "amount": 3,
               "to": "eachBeside"
             }
           ]
         },
         "text": [
-          "**On Dawn:** Heal 2 to each creature beside it."
+          "**On Dawn:** Heal 3 to each creature beside it."
         ],
         "firstName": "Aveline",
         "title": "the Dawnlight Priestess"
@@ -8358,11 +9019,13 @@ export const CARDS = [
         "levels": {
           "6": {
             "attack": 2,
-            "health": 5
+            "health": 2,
+            "cost": 5
           },
           "7": {
-            "attack": 3,
-            "health": 5
+            "attack": 2,
+            "health": 4,
+            "cost": 6
           }
         },
         "keywords": {},
@@ -8413,12 +9076,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "3": {
-            "attack": 2,
-            "health": 2
+            "attack": 1,
+            "health": 1,
+            "cost": 1
           },
           "4": {
             "attack": 2,
-            "health": 3
+            "health": 2,
+            "cost": 2
           }
         },
         "keywords": {
@@ -8439,11 +9104,12 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "5": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 3,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
+            "attack": 5,
             "health": 4,
             "prime": {
               "keywords": {
@@ -8454,7 +9120,8 @@ export const CARDS = [
               "Tinker",
               "Siege 1",
               "**Prime:** Armour 1"
-            ]
+            ],
+            "cost": 4
           }
         },
         "keywords": {
@@ -8477,12 +9144,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "7": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 4
           },
           "8": {
-            "attack": 4,
-            "health": 4
+            "attack": 5,
+            "health": 4,
+            "cost": 5
           }
         },
         "keywords": {
@@ -8520,12 +9189,14 @@ export const CARDS = [
         "cardX": 768,
         "levels": {
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 4,
+            "cost": 1
           },
           "3": {
-            "attack": 2,
-            "health": 5
+            "attack": 4,
+            "health": 5,
+            "cost": 2
           }
         },
         "keywords": {
@@ -8545,7 +9216,8 @@ export const CARDS = [
         "levels": {
           "4": {
             "attack": 2,
-            "health": 5
+            "health": 4,
+            "cost": 2
           },
           "5": {
             "attack": 4,
@@ -8559,7 +9231,8 @@ export const CARDS = [
               "Siege 1",
               "**On Summon:** 2 damage to an enemy creature.",
               "**Prime:** Overrun"
-            ]
+            ],
+            "cost": 3
           }
         },
         "keywords": {
@@ -8588,12 +9261,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "6": {
-            "attack": 3,
-            "health": 6
+            "attack": 4,
+            "health": 6,
+            "cost": 4
           },
           "7": {
-            "attack": 3,
-            "health": 7
+            "attack": 5,
+            "health": 7,
+            "cost": 5
           }
         },
         "keywords": {
@@ -8637,12 +9312,14 @@ export const CARDS = [
         "cardX": 820,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 4,
+            "cost": 2
           },
           "4": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 4,
+            "cost": 2
           }
         },
         "keywords": {
@@ -8661,12 +9338,14 @@ export const CARDS = [
         "cardX": 800,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 5
+            "attack": 5,
+            "health": 4,
+            "cost": 3
           },
           "6": {
-            "attack": 4,
-            "health": 5
+            "attack": 6,
+            "health": 5,
+            "cost": 4
           }
         },
         "keywords": {
@@ -8701,7 +9380,7 @@ export const CARDS = [
         "cardX": 900,
         "levels": {
           "7": {
-            "attack": 5,
+            "attack": 6,
             "health": 6,
             "prime": {
               "trigger": {
@@ -8720,11 +9399,13 @@ export const CARDS = [
               "Drain",
               "**Triumph:** +1 Attack to it. +1 Health to it.",
               "**Prime: On Summon:** Make the enemy across from it Spent."
-            ]
+            ],
+            "cost": 5
           },
           "8": {
-            "attack": 4,
-            "health": 6
+            "attack": 7,
+            "health": 6,
+            "cost": 6
           }
         },
         "keywords": {
@@ -8776,12 +9457,14 @@ export const CARDS = [
         "cardX": 730,
         "levels": {
           "1": {
-            "attack": 2,
-            "health": 3
+            "attack": 3,
+            "health": 2,
+            "cost": 1
           },
           "2": {
-            "attack": 2,
-            "health": 4
+            "attack": 3,
+            "health": 2,
+            "cost": 1
           }
         },
         "keywords": {
@@ -8800,8 +9483,8 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "3": {
-            "attack": 3,
-            "health": 5,
+            "attack": 4,
+            "health": 3,
             "prime": {
               "trigger": {
                 "on": "summon",
@@ -8818,11 +9501,13 @@ export const CARDS = [
               "Tinker",
               "Shroud",
               "**Prime: On Summon:** Gain 1 Gold."
-            ]
+            ],
+            "cost": 2
           },
           "4": {
             "attack": 3,
-            "health": 4
+            "health": 3,
+            "cost": 2
           }
         },
         "keywords": {
@@ -8843,12 +9528,14 @@ export const CARDS = [
         "cardX": 700,
         "levels": {
           "5": {
-            "attack": 3,
-            "health": 4
+            "attack": 4,
+            "health": 3,
+            "cost": 3
           },
           "6": {
-            "attack": 3,
-            "health": 5
+            "attack": 4,
+            "health": 3,
+            "cost": 3
           }
         },
         "keywords": {
@@ -8877,7 +9564,7 @@ export const CARDS = [
     },
     "modes": {
       "react": {
-        "cost": 1,
+        "cost": 2,
         "target": "attacker",
         "ops": [
           {
@@ -8898,10 +9585,18 @@ export const CARDS = [
         "ops": [
           {
             "op": "damage",
-            "amount": 1
+            "amount": 2
+          },
+          {
+            "op": "tempAttack",
+            "amount": 1,
+            "to": "eachOwn",
+            "filter": {
+              "class": "Ranger"
+            }
           }
         ],
-        "text": "1 damage to each enemy creature in a Location."
+        "text": "2 damage to each enemy creature in a Location. +1 Attack until Dusk to each of your Rangers."
       },
       "strat": {
         "cost": 3,
@@ -8909,7 +9604,7 @@ export const CARDS = [
         "ops": [
           {
             "op": "damage",
-            "amount": 1,
+            "amount": 2,
             "to": "eachEnemy"
           },
           {
@@ -8921,7 +9616,7 @@ export const CARDS = [
             }
           }
         ],
-        "text": "1 damage to each enemy creature. +1 Attack until Dusk to each of your Rangers."
+        "text": "2 damage to each enemy creature. +1 Attack until Dusk to each of your Rangers."
       }
     }
   },
@@ -8937,7 +9632,7 @@ export const CARDS = [
     },
     "modes": {
       "react": {
-        "cost": 1,
+        "cost": 2,
         "target": "attacked",
         "ops": [
           {
@@ -8951,6 +9646,9 @@ export const CARDS = [
         "target": "own",
         "ops": [
           {
+            "op": "fullHeal"
+          },
+          {
             "op": "tempKeyword",
             "keyword": "shroud"
           },
@@ -8959,7 +9657,7 @@ export const CARDS = [
             "guard": "Ward"
           }
         ],
-        "text": "Shroud until Dusk to one of your creatures. A Ward until Dusk to it."
+        "text": "Fully heal one of your creatures. Shroud until Dusk to it. A Ward until Dusk to it."
       },
       "strat": {
         "cost": 3,
@@ -8971,9 +9669,13 @@ export const CARDS = [
           {
             "op": "tempKeyword",
             "keyword": "shroud"
+          },
+          {
+            "op": "tempGuard",
+            "guard": "Ward"
           }
         ],
-        "text": "Fully heal each of your creatures in a Location. Shroud until Dusk to them."
+        "text": "Fully heal each of your creatures in a Location. Shroud until Dusk to them. A Ward until Dusk to them."
       }
     }
   },
@@ -8997,13 +9699,13 @@ export const CARDS = [
         "race": "Tideborn"
       },
       "conditionText": "a Tideborn",
-      "target": "enemyUpTo5",
+      "target": "enemyUpTo4",
       "ops": [
         {
           "op": "returnHand"
         }
       ],
-      "text": "Return an enemy creature of Level 5 or less to its owner's hand."
+      "text": "Return an enemy creature of Level 4 or less to its owner's hand."
     }
   },
   {
@@ -9020,9 +9722,14 @@ export const CARDS = [
         "op": "tempKeyword",
         "keyword": "overrun",
         "to": "eachOwn"
+      },
+      {
+        "op": "tempAttack",
+        "amount": 1,
+        "to": "eachOwn"
       }
     ],
-    "text": "Overrun until Dusk to each of your creatures.",
+    "text": "Overrun until Dusk to each of your creatures. +1 Attack until Dusk to each of your creatures.",
     "favour": {
       "condition": {
         "kind": "Beast"
@@ -9036,11 +9743,11 @@ export const CARDS = [
         },
         {
           "op": "tempAttack",
-          "amount": 1,
+          "amount": 2,
           "to": "eachOwn"
         }
       ],
-      "text": "Overrun until Dusk to each of your creatures. +1 Attack until Dusk to each of your creatures."
+      "text": "Overrun until Dusk to each of your creatures. +2 Attack until Dusk to each of your creatures."
     }
   },
   {
@@ -9077,12 +9784,16 @@ export const CARDS = [
       "ops": [
         {
           "op": "keyword",
-          "keyword": "siege",
-          "amount": 1
+          "amount": 2,
+          "keyword": "siege"
+        },
+        {
+          "op": "keyword",
+          "keyword": "overrun"
         }
       ]
     },
-    "text": "Creatures here have Siege 1."
+    "text": "Creatures here have Siege 2 and Overrun."
   },
   {
     "id": "the-realms-united",
@@ -9098,16 +9809,21 @@ export const CARDS = [
       "text": "Summon creatures from 5 different Realms."
     },
     "order": {
-      "cost": 2,
+      "cost": 1,
       "target": "none",
       "ops": [
         {
-          "op": "tempHealth",
+          "op": "health",
+          "amount": 1,
+          "to": "eachOwn"
+        },
+        {
+          "op": "tempAttack",
           "amount": 1,
           "to": "eachOwn"
         }
       ],
-      "text": "+1 Health until Dusk to each of your creatures."
+      "text": "+1 Health to each of your creatures. +1 Attack until Dusk to each of your creatures."
     },
     "campaignCreature": {
       "id": "aelinor-voice-of-the-realms",

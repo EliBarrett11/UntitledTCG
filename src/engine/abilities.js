@@ -71,6 +71,7 @@ export const EFFECT_OPS = Object.freeze({
   draw: 'Draw N cards',
   energy: 'Gain N Base Energy (this Round)',
   gold: 'Gain N Gold',
+  renown: 'Gain N Renown (stage BP1b: Campaign Orders)',
   attack: '+N Attack for good',
   health: '+N Health for good',
   tempAttack: '+N Attack until Dusk',
@@ -149,7 +150,9 @@ export const TARGET_SPECS = Object.freeze({
   ownReleasedCharacter: 'a Character card in your Released Pile',
   enemyUpTo3: 'an enemy creature of Level 3 or less',
   enemyUpTo5: 'an enemy creature of Level 5 or less',
+  // Stage BP1b (Glass Veil's Strat).
+  enemyUpTo6: 'an enemy creature of Level 6 or less',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown']);

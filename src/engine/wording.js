@@ -35,6 +35,8 @@ const CHOSEN = {
   ownReleasedCharacter: 'a Character card from your Released Pile',
   enemyUpTo3: 'an enemy creature of Level 3 or less',
   enemyUpTo5: 'an enemy creature of Level 5 or less',
+  // Stage BP1b (Glass Veil's Strat).
+  enemyUpTo6: 'an enemy creature of Level 6 or less',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
 const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation']);
@@ -98,6 +100,7 @@ export function opClause(o, spec = 'none', ctx = {}) {
     case 'heal': return `heal ${n} to ${w()}`;
     case 'draw': return `draw ${plural(n, 'card')}`;
     case 'gold': return `gain ${n} Gold`;
+    case 'renown': return `gain ${n} Renown`;
     case 'energy': return `gain ${n} Energy this Round`;
     case 'attack': return `${signed(n)} Attack to ${w()}`;
     case 'health': return `${signed(n)} Health to ${w()}`;
@@ -173,10 +176,12 @@ export function modeText(mode) {
   return `${base} **${EXERTED_PREFIX}:** ${effectText(mode.exerted.ops, mode.target).replace(/\.$/, '')} instead.`;
 }
 // Stage B1: the "Prime:" abilities that aren't keywords or triggers, as lines.
-function primeExtras(prime, trigger) {
+function primeExtras(prime, trigger, standing = {}) {
   const out = [];
   if (prime?.drainWarlord) out.push(`**${PRIME_PREFIX}:** Drain also heals your Warlord.`);
-  if (prime?.inspireHealth) out.push(`**${PRIME_PREFIX}:** The creatures beside it also have ${signed(prime.inspireHealth)} Health.`);
+  if (prime?.inspireHealth) out.push(standing?.inspireHealth ? `**${PRIME_PREFIX}:** ${signed(prime.inspireHealth)} Health instead.` : `**${PRIME_PREFIX}:** The creatures beside it also have ${signed(prime.inspireHealth)} Health.`);
+  // (Stage BP1b, Hester: Drain turns into Renown.)
+  if (prime?.drainRenown) out.push(`**${PRIME_PREFIX}:** Each time Drain heals it, you gain that much Renown.`);
   // Stage B2 (Grizzik): its On Summon deals N damage instead.
   if (prime?.summonDamage) {
     if (!trigger?.ops?.some((x) => x.op === 'damage')) throw new Error('"Prime: the On Summon deals N damage instead" needs an On Summon that deals damage');
@@ -197,16 +202,18 @@ function primeExtras(prime, trigger) {
 }
 // A creature form's lines at a Level: its keywords, then its trigger (a Level may change the trigger), then its
 // "Prime:" abilities (stage N): Prime keywords ("**Prime:** Ambush"), a Prime trigger, and "**Prime:** Choose both".
-export function creatureLines(keywords = {}, trigger = null, prime = null, trigger2 = null) {
+export function creatureLines(keywords = {}, trigger = null, prime = null, trigger2 = null, standing = {}) {
   return [
     ...Object.entries(keywords).map(([k, v]) => keywordLine(k, v)),
+    // (Stage BP1b, Brakka: a standing bonus to the creatures beside it.)
+    ...(standing?.inspireHealth ? [`The creatures beside it also have ${signed(standing.inspireHealth)} Health.`] : []),
     ...(trigger ? [triggerLine(trigger)] : []),
     // (Stage B3: a second trigger of its own: Bramwell's On Summon and Triumph.)
     ...(trigger2 ? [triggerLine(trigger2)] : []),
     ...Object.entries(prime?.keywords ?? {}).map(([k, v]) => `**${PRIME_PREFIX}:** ${keywordLine(k, v)}`),
     ...(prime?.trigger ? [triggerLine(prime.trigger, true)] : []),
     ...(prime?.chooseBoth ? [`**${PRIME_PREFIX}:** Choose both`] : []),
-    ...primeExtras(prime, trigger),
+    ...primeExtras(prime, trigger, standing),
   ];
 }
 
@@ -223,19 +230,22 @@ export function heldText(ops) {
   }).join(' ');
 }
 export function passiveText(ops) {
+  // (Stage BP1b: what creatures here have, stats and keywords together, is one sentence: "Creatures here have +1 Attack and
+  // Riposte 1." A Health loss notes that it never goes below 1.)
+  const have = [];
+  let neg = false;
   const out = [];
-  for (let i = 0; i < ops.length; i++) {
-    const o = ops[i];
-    const next = ops[i + 1];
-    // (Stage R: a Legendary's Location has a negative passive, written with a minus sign: "−1 Attack".)
-    // (Stage N: Attack and Health together in one sentence; a Health loss notes that it never goes below 1.)
-    if (o.op === 'attack' && next?.op === 'health') {
-      out.push(`Creatures here have ${signed(o.amount)} Attack and ${signed(next.amount)} Health${next.amount < 0 ? ' (never below 1 Health)' : ''}.`);
-      i += 1;
-    } else if (o.op === 'attack') out.push(`Creatures here have ${signed(o.amount)} Attack.`);
-    else if (o.op === 'health') out.push(`Creatures here have ${signed(o.amount)} Health${o.amount < 0 ? ' (never below 1 Health)' : ''}.`);
-    else if (o.op === 'keyword') out.push(`Creatures here have ${keywordLine(o.keyword, o.amount)}.`);
-    else if (o.op === 'dawnHeal') out.push(`At Dawn, heal ${o.amount} to each creature here.`);
+  for (const o of ops) {
+    if (o.op === 'attack') have.push(`${signed(o.amount)} Attack`);
+    else if (o.op === 'health') { have.push(`${signed(o.amount)} Health`); if (o.amount < 0) neg = true; }
+    else if (o.op === 'keyword') have.push(keywordLine(o.keyword, o.amount));
+  }
+  const list = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  let haveDone = false;
+  for (const o of ops) {
+    if (['attack', 'health', 'keyword'].includes(o.op)) {
+      if (!haveDone) { out.push(`Creatures here have ${list(have)}${neg ? ' (never below 1 Health)' : ''}.`); haveDone = true; }
+    } else if (o.op === 'dawnHeal') out.push(`At Dawn, heal ${o.amount} to each creature here.`);
     else if (o.op === 'duskDamage') out.push(`At Dusk, each creature here takes ${o.amount} damage.`);
     // Stage B2 (The Weeping Mere, rule 2 of docs/47).
     else if (o.op === 'noHeal') out.push("Creatures here can't be healed.");

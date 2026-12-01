@@ -279,6 +279,7 @@ export function specTargets(s, who, spec) {
     case 'ownSpent': return creaturesOf(s, who).filter(({ card }) => card.spent).map(({ space }) => ({ who, space }));
     case 'ownSpentLocation': return areaTargets(s, who, (c) => c.spent);
     case 'enemyUpTo4': return creaturesOf(s, foe).filter(({ card }) => card.level <= 4).map(({ space }) => ({ who: foe, space }));
+    case 'enemyUpTo6': return creaturesOf(s, foe).filter(({ card }) => card.level <= 6).map(({ space }) => ({ who: foe, space }));
     case 'enemyOrWarlord': return [...creaturesOf(s, foe).map(({ space }) => ({ who: foe, space })), { who: foe, warlord: true }];
     case 'otherEnemy': {
       // (A React to an attack: another enemy creature than the attacker; with none, it still deals its damage to the attacker.)
@@ -637,6 +638,8 @@ const ACTIONS = {
     p.discard.push(card);
     s.reactWindow = null;
     drainTriggers(s);
+    // (Stage BP1b, rule 3: a Foresee the React started is chosen at once; the attack it answered waits for that choice.)
+    if (s.choices?.length) { s.choices[s.choices.length - 1].resume = w.pending; return; }
     resolvePending(s, w.pending);
   },
 
@@ -731,6 +734,12 @@ const ACTIONS = {
     emit(s, 'foreseen', { who, top: top.length, bottom: bottom.length, name: c.name });
     log(s, `${NAME[who]} put ${top.length} back on top and ${bottom.length} on the bottom of their Draw Pile.`);
     if (c.rest?.length) runEffect(s, c.ctx, c.rest);
+    // (Stage BP1b, rule 3: then the action the React answered resolves.)
+    if (c.resume) {
+      drainTriggers(s);
+      if (s.choices?.length) s.choices[s.choices.length - 1].resume = c.resume;
+      else resolvePending(s, c.resume);
+    }
   },
 
   // 8: pay 1 Energy to keep a card in hand through Dusk; draw one fewer at the next Dawn.
@@ -965,6 +974,8 @@ function afterHit(s, by, to, dealt) {
     const wl = c.drainWarlord ? Math.min(dealt, s.players[by.who].warlordDamage) : 0;
     if (wl) s.players[by.who].warlordDamage -= wl;
     emit(s, 'drain', { who: by.who, space: by.space, uid: c.uid, from: { who: to.who, space: to.space, uid: to.card.uid }, healed: c.currentHealth - before, warlord: wl });
+    // (Stage BP1b, Hester's Prime, docs/61: each time Drain heals it, you gain that much Renown.)
+    if (c.drainRenown && c.currentHealth > before) gainRenown(s, by.who, c.currentHealth - before, 'drain', `${c.name}'s Drain`);
     log(s, `${c.name}'s Drain heals it ${c.currentHealth - before}${wl ? ` and its Warlord ${wl}` : ''}.`);
   }
 }
@@ -1057,6 +1068,8 @@ export function runEffect(s, ctx, ops) {
       if (o.op === 'energy') { p.baseEnergy += n; emit(s, 'energy', { who: ctx.who, amount: n, name: ctx.name, kind: ctx.kind }); }
       if (o.op === 'reduce' && ctx.pending?.type === 'attack') ctx.pending.reduce = (ctx.pending.reduce ?? 0) + n;
       if (o.op === 'gold') gainGold(s, ctx.who, n, ctx.name);
+      // (Stage BP1b: gain Renown, as the Campaign Orders of docs/65 do.)
+      if (o.op === 'renown') gainRenown(s, ctx.who, n, 'effect', ctx.name);
       // Stage N: Glass Veil's React ("the attack does nothing"); an On Attack's extra damage when its condition holds.
       if (o.op === 'cancel' && ctx.pending?.type === 'attack') ctx.pending.cancelled = true;
       if (o.op === 'attackBonus' && ctx.pending?.type === 'attack' && attackCondition(s, ctx.pending, o.when)) {

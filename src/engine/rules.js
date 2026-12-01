@@ -21,8 +21,6 @@ export const RULES = Object.freeze({
   legendaryLevel: 8,        // 7
   legendaryWidth: 2,        // 7.2 (stage U): a Legendary takes 2 spaces, with its own 2-lane Location (3 in stage R)
   monsterWidth: 2,          // 7.3 (stage U, decided by Elliott, 29 November 2026): every Monster takes 2 spaces
-  monsterAttack: 1,         // 7.3 (stage U): Monsters get +1 Attack and +2 Health over the stat curve, at every Level
-  monsterHealth: 2,
   lastBattleRound: 10,      // 11
   lastBattleRenown: 70,     // 11
 });
