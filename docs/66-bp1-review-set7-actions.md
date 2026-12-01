@@ -2,9 +2,9 @@
 
 All 17 Actions, mode by mode. Budget = 2 × cost, React − 0.5 (docs/58). Mode costs may run 0–5, React cheapest, then Adapt, then Strat; two modes may share a cost.
 
-**Pacing:** the average mode cost goes from 1.94 to 1.88. Several weak Adapt and Strat modes became cheaper rather than bigger (Second Wind, Siege Ladders, Smoke and Mirrors, Hunter's Snare, Night Raid), and three over-strong Reacts now cost 2 (Glass Veil, Chain Lightning, Volley, Sanctuary).
+**Pacing:** the average mode cost goes from 1.94 to 1.88. Several weak Adapt and Strat modes became cheaper rather than bigger (Second Wind, Siege Ladders, Smoke and Mirrors, Hunter's Snare, Night Raid), and four over-strong Reacts now cost 2 (Glass Veil, Chain Lightning, Volley, Sanctuary).
 
-**Checked with the audit tool's own scoring:** every mode is within ±0.5 VP of its budget.
+**Checked with the audit tool's own scoring, plus the hand pricing below:** every mode is within ±0.5 VP of its budget.
 
 ## Pricing points needing approval
 
