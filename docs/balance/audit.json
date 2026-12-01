@@ -3117,10 +3117,10 @@
    "cost": 4,
    "attack": 4,
    "health": 6,
-   "value": 11.75,
+   "value": 13.25,
    "budget": 12,
-   "diff": -0.25,
-   "fits": 4,
+   "diff": 1.25,
+   "fits": 5,
    "maxCost": 6,
    "abilities": 3,
    "parts": [
@@ -3138,13 +3138,11 @@
     ],
     [
      "Prime: On summon",
-     0
+     1.5
     ]
    ],
-   "unpriced": [
-    "scope: side (eachOwnOther)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "shield"
    ],
@@ -3437,10 +3435,10 @@
    "cost": 1,
    "attack": 1,
    "health": 1,
-   "value": 2,
+   "value": 3.25,
    "budget": 4,
-   "diff": -2,
-   "fits": 0,
+   "diff": -0.75,
+   "fits": 1,
    "maxCost": 2,
    "abilities": 1,
    "parts": [
@@ -3450,13 +3448,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3475,10 +3471,10 @@
    "cost": 1,
    "attack": 2,
    "health": 1,
-   "value": 3,
+   "value": 4.25,
    "budget": 4,
-   "diff": -1,
-   "fits": 0,
+   "diff": 0.25,
+   "fits": 1,
    "maxCost": 3,
    "abilities": 1,
    "parts": [
@@ -3488,13 +3484,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3513,10 +3507,10 @@
    "cost": 2,
    "attack": 3,
    "health": 1,
-   "value": 4,
+   "value": 5.25,
    "budget": 6,
-   "diff": -2,
-   "fits": 1,
+   "diff": -0.75,
+   "fits": 2,
    "maxCost": 4,
    "abilities": 1,
    "parts": [
@@ -3526,13 +3520,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3551,10 +3543,10 @@
    "cost": 2,
    "attack": 3,
    "health": 2,
-   "value": 5,
+   "value": 6.25,
    "budget": 6,
-   "diff": -1,
-   "fits": 1,
+   "diff": 0.25,
+   "fits": 2,
    "maxCost": 5,
    "abilities": 1,
    "parts": [
@@ -3564,13 +3556,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3589,10 +3579,10 @@
    "cost": 3,
    "attack": 5,
    "health": 3,
-   "value": 8,
+   "value": 10,
    "budget": 10,
-   "diff": -2,
-   "fits": 2,
+   "diff": 0,
+   "fits": 3,
    "maxCost": 6,
    "abilities": 2,
    "parts": [
@@ -3602,18 +3592,15 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ],
     [
      "Prime: On summon",
-     0
+     0.75
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus",
-    "effect: spend"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3632,10 +3619,10 @@
    "cost": 3,
    "attack": 4,
    "health": 3,
-   "value": 7,
+   "value": 8.25,
    "budget": 8,
-   "diff": -1,
-   "fits": 2,
+   "diff": 0.25,
+   "fits": 3,
    "maxCost": 7,
    "abilities": 1,
    "parts": [
@@ -3645,13 +3632,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -3796,10 +3781,10 @@
    "cost": 3,
    "attack": 4,
    "health": 4,
-   "value": 10.13,
+   "value": 14.63,
    "budget": 10,
-   "diff": 0.13,
-   "fits": 3,
+   "diff": 4.63,
+   "fits": 5,
    "maxCost": 5,
    "abilities": 3,
    "parts": [
@@ -3817,13 +3802,11 @@
     ],
     [
      "Prime: On summon",
-     0
+     4.5
     ]
    ],
-   "unpriced": [
-    "effect: fullHeal"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -4528,9 +4511,9 @@
    "cost": 3,
    "attack": 4,
    "health": 4,
-   "value": 9.5,
+   "value": 11,
    "budget": 10,
-   "diff": -0.5,
+   "diff": 1,
    "fits": 3,
    "maxCost": 5,
    "abilities": 2,
@@ -4545,13 +4528,11 @@
     ],
     [
      "Prime: On summon",
-     0
+     1.5
     ]
    ],
-   "unpriced": [
-    "scope: side (eachOwnOther)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "dusk"
@@ -5038,10 +5019,10 @@
    "cost": 4,
    "attack": 4,
    "health": 8,
-   "value": 14.75,
+   "value": 17,
    "budget": 15,
-   "diff": -0.25,
-   "fits": 4,
+   "diff": 2,
+   "fits": 5,
    "maxCost": 6,
    "abilities": 4,
    "parts": [
@@ -5059,17 +5040,15 @@
     ],
     [
      "On summon",
-     0
+     2.25
     ],
     [
      "Prime: armour",
      0.75
     ]
    ],
-   "unpriced": [
-    "effect: spend"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "chill",
     "ward"
@@ -5091,10 +5070,10 @@
    "cost": 4,
    "attack": 4,
    "health": 7,
-   "value": 13,
+   "value": 15.25,
    "budget": 13,
-   "diff": 0,
-   "fits": 4,
+   "diff": 2.25,
+   "fits": 5,
    "maxCost": 7,
    "abilities": 3,
    "parts": [
@@ -5112,13 +5091,11 @@
     ],
     [
      "On summon",
-     0
+     2.25
     ]
    ],
-   "unpriced": [
-    "effect: spend"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "chill",
     "ward"
@@ -5360,10 +5337,10 @@
    "cost": 5,
    "attack": 5,
    "health": 10,
-   "value": 15,
+   "value": 17.25,
    "budget": 17,
-   "diff": -2,
-   "fits": 4,
+   "diff": 0.25,
+   "fits": 5,
    "maxCost": 7,
    "abilities": 1,
    "parts": [
@@ -5373,13 +5350,11 @@
     ],
     [
      "On summon",
-     0
+     2.25
     ]
    ],
-   "unpriced": [
-    "effect: spend"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "summon"
@@ -10435,10 +10410,10 @@
    "cost": 3,
    "attack": 4,
    "health": 4,
-   "value": 12,
+   "value": 15,
    "budget": 10,
-   "diff": 2,
-   "fits": 4,
+   "diff": 5,
+   "fits": 5,
    "maxCost": 6,
    "abilities": 4,
    "parts": [
@@ -10460,13 +10435,11 @@
     ],
     [
      "Prime: On summon",
-     0
+     3
     ]
    ],
-   "unpriced": [
-    "scope: side (eachOwnOther)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "inspire",
     "ward"
@@ -12527,10 +12500,10 @@
    "cost": 1,
    "attack": 1,
    "health": 2,
-   "value": 4,
+   "value": 7,
    "budget": 4,
-   "diff": 0,
-   "fits": 1,
+   "diff": 3,
+   "fits": 2,
    "maxCost": 2,
    "abilities": 2,
    "parts": [
@@ -12544,13 +12517,11 @@
     ],
     [
      "On dawn",
-     0
+     3
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -12571,10 +12542,10 @@
    "cost": 2,
    "attack": 2,
    "health": 4,
-   "value": 7.5,
+   "value": 10.5,
    "budget": 8,
-   "diff": -0.5,
-   "fits": 2,
+   "diff": 2.5,
+   "fits": 3,
    "maxCost": 3,
    "abilities": 3,
    "parts": [
@@ -12588,17 +12559,15 @@
     ],
     [
      "On dawn",
-     0
+     3
     ],
     [
      "Prime: shroud",
      0.5
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -12619,10 +12588,10 @@
    "cost": 2,
    "attack": 1,
    "health": 4,
-   "value": 6,
+   "value": 9,
    "budget": 6,
-   "diff": 0,
-   "fits": 2,
+   "diff": 3,
+   "fits": 3,
    "maxCost": 4,
    "abilities": 2,
    "parts": [
@@ -12636,13 +12605,11 @@
     ],
     [
      "On dawn",
-     0
+     3
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -12663,10 +12630,10 @@
    "cost": 3,
    "attack": 2,
    "health": 4,
-   "value": 7,
+   "value": 10,
    "budget": 8,
-   "diff": -1,
-   "fits": 2,
+   "diff": 2,
+   "fits": 4,
    "maxCost": 5,
    "abilities": 2,
    "parts": [
@@ -12680,13 +12647,11 @@
     ],
     [
      "On dawn",
-     0
+     3
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -12707,10 +12672,10 @@
    "cost": 3,
    "attack": 2,
    "health": 5,
-   "value": 8,
+   "value": 15.5,
    "budget": 8,
-   "diff": 0,
-   "fits": 3,
+   "diff": 7.5,
+   "fits": 6,
    "maxCost": 6,
    "abilities": 2,
    "parts": [
@@ -12724,13 +12689,11 @@
     ],
     [
      "On dawn",
-     0
+     7.5
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -12751,10 +12714,10 @@
    "cost": 4,
    "attack": 3,
    "health": 5,
-   "value": 9,
+   "value": 16.5,
    "budget": 10,
-   "diff": -1,
-   "fits": 3,
+   "diff": 6.5,
+   "fits": 7,
    "maxCost": 7,
    "abilities": 2,
    "parts": [
@@ -12768,13 +12731,11 @@
     ],
     [
      "On dawn",
-     0
+     7.5
     ]
    ],
-   "unpriced": [
-    "scope: beside (eachBeside)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "ward"
    ],
@@ -13465,9 +13426,9 @@
    "cost": 4,
    "attack": 5,
    "health": 6,
-   "value": 15,
+   "value": 15.75,
    "budget": 15,
-   "diff": 0,
+   "diff": 0.75,
    "fits": 4,
    "maxCost": 6,
    "abilities": 4,
@@ -13490,13 +13451,11 @@
     ],
     [
      "Prime: On summon",
-     0
+     0.75
     ]
    ],
-   "unpriced": [
-    "effect: spend"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "veiled",
     "drain"
@@ -13892,13 +13851,11 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 0,
+     "value": 1.5,
      "budget": 1.5,
-     "diff": -1.5,
-     "unpriced": [
-      "effect: reduce"
-     ],
-     "partial": true
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "adapt",
@@ -13910,8 +13867,8 @@
      "partial": false
     }
    ],
-   "spread": 0.5,
-   "partial": true
+   "spread": 1,
+   "partial": false
   },
   {
    "type": "Action",
@@ -13921,28 +13878,24 @@
     {
      "mode": "adapt",
      "cost": 1,
-     "value": 0,
+     "value": 1.5,
      "budget": 2,
-     "diff": -2,
-     "unpriced": [
-      "effect: spend"
-     ],
-     "partial": true
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "strat",
      "cost": 2,
-     "value": 0,
+     "value": 2.25,
      "budget": 4,
-     "diff": -4,
-     "unpriced": [
-      "effect: spend"
-     ],
-     "partial": true
+     "diff": -1.75,
+     "unpriced": [],
+     "partial": false
     }
    ],
-   "spread": 2,
-   "partial": true
+   "spread": 1.25,
+   "partial": false
   },
   {
    "type": "Action",
@@ -13970,17 +13923,15 @@
     {
      "mode": "strat",
      "cost": 3,
-     "value": 0,
+     "value": 7.5,
      "budget": 6,
-     "diff": -6,
-     "unpriced": [
-      "scope: side (eachOwn)"
-     ],
-     "partial": true
+     "diff": 1.5,
+     "unpriced": [],
+     "partial": false
     }
    ],
-   "spread": 6.5,
-   "partial": true
+   "spread": 2.5,
+   "partial": false
   },
   {
    "type": "Event",
@@ -14115,12 +14066,11 @@
    "name": "Mistveil Marshes",
    "width": 4,
    "rounds": 2,
-   "value": 0,
+   "value": 0.75,
    "budget": null,
    "diff": null,
    "unpriced": [
-    "Location budget",
-    "effect: dawnHeal"
+    "Location budget"
    ],
    "partial": true
   },
@@ -14186,13 +14136,11 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 0,
+     "value": 1,
      "budget": 1.5,
-     "diff": -1.5,
-     "unpriced": [
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "adapt",
@@ -14213,8 +14161,8 @@
      "partial": false
     }
    ],
-   "spread": 1,
-   "partial": true
+   "spread": 2,
+   "partial": false
   },
   {
    "type": "Action",
@@ -14224,12 +14172,11 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 0,
+     "value": 3,
      "budget": 1.5,
-     "diff": -1.5,
+     "diff": 1.5,
      "unpriced": [
-      "effect: returnHand (the creature's Level isn't fixed)",
-      "effect: cancel"
+      "effect: returnHand (the creature's Level isn't fixed)"
      ],
      "partial": true
     },
@@ -14254,7 +14201,7 @@
      "partial": true
     }
    ],
-   "spread": 6,
+   "spread": 7.5,
    "partial": true
   },
   {
@@ -14262,15 +14209,13 @@
    "id": "war-drums",
    "name": "War Drums",
    "release": 1,
-   "value": 0,
+   "value": 1.5,
    "budget": 2.5,
-   "diff": -2.5,
-   "favour": 0,
+   "diff": -1,
+   "favour": 2.25,
    "favourBudget": 1.25,
-   "unpriced": [
-    "scope: side (eachOwn)"
-   ],
-   "partial": true
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Campaign",
@@ -14338,28 +14283,24 @@
     {
      "mode": "adapt",
      "cost": 2,
-     "value": -1,
+     "value": 0.5,
      "budget": 4,
-     "diff": -5,
-     "unpriced": [
-      "effect: spend"
-     ],
-     "partial": true
+     "diff": -3.5,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "strat",
      "cost": 3,
-     "value": 0,
+     "value": 2.25,
      "budget": 6,
-     "diff": -6,
-     "unpriced": [
-      "effect: spend"
-     ],
-     "partial": true
+     "diff": -3.75,
+     "unpriced": [],
+     "partial": false
     }
    ],
-   "spread": 7,
-   "partial": true
+   "spread": 4.75,
+   "partial": false
   },
   {
    "type": "Action",
@@ -14478,13 +14419,11 @@
    "name": "The Siege of Greywater",
    "length": "Mid-length",
    "cost": 2,
-   "value": 0,
+   "value": 1.5,
    "budget": 6.5,
-   "diff": -6.5,
-   "unpriced": [
-    "scope: side (eachOwn)"
-   ],
-   "partial": true
+   "diff": -5,
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Campaign Creature",
@@ -14499,7 +14438,7 @@
    "cost": 3,
    "attack": 5,
    "health": 4,
-   "value": 9,
+   "value": 10.25,
    "budget": null,
    "diff": null,
    "fits": null,
@@ -14512,13 +14451,11 @@
     ],
     [
      "On attack",
-     0
+     1.25
     ]
    ],
-   "unpriced": [
-    "effect: attackBonus"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [],
    "triggers": [
     "attack"
@@ -14670,12 +14607,11 @@
    "name": "The Sunlit Shrine",
    "width": 3,
    "rounds": 3,
-   "value": 0,
+   "value": 1.5,
    "budget": null,
    "diff": null,
    "unpriced": [
-    "Location budget",
-    "effect: dawnHeal"
+    "Location budget"
    ],
    "partial": true
   },
@@ -14747,15 +14683,13 @@
    "id": "knives-in-the-dark",
    "name": "Knives in the Dark",
    "release": 1,
-   "value": 2.5,
+   "value": 4,
    "budget": 2.5,
-   "diff": 0,
-   "favour": 1.88,
+   "diff": 1.5,
+   "favour": 4.69,
    "favourBudget": 1.25,
-   "unpriced": [
-    "effect: spend"
-   ],
-   "partial": true
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Location",
@@ -14763,12 +14697,11 @@
    "name": "The Drowned Reach",
    "width": 2,
    "rounds": null,
-   "value": 0,
+   "value": 1.5,
    "budget": null,
    "diff": null,
    "unpriced": [
-    "Location budget",
-    "effect: duskDamage"
+    "Location budget"
    ],
    "partial": true
   },
@@ -14780,13 +14713,11 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 1,
+     "value": 1.5,
      "budget": 1.5,
-     "diff": -0.5,
-     "unpriced": [
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "adapt",
@@ -14802,16 +14733,14 @@
     {
      "mode": "strat",
      "cost": 3,
-     "value": 3.75,
+     "value": 4.5,
      "budget": 6,
-     "diff": -2.25,
-     "unpriced": [
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": -1.5,
+     "unpriced": [],
+     "partial": false
     }
    ],
-   "spread": 2.25,
+   "spread": 1.5,
    "partial": true
   },
   {
@@ -14962,12 +14891,11 @@
    "name": "The Weeping Mere",
    "width": 2,
    "rounds": null,
-   "value": 0,
+   "value": 1,
    "budget": null,
    "diff": null,
    "unpriced": [
-    "Location budget",
-    "effect: noHeal"
+    "Location budget"
    ],
    "partial": true
   },
@@ -14988,13 +14916,11 @@
     {
      "mode": "adapt",
      "cost": 2,
-     "value": 0,
+     "value": 1.5,
      "budget": 4,
-     "diff": -4,
-     "unpriced": [
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": -2.5,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "strat",
@@ -15007,7 +14933,7 @@
     }
    ],
    "spread": 2.75,
-   "partial": true
+   "partial": false
   },
   {
    "type": "Action",
@@ -15017,39 +14943,33 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 1,
+     "value": 1.5,
      "budget": 1.5,
-     "diff": -0.5,
-     "unpriced": [
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "adapt",
      "cost": 2,
-     "value": 0,
+     "value": 1,
      "budget": 4,
-     "diff": -4,
-     "unpriced": [
-      "effect: veil"
-     ],
-     "partial": true
+     "diff": -3,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "strat",
      "cost": 3,
-     "value": 0,
+     "value": 1.5,
      "budget": 6,
-     "diff": -6,
-     "unpriced": [
-      "effect: veil"
-     ],
-     "partial": true
+     "diff": -4.5,
+     "unpriced": [],
+     "partial": false
     }
    ],
-   "spread": 5.5,
-   "partial": true
+   "spread": 4.5,
+   "partial": false
   },
   {
    "type": "Event",
@@ -15096,13 +15016,11 @@
    "name": "The Drowned Fleet",
    "length": "Mid-length",
    "cost": 2,
-   "value": 0,
+   "value": 1,
    "budget": 6.5,
-   "diff": -6.5,
-   "unpriced": [
-    "effect: tempKeyword"
-   ],
-   "partial": true
+   "diff": -5.5,
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Campaign Creature",
@@ -15223,15 +15141,13 @@
    "id": "harvest-festival",
    "name": "Harvest Festival",
    "release": 1,
-   "value": 0,
+   "value": 4.5,
    "budget": 2.5,
-   "diff": -2.5,
-   "favour": 1.5,
+   "diff": 2,
+   "favour": 4.88,
    "favourBudget": 1.25,
-   "unpriced": [
-    "scope: side (eachOwn)"
-   ],
-   "partial": true
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Item",
@@ -15239,13 +15155,11 @@
    "name": "Hoarfrost Wand",
    "kind": "Held",
    "price": 4,
-   "value": 1.6,
+   "value": 2.4,
    "budget": 6,
-   "diff": -4.4,
-   "unpriced": [
-    "effect: attackKind"
-   ],
-   "partial": true
+   "diff": -3.6,
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Item",
@@ -15265,12 +15179,11 @@
    "name": "The Hollow Hills",
    "width": 2,
    "rounds": 3,
-   "value": 0,
+   "value": 1,
    "budget": null,
    "diff": null,
    "unpriced": [
-    "Location budget",
-    "effect: defeatDraw"
+    "Location budget"
    ],
    "partial": true
   },
@@ -15302,17 +15215,16 @@
     {
      "mode": "strat",
      "cost": 3,
-     "value": 0,
+     "value": 1.5,
      "budget": 6,
-     "diff": -6,
+     "diff": -4.5,
      "unpriced": [
-      "scope: side damage (eachEnemy)",
-      "scope: side (eachOwn)"
+      "scope: side damage (eachEnemy)"
      ],
      "partial": true
     }
    ],
-   "spread": 5.75,
+   "spread": 4.25,
    "partial": true
   },
   {
@@ -15323,41 +15235,33 @@
     {
      "mode": "react",
      "cost": 1,
-     "value": 0,
+     "value": 3,
      "budget": 1.5,
-     "diff": -1.5,
-     "unpriced": [
-      "effect: noDamage"
-     ],
-     "partial": true
+     "diff": 1.5,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "adapt",
      "cost": 2,
-     "value": 0,
+     "value": 1,
      "budget": 4,
-     "diff": -4,
-     "unpriced": [
-      "effect: tempKeyword",
-      "effect: tempGuard"
-     ],
-     "partial": true
+     "diff": -3,
+     "unpriced": [],
+     "partial": false
     },
     {
      "mode": "strat",
      "cost": 3,
-     "value": 0,
+     "value": 5.25,
      "budget": 6,
-     "diff": -6,
-     "unpriced": [
-      "effect: fullHeal",
-      "effect: tempKeyword"
-     ],
-     "partial": true
+     "diff": -0.75,
+     "unpriced": [],
+     "partial": false
     }
    ],
    "spread": 4.5,
-   "partial": true
+   "partial": false
   },
   {
    "type": "Event",
@@ -15377,16 +15281,13 @@
    "id": "stampede",
    "name": "Stampede",
    "release": 1,
-   "value": 0,
+   "value": 1.5,
    "budget": 2.5,
-   "diff": -2.5,
-   "favour": 0,
+   "diff": -1,
+   "favour": 2.25,
    "favourBudget": 1.25,
-   "unpriced": [
-    "effect: tempKeyword",
-    "scope: side (eachOwn)"
-   ],
-   "partial": true
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Item",
@@ -15420,13 +15321,11 @@
    "name": "The Realms United",
    "length": "Long",
    "cost": 2,
-   "value": 0,
+   "value": 1.5,
    "budget": 7,
-   "diff": -7,
-   "unpriced": [
-    "scope: side (eachOwn)"
-   ],
-   "partial": true
+   "diff": -5.5,
+   "unpriced": [],
+   "partial": false
   },
   {
    "type": "Campaign Creature",
@@ -15441,7 +15340,7 @@
    "cost": 4,
    "attack": 5,
    "health": 5,
-   "value": 14,
+   "value": 20,
    "budget": null,
    "diff": null,
    "fits": null,
@@ -15462,13 +15361,11 @@
     ],
     [
      "On summon",
-     0
+     6
     ]
    ],
-   "unpriced": [
-    "scope: side (eachOwnOther)"
-   ],
-   "partial": true,
+   "unpriced": [],
+   "partial": false,
    "keywords": [
     "inspire",
     "ward"
@@ -15483,29 +15380,6 @@
   "Prime extra: chooseBoth": [
    "Maren"
   ],
-  "scope: side (eachOwnOther)": [
-   "Aelinor, Voice of the Realms",
-   "Grusha",
-   "Hilde",
-   "Oriel"
-  ],
-  "effect: attackBonus": [
-   "Brannoc, the Siegebreaker",
-   "Vessa"
-  ],
-  "effect: spend": [
-   "Fathomless Dread",
-   "Hunter's Snare",
-   "Knives in the Dark",
-   "Night Raid",
-   "Rime Colossus",
-   "The Deepmaw",
-   "Vessa"
-  ],
-  "effect: fullHeal": [
-   "Sanctuary",
-   "Tamsin"
-  ],
   "Prime extra: drainWarlord": [
    "Hester"
   ],
@@ -15517,9 +15391,6 @@
   ],
   "Prime extra: besideToo": [
    "Quill"
-  ],
-  "scope: beside (eachBeside)": [
-   "Aveline"
   ],
   "Location budget": [
    "Emberfall Ruins",
@@ -15536,66 +15407,17 @@
    "The Thundering Plains",
    "The Weeping Mere"
   ],
-  "effect: reduce": [
-   "Parry"
-  ],
-  "scope: side (eachOwn)": [
-   "Harvest Festival",
-   "Mending Prayer",
-   "Stampede",
-   "The Realms United",
-   "The Siege of Greywater",
-   "Volley",
-   "War Drums"
-  ],
-  "effect: dawnHeal": [
-   "Mistveil Marshes",
-   "The Sunlit Shrine"
-  ],
-  "effect: tempKeyword": [
-   "Blood Pact",
-   "Sanctuary",
-   "Shield Wall",
-   "Siege Ladders",
-   "Smoke and Mirrors",
-   "Stampede",
-   "The Drowned Fleet"
-  ],
   "effect: returnHand (the creature's Level isn't fixed)": [
    "Glass Veil"
   ],
-  "effect: cancel": [
-   "Glass Veil"
-  ],
-  "effect: duskDamage": [
-   "The Drowned Reach"
-  ],
   "Action mode: an Exerted alternative": [
    "Blood Pact"
-  ],
-  "effect: noHeal": [
-   "The Weeping Mere"
-  ],
-  "effect: veil": [
-   "Smoke and Mirrors"
-  ],
-  "effect: attackKind": [
-   "Hoarfrost Wand"
-  ],
-  "effect: defeatDraw": [
-   "The Hollow Hills"
   ],
   "scope: beside damage (besideChosen)": [
    "Volley"
   ],
   "scope: side damage (eachEnemy)": [
    "Volley"
-  ],
-  "effect: noDamage": [
-   "Sanctuary"
-  ],
-  "effect: tempGuard": [
-   "Sanctuary"
   ]
  }
 }

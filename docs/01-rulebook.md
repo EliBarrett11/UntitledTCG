@@ -512,6 +512,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 *Built from docs/57, docs/49 and docs/51, with the readings found while building (89–106).*
 
 89. **When Foresee is chosen.** The Foresee choice comes once everything else set off by that action has resolved (other triggers, and the attack a React answered). Its player chooses before anyone acts again, and the rest of its effect ("then draw 1 card") resolves after the choice. The other player sees only that a Foresee is being chosen, and how many cards.
+    - **Changed by Elliott (1 December 2026), to build in Balance Patch 1:** the Foresee choice is made **as soon as Foresee resolves, before anything else happens** (the attack a React answered waits for it). This replaces the timing above.
 90. **Foresee with no Draw Pile** looks at nothing: the Discard Pile isn't shuffled in to look at.
 91. **Two Foresees waiting at once** are chosen in the order they arose.
 92. **Returning from the Released Pile.**

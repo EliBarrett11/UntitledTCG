@@ -12,6 +12,10 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
+| Aveline, Dawnlight Lightbearer (L6) | 15.5 | 8 | +7.5 | cost 3, fits 6 |
+| Aveline, Dawnlight Lightbearer (L7) | 16.5 | 10 | +6.5 | cost 4, fits 7 |
+| Oriel, Reedsong Tidesinger (L6, Prime) | 15 | 10 | +5 | cost 3, fits 5 |
+| Tamsin, Hearthmoor Keeper (L5, Prime) | 14.63 | 10 | +4.63 | cost 3, fits 5 |
 | Elowen, Duskmere Sibyl (L6, Prime) | 14.5 | 10 | +4.5 | cost 3, fits 5 |
 | Corvin, Archmagus of the Ashen Spire (L8) | 13.75 | 10 | +3.75 | cost 4, fits 6 |
 | Posy, Tealeaf Diviner (L4, Prime) | 11.75 | 8 | +3.75 | cost 2, fits 4 |
@@ -21,6 +25,8 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Vaelith, Thornpact Briarlord (L8) | 13.1 | 10 | +3.1 | cost 4, fits 6 |
 | Brakka, Rimeguard Warchief (L8) | 13 | 10 | +3 | cost 4, fits 5 |
 | Quill, Starglass Astromancer (L6, Prime) *(partial)* | 13 | 10 | +3 | cost 3, fits 4 |
+| Aveline, Dawnlight Novice (L2) | 7 | 4 | +3 | cost 1, fits 2 |
+| Aveline, Dawnlight Priestess (L4) | 9 | 6 | +3 | cost 2, fits 3 |
 | Corvin, Archmagus of the Ashen Spire (L7) | 12.75 | 10 | +2.75 | cost 4, fits 5 |
 | Cairn Revenant (L6, Prime) | 15.75 | 13 | +2.75 | cost 3, fits 4 |
 | Durgan, Hammerchant Skald (L6) | 10.75 | 8 | +2.75 | cost 3, fits 4 |
@@ -29,14 +35,8 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Neris, Deepmother (L6) | 10.5 | 8 | +2.5 | cost 3, fits 4 |
 | Mott, Lichlamp Mourner (L4) | 8.5 | 6 | +2.5 | cost 2, fits 3 |
 | Mott, Lichlamp Gravelord (L6) | 10.5 | 8 | +2.5 | cost 3, fits 4 |
+| Aveline, Dawnlight Novice (L3, Prime) | 10.5 | 8 | +2.5 | cost 2, fits 3 |
 | Tobin, Hearthbell Abbot (L7) | 12.38 | 10 | +2.38 | cost 4, fits 5 |
-| Cairnlight Shade (L4, Prime) | 13.31 | 11 | +2.31 | cost 2, fits 3 |
-| Brenna, Deepforge Priest (L4) | 8.25 | 6 | +2.25 | cost 2, fits 3 |
-| Brenna, Deepforge High Priest (L6, Prime) | 12.25 | 10 | +2.25 | cost 3, fits 4 |
-| Mossback Ancient (L8, Prime) | 17.25 | 15 | +2.25 | cost 4, fits 5 |
-| Tamsin, Hearthmoor Matriarch (L6) | 10.25 | 8 | +2.25 | cost 3, fits 4 |
-| Neris, Deepmother (L7, Prime) | 14.25 | 12 | +2.25 | cost 4, fits 5 |
-| Posy, Tealeaf Oracle (L6) | 10.25 | 8 | +2.25 | cost 3, fits 4 |
 
 **Most under:**
 
@@ -48,10 +48,6 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Maren, Lanternhall Busker (L3) | 3 | 6 | -3 | cost 2, fits 0 |
 | Gloamtide Horror (L7) | 10.5 | 13 | -2.5 | cost 4, fits 3 |
 | Gloamtide Maw (L5, Prime) *(partial)* | 10.5 | 13 | -2.5 | cost 3, fits 2 |
-| The Deepmaw (L8, Prime) *(partial)* | 15 | 17 | -2 | cost 5, fits 4 |
-| Vessa, Nightglass Shadowmaster (L5, Prime) *(partial)* | 8 | 10 | -2 | cost 3, fits 2 |
-| Vessa, Nightglass Blade (L3) *(partial)* | 4 | 6 | -2 | cost 2, fits 1 |
-| Vessa, Nightglass Cutthroat (L1) *(partial)* | 2 | 4 | -2 | cost 1, fits 0 |
 | Maren, Lanternhall Loremaster (L6) | 6 | 8 | -2 | cost 3, fits 2 |
 | Maren, Lanternhall Minstrel (L4, Prime) *(partial)* | 6 | 8 | -2 | cost 2, fits 1 |
 | Maren, Lanternhall Busker (L2) | 2 | 4 | -2 | cost 1, fits 0 |
@@ -67,6 +63,10 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Frosthewn Giant (L5) | 9.75 | 11 | -1.25 | cost 3, fits 2 |
 | Frosthewn Youngling (L3) | 7.75 | 9 | -1.25 | cost 2, fits 1 |
 | Fennick, Hollowfoot Guildmaster (L5) | 6.75 | 8 | -1.25 | cost 3, fits 2 |
+| Barrow Wisp (L3) | 7.94 | 9 | -1.06 | cost 2, fits 1 |
+| Fathomless Spawn (L3) | 8 | 9 | -1 | cost 2, fits 1 |
+| Stormcrest Hatchling (L3) | 8 | 9 | -1 | cost 2, fits 1 |
+| Bramblehog Hoglet (L1) | 6 | 7 | -1 | cost 1, fits 0 |
 
 ### Actions (49 lines)
 
@@ -74,15 +74,21 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
+| Mending Prayer · strat (3) | 7.5 | 6 | +1.5 |  |
+| Glass Veil · react (1) *(partial)* | 3 | 1.5 | +1.5 |  |
+| Sanctuary · react (1) | 3 | 1.5 | +1.5 |  |
 | Hunter's Snare · react (1) | 2.5 | 1.5 | +1 |  |
 | Chain Lightning · react (1) | 2.5 | 1.5 | +1 |  |
 | Wild Growth · react (1) | 2.5 | 1.5 | +1 |  |
 | Foresight · adapt (2) | 4.75 | 4 | +0.75 |  |
 | Mending Prayer · react (1) | 2 | 1.5 | +0.5 |  |
 | Firebolt · strat (3) | 6.25 | 6 | +0.25 |  |
+| Parry · react (1) | 1.5 | 1.5 | 0 |  |
 | Glass Veil · adapt (2) | 4 | 4 | 0 |  |
 | Second Wind · react (1) | 1.5 | 1.5 | 0 |  |
+| Blood Pact · react (1) | 1.5 | 1.5 | 0 |  |
 | Blood Pact · adapt (2) *(partial)* | 4 | 4 | 0 |  |
+| Smoke and Mirrors · react (1) | 1.5 | 1.5 | 0 |  |
 | Foresight · react (1) | 1.5 | 1.5 | 0 |  |
 | Foresight · strat (3) | 6 | 6 | 0 |  |
 | Frost Lance · react (1) | 1.5 | 1.5 | 0 |  |
@@ -91,44 +97,38 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Firebolt · react (1) | 1.25 | 1.5 | -0.25 |  |
 | Firebolt · adapt (2) | 3.75 | 4 | -0.25 |  |
 | Volley · react (1) *(partial)* | 1.25 | 1.5 | -0.25 |  |
-| Chain Lightning · adapt (2) | 3.5 | 4 | -0.5 |  |
-| Blood Pact · react (1) *(partial)* | 1 | 1.5 | -0.5 |  |
-| Smoke and Mirrors · react (1) *(partial)* | 1 | 1.5 | -0.5 |  |
-| Parry · adapt (1) | 1 | 2 | -1 |  |
-| Mending Prayer · adapt (2) | 3 | 4 | -1 |  |
-| Parry · react (1) *(partial)* | 0 | 1.5 | -1.5 |  |
-| Shield Wall · react (1) *(partial)* | 0 | 1.5 | -1.5 |  |
-| Shield Wall · strat (3) | 4.5 | 6 | -1.5 |  |
+| Night Raid · adapt (1) | 1.5 | 2 | -0.5 |  |
+| Shield Wall · react (1) | 1 | 1.5 | -0.5 |  |
 
 **Most under:**
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
-| Sanctuary · strat (3) *(partial)* | 0 | 6 | -6 |  |
-| Volley · strat (3) *(partial)* | 0 | 6 | -6 |  |
-| Smoke and Mirrors · strat (3) *(partial)* | 0 | 6 | -6 |  |
-| Hunter's Snare · strat (3) *(partial)* | 0 | 6 | -6 |  |
 | Glass Veil · strat (3) *(partial)* | 0 | 6 | -6 |  |
-| Mending Prayer · strat (3) *(partial)* | 0 | 6 | -6 |  |
 | Siege Ladders · strat (3) | 0.75 | 6 | -5.25 |  |
-| Hunter's Snare · adapt (2) *(partial)* | -1 | 4 | -5 |  |
-| Sanctuary · adapt (2) *(partial)* | 0 | 4 | -4 |  |
-| Smoke and Mirrors · adapt (2) *(partial)* | 0 | 4 | -4 |  |
-| Siege Ladders · adapt (2) *(partial)* | 0 | 4 | -4 |  |
+| Volley · strat (3) *(partial)* | 1.5 | 6 | -4.5 |  |
+| Smoke and Mirrors · strat (3) | 1.5 | 6 | -4.5 |  |
 | Chain Lightning · strat (3) | 2 | 6 | -4 |  |
-| Night Raid · strat (2) *(partial)* | 0 | 4 | -4 |  |
+| Hunter's Snare · strat (3) | 2.25 | 6 | -3.75 |  |
+| Hunter's Snare · adapt (2) | 0.5 | 4 | -3.5 |  |
+| Sanctuary · adapt (2) | 1 | 4 | -3 |  |
 | Volley · adapt (2) | 1 | 4 | -3 |  |
+| Smoke and Mirrors · adapt (2) | 1 | 4 | -3 |  |
 | Wild Growth · strat (3) | 3 | 6 | -3 |  |
 | Second Wind · strat (3) | 3 | 6 | -3 |  |
+| Siege Ladders · adapt (2) | 1.5 | 4 | -2.5 |  |
 | Siege Ladders · react (1) | -1 | 1.5 | -2.5 |  |
 | Wild Growth · adapt (2) | 1.5 | 4 | -2.5 |  |
 | Second Wind · adapt (2) | 1.5 | 4 | -2.5 |  |
 | Shield Wall · adapt (2) | 1.5 | 4 | -2.5 |  |
-| Blood Pact · strat (3) *(partial)* | 3.75 | 6 | -2.25 |  |
-| Night Raid · adapt (1) *(partial)* | 0 | 2 | -2 |  |
-| Sanctuary · react (1) *(partial)* | 0 | 1.5 | -1.5 |  |
-| Glass Veil · react (1) *(partial)* | 0 | 1.5 | -1.5 |  |
+| Night Raid · strat (2) | 2.25 | 4 | -1.75 |  |
+| Blood Pact · strat (3) | 4.5 | 6 | -1.5 |  |
 | Shield Wall · strat (3) | 4.5 | 6 | -1.5 |  |
+| Mending Prayer · adapt (2) | 3 | 4 | -1 |  |
+| Parry · adapt (1) | 1 | 2 | -1 |  |
+| Sanctuary · strat (3) | 5.25 | 6 | -0.75 |  |
+| Chain Lightning · adapt (2) | 3.5 | 4 | -0.5 |  |
+| Shield Wall · react (1) | 1 | 1.5 | -0.5 |  |
 
 ### Events (11 lines)
 
@@ -140,8 +140,8 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Desperate Gambit (Release 2) | 8 | 5 | +3 | Favour 9 of 2.5 |
 | Rumour of Treasure (Release 1) | 5 | 2.5 | +2.5 | Favour 6.38 of 1.25 |
 | Market Day (Release 1) | 4.5 | 2.5 | +2 | Favour 5.63 of 1.25 |
-| Spring Tide (Release 1) | 3 | 2.5 | +0.5 | Favour 3.75 of 1.25 |
-| Knives in the Dark (Release 1) *(partial)* | 2.5 | 2.5 | 0 | Favour 1.88 of 1.25 |
+| Harvest Festival (Release 1) | 4.5 | 2.5 | +2 | Favour 4.88 of 1.25 |
+| Knives in the Dark (Release 1) | 4 | 2.5 | +1.5 | Favour 4.69 of 1.25 |
 
 **Most under:**
 
@@ -149,10 +149,10 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 |---|---|---|---|---|
 | Eruption (Release 2) | 2 | 5 | -3 | Favour 1.5 of 2.5 |
 | The Long Winter (Release 2) | 2.25 | 5 | -2.75 | Favour 2.44 of 2.5 |
-| Stampede (Release 1) *(partial)* | 0 | 2.5 | -2.5 | Favour 0 of 1.25 |
-| Harvest Festival (Release 1) *(partial)* | 0 | 2.5 | -2.5 | Favour 1.5 of 1.25 |
-| War Drums (Release 1) *(partial)* | 0 | 2.5 | -2.5 | Favour 0 of 1.25 |
-| Knives in the Dark (Release 1) *(partial)* | 2.5 | 2.5 | 0 | Favour 1.88 of 1.25 |
+| Stampede (Release 1) | 1.5 | 2.5 | -1 | Favour 2.25 of 1.25 |
+| War Drums (Release 1) | 1.5 | 2.5 | -1 | Favour 2.25 of 1.25 |
+| Spring Tide (Release 1) | 3 | 2.5 | +0.5 | Favour 3.75 of 1.25 |
+| Knives in the Dark (Release 1) | 4 | 2.5 | +1.5 | Favour 4.69 of 1.25 |
 
 ### Items (14 lines)
 
@@ -172,7 +172,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
-| Hoarfrost Wand (Held, 4 Gold) *(partial)* | 1.6 | 6 | -4.4 |  |
+| Hoarfrost Wand (Held, 4 Gold) | 2.4 | 6 | -3.6 |  |
 | Banner of the Crownlands (Held, 3 Gold) | 2 | 4.5 | -2.5 |  |
 | Cinderfeather Amulet (Held, 3 Gold) | 2.4 | 4.5 | -2.1 |  |
 | Scroll of Recall (Consumed, 3 Gold) | 2.5 | 4.5 | -2 |  |
@@ -196,9 +196,9 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
-| The Realms United (Long, cost 2) *(partial)* | 0 | 7 | -7 |  |
-| The Drowned Fleet (Mid-length, cost 2) *(partial)* | 0 | 6.5 | -6.5 |  |
-| The Siege of Greywater (Mid-length, cost 2) *(partial)* | 0 | 6.5 | -6.5 |  |
+| The Realms United (Long, cost 2) | 1.5 | 7 | -5.5 |  |
+| The Drowned Fleet (Mid-length, cost 2) | 1 | 6.5 | -5.5 |  |
+| The Siege of Greywater (Mid-length, cost 2) | 1.5 | 6.5 | -5 |  |
 | The Ember Crown (Long, cost 2) | 2.5 | 7 | -4.5 |  |
 | The Grove Accord (Mid-length, cost 2) | 2.25 | 6.5 | -4.25 |  |
 
@@ -208,12 +208,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Type | Card | Series | Level | Round | Cost | Stats | Abilities (VP) | Value | Budget | Diff | Fits |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Character | Aveline, Dawnlight Lightbearer | Mid | 6 | 5 | 3 | 2/5 | ward 1, On dawn 0 | 8* | 8 | 0 | 3 |
-| Character | Aveline, Dawnlight Lightbearer | Mid | 7 | 6 | 4 | 3/5 | ward 1, On dawn 0 | 9* | 10 | -1 | 3 |
-| Character | Aveline, Dawnlight Novice | Mid | 2 | 1 | 1 | 1/2 | ward 1, On dawn 0 | 4* | 4 | 0 | 1 |
-| Character | Aveline, Dawnlight Novice | Mid | 3 ★ | 2 | 2 | 2/4 | ward 1, On dawn 0, Prime: shroud 0.5 | 7.5* | 8 | -0.5 | 2 |
-| Character | Aveline, Dawnlight Priestess | Mid | 4 | 3 | 2 | 1/4 | ward 1, On dawn 0 | 6* | 6 | 0 | 2 |
-| Character | Aveline, Dawnlight Priestess | Mid | 5 | 4 | 3 | 2/4 | ward 1, On dawn 0 | 7* | 8 | -1 | 2 |
+| Character | Aveline, Dawnlight Lightbearer | Mid | 6 | 5 | 3 | 2/5 | ward 1, On dawn 7.5 | 15.5 | 8 | +7.5 | 6 |
+| Character | Aveline, Dawnlight Lightbearer | Mid | 7 | 6 | 4 | 3/5 | ward 1, On dawn 7.5 | 16.5 | 10 | +6.5 | 7 |
+| Character | Aveline, Dawnlight Novice | Mid | 2 | 1 | 1 | 1/2 | ward 1, On dawn 3 | 7 | 4 | +3 | 2 |
+| Character | Aveline, Dawnlight Novice | Mid | 3 ★ | 2 | 2 | 2/4 | ward 1, On dawn 3, Prime: shroud 0.5 | 10.5 | 8 | +2.5 | 3 |
+| Character | Aveline, Dawnlight Priestess | Mid | 4 | 3 | 2 | 1/4 | ward 1, On dawn 3 | 9 | 6 | +3 | 3 |
+| Character | Aveline, Dawnlight Priestess | Mid | 5 | 4 | 3 | 2/4 | ward 1, On dawn 3 | 10 | 8 | +2 | 4 |
 | Character | Brakka, Rimeguard Huscarl | Heavy | 5 | 3 | 3 | 3/3 | inspire 1.5, shield 1 | 8.5 | 8 | +0.5 | 3 |
 | Character | Brakka, Rimeguard Huscarl | Heavy | 6 | 4 | 3 | 3/4 | inspire 1.5, shield 1 | 9.5 | 8 | +1.5 | 4 |
 | Character | Brakka, Rimeguard Shieldbearer | Heavy | 3 | 1 | 2 | 2/2 | inspire 1.5, shield 1 | 6.5 | 6 | +0.5 | 2 |
@@ -295,7 +295,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Grusha, Redmaw Bonecaster | Mid | 2 | 1 | 1 | 1/2 | On dusk 1.5 | 4.5 | 4 | +0.5 | 1 |
 | Character | Grusha, Redmaw Bonecaster | Mid | 3 | 2 | 2 | 2/2 | On dusk 1.5 | 5.5 | 6 | -0.5 | 2 |
 | Character | Grusha, Redmaw Shaman | Mid | 4 | 3 | 2 | 2/3 | On dusk 1.5 | 6.5 | 6 | +0.5 | 2 |
-| Character | Grusha, Redmaw Shaman | Mid | 5 ★ | 4 | 3 | 4/4 | On dusk 1.5, Prime: On summon 0 | 9.5* | 10 | -0.5 | 3 |
+| Character | Grusha, Redmaw Shaman | Mid | 5 ★ | 4 | 3 | 4/4 | On dusk 1.5, Prime: On summon 1.5 | 11 | 10 | +1 | 3 |
 | Character | Grusha, Redmaw Stormcaller | Mid | 6 | 5 | 3 | 3/4 | On dusk 3 | 10 | 8 | +2 | 4 |
 | Character | Grusha, Redmaw Stormcaller | Mid | 7 | 6 | 4 | 4/4 | On dusk 3 | 11 | 10 | +1 | 4 |
 | Character | Hester, Cairnbound Hexer | Mid | 4 | 3 | 2 | 3/1 | drain 1.5, On summon 1.5 | 7 | 6 | +1 | 2 |
@@ -306,7 +306,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Hester, Cairnbound Witch-Queen | Mid | 7 | 6 | 4 | 4/3 | drain 1.5, On summon 2.25 | 10.75 | 10 | +0.75 | 4 |
 | Character | Hilde, Stonewatch Bulwark | Heavy | 5 | 3 | 3 | 2/4 | shield 1, On rally 0.75 | 7.75 | 8 | -0.25 | 3 |
 | Character | Hilde, Stonewatch Bulwark | Heavy | 6 | 4 | 3 | 2/5 | shield 1, On rally 0.75 | 8.75 | 8 | +0.75 | 3 |
-| Character | Hilde, Stonewatch Thane | Heavy | 7 ★ | 5 | 4 | 4/6 | shield 1, On rally 0.75, Prime: On summon 0 | 11.75* | 12 | -0.25 | 4 |
+| Character | Hilde, Stonewatch Thane | Heavy | 7 ★ | 5 | 4 | 4/6 | shield 1, On rally 0.75, Prime: On summon 1.5 | 13.25 | 12 | +1.25 | 5 |
 | Character | Hilde, Stonewatch Thane | Heavy | 8 | 6 | 4 | 3/6 | shield 1, On rally 0.75 | 10.75 | 10 | +0.75 | 4 |
 | Character | Hilde, Stonewatch Warden | Heavy | 3 | 1 | 2 | 1/3 | shield 1, On rally 0.75 | 5.75 | 6 | -0.25 | 2 |
 | Character | Hilde, Stonewatch Warden | Heavy | 4 | 2 | 2 | 1/4 | shield 1, On rally 0.75 | 6.75 | 6 | +0.75 | 2 |
@@ -356,7 +356,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Oriel, Reedsong Cantor | Mid | 5 | 4 | 3 | 3/3 | ward 1, On rally 1.5 | 8.5 | 8 | +0.5 | 3 |
 | Character | Oriel, Reedsong Piper | Mid | 2 | 1 | 1 | 1/2 | ward 1, On rally 0.75 | 4.75 | 4 | +0.75 | 1 |
 | Character | Oriel, Reedsong Piper | Mid | 3 | 2 | 2 | 2/2 | ward 1, On rally 0.75 | 5.75 | 6 | -0.25 | 2 |
-| Character | Oriel, Reedsong Tidesinger | Mid | 6 ★ | 5 | 3 | 4/4 | inspire 1.5, ward 1, On rally 1.5, Prime: On summon 0 | 12* | 10 | +2 | 4 |
+| Character | Oriel, Reedsong Tidesinger | Mid | 6 ★ | 5 | 3 | 4/4 | inspire 1.5, ward 1, On rally 1.5, Prime: On summon 3 | 15 | 10 | +5 | 5 |
 | Character | Oriel, Reedsong Tidesinger | Mid | 7 | 6 | 4 | 3/4 | inspire 1.5, ward 1, On rally 1.5 | 11 | 10 | +1 | 4 |
 | Character | Pell, Cogwright Apprentice | Light | 1 | 1 | 1 | 1/1 | tinker 1 | 3 | 4 | -1 | 0 |
 | Character | Pell, Cogwright Apprentice | Light | 2 | 2 | 1 | 1/2 | tinker 1 | 4 | 4 | 0 | 1 |
@@ -389,7 +389,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Snikkit, Gutterknife Sneak | Light | 1 | 1 | 1 | 1/1 | veiled 1 | 3 | 4 | -1 | 0 |
 | Character | Snikkit, Gutterknife Sneak | Light | 2 | 2 | 1 | 2/1 | veiled 1 | 4 | 4 | 0 | 1 |
 | Character | Tamsin, Hearthmoor Keeper | Mid | 4 | 3 | 2 | 2/3 | ward 1, On dawn 1.13 | 7.13 | 6 | +1.13 | 3 |
-| Character | Tamsin, Hearthmoor Keeper | Mid | 5 ★ | 4 | 3 | 4/4 | ward 1, On dawn 1.13, Prime: On summon 0 | 10.13* | 10 | +0.13 | 3 |
+| Character | Tamsin, Hearthmoor Keeper | Mid | 5 ★ | 4 | 3 | 4/4 | ward 1, On dawn 1.13, Prime: On summon 4.5 | 14.63 | 10 | +4.63 | 5 |
 | Character | Tamsin, Hearthmoor Matriarch | Mid | 6 | 5 | 3 | 3/4 | ward 1, On dawn 2.25 | 10.25 | 8 | +2.25 | 4 |
 | Character | Tamsin, Hearthmoor Matriarch | Mid | 7 | 6 | 4 | 4/4 | ward 1, On dawn 2.25 | 11.25 | 10 | +1.25 | 5 |
 | Character | Tamsin, Hearthmoor Novice | Mid | 2 | 1 | 1 | 1/2 | ward 1, On dawn 1.13 | 5.13 | 4 | +1.13 | 2 |
@@ -412,12 +412,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Vaelith, Thornpact Hexblade | Heavy | 6 | 4 | 3 | 4/2 | drain 1.5, On summon 2.4 | 9.9 | 8 | +1.9 | 4 |
 | Character | Vaelith, Thornpact Oathtaker | Heavy | 3 | 1 | 2 | 3/1 | drain 1.5 | 5.5 | 6 | -0.5 | 2 |
 | Character | Vaelith, Thornpact Oathtaker | Heavy | 4 ★ | 2 | 2 | 4/3 | drain 1.5, Prime: On summon 0.75 | 9.25 | 8 | +1.25 | 3 |
-| Character | Vessa, Nightglass Blade | Light | 3 | 3 | 2 | 3/1 | On attack 0 | 4* | 6 | -2 | 1 |
-| Character | Vessa, Nightglass Blade | Light | 4 | 4 | 2 | 3/2 | On attack 0 | 5* | 6 | -1 | 1 |
-| Character | Vessa, Nightglass Cutthroat | Light | 1 | 1 | 1 | 1/1 | On attack 0 | 2* | 4 | -2 | 0 |
-| Character | Vessa, Nightglass Cutthroat | Light | 2 | 2 | 1 | 2/1 | On attack 0 | 3* | 4 | -1 | 0 |
-| Character | Vessa, Nightglass Shadowmaster | Light | 5 ★ | 5 | 3 | 5/3 | On attack 0, Prime: On summon 0 | 8* | 10 | -2 | 2 |
-| Character | Vessa, Nightglass Shadowmaster | Light | 6 | 6 | 3 | 4/3 | On attack 0 | 7* | 8 | -1 | 2 |
+| Character | Vessa, Nightglass Blade | Light | 3 | 3 | 2 | 3/1 | On attack 1.25 | 5.25 | 6 | -0.75 | 2 |
+| Character | Vessa, Nightglass Blade | Light | 4 | 4 | 2 | 3/2 | On attack 1.25 | 6.25 | 6 | +0.25 | 2 |
+| Character | Vessa, Nightglass Cutthroat | Light | 1 | 1 | 1 | 1/1 | On attack 1.25 | 3.25 | 4 | -0.75 | 1 |
+| Character | Vessa, Nightglass Cutthroat | Light | 2 | 2 | 1 | 2/1 | On attack 1.25 | 4.25 | 4 | +0.25 | 1 |
+| Character | Vessa, Nightglass Shadowmaster | Light | 5 ★ | 5 | 3 | 5/3 | On attack 1.25, Prime: On summon 0.75 | 10 | 10 | 0 | 3 |
+| Character | Vessa, Nightglass Shadowmaster | Light | 6 | 6 | 3 | 4/3 | On attack 1.25 | 8.25 | 8 | +0.25 | 3 |
 | Character | Vix, Ashbound Cinderlord | Light | 5 ★ | 5 | 3 | 3/4 | frenzy 1, On wounded 1.5, Prime: armour 0.75 | 10.25 | 10 | +0.25 | 3 |
 | Character | Vix, Ashbound Cinderlord | Light | 6 | 6 | 3 | 3/3 | frenzy 1, On wounded 1.5 | 8.5 | 8 | +0.5 | 3 |
 | Character | Vix, Ashbound Firestarter | Light | 1 | 1 | 1 | 1/1 | frenzy 1 | 3 | 4 | -1 | 0 |
@@ -474,7 +474,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Cogforged Sentry | Heavy | 4 | 2 | 2 | 2/6 | tinker 1, shield 1 | 10 | 9 | +1 | 2 |
 | Monster | Elder Stonehide | Heavy | 7 | 5 | 4 | 4/7 | armour 1.5 | 12.5 | 13 | -0.5 | 4 |
 | Monster | Elder Stonehide | Heavy | 8 | 6 | 4 | 5/7 | armour 1.5 | 13.5 | 13 | +0.5 | 4 |
-| Monster | Fathomless Dread | Heavy | 7 ★ | 5 | 4 | 5/6 | veiled 1, drain 1.5, On triumph 1.5, Prime: On summon 0 | 15* | 15 | 0 | 4 |
+| Monster | Fathomless Dread | Heavy | 7 ★ | 5 | 4 | 5/6 | veiled 1, drain 1.5, On triumph 1.5, Prime: On summon 0.75 | 15.75 | 15 | +0.75 | 4 |
 | Monster | Fathomless Dread | Heavy | 8 | 6 | 4 | 4/6 | veiled 1, drain 1.5, On triumph 1.5 | 14 | 13 | +1 | 4 |
 | Monster | Fathomless Spawn | Heavy | 3 | 1 | 2 | 3/4 | veiled 1 | 8 | 9 | -1 | 1 |
 | Monster | Fathomless Spawn | Heavy | 4 | 2 | 2 | 3/5 | veiled 1 | 9 | 9 | 0 | 2 |
@@ -516,8 +516,8 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Mossback Sapling | Heavy | 4 | 2 | 2 | 3/6 | shield 1 | 10 | 9 | +1 | 2 |
 | Monster | Mossback Treant | Heavy | 5 | 3 | 3 | 4/6 | shield 1 | 11 | 11 | 0 | 3 |
 | Monster | Mossback Treant | Heavy | 6 | 4 | 3 | 4/7 | shield 1 | 12 | 11 | +1 | 3 |
-| Monster | Rime Colossus | Heavy | 7 ★ | 5 | 4 | 4/8 | chill 1, ward 1, On summon 0, Prime: armour 0.75 | 14.75* | 15 | -0.25 | 4 |
-| Monster | Rime Colossus | Heavy | 8 | 6 | 4 | 4/7 | chill 1, ward 1, On summon 0 | 13* | 13 | 0 | 4 |
+| Monster | Rime Colossus | Heavy | 7 ★ | 5 | 4 | 4/8 | chill 1, ward 1, On summon 2.25, Prime: armour 0.75 | 17 | 15 | +2 | 5 |
+| Monster | Rime Colossus | Heavy | 8 | 6 | 4 | 4/7 | chill 1, ward 1, On summon 2.25 | 15.25 | 13 | +2.25 | 5 |
 | Monster | Rime Elemental | Heavy | 5 | 3 | 3 | 3/6 | chill 1, ward 1 | 11 | 11 | 0 | 3 |
 | Monster | Rime Elemental | Heavy | 6 | 4 | 3 | 3/7 | chill 1, ward 1 | 12 | 11 | +1 | 3 |
 | Monster | Rime Sprite | Heavy | 3 | 1 | 2 | 2/5 | chill 1, ward 1 | 9 | 9 | 0 | 2 |
@@ -545,29 +545,29 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Stormcrest Hatchling | Mid | 2 | 1 | 1 | 3/3 | soaring 1 | 7 | 7 | 0 | 1 |
 | Monster | Stormcrest Hatchling | Mid | 3 | 2 | 2 | 4/3 | soaring 1 | 8 | 9 | -1 | 1 |
 | Monster | The Ashen Wyrm | Legendary | 8 ★ | 6 | 5 | 7/8 | On summon 2 | 17 | 17 | 0 | 5 |
-| Monster | The Deepmaw | Legendary | 8 ★ | 6 | 5 | 5/10 | On summon 0 | 15* | 17 | -2 | 4 |
+| Monster | The Deepmaw | Legendary | 8 ★ | 6 | 5 | 5/10 | On summon 2.25 | 17.25 | 17 | +0.25 | 5 |
 | Monster | The Mere-Queen | Legendary | 8 ★ | 6 | 5 | 5/8 | shroud 1, ward 1, On summon -1.5 | 13.5 | 17 | -3.5 | 3 |
 
 ### Actions
 
 | Action | React | Adapt | Strat | Spread |
 |---|---|---|---|---|
-| Blood Pact | 1* / 1.5 (-0.5) | 4* / 4 (0) | 3.75* / 6 (-2.25) | 2.25 |
+| Blood Pact | 1.5 / 1.5 (0) | 4* / 4 (0) | 4.5 / 6 (-1.5) | 1.5 |
 | Chain Lightning | 2.5 / 1.5 (+1) | 3.5 / 4 (-0.5) | 2 / 6 (-4) | 5 |
 | Firebolt | 1.25 / 1.5 (-0.25) | 3.75 / 4 (-0.25) | 6.25 / 6 (+0.25) | 0.5 |
 | Foresight | 1.5 / 1.5 (0) | 4.75 / 4 (+0.75) | 6 / 6 (0) | 0.75 |
 | Frost Lance | 1.5 / 1.5 (0) | 4 / 4 (0) | 6 / 6 (0) | 0 |
-| Glass Veil | 0* / 1.5 (-1.5) | 4 / 4 (0) | 0* / 6 (-6) | 6 |
-| Hunter's Snare | 2.5 / 1.5 (+1) | -1* / 4 (-5) | 0* / 6 (-6) | 7 |
-| Mending Prayer | 2 / 1.5 (+0.5) | 3 / 4 (-1) | 0* / 6 (-6) | 6.5 |
-| Night Raid | – | 0* / 2 (-2) | 0* / 4 (-4) | 2 |
-| Parry | 0* / 1.5 (-1.5) | 1 / 2 (-1) | – | 0.5 |
-| Sanctuary | 0* / 1.5 (-1.5) | 0* / 4 (-4) | 0* / 6 (-6) | 4.5 |
+| Glass Veil | 3* / 1.5 (+1.5) | 4 / 4 (0) | 0* / 6 (-6) | 7.5 |
+| Hunter's Snare | 2.5 / 1.5 (+1) | 0.5 / 4 (-3.5) | 2.25 / 6 (-3.75) | 4.75 |
+| Mending Prayer | 2 / 1.5 (+0.5) | 3 / 4 (-1) | 7.5 / 6 (+1.5) | 2.5 |
+| Night Raid | – | 1.5 / 2 (-0.5) | 2.25 / 4 (-1.75) | 1.25 |
+| Parry | 1.5 / 1.5 (0) | 1 / 2 (-1) | – | 1 |
+| Sanctuary | 3 / 1.5 (+1.5) | 1 / 4 (-3) | 5.25 / 6 (-0.75) | 4.5 |
 | Second Wind | 1.5 / 1.5 (0) | 1.5 / 4 (-2.5) | 3 / 6 (-3) | 3 |
-| Shield Wall | 0* / 1.5 (-1.5) | 1.5 / 4 (-2.5) | 4.5 / 6 (-1.5) | 1 |
-| Siege Ladders | -1 / 1.5 (-2.5) | 0* / 4 (-4) | 0.75 / 6 (-5.25) | 2.75 |
-| Smoke and Mirrors | 1* / 1.5 (-0.5) | 0* / 4 (-4) | 0* / 6 (-6) | 5.5 |
-| Volley | 1.25* / 1.5 (-0.25) | 1 / 4 (-3) | 0* / 6 (-6) | 5.75 |
+| Shield Wall | 1 / 1.5 (-0.5) | 1.5 / 4 (-2.5) | 4.5 / 6 (-1.5) | 2 |
+| Siege Ladders | -1 / 1.5 (-2.5) | 1.5 / 4 (-2.5) | 0.75 / 6 (-5.25) | 2.75 |
+| Smoke and Mirrors | 1.5 / 1.5 (0) | 1 / 4 (-3) | 1.5 / 6 (-4.5) | 4.5 |
+| Volley | 1.25* / 1.5 (-0.25) | 1 / 4 (-3) | 1.5* / 6 (-4.5) | 4.25 |
 | Wild Growth | 2.5 / 1.5 (+1) | 1.5 / 4 (-2.5) | 3 / 6 (-3) | 4 |
 
 ### Events
@@ -577,14 +577,14 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Call to Arms | 1 | 6 | 2.5 | +3.5 | 6 | 1.25 |
 | Desperate Gambit | 2 | 8 | 5 | +3 | 9 | 2.5 |
 | Eruption | 2 | 2 | 5 | -3 | 1.5 | 2.5 |
-| Harvest Festival | 1 | 0* | 2.5 | -2.5 | 1.5 | 1.25 |
-| Knives in the Dark | 1 | 2.5* | 2.5 | 0 | 1.88 | 1.25 |
+| Harvest Festival | 1 | 4.5 | 2.5 | +2 | 4.88 | 1.25 |
+| Knives in the Dark | 1 | 4 | 2.5 | +1.5 | 4.69 | 1.25 |
 | Market Day | 1 | 4.5 | 2.5 | +2 | 5.63 | 1.25 |
 | Rumour of Treasure | 1 | 5 | 2.5 | +2.5 | 6.38 | 1.25 |
 | Spring Tide | 1 | 3 | 2.5 | +0.5 | 3.75 | 1.25 |
-| Stampede | 1 | 0* | 2.5 | -2.5 | 0 | 1.25 |
+| Stampede | 1 | 1.5 | 2.5 | -1 | 2.25 | 1.25 |
 | The Long Winter | 2 | 2.25 | 5 | -2.75 | 2.44 | 2.5 |
-| War Drums | 1 | 0* | 2.5 | -2.5 | 0 | 1.25 |
+| War Drums | 1 | 1.5 | 2.5 | -1 | 2.25 | 1.25 |
 
 ### Items
 
@@ -595,7 +595,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Draught of Vigour | Consumed | 1 | 1.5 | 1.5 | 0 |
 | Flask of Wildfire | Consumed | 2 | 3.75 | 3 | +0.75 |
 | Healer's Salve | Consumed | 1 | 2.5 | 1.5 | +1 |
-| Hoarfrost Wand | Held | 4 | 1.6* | 6 | -4.4 |
+| Hoarfrost Wand | Held | 4 | 2.4 | 6 | -3.6 |
 | Runed Blade | Held | 3 | 2.8 | 4.5 | -1.7 |
 | Scroll of Recall | Consumed | 3 | 2.5 | 4.5 | -2 |
 | Tidebrew Tonic | Consumed | 1 | 2.5 | 1.5 | +1 |
@@ -612,11 +612,11 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Lady Corwen's Commission | Long | 2 | 4 | 7 | -3 |
 | The Barrow Vigil | Side-Quest | 1 | 2 | 4 | -2 |
 | The Bounty Board | Side-Quest | 1 | 1.5 | 4 | -2.5 |
-| The Drowned Fleet | Mid-length | 2 | 0* | 6.5 | -6.5 |
+| The Drowned Fleet | Mid-length | 2 | 1 | 6.5 | -5.5 |
 | The Ember Crown | Long | 2 | 2.5 | 7 | -4.5 |
 | The Grove Accord | Mid-length | 2 | 2.25 | 6.5 | -4.25 |
-| The Realms United | Long | 2 | 0* | 7 | -7 |
-| The Siege of Greywater | Mid-length | 2 | 0* | 6.5 | -6.5 |
+| The Realms United | Long | 2 | 1.5 | 7 | -5.5 |
+| The Siege of Greywater | Mid-length | 2 | 1.5 | 6.5 | -5 |
 | The Smuggler's Run | Side-Quest | 1 | 1.5 | 4 | -2.5 |
 
 ### Campaign Creatures (rewards, summoned for free: no budget)
@@ -626,12 +626,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Aldric the Unbroken | lady-corwens-commission | 6/6 | armour 1.5, shield 1 | 14.5 |
 | Rook, the Bounty Hunter | the-bounty-board | 4/3 | ambush 1.5 | 8.5 |
 | Wren, the Smuggler | the-smugglers-run | 4/3 | On attack 1.88 | 8.88 |
-| Brannoc, the Siegebreaker | the-siege-of-greywater | 5/4 | On attack 0 | 9* |
+| Brannoc, the Siegebreaker | the-siege-of-greywater | 5/4 | On attack 1.25 | 10.25 |
 | Oakheart, the Grove Guardian | the-grove-accord | 4/8 | shield 1, On dawn 2.25 | 15.25 |
 | Ysolde, the Ember Queen | the-ember-crown | 6/4 | armour 1.5, ward 1, On attack 2.5 | 15 |
 | Halden, the Barrow Warden | the-barrow-vigil | 3/4 | ward 1, On summon 2.25 | 10.25 |
 | Saelin, Captain of the Drowned Fleet | the-drowned-fleet | 4/4 | overrun 1, siege 1 | 10 |
-| Aelinor, Voice of the Realms | the-realms-united | 5/5 | inspire 3, ward 1, On summon 0 | 14* |
+| Aelinor, Voice of the Realms | the-realms-united | 5/5 | inspire 3, ward 1, On summon 6 | 20 |
 
 ### Locations (docs/58 gives Locations no budget)
 
@@ -640,16 +640,16 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Emberfall Ruins | 3 | 3 | 1 |
 | Gallows Hill | 2 | 3 | 1 |
 | Ironroot Pass | 2 | 3 | 2 |
-| Mistveil Marshes | 4 | 2 | 0* |
+| Mistveil Marshes | 4 | 2 | 0.75 |
 | Stormbreak Crags | 4 | 2 | 0 |
 | The Ashfall | 2 | – | -1 |
-| The Drowned Reach | 2 | – | 0* |
+| The Drowned Reach | 2 | – | 1.5 |
 | The Glass Dunes | 3 | 2 | 1 |
-| The Hollow Hills | 2 | 3 | 0* |
+| The Hollow Hills | 2 | 3 | 1 |
 | The Rimefields | 2 | 3 | 1 |
-| The Sunlit Shrine | 3 | 3 | 0* |
+| The Sunlit Shrine | 3 | 3 | 1.5 |
 | The Thundering Plains | 4 | 2 | 0.5 |
-| The Weeping Mere | 2 | – | 0* |
+| The Weeping Mere | 2 | – | 1 |
 
 ## The spread across the pool
 
@@ -657,25 +657,25 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 Today's costs (count of forms at each Level):
 
-| Round | New range | cost 0 | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 |  | 39 | 17 |  |  |  |  |
-| 2 | 0–3 |  | 16 | 40 |  |  |  |  |
-| 3 | 0–4 |  |  | 39 | 17 |  |  |  |
-| 4 | 0–5 |  |  | 16 | 40 |  |  |  |
-| 5 | 0–6 |  |  |  | 39 | 17 |  |  |
-| 6 | 0–7 |  |  |  | 16 | 40 | 3 |  |
+| Round | New range | cost 0 | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0–2 |  | 39 | 17 |  |  |  |  |  |
+| 2 | 0–3 |  | 16 | 40 |  |  |  |  |  |
+| 3 | 0–4 |  |  | 39 | 17 |  |  |  |  |
+| 4 | 0–5 |  |  | 16 | 40 |  |  |  |  |
+| 5 | 0–6 |  |  |  | 39 | 17 |  |  |  |
+| 6 | 0–7 |  |  |  | 16 | 40 | 3 |  |  |
 
 The cost that fits each form's value:
 
-| Round | New range | cost 0 | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 | 8 | 31 | 17 |  |  |  |  |
-| 2 | 0–3 | 2 | 23 | 25 | 6 |  |  |  |
-| 3 | 0–4 |  | 8 | 23 | 22 | 3 |  |  |
-| 4 | 0–5 |  | 2 | 18 | 25 | 11 |  |  |
-| 5 | 0–6 |  |  | 4 | 18 | 28 | 6 |  |
-| 6 | 0–7 |  |  | 2 | 12 | 29 | 13 | 3 |
+| Round | New range | cost 0 | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0–2 | 7 | 31 | 18 |  |  |  |  |  |
+| 2 | 0–3 | 1 | 24 | 24 | 7 |  |  |  |  |
+| 3 | 0–4 |  | 7 | 23 | 23 | 3 |  |  |  |
+| 4 | 0–5 |  | 1 | 18 | 24 | 12 | 1 |  |  |
+| 5 | 0–6 |  |  | 3 | 18 | 25 | 9 | 1 |  |
+| 6 | 0–7 |  |  | 1 | 12 | 27 | 15 | 3 | 1 |
 
 ### Attack against Health
 
@@ -741,30 +741,13 @@ Each counts as 0 VP in the lines above. Give it a value in `docs/balance/values.
 | What | Cards that use it |
 |---|---|
 | Location budget | 13: Emberfall Ruins, Gallows Hill, Ironroot Pass, Mistveil Marshes, Stormbreak Crags, The Ashfall, The Drowned Reach, The Glass Dunes, The Hollow Hills, The Rimefields, The Sunlit Shrine, The Thundering Plains, The Weeping Mere |
-| effect: spend | 7: Fathomless Dread, Hunter's Snare, Knives in the Dark, Night Raid, Rime Colossus, The Deepmaw, Vessa |
-| scope: side (eachOwn) | 7: Harvest Festival, Mending Prayer, Stampede, The Realms United, The Siege of Greywater, Volley, War Drums |
-| effect: tempKeyword | 7: Blood Pact, Sanctuary, Shield Wall, Siege Ladders, Smoke and Mirrors, Stampede, The Drowned Fleet |
-| scope: side (eachOwnOther) | 4: Aelinor, Voice of the Realms, Grusha, Hilde, Oriel |
-| effect: attackBonus | 2: Brannoc, the Siegebreaker, Vessa |
-| effect: fullHeal | 2: Sanctuary, Tamsin |
-| effect: dawnHeal | 2: Mistveil Marshes, The Sunlit Shrine |
 | Prime extra: chooseBoth | 1: Maren |
 | Prime extra: drainWarlord | 1: Hester |
 | Prime extra: inspireHealth | 1: Brakka |
 | Prime extra: forGood | 1: Gloamtide Maw |
 | Prime extra: besideToo | 1: Quill |
-| scope: beside (eachBeside) | 1: Aveline |
-| effect: reduce | 1: Parry |
 | effect: returnHand (the creature's Level isn't fixed) | 1: Glass Veil |
-| effect: cancel | 1: Glass Veil |
-| effect: duskDamage | 1: The Drowned Reach |
 | Action mode: an Exerted alternative | 1: Blood Pact |
-| effect: noHeal | 1: The Weeping Mere |
-| effect: veil | 1: Smoke and Mirrors |
-| effect: attackKind | 1: Hoarfrost Wand |
-| effect: defeatDraw | 1: The Hollow Hills |
 | scope: beside damage (besideChosen) | 1: Volley |
 | scope: side damage (eachEnemy) | 1: Volley |
-| effect: noDamage | 1: Sanctuary |
-| effect: tempGuard | 1: Sanctuary |
 

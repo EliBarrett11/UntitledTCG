@@ -1,5 +1,5 @@
 {
-  "about": "Balance Patch 1 value model (docs/58-balance-model.md, approved by Elliott on 1 December 2026), as numbers the design chat can tune. tools/balance-audit.mjs reads this file. null means docs/58 doesn't price it yet: the audit lists it as unpriced and never guesses a value.",
+  "about": "Balance Patch 1 value model (docs/58-balance-model.md, approved by Elliott on 1 December 2026), as numbers the design chat can tune. tools/balance-audit.mjs reads this file. null means docs/58 doesn't price it yet: the audit lists it as unpriced and never guesses a value. Unpriced effects given values by Elliott's approval of the design chat's proposals, 1 December 2026.",
   "unit": "VP (value point): 1 Attack or 1 Health = 1 VP",
   "exchange": {
     "energy": 2,
@@ -14,7 +14,12 @@
     "primeBonus": 2,
     "monsterBonus": 3,
     "statPoint": 1,
-    "roundOffset": { "Light": 0, "Mid": 1, "Heavy": 2, "Legendary": 2 },
+    "roundOffset": {
+      "Light": 0,
+      "Mid": 1,
+      "Heavy": 2,
+      "Legendary": 2
+    },
     "baseEnergyCap": 10,
     "maxCostAboveEnergy": 1,
     "overUnderAllowed": 1
@@ -23,8 +28,12 @@
     "shield": 1,
     "ward": 1,
     "ambush": 1.5,
-    "armour": { "per": 1.5 },
-    "riposte": { "per": 1 },
+    "armour": {
+      "per": 1.5
+    },
+    "riposte": {
+      "per": 1
+    },
     "patient": 0.5,
     "venom": 1.5,
     "undying": 2,
@@ -34,15 +43,24 @@
     "frenzy": 1,
     "veiled": 1,
     "drain": 1.5,
-    "regrow": { "per": 1 },
-    "inspire": { "per": 1.5 },
+    "regrow": {
+      "per": 1
+    },
+    "inspire": {
+      "per": 1.5
+    },
     "cleave": 1.5,
-    "siege": { "per": 0.5 },
+    "siege": {
+      "per": 0.5
+    },
     "overrun": 1,
     "shroud": 1
   },
   "effects": {
-    "damage": { "single": 1.25, "location": 1 },
+    "damage": {
+      "single": 1.25,
+      "location": 1
+    },
     "heal": 0.5,
     "attack": 1,
     "health": 1,
@@ -56,32 +74,35 @@
     "activate": 1.5,
     "foresee": 0.25,
     "recall": 2.5,
-    "returnHand": { "perLevel": 1 },
+    "returnHand": {
+      "perLevel": 1
+    },
     "stripGuard": 1,
-    "fullHeal": null,
+    "fullHeal": 3,
     "keyword": "the keyword's own value (a keyword for good)",
     "guard": "the guard's keyword value (Shield or Ward)",
-    "tempKeyword": null,
-    "tempGuard": null,
-    "spend": null,
-    "reduce": null,
-    "cancel": null,
-    "noDamage": null,
-    "attackBonus": null,
-    "attackKind": null,
-    "veil": null,
-    "dawnHeal": null,
-    "duskDamage": null,
-    "noHeal": null,
-    "defeatDraw": null
+    "tempKeyword": 0.5,
+    "tempGuard": 0.5,
+    "spend": 1.5,
+    "reduce": 0.75,
+    "cancel": 3,
+    "noDamage": 3,
+    "attackBonus": 0.5,
+    "attackKind": 1,
+    "veil": 1,
+    "dawnHeal": 0.75,
+    "duskDamage": 1.5,
+    "noHeal": 1,
+    "defeatDraw": 1
   },
   "scopes": {
     "about": "How many creatures an effect reaches, as a multiplier on its per-target value. 'location' is docs/58's 'about 1.5 targets on average'. Damage to each enemy in a Location has its own rate (effects.damage.location), so it isn't multiplied again.",
     "single": 1,
     "location": 1.5,
-    "side": null,
-    "beside": null,
-    "upTo": null
+    "side": 3,
+    "beside": 2,
+    "upTo": 1,
+    "sideOther": 2.5
   },
   "triggers": {
     "summon": 1,
@@ -118,18 +139,26 @@
   "orders": {
     "base": 2,
     "perCost": 2,
-    "length": { "Side-Quest": 0, "Mid-length": 0.5, "Long": 1 }
+    "length": {
+      "Side-Quest": 0,
+      "Mid-length": 0.5,
+      "Long": 1
+    }
   },
-  "locations": null,
+  "locations": {
+    "budget": 4,
+    "perCreatureRound": 0.5,
+    "note": "A passive counts per creature per Round x 0.5, because both sides can use it; its Dawn heal counts like Regrow (Elliott, 1 December 2026)."
+  },
   "primeExtras": {
-    "summonDraw": "extra cards drawn × draw",
+    "summonDraw": "extra cards drawn \u00d7 draw",
     "alsoDamage": "its damage, at the single-target rate",
     "summonDamage": "its damage, at the single-target rate",
-    "recallCount": "extra cards returned × recall",
-    "besideToo": null,
-    "inspireHealth": null,
-    "drainWarlord": null,
-    "forGood": null,
-    "chooseBoth": null
+    "recallCount": "extra cards returned \u00d7 recall",
+    "besideToo": 1.25,
+    "inspireHealth": 1,
+    "drainWarlord": 0,
+    "forGood": 1,
+    "chooseBoth": "the second option's value"
   }
 }
