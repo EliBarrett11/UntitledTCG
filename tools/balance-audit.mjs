@@ -17,6 +17,7 @@ export const loadValues = () => JSON.parse(readFileSync(join(ROOT, 'docs', 'bala
 export const loadCards = () => JSON.parse(readFileSync(join(ROOT, 'docs', 'cards.json'), 'utf8')).cards;
 
 const r2 = (x) => Math.round(x * 100) / 100;
+export const TOLERANCE = 0.5;   // docs/70 section 3: every line should be within ±0.5 VP
 
 // --- Scopes: how many creatures an op reaches ------------------------------------------------------------------------
 const SCOPE_OF_TO = {
@@ -40,9 +41,12 @@ const PLAYER_OPS = new Set(['draw', 'gold', 'energy', 'renown', 'foresee', 'reca
 
 // --- One op's value -----------------------------------------------------------------------------------------------------
 // Returns { vp, unpriced: [labels] }. held: an Item's bonus on its holder ("for good", × the Held factor later).
+const ENEMY = /enemy|Enemy|^attack(er)?$/;
 export function opValue(op, spec, V, { held = false } = {}) {
   const E = V.effects;
-  const n = typeof op.amount === 'number' ? op.amount : 1;
+  let n = typeof op.amount === 'number' ? op.amount : 1;
+  // A minus on an enemy counts at its size, like a plus; on your own creatures it counts against the card (docs/58 end).
+  if (n < 0 && (ENEMY.test(op.to ?? '') || (!op.to && ENEMY.test(spec ?? '')))) n = -n;
   const miss = (label) => ({ vp: 0, unpriced: [label] });
   if (PLAYER_OPS.has(op.op)) {
     const rate = E[op.op];
@@ -60,6 +64,8 @@ export function opValue(op, spec, V, { held = false } = {}) {
     case 'damage': {
       if (scope === 'location') return { vp: E.damage.location * n, unpriced: [] };
       if (scope === 'single') return { vp: E.damage.single * n, unpriced: [] };
+      if (scope === 'beside' && E.damage.beside != null) return { vp: E.damage.beside * n, unpriced: [] };
+      if (scope === 'side' && E.damage.side != null) return { vp: E.damage.side * n, unpriced: [] };
       return miss(`scope: ${scope} damage${op.to ? ` (${op.to})` : ''}`);
     }
     case 'heal': case 'attack': case 'health': case 'tempAttack': case 'tempHealth':
@@ -75,6 +81,7 @@ export function opValue(op, spec, V, { held = false } = {}) {
       return kv.unpriced.length ? kv : scoped(kv.vp, `guard: ${op.guard}`);
     }
     case 'returnHand': {
+      if (spec === 'attacked' || /^own/.test(spec ?? '')) return { vp: E.returnHand?.own ?? 0, unpriced: E.returnHand?.own == null ? ['effect: returnHand (your own)'] : [] };
       const m = /^enemyUpTo(\d+)$/.exec(spec ?? '');
       if (!m || E.returnHand?.perLevel == null) return miss('effect: returnHand (the creature\'s Level isn\'t fixed)');
       return { vp: E.returnHand.perLevel * Number(m[1]), unpriced: [], note: `a Level ${m[1]} creature at most` };
@@ -104,8 +111,9 @@ export function triggerValue(t, V, { prime = false } = {}) {
   const unpriced = [];
   if (mult == null) unpriced.push(`trigger: ${t.on}`);
   let base;
-  if (t.modes?.length) {
-    const opts = t.modes.map((m) => opsValue(m.ops, m.target ?? t.target, V));
+  const options = t.modes ?? t.choose;
+  if (options?.length) {
+    const opts = options.map((m) => opsValue(m.ops, m.target ?? t.target, V));
     for (const o of opts) unpriced.push(...o.unpriced);
     base = Math.max(...opts.map((o) => o.vp)) + V.triggers.chooseOneBonus;
   } else {
@@ -127,8 +135,9 @@ export function creatureLine(def, form, level, V) {
   const entry = form.levels[level];
   const isMonster = def.cardType === 'Monster';
   const legendary = def.series === 'Legendary';
-  const atk = entry.attack + (isMonster ? RULES.monsterAttack : 0);
-  const hp = entry.health + (isMonster ? RULES.monsterHealth : 0);
+  // Printed stats: there is no Monster stat bonus (stage BP1b, rule 2).
+  const atk = entry.attack;
+  const hp = entry.health;
   const stage = stageOf(def, level);
   const atPrime = stage === 'prime';   // (a Legendary is always at its Prime: reading BP1a-3)
   const parts = [];
@@ -149,6 +158,9 @@ export function creatureLine(def, form, level, V) {
     if (t.prime) { if (stage === 'prime') add(`Prime: On ${t.on}`, triggerValue(t, V, { prime: true })); }
     else add(`On ${t.on}`, triggerValue(t, V));
   }
+  // A standing "the creatures beside it also have +N Health": +N Health × the beside scope (2 creatures).
+  const standingHealth = entry.inspireHealth ?? form.inspireHealth ?? 0;
+  if (standingHealth) add('beside +Health', { vp: standingHealth * V.effects.health * V.scopes.beside, unpriced: [] });
   // "Prime:" lines, at the Prime Level only (× 0.5).
   const prime = entry.prime ?? form.prime ?? null;
   if (stage === 'prime' && prime) {
@@ -160,11 +172,19 @@ export function creatureLine(def, form, level, V) {
     if (prime.alsoDamage) add('Prime: also damage', { vp: prime.alsoDamage * V.effects.damage.single * trigMult * P, unpriced: [] });
     if (prime.summonDamage) add('Prime: On Summon damage', { vp: (typeof prime.summonDamage === 'number' ? prime.summonDamage : prime.summonDamage.amount ?? 0) * V.effects.damage.single * V.triggers.summon * P, unpriced: [] });
     if (prime.recallCount) add('Prime: returns more', { vp: (prime.recallCount - 1) * V.effects.recall * trigMult * P, unpriced: [] });
-    for (const k of ['besideToo', 'inspireHealth', 'drainWarlord', 'forGood', 'chooseBoth']) if (prime[k]) { parts.push([`Prime: ${k}`, 0]); unpriced.push(`Prime extra: ${k}`); }
+    // The rest from values.json primeExtras (flat VP, at the Prime only).
+    const X = V.primeExtras ?? {};
+    const flat = (k, vp) => (typeof vp === 'number' ? add(`Prime: ${k}`, { vp, unpriced: [] }) : (parts.push([`Prime: ${k}`, 0]), unpriced.push(`Prime extra: ${k}`)));
+    for (const k of ['besideToo', 'drainWarlord', 'forGood', 'drainRenown']) if (prime[k]) flat(k, X[k]);
+    if (prime.inspireHealth) flat('inspireHealth', typeof X.inspireHealth === 'number' ? X.inspireHealth * Math.max(0, prime.inspireHealth - standingHealth) : null);
+    if (prime.chooseBoth) {
+      const opts = (trig?.choose ?? trig?.modes ?? []).map((m) => opsValue(m.ops, m.target ?? trig.target, V).vp).sort((a, b) => b - a);
+      flat('chooseBoth', opts.length > 1 ? opts[1] * trigMult * P : null);
+    }
   }
   const value = parts.reduce((a, [, v]) => a + v, 0);
   const round = roundOf(def, level, V);
-  const cost = costFor(level, legendary);
+  const cost = entry.cost ?? costFor(level, legendary);   // per-Level costs on the card (stage BP1b, rule 1)
   const C = V.creature;
   const bonus = (atPrime ? C.primeBonus : 0) + (isMonster ? C.monsterBonus : 0);
   const budgetAt = (c) => C.budgetBase + C.budgetPerCost * c + bonus;
@@ -187,7 +207,11 @@ export function actionLines(def, V) {
     const o = opsValue(m.ops, m.target, V);
     const budget = A.perCost * m.cost - (mode === 'react' ? A.reactDiscount : 0);
     const unpriced = [...o.unpriced];
-    if (m.exerted) unpriced.push('Action mode: an Exerted alternative');
+    if (m.exerted) {   // "Exerted: ... instead": the extra over the normal mode × 0.6 (docs/58 end)
+      const x = opsValue(m.exerted.ops, m.exerted.target ?? m.target, V);
+      unpriced.push(...x.unpriced);
+      o.vp += Math.max(0, x.vp - o.vp) * V.conditions.exertedAlternative;
+    }
     return { mode, cost: m.cost, value: r2(o.vp), budget, diff: r2(o.vp - budget), unpriced: [...new Set(unpriced)], partial: unpriced.length > 0 };
   });
   const diffs = modes.map((x) => x.diff);
@@ -215,9 +239,16 @@ export function orderLine(def, V) {
   const budget = O.base + O.perCost * def.order.cost + (O.length[def.length] ?? 0);
   return { type: 'Campaign', id: def.id, name: def.name, length: def.length, cost: def.order.cost, value: r2(o.vp), budget, diff: r2(o.vp - budget), unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
 }
+// A Location: passive per creature × 0.5 × (width ÷ 2) × Rounds, against a budget of 4 (docs/58 end, docs/69). Its Dawn
+// heal counts like Regrow. A Legendary's own Location (no Round count) has no budget.
 export function locationLine(def, V) {
-  const o = opsValue(def.passive?.ops, null, V);
-  return { type: 'Location', id: def.id, name: def.name, width: def.width, rounds: def.rounds ?? null, value: r2(o.vp), budget: null, diff: null, unpriced: [...new Set(['Location budget', ...o.unpriced])], partial: true };
+  const L = V.locations;
+  const ops = (def.passive?.ops ?? []).map((o) => (o.op === 'dawnHeal' ? { op: 'keyword', keyword: 'regrow', amount: o.amount } : o));
+  const o = opsValue(ops, null, V);
+  const per = o.vp;
+  if (def.rounds == null) return { type: 'Location', id: def.id, name: def.name, width: def.width, rounds: null, perCreature: r2(per), value: null, budget: null, diff: null, unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
+  const value = per * L.perCreatureRound * (def.width / 2) * def.rounds;
+  return { type: 'Location', id: def.id, name: def.name, width: def.width, rounds: def.rounds, perCreature: r2(per), value: r2(value), budget: L.budget, diff: r2(value - L.budget), unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
 }
 
 // --- The whole pool --------------------------------------------------------------------------------------------------------
@@ -232,11 +263,14 @@ export function audit(cards = loadCards(), V = loadValues()) {
     else if (def.cardType === 'Item') others.push(itemLine(def, V));
     else if (def.cardType === 'Campaign') {
       others.push(orderLine(def, V));
-      // Its Campaign Creature: a reward summoned for free, so it has a value but no budget (reading BP1a-2).
+      // Its Campaign Creature: budget 2 + 2 × Level + 2, +3 for Monsters (docs/70 section 3).
       const cc = def.campaignCreature;
       const ccDef = { ...cc, series: 'Campaign Creature', cardType: cc.cardType, guard: cc.guard ?? null };
-      const line = creatureLine(ccDef, { id: cc.id, name: cc.name, keywords: cc.keywords, trigger: cc.trigger, trigger2: cc.trigger2, prime: cc.prime, levels: { [cc.level ?? 8]: cc } }, cc.level ?? 8, V);
-      others.push({ ...line, type: 'Campaign Creature', of: def.id, budget: null, diff: null, fits: null });
+      const lv = cc.level ?? 8;
+      const line = creatureLine(ccDef, { id: cc.id, name: cc.name, keywords: cc.keywords, trigger: cc.trigger, trigger2: cc.trigger2, prime: cc.prime, levels: { [lv]: { ...cc, cost: 0 } } }, lv, V);
+      const B = V.creature.campaignCreature;
+      const budget = B.budgetBase + B.budgetPerLevel * lv + B.bonus + (cc.cardType === 'Monster' ? V.creature.monsterBonus : 0);
+      others.push({ ...line, type: 'Campaign Creature', of: def.id, cost: 0, budget, diff: r2(line.value - budget), fits: null });
     } else if (def.cardType === 'Location') others.push(locationLine(def, V));
   }
   // Unpriced: every label, with the cards that use it.
@@ -254,15 +288,24 @@ const label = (c) => (c.firstName ? `${c.firstName}, ${c.name}` : c.name);
 
 export function report(A, V) {
   const out = [];
-  out.push('# Balance audit (stage BP1a)', '');
+  out.push('# Balance audit (stage BP1b)', '');
   out.push('Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/values.json` (the value model of `docs/58-balance-model.md`). It changes no card. VP: value points (1 Attack or 1 Health = 1 VP). **diff** = value − budget: plus is over budget, minus under. A line marked **partial** has a part docs/58 doesn\'t price yet (counted as 0; see the unpriced list at the end).', '');
-  out.push('**Creatures:** each form at each Level, at today\'s cost (⌈Level ÷ 2⌉; Legendaries 5) and today\'s stats (Monsters with the build\'s +1/+2 included). Budget = 2 + 2 × cost, +2 at the Prime Level, +3 for Monsters. **Fits** is the cost, from 0 to the Round\'s Base Energy + 1, whose budget is nearest the value. Round = Level for Light, Level − 1 for Mid, Level − 2 for Heavy (and Legendary).', '');
+  out.push('**Creatures:** each form at each Level, at the cost printed for that Level (Legendaries 5) and its printed stats (no Monster stat bonus since stage BP1b). Budget = 2 + 2 × cost, +2 at the Prime Level, +3 for Monsters. **Fits** is the cost, from 0 to the Round\'s Base Energy + 1, whose budget is nearest the value. Round = Level for Light, Level − 1 for Mid, Level − 2 for Heavy (and Legendary).', '');
+  // Every line outside the tolerance.
+  const lines = [
+    ...A.creatures.map((c) => [c.type, `${label(c)} (L${c.level}${c.stage === 'prime' ? ', Prime' : ''})`, c.value, c.budget, c.diff]),
+    ...A.others.flatMap((o) => (o.modes ? o.modes.map((m) => ['Action', `${o.name} · ${m.mode}`, m.value, m.budget, m.diff]) : o.diff == null ? [] : [[o.type, o.name, o.value, o.budget, o.diff]])),
+  ].filter((l) => Math.abs(l[4]) > TOLERANCE);
+  out.push(`## Lines outside ±${TOLERANCE} VP (${lines.length})`, '');
+  out.push(lines.length ? table(['Type', 'Card', 'Value', 'Budget', 'Diff'], lines.map((l) => [l[0], l[1], l[2], l[3], sign(l[4])])) : 'None.', '');
   // Over and under, by type.
   const groups = {
     Creature: A.creatures.map((c) => ({ name: `${label(c)} (L${c.level}${c.stage === 'prime' ? ', Prime' : ''})`, value: c.value, budget: c.budget, diff: c.diff, partial: c.partial, extra: `cost ${c.cost}, fits ${c.fits}` })),
     Action: A.others.filter((o) => o.type === 'Action').flatMap((o) => o.modes.map((m) => ({ name: `${o.name} · ${m.mode} (${m.cost})`, value: m.value, budget: m.budget, diff: m.diff, partial: m.partial, extra: '' }))),
     Event: A.others.filter((o) => o.type === 'Event').map((o) => ({ name: `${o.name} (Release ${o.release})`, value: o.value, budget: o.budget, diff: o.diff, partial: o.partial, extra: `Favour ${o.favour} of ${o.favourBudget}` })),
     Item: A.others.filter((o) => o.type === 'Item').map((o) => ({ name: `${o.name} (${o.kind}, ${o.price} Gold)`, value: o.value, budget: o.budget, diff: o.diff, partial: o.partial, extra: '' })),
+    Location: A.others.filter((o) => o.type === 'Location' && o.budget != null).map((o) => ({ name: `${o.name} (${o.width} lanes, ${o.rounds} Rounds)`, value: o.value, budget: o.budget, diff: o.diff, partial: o.partial, extra: '' })),
+    'Campaign Creature': A.others.filter((o) => o.type === 'Campaign Creature').map((o) => ({ name: `${o.name} (L${o.level})`, value: o.value, budget: o.budget, diff: o.diff, partial: o.partial, extra: '' })),
     'Campaign Order': A.others.filter((o) => o.type === 'Campaign').map((o) => ({ name: `${o.name} (${o.length}, cost ${o.cost})`, value: o.value, budget: o.budget, diff: o.diff, partial: o.partial, extra: '' })),
   };
   out.push('## The 25 most over budget and the 25 most under, by type', '');
@@ -289,10 +332,10 @@ export function report(A, V) {
   out.push(table(['Item', 'Kind', 'Price', 'Value', 'Budget', 'Diff'], A.others.filter((o) => o.type === 'Item').sort((a, b) => a.name.localeCompare(b.name)).map((o) => [o.name, o.kind, o.price, o.value + (o.partial ? '*' : ''), o.budget, sign(o.diff)])), '');
   out.push('### Campaign Orders', '');
   out.push(table(['Campaign', 'Length', 'Order cost', 'Value', 'Budget', 'Diff'], A.others.filter((o) => o.type === 'Campaign').sort((a, b) => a.name.localeCompare(b.name)).map((o) => [o.name, o.length, o.cost, o.value + (o.partial ? '*' : ''), o.budget, sign(o.diff)])), '');
-  out.push('### Campaign Creatures (rewards, summoned for free: no budget)', '');
-  out.push(table(['Creature', 'Campaign', 'Stats', 'Abilities (VP)', 'Value'], A.others.filter((o) => o.type === 'Campaign Creature').map((o) => [o.name, o.of, `${o.attack}/${o.health}`, o.parts.filter(([l]) => l !== 'stats').map(([l, v]) => `${l} ${v}`).join(', ') || '–', o.value + (o.partial ? '*' : '')])), '');
-  out.push('### Locations (docs/58 gives Locations no budget)', '');
-  out.push(table(['Location', 'Width', 'Rounds', 'Passive value'], A.others.filter((o) => o.type === 'Location').sort((a, b) => a.name.localeCompare(b.name)).map((o) => [o.name, o.width, o.rounds ?? '–', o.value + (o.unpriced.length > 1 ? '*' : '')])), '');
+  out.push('### Campaign Creatures (budget 2 + 2 × Level + 2, +3 for Monsters)', '');
+  out.push(table(['Creature', 'Campaign', 'Level', 'Stats', 'Abilities (VP)', 'Value', 'Budget', 'Diff'], A.others.filter((o) => o.type === 'Campaign Creature').map((o) => [o.name, o.of, o.level, `${o.attack}/${o.health}`, o.parts.filter(([l]) => l !== 'stats').map(([l, v]) => `${l} ${v}`).join(', ') || '–', o.value + (o.partial ? '*' : ''), o.budget, sign(o.diff)])), '');
+  out.push('### Locations (passive per creature × 0.5 × (width ÷ 2) × Rounds, budget 4; a Legendary\'s own Location has none)', '');
+  out.push(table(['Location', 'Width', 'Rounds', 'Per creature', 'Value', 'Budget', 'Diff'], A.others.filter((o) => o.type === 'Location').sort((a, b) => a.name.localeCompare(b.name)).map((o) => [o.name, o.width, o.rounds ?? '–', o.perCreature, (o.value ?? '–') + (o.partial ? '*' : ''), o.budget ?? '–', sign(o.diff)])), '');
   // The spread.
   out.push('## The spread across the pool', '');
   out.push('### Creature costs by Round, against the new range (0 to the Round\'s Base Energy + 1)', '');

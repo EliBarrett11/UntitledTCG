@@ -307,11 +307,11 @@ export function createCodex(viewport, { state, viewer: seatOf, lowMotion, librar
     const rows = d.forms.map((f) => {
       const lv = Object.entries(f.levels).map(([L, x]) => {
         const prime = Number(L) === d.prime;
-        return `<tr class="${prime ? 'cx-prime-row' : ''}"><td>${L}</td><td>${x.attack} / ${x.health}${prime ? ` <span class="cx-pr">★ Prime: ${x.attack + 1} / ${x.health + 1}</span>` : ''}</td></tr>`;
+        return `<tr class="${prime ? 'cx-prime-row' : ''}"><td>${L}</td><td class="cx-cost">${CRYSTAL_ICON}${x.cost ?? '–'}</td><td>${x.attack} / ${x.health}${prime ? ` <span class="cx-pr">★ Prime: ${x.attack + 1} / ${x.health + 1}</span>` : ''}</td></tr>`;
       }).join('');
       const text = [...(f.text ?? [])];
       return `<div class="cx-elv"><div class="cx-elv-h"><b>${esc(f.name)}</b> <span class="cx-dim">Levels ${Object.keys(f.levels).join('–')}</span></div>
-        <table class="cx-tab cx-elv-t"><tr><th>Level</th><th>Attack / Health</th></tr>${lv}</table>
+        <table class="cx-tab cx-elv-t"><tr><th>Level</th><th>Cost</th><th>Attack / Health</th></tr>${lv}</table>
         <div class="cx-ab">${text.length ? text.map((x) => line(x)).join(' · ') : '<span class="cx-dim">No text: its numbers are all on the curve.</span>'}</div></div>`;
     }).join('');
     return `<h4>EVERY LEVEL · PRIME AT LEVEL ${d.prime}</h4>${rows}`;

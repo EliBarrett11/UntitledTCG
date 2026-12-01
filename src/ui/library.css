@@ -139,6 +139,8 @@ body[data-lib-drag] .screen-library, body[data-lib-drag] .screen-library * { cur
 .ld-gold { color: #f6dc8a; }
 .ld-gold::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0, #e2b955 55%, #8a6520); margin-right: 4px; vertical-align: -1px; }
 .ld-lv { color: #f1d9a0; font-family: Cinzel, serif; }
+.ld-cost:has(+ .ld-lv) { width: 30px; }
+.ld-cost + .ld-lv { width: 26px; font-size: 13px; opacity: 0.85; }   /* stage BP1b: a creature row shows its cost and its Level in the shown Round */
 .ld-free { color: #b9a98a; }
 .ld-pm { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(226, 190, 120, .5); background: rgba(0, 0, 0, .35); font-size: 18px !important; line-height: 1; padding: 0 0 2px; color: #f1d9a0 !important; }
 .ld-pm:hover, .ld-pm:focus-visible { outline: none; border-color: #f6dc8a; background: rgba(199, 161, 90, .25); }

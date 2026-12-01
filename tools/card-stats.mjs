@@ -66,6 +66,7 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
   let draws = 0;
   let rounds = 0;
   const sideRecords = [];   // { seat, won, played: Set }
+  const quests = {};   // Campaign id → { inLog, completed, wonWith } (stage BP1b)
   for (let i = from; i < matches; i++) {
     const seed = firstSeed + i;
     // (Each pair of matches shares its two decks, with the seats swapped.)
@@ -131,11 +132,15 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
     rounds += s.round;
     if (!s.winner) draws += 1; else seatWins[s.winner] += 1;
     for (const w of PLAYERS) sideRecords.push({ seat: w, won: s.winner === w, played: playedIds[w] });
+    for (const w of PLAYERS) for (const q of s.players[w].quests ?? []) {
+      const r = (quests[q.id] ??= { inLog: 0, completed: 0, wonWith: 0 });
+      r.inLog += 1; if (q.complete) { r.completed += 1; if (s.winner === w) r.wonWith += 1; }
+    }
     if ((i + 1) % 50 === 0) log(`  ${i + 1} matches played`);
   }
   const seatRate = { p1: seatWins.p1 / matches, p2: seatWins.p2 / matches };
   for (const r of sideRecords) for (const id of r.played) { const st = S(id); st.sides += 1; st.wins += r.won ? 1 : 0; st.base += seatRate[r.seat]; }
-  return { matches, firstSeed, avgRounds: rounds / matches, seatWins, draws, seatRate, stats };
+  return { matches, firstSeed, avgRounds: rounds / matches, seatWins, draws, seatRate, stats, quests };
 }
 
 // --- Keywords and triggers each card carries (any form, any Level, its "Prime:" lines too) ------------------------------
@@ -187,13 +192,17 @@ export function summarise(R) {
 
 export function report(R, { rows, abilities }) {
   const out = [];
-  out.push('# Card statistics (stage BP1a)', '');
+  out.push('# Card statistics (stage BP1b)', '');
   out.push('> **Read these with care.** They come from the AI playing itself with random decks. The AI\'s own choices skew them: what it likes to play, what it holds back, how it aims. **They point to where to look; they aren\'t verdicts.** A figure resting on fewer than 100 plays is marked *low* (low confidence).', '');
   out.push(`Written by \`tools/card-stats.mjs\`: ${R.matches} AI-versus-AI matches (seeds ${R.firstSeed}–${R.firstSeed + R.matches - 1}), random legal decks from the whole pool, each pair of decks played twice with the seats swapped. ${R.avgRounds.toFixed(1)} Rounds on average. Seat 1 won ${R.seatWins.p1}, seat 2 won ${R.seatWins.p2}${R.draws ? `, ${R.draws} drawn` : ''}.`, '');
   out.push('**Columns.** *Win rate*: how often the side that played the card won (once per match and side). *Edge*: that, minus the same side\'s seat win rate over all matches. *Renown/play*: Renown from the card\'s own attacks and effects (Warlord damage, Favours, a Prime summon), and from defeats of enemies (an attack\'s go to the attacker, an effect\'s to the card played). *Stuck*: each time it was in hand at a Dusk, per draw; *unplayable* means no legal action used it that Round, *held* means it was playable but the AI didn\'t play it. *Life*: Rounds on the field, for those defeated (the number in brackets were still there at the end). Characters and Monsters are named by their first form; their figures cover every form of the series. A Campaign Creature counts for its Campaign.', '');
   const byType = {};
   for (const r of rows) (byType[r.type] ??= []).push(r);
   // Highest and lowest win rates, by type, among cards with enough plays.
+  if (R.quests) {
+    out.push('## Campaign Quests', '');
+    out.push(table(['Campaign', 'In a Quest Log', 'Completed', 'Completion', 'Won after completing'], Object.entries(R.quests).sort((x, y) => y[1].completed / y[1].inLog - x[1].completed / x[1].inLog).map(([id, q]) => [cardDef(id).name, q.inLog, q.completed, pct(q.completed / q.inLog), q.completed ? pct(q.wonWith / q.completed) : '–'])), '');
+  }
   out.push('## Highest and lowest win rates when played, by type (100 plays or more)', '');
   for (const [type, rs] of Object.entries(byType).sort()) {
     const ok = rs.filter((r) => !r.low && r.edge != null).sort((a, b) => b.edge - a.edge);
@@ -228,7 +237,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const sum = summarise(R);
   const dir = join(ROOT, 'docs', 'balance');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'card-stats.json'), JSON.stringify({ matches: R.matches, firstSeed: R.firstSeed, avgRounds: R.avgRounds, seatWins: R.seatWins, draws: R.draws, seatRate: R.seatRate, cards: sum.rows, abilities: sum.abilities }, null, 1));
+  writeFileSync(join(dir, 'card-stats.json'), JSON.stringify({ matches: R.matches, firstSeed: R.firstSeed, avgRounds: R.avgRounds, seatWins: R.seatWins, draws: R.draws, seatRate: R.seatRate, quests: R.quests, cards: sum.rows, abilities: sum.abilities }, null, 1));
   writeFileSync(join(dir, 'card-stats.md'), report(R, sum) + '\n');
   console.log(`${n} matches in ${((Date.now() - t0) / 1000).toFixed(0)} s; wrote docs/balance/card-stats.md and docs/balance/card-stats.json.`);
 }

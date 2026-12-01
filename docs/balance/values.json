@@ -22,7 +22,13 @@
     },
     "baseEnergyCap": 10,
     "maxCostAboveEnergy": 1,
-    "overUnderAllowed": 1
+    "overUnderAllowed": 1,
+    "campaignCreature": {
+      "budgetBase": 2,
+      "budgetPerLevel": 2,
+      "bonus": 2,
+      "note": "A Campaign Creature's budget: 2 + 2 x Level + 2, +3 for Monsters (docs/70 section 3)."
+    }
   },
   "keywords": {
     "shield": 1,
@@ -59,7 +65,9 @@
   "effects": {
     "damage": {
       "single": 1.25,
-      "location": 1
+      "location": 1,
+      "beside": 2.5,
+      "side": 2
     },
     "heal": 0.5,
     "attack": 1,
@@ -75,7 +83,8 @@
     "foresee": 0.25,
     "recall": 2.5,
     "returnHand": {
-      "perLevel": 1
+      "perLevel": 1,
+      "own": 0
     },
     "stripGuard": 1,
     "fullHeal": 3,
@@ -120,7 +129,8 @@
   "conditions": {
     "prime": 0.5,
     "exerted": 0.6,
-    "favour": 0.75
+    "favour": 0.75,
+    "exertedAlternative": 0.6
   },
   "actions": {
     "perCost": 2,
@@ -148,17 +158,21 @@
   "locations": {
     "budget": 4,
     "perCreatureRound": 0.5,
-    "note": "A passive counts per creature per Round x 0.5, because both sides can use it; its Dawn heal counts like Regrow (Elliott, 1 December 2026)."
+    "note": "A passive counts per creature per Round x 0.5, because both sides can use it; its Dawn heal counts like Regrow (Elliott, 1 December 2026).",
+    "noRounds": "A Location with no Round count (a Legendary's own) arrives with its Legendary: no budget (docs/69)."
   },
   "primeExtras": {
-    "summonDraw": "extra cards drawn \u00d7 draw",
+    "summonDraw": "extra cards drawn × draw",
     "alsoDamage": "its damage, at the single-target rate",
     "summonDamage": "its damage, at the single-target rate",
-    "recallCount": "extra cards returned \u00d7 recall",
+    "recallCount": "extra cards returned × recall",
     "besideToo": 1.25,
     "inspireHealth": 1,
     "drainWarlord": 0,
     "forGood": 1,
-    "chooseBoth": "the second option's value"
-  }
+    "chooseBoth": "the second option's value",
+    "drainRenown": 1.5,
+    "about": "Flat VP for each Prime extra, added at the Prime Level only. inspireHealth is per extra point of Health over the form's own. drainRenown: 1 Renown a Drain at the Renown rate, a reading for Elliott (stage BP1b)."
+  },
+  "pricingPoints": "Elliott, 1 December 2026 (docs/58 end): a minus on an enemy counts at its size, like a plus; a minus on your own or every creature counts against the card; damage to each enemy beside one 2.5 a point (effects.damage.beside); to each enemy on a side 2 a point (effects.damage.side); an Exerted alternative counts its extra x 0.6 (conditions.exertedAlternative); returning your own creature to hand 0 (effects.returnHand.own)."
 }

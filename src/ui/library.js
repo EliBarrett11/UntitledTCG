@@ -12,7 +12,7 @@
 //
 // Only data-lib attributes are used, so the game's own handlers never see the Library's clicks.
 import { creatureAtLevel, cardAtRound, campaignCreatureOf, cardDef, nameOf } from '../engine/cards.js';
-import { SERIES_RANGE, RULES } from '../engine/rules.js';
+import { SERIES_RANGE, RULES, levelFor } from '../engine/rules.js';
 import { libraryEntries, emptyFilter, filterEntries, filterOptions, LAST_ROUND, TYPE_ORDER, sortCost } from '../engine/library.js';
 import { addCopy, removeCopy, copiesOf, cardCount, listIssues, maxCopiesOf, deckSummary, encodeDeck, startingLevel, actionCost } from '../engine/decks.js';
 import { renderCard } from './cards.js';
@@ -50,15 +50,19 @@ export function createLibrary({ stage, codex, store, toast = () => {}, onBack = 
   function close() { active = false; dialog = null; drag = null; codex.close(); }
   const entryOf = (key) => entries.find((e) => e.key === key);
 
-  // A card instance to draw for an entry: a series at its starting Level (its Level in Round 1).
+  // A card instance to draw for an entry: a series at the Level it would arrive at in the Round the cost filter shows
+  // (Round 1, its starting Level, unless "By Round" is on), with that Level's cost (stage BP1b: costs are set per Level).
+  const shownRound = () => (filter.costMode === 'round' ? filter.round : 1);
+  const levelShown = (d) => (d.series === 'Legendary' ? RULES.legendaryLevel : levelFor(d.series, shownRound()));
   function cardOf(e) {
-    if (e.ref.zone === 'series') return creatureAtLevel(e.def, e.ref.level, `lib-${e.key}`);
+    if (e.ref.zone === 'series') return creatureAtLevel(e.def, levelShown(e.def), `lib-${e.key}`);
     if (e.ref.zone === 'lc') return campaignCreatureOf(cardDef(e.campaignId), `lib-${e.key}`);
     return cardAtRound(e.id, 1, `lib-${e.key}`);
   }
   function cardHtml(e) {
-    if (!tileCache.has(e.key)) tileCache.set(e.key, renderCard(cardOf(e), { size: 'mini' }));
-    return tileCache.get(e.key);
+    const k = e.ref.zone === 'series' ? `${e.key}@${levelShown(e.def)}` : e.key;
+    if (!tileCache.has(k)) tileCache.set(k, renderCard(cardOf(e), { size: 'mini' }));
+    return tileCache.get(k);
   }
 
   // --- Drawing --------------------------------------------------------------------------------------------------
@@ -218,7 +222,11 @@ export function createLibrary({ stage, codex, store, toast = () => {}, onBack = 
     const costTag = (d) => {
       if (d.cardType === 'Item') return `<span class="ld-gold">${d.price}</span>`;
       if (d.cardType === 'Action') return `<span class="ld-cost">${CRYSTAL_ICON}${actionCost(d)}+</span>`;
-      if (d.cardType === 'Character' || d.cardType === 'Monster') return `<span class="ld-lv" title="Starting Level">L${startingLevel(d)}</span>`;
+      if (d.cardType === 'Character' || d.cardType === 'Monster') {
+        const lv = levelShown(d);
+        const c = creatureAtLevel(d, lv, 'ld').cost;
+        return `<span class="ld-cost" title="Level ${lv} in Round ${shownRound()}: costs ${c} Energy">${CRYSTAL_ICON}${c}</span><span class="ld-lv" title="Level ${lv} in Round ${shownRound()}">L${lv}</span>`;
+      }
       if (d.cardType === 'Campaign') return `<span class="ld-cost">${CRYSTAL_ICON}${d.order.cost}</span>`;
       return '<span class="ld-cost ld-free">0</span>';
     };
@@ -339,8 +347,8 @@ export function createLibrary({ stage, codex, store, toast = () => {}, onBack = 
         case 'chip': return toggleChip(b.dataset.g, b.dataset.v);
         case 'clear': filter.groups[b.dataset.g] = new Set(); return drawGrid();
         case 'clear-all': filter = { ...emptyFilter(), q: filter.q, sort: filter.sort }; return draw();
-        case 'cost-mode': filter.costMode = b.dataset.v; return drawGrid();
-        case 'round': filter.round = Math.max(1, Math.min(LAST_ROUND, filter.round + Number(b.dataset.v))); return drawGrid();
+        case 'cost-mode': filter.costMode = b.dataset.v; return draw();
+        case 'round': filter.round = Math.max(1, Math.min(LAST_ROUND, filter.round + Number(b.dataset.v))); return draw();
         case 'page': return showPage(b.dataset.key);
         case 'aff': return filterBy('affiliation', b.dataset.v);
         case 'new': { const nid = store.save({ name: store.freeName('New deck'), cards: [] }); onChange(); return openDeck(nid); }

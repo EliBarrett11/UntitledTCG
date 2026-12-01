@@ -108,7 +108,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
   - A series may change form (name and art) at certain Levels.
 - **Levels off the battlefield** (hand, Draw Pile and Discard Pile): the series' first Level in Round 1, +1 each Round, up to its maximum.
 - **On the battlefield,** a summoned card is a snapshot at the Level it was summoned and doesn't develop further.
-- **Cost:** `ceil(Level / 2)` Energy. Level 1–2 costs 1, 3–4 costs 2, 5–6 costs 3, 7–8 costs 4. **Legendary** cards cost 5 and are Level 8 from the start. **Campaign Creatures** are at their Campaign's Level (8.4) and cost 0.
+- **Cost:** set per Level on the card (Balance Patch 1, Elliott, 1 December 2026). Each Level of each form has its own cost, from 0 up to that Round's Base Energy + 1, and a card shows the cost of the Level it is at (in the hand and the deck builder, the Level it would arrive at this Round). **Legendary** cards cost 5 and are Level 8 from the start. **Campaign Creatures** are at their Campaign's Level (8.4) and cost 0. (Before Balance Patch 1 the cost was ⌈Level ÷ 2⌉.)
 - **Traits:** every Character has a Class and a Race. Traits carry no rules of their own until a keyword, trigger or effect refers to them.
 - **Affiliations** (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and Realm. A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.
 - **Realm replaces Home Group** (decided by Elliott, 29 November 2026): every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm. Realm is the category Characters and Monsters share. Realms never limit a new Monster's design: a Monster is designed first, on its own merits, and then given the Realm it fits best.
@@ -164,7 +164,7 @@ This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw, The Mere-
 - **Every Monster takes 2 adjacent spaces** on its owner's side, at every Level and in every form: Legendaries (7.2) and Monster Campaign Creatures (Oakheart) too. A Character takes one space.
 - **Placing one:** it needs 2 adjacent empty spaces, **both in the same Location or both in the Wilds**. It can never straddle a Location's edge (one lane in a Location, the other in the Wilds or in another Location). Its player chooses where, with the placement preview. In the Last Battle (no Locations) any 2 adjacent empty spaces will do.
 - **One creature:** it stands in the first of its spaces and covers the next. It attacks and is attacked once, its Might counts once for its Location, and "the enemy across from it" can be either of its lanes.
-- **Stats:** each Monster has **+1 Attack and +2 Health** over the stat curve, at every Level, for its size. The bonus is generated into the card data (`tools/buildcards.mjs`), never typed by hand.
+- **Stats:** a Monster's printed stats are its stats. **There is no Monster stat bonus** (removed in Balance Patch 1, Elliott, 1 December 2026): Monsters' strength comes from their larger budget (+3 VP, `docs/58`), which is already in their numbers. Oakheart is included.
 - **Locations and Monsters:** a Location can't be placed covering only one lane of a 2-lane Monster, on either side (Elliott, 29 November 2026): it covers both its lanes or neither. The placement preview refuses it with the reason.
 
 ## 8. Battle Phase actions
@@ -450,7 +450,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 
 *Further readings from building stage U:*
 
-54. **The Monster bonus (+1 Attack, +2 Health)** applies to every Monster form at every Level, the Legendaries' too (The Ashen Wyrm, The Deepmaw), and to Monster Campaign Creatures (Oakheart). Characters, Ysolde and the other Character Campaign Creatures are unchanged.
+54. ~~**The Monster bonus (+1 Attack, +2 Health)** applies to every Monster form at every Level, the Legendaries' too (The Ashen Wyrm, The Deepmaw), and to Monster Campaign Creatures (Oakheart). Characters, Ysolde and the other Character Campaign Creatures are unchanged.~~ **Superseded by Balance Patch 1 (stage BP1b):** there is no Monster stat bonus (7.3).
 55. **"The enemy across from it"** for a 2-lane creature is the enemy in either of its lanes; a 2-lane enemy across counts once.
 56. **A Location over a 2-lane Monster:** covering both its lanes is allowed (the Monster is then in that Location); covering one is refused, whoever owns the Monster (Elliott's answer). Where no position fits, the Location can't be placed this turn.
 57. **A Legendary's own Location and a straddle:** a Legendary needs both its lanes in the Wilds, since its Location arrives there; in the Last Battle any 2 adjacent empty spaces will do (reading 23).
@@ -511,8 +511,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 
 *Built from docs/57, docs/49 and docs/51, with the readings found while building (89–106).*
 
-89. **When Foresee is chosen.** The Foresee choice comes once everything else set off by that action has resolved (other triggers, and the attack a React answered). Its player chooses before anyone acts again, and the rest of its effect ("then draw 1 card") resolves after the choice. The other player sees only that a Foresee is being chosen, and how many cards.
-    - **Changed by Elliott (1 December 2026), to build in Balance Patch 1:** the Foresee choice is made **as soon as Foresee resolves, before anything else happens** (the attack a React answered waits for it). This replaces the timing above.
+89. **When Foresee is chosen** (Elliott, 1 December 2026; built in stage BP1b). The Foresee choice is made **as soon as Foresee resolves, before anything else happens**: its player chooses before anyone acts again, and before the rest of the effect ("then draw 1 card"), any other trigger waiting, or the attack a React answered goes on. The attack waits for the choice and then resolves. The other player sees only that a Foresee is being chosen, and how many cards.
 90. **Foresee with no Draw Pile** looks at nothing: the Discard Pile isn't shuffled in to look at.
 91. **Two Foresees waiting at once** are chosen in the order they arose.
 92. **Returning from the Released Pile.**
@@ -575,9 +574,30 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
     - "Stuck in hand" counts each card held at a Dusk. It is *unplayable* if no legal action played it that Round (Retaining doesn't count), and *held* if it could have been played but the AI didn't.
     - A Campaign Creature's plays count for its Campaign.
 
+### Readings from stage BP1b (Balance Patch 1): need Elliott's approval
+
+*Where docs/60–69 or docs/70 left a choice to the build.*
+
+114. **Pell's Prime** ("Prime: Gain 2 Gold instead", docs/62) is built as Level 4's own On Summon, "Gain 2 Gold". Level 4 is always his Prime, so it plays the same, and the card reads "On Summon: Gain 2 Gold." The audit therefore counts it in full (9 VP against 8), where the review counted the extra Gold × 0.5 (8.25).
+115. **Ruk's Prime** is a "Prime:" trigger on his Level 6, "Prime: Triumph: +1 Attack to it.", beside his Triumph "Make it Active."
+116. **The Barrow Vigil's Order** ("Return a creature card from your Released Pile to your hand. Gain 1 Renown.") can be played only when your Released Pile holds a creature card, like the Scroll of Recall.
+117. **Smoke and Mirrors' Strat** reads "Make each of your creatures Veiled. Shroud until Dusk to one of your creatures." (docs/66: "to one of them"): the same choice, in the generator's words.
+118. **Removed Prime extras.** Where a form now keeps for good what its Prime used to add, the Prime extra is gone: Mirefang (L3), Cairn Revenant (L6), Skyreach (L4), the Rime Colossus (L7 Armour), the Frosthewn Giant (L6), the Cairnlight Shade (L4), the Gloamtide Maw (L5), the Rimebound Frost-King (L8), Pell (L4, see 114) and Vessa (L5, now "Prime: Ambush"). The other Prime extras stay.
+119. **The audit's new pricing** (docs/70 section 3; the numbers are in `docs/balance/values.json`):
+    - A minus on an enemy counts at its size, like a plus; a minus on your own creatures (Stormbreak Crags' −1 Health) counts against the card, as docs/69 counted it.
+    - Prime extras are flat VP at the Prime Level: besideToo 1.25, forGood 1, drainWarlord 0; Brakka's Prime Health 1 for each point over the form's own; "choose both" the second option × the trigger × 0.5. **Hester's new Drain-to-Renown is priced 1.5 VP** (one Renown a Drain, at the Renown rate): a new number, for approval.
+    - A standing "the creatures beside it also have +N Health" (Brakka's Warchief) counts N Health × 2 creatures.
+    - A Location's Dawn heal counts like Regrow (1 a point), as docs/69 says. The three Legendaries' Locations (no Round count) have no budget: they come with their Legendary.
+    - A Campaign Creature's Level is its Campaign's; its budget is 2 + 2 × Level + 2, +3 for Monsters (readings 108 and 112 are superseded).
+120. **Lines outside ±0.5 VP after the patch** (listed for the design chat; no card was changed to fit):
+    - Pell, Level 4 (Prime): 9 against 8 (+1). The review: 8.25 (see 114).
+    - Brakka, the Rimeguard Warchief, Levels 7 and 8: 13 against 14 (−1). The review counted her Health beside by hand at a higher rate.
+    - The Rime Colossus, Level 7 (Prime): 16.25 against 17 (−0.75). docs/64 gives no figure; the difference may be its old Prime Armour, removed under 118.
+    - The Mere-Queen: 20.5 against 17 (+3.5). The review scored her "−1 Attack to each enemy creature in its Location" as a minus against her (17.5); at its size it's +1.5.
+
 ### Open questions
 
-1. **Monsters:** how will they differ from Characters? Since stage U every Monster is 2 lanes wide with +1 Attack and +2 Health (7.3); otherwise they're identical. Monsters carry a **Kind** (Beast, Undead, Dragon and so on) in place of a Class and a Race.
+1. **Monsters:** how will they differ from Characters? Since stage U every Monster is 2 lanes wide (7.3), and since Balance Patch 1 their strength comes from a larger budget, not a stat bonus; otherwise they're identical. Monsters carry a **Kind** (Beast, Undead, Dragon and so on) in place of a Class and a Race.
 2. **The starting values** (Renown amounts, Round 10 / 70 Renown for the Last Battle, the Stock table) are untuned.
 3. ~~Chill, as written, rarely changes anything in combat.~~ **Answered (docs/35, stage N2):** Chill now makes the creature that damages it Frozen (section 7, 12.1).
 

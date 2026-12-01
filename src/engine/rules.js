@@ -41,7 +41,8 @@ export const SPEED_ORDER = Object.freeze(['Slow', 'Steady', 'Swift']);
 // 7: Level off the battlefield: the series' first Level in Round 1, +1 each Round, up to its maximum.
 export const levelFor = (series, round) => Math.min(SERIES_RANGE[series][0] + round - 1, SERIES_RANGE[series][1]);
 
-// 7: cost = ceil(Level / 2); Legendary cards cost 5.
+// 7: the old cost curve, ceil(Level / 2), kept only as a fallback: since Balance Patch 1 each Level has its own cost on the
+// card (levels[L].cost). Legendary cards cost 5.
 export const costFor = (level, legendary = false) => (legendary ? RULES.legendaryCost : Math.ceil(level / 2));
 
 // 10: Stock (turns on sale) by price (until stage U).

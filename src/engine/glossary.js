@@ -50,7 +50,7 @@ export const GLOSSARY = Object.freeze({
   form: { term: 'Forms', section: '7.1', names: ['forms', 'form'], quotes: [
     "Three forms per series, two Levels each: young (the series' first two Levels), grown (the next two) and elder (the last two). The Prime can fall in any form."] },
   cost: { term: 'Cost', section: '7', names: ['cost'], quotes: [
-    "Cost: ceil(Level / 2) Energy. Level 1–2 costs 1, 3–4 costs 2, 5–6 costs 3, 7–8 costs 4. Legendary cards cost 5 and are Level 8 from the start. Campaign Creatures are at their Campaign's Level (8.4) and cost 0."] },
+    "Cost: set per Level on the card (Balance Patch 1, Elliott, 1 December 2026). Each Level of each form has its own cost, from 0 up to that Round's Base Energy + 1, and a card shows the cost of the Level it is at (in the hand and the deck builder, the Level it would arrive at this Round). Legendary cards cost 5 and are Level 8 from the start. Campaign Creatures are at their Campaign's Level (8.4) and cost 0."] },
   prime: { term: 'Prime', section: '7.1', names: ['Prime', 'Rising', 'Waning'], quotes: [
     'Prime: each Character and Monster series names one Prime Level. A card is Rising below it, Prime at it and Waning above it.',
     'At the Prime Level a card has +1 Attack and +1 Health on top of the curve.',
