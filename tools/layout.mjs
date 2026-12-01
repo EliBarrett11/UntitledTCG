@@ -61,7 +61,7 @@ const SCENES = [
   { name: 'title-settings', query: '?screen=title', steps: async (p) => { await clickTop(p, '[data-act="settings"]', 0); }, need: '[data-region="settings"]' },
   { name: 'setup', query: '?screen=setup', need: '[data-region="setup"]' },
   { name: 'victory', query: '?seed=2&scene=end&pace=100000', need: '.screen-end.victory' },
-  { name: 'defeat', query: '?seed=1&scene=end&pace=100000', need: '.screen-end.defeat' },
+  { name: 'defeat', query: '?seed=3&scene=end&pace=100000', need: '.screen-end.defeat' },
   // Stage P: two Location tiles mid-match, and the hover preview of a creature in hand with its series curve strip.
   { name: 'tiles', query: '?seed=1&scene=mid&pace=100000', need: '.loc .loc-art' },
   { name: 'series', query: `?seed=${SEED}&scene=mid&pace=100000`, steps: async (p) => { await hoverTop(p, '.hand-card', await p.evaluate(() => [...document.querySelectorAll('.hand-card')].findIndex((el) => { const c = window.__match.state().players.p1.hand.find((x) => x.uid === el.dataset.uid); return c && (c.cardType === 'Character' || c.cardType === 'Monster') && c.series !== 'Legendary'; }))); }, need: '.preview:not([hidden]) .series-line', preview: true },
@@ -473,8 +473,8 @@ const browser = await chromium.launch();
 let failures = 0;
 
 for (const [w, h] of SIZES) {
-  // (LAYOUT_ONLY=prefix runs only the scenes whose names start with it.)
-  for (const sc of SCENES.filter((x) => !process.env.LAYOUT_ONLY || x.name.startsWith(process.env.LAYOUT_ONLY))) {
+  // (LAYOUT_ONLY=prefix,prefix runs only the scenes whose names start with it.)
+  for (const sc of SCENES.filter((x) => !process.env.LAYOUT_ONLY || process.env.LAYOUT_ONLY.split(',').some((p) => x.name.startsWith(p)))) {
     if (sc.only && !sc.only.includes(w)) continue;
     if (process.env.WIDTH && Number(process.env.WIDTH) !== w) continue;   // (re-run one size only)   // (V5: a token's text is too small to tip at 1280×720)
     if (process.env.SCENES && !process.env.SCENES.split(',').includes(sc.name)) continue;   // (re-run some scenes only)

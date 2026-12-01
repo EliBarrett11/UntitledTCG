@@ -745,6 +745,7 @@ export function startApp(params) {
       B2_SCENES['b2-board']();
       const me = s.players[HUMAN];
       if (me.drawPile.length < 6) { me.drawPile.push(...me.discard.splice(0)); }
+      s.players[AI].gold = 0;   // (stage BP1b: Posy L4 has 2 Health now, so the enemy's Flask would defeat her before the screenshot)
       b3Hand(creatureAtLevel(cardDef('tealeaf-diviner'), 4, 'b3-hand-posy'));
       b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-posy' && x.space === 7));
     },
@@ -2045,6 +2046,14 @@ export function startApp(params) {
     // (Of two tabs that meet, the left one, the one the next card overlaps, shortens first.)
     for (let i = 0; i < tabs.length - 1; i++) {
       for (let guard = 0; guard < 6 && meet(tabs[i], tabs[i + 1]); guard++) if (!shorten(tabs[i]) && !shorten(tabs[i + 1])) break;
+    }
+    // (Stage BP1b: nor does a tab cover the Level well of the card to its left: "PRIME NEXT ROUND" is wider than the
+    // part of its own card that shows, so it steps down the same way.)
+    for (const t of tabs) {
+      const prev = t.closest('.hand-card')?.previousElementSibling;
+      const well = prev?.classList.contains('hand-card') ? prev.querySelector('.cv-level') : null;
+      const near = (a, b) => { const x = a.getBoundingClientRect(); const y = b.getBoundingClientRect(); return x.right + 2 > y.left && y.right + 2 > x.left && x.bottom + 8 > y.top && y.bottom + 8 > x.top; };   // (8 px: a hovered card lifts 4 px)
+      for (let guard = 0; well && guard < 6 && near(t, well); guard++) if (!shorten(t)) break;
     }
   }
 
