@@ -1,4 +1,4 @@
-# Balance Patch 1: the value model (draft for Elliott's approval, 1 December 2026)
+# Balance Patch 1: the value model (approved by Elliott, 1 December 2026)
 
 One scale for every cost and every effect, so every card can be measured against a budget. The numbers below are **starting values**. AI match data and testers' notes will tune them (section 8), and Elliott approves every change.
 
@@ -62,7 +62,7 @@ The budget is spent on stats (1 VP each) and on abilities (section 3). **Lower c
 | Cleave | 1.5 | Siege X | 0.5 per X |
 | Overrun | 1 | Shroud | 1 |
 
-Shield and Ward are no longer free. "Prime:" lines are no longer free either (see below).
+**Shield, Ward and "Prime:" lines are no longer free** (Elliott, 1 December 2026): they're valued and balanced like every other ability.
 
 **Effects** (VP):
 
@@ -125,7 +125,7 @@ The three modes of one Action should each land within about ±0.5 VP of their bu
 | Adapt (2) | 3 damage | 3.75 | 4 | about right |
 | Strat (3) | 5 damage | 6.25 | 6 | about right |
 
-**Proposal:** mode costs may vary as creature costs now do, from 0 to 4. The order stays React cheapest, then Adapt, then Strat.
+**Mode costs may vary** (Elliott, 1 December 2026), from 0 to 5. The order stays React cheapest, then Adapt, then Strat (two modes may share a cost).
 
 ## 5. Events
 **Budget = 2.5 × N** for Release N (each Released card is 2 VP, plus 0.5 because Events cost no Energy). A Release 0 Event has a budget of 1.5.
@@ -150,9 +150,9 @@ Check prices against the Gold players actually earn: +1 at each Dawn, +1 for eac
 4. **A card-by-card review with Elliott**, by card type. Number changes and effect changes are listed separately.
 5. **Re-run the AI matches** after the changes.
 
-## 9. Decisions for Elliott
-1. The exchange rates (section 1) and the ability values (section 3) as starting values.
-2. ~~The creature cost offset~~ Settled (1 December 2026): costs run from 0 to the Round's Base Energy + 1, and Monsters get +3 VP of budget instead of a stat bonus.
-3. Should Shield, Ward and "Prime:" lines carry a value from now on?
-4. Should Action mode costs be able to vary (section 4)?
-5. Should the Prime bonus stay at 2 VP?
+## 9. Decisions (Elliott, 1 December 2026)
+1. The exchange rates and ability values are accepted as starting values.
+2. Creature costs run from 0 to the Round's Base Energy + 1, and Monsters get +3 VP of budget instead of a stat bonus.
+3. Shield, Ward and "Prime:" lines are valued like every other ability.
+4. Action mode costs may vary from 0 to 5.
+5. The Prime bonus stays at 2 VP.
