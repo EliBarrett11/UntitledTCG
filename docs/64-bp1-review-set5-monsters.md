@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 5: Monsters (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 5: Monsters (approved by Elliott, 1 December 2026)
 
 All 23 Monsters: 20 series and 3 Legendaries.
 
