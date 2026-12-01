@@ -33,6 +33,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   let current = null;   // the beat being played: { skip() }
   let started = 0;
   let done = 0;
+  const beatLog = [];   // (Stage FX1, for the checks: each beat's kind, caption, group size and time taken, last 200.)
 
   const scaleOf = () => stage.getBoundingClientRect().width / STAGE_W;
   // An element's box in stage pixels.
@@ -470,7 +471,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     // (Stage X3: a big moment's beat is gold: its line is said, in gold, once its effect has landed.)
     // (Stage U: a Quest's gold line is its reward's: "X complete: Y joins your hand", once the card has landed.)
     const GOLD = (kind, caption, extra) => ['prime', 'legendary', 'lastBattle', 'reward'].includes(kind) || (kind === 'summon' && !!extra.cineFirst);
-    const B = (kind, caption, run, gl, extra = {}) => beats.push({ kind, caption, run, gl, gold: GOLD(kind, caption, extra), ...(activeCine && !extra.cine ? { cine: activeCine } : {}), ...extra });
+    let curEv = null;   // (Stage FX1: each beat knows its event, so independent beats can be grouped to play together.)
+    const B = (kind, caption, run, gl, extra = {}) => beats.push({ kind, caption, run, gl, ev: curEv, gold: GOLD(kind, caption, extra), ...(activeCine && !extra.cine ? { cine: activeCine } : {}), ...extra });
     const where = (who, space) => { const el = cell(who, space); return el ? box(el) : centre; };
     const whereCell = where;
     const handPos = (who, uid) => {
@@ -512,6 +514,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     for (const [ei, e0] of events.entries()) {
       // (Stage U: a Campaign reward is summoned from the hand; its arrival keeps the Campaign Creature's moment.)
       const e = e0.type === 'summoned' && next.players[e0.who].row[e0.space]?.campaignCreature ? { ...e0, type: 'campaignArrived' } : e0;
+      curEv = e;
       switch (e.type) {
         case 'summoned': {
           const card = next.players[e.who].row[e.space] ?? cardIn(prev, e.uid);
@@ -823,7 +826,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             tempGuard: e.guard ? `${e.guard} until Dusk` : null }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
           const where = (who, space) => (space == null ? (warlordEl(who) ? box(warlordEl(who)) : centre) : whereCell(who, space));
-          B('effect', `${e.name}: ${describeOp(e)}.`, async (ctx) => {
+          const nT = e.targets.length;
+          const sideT = e.targets.every((t) => t.who !== e.who) ? 'enemy creatures' : e.targets.every((t) => t.who === e.who) ? `${e.who === HUMAN ? 'your' : 'their'} creatures` : 'creatures';
+          B('effect', nT > 1 && e.targets.every((t) => t.space != null) ? `${e.name}: ${describeOp(e)} to ${nT} ${sideT}.` : `${e.name}: ${describeOp(e)}.`, async (ctx) => {
             const runs = [];
             for (const t of e.targets) {
               const at = where(t.who, t.space);
@@ -1740,7 +1745,79 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
       }
     }
     if (activeCine && beats.length) beats[beats.length - 1].cineLast = true;
-    return beats;
+    return groupBeats(beats);
+  }
+
+  // --- Stage FX1: beats that don't depend on each other play together ---------------------------------------------
+  // A run of beats with the same group key becomes one beat: its members start a short ripple apart (RIPPLE ms), so the
+  // group reads as a wave, under one merged caption. A member is a list of beats played in order (an On Dusk trigger and
+  // the effect it causes). Strict order stays wherever one thing causes the next (an attack, its Riposte, a defeat, an
+  // On Defeat), because those beats never share a key with their neighbours.
+  const RIPPLE = 70;
+  function groupKey(b) {
+    const e = b.ev;
+    if (!e || b.cine || b.gold) return null;
+    if (b.kind === 'defeat') return 'defeat';
+    if (b.kind === 'dominance') return 'dominance';
+    if (b.kind === 'effect' && e.kind === 'passive') return 'passive';
+    if (b.kind === 'trigger' && (e.point === 'dusk' || e.point === 'dawn')) return `point:${e.point}`;
+    if (b.kind === 'trigger' && ['regrow', 'thaw', 'drain', 'inspire'].includes(e.type)) return `kw:${e.type}`;
+    if (b.kind === 'location' && e.type === 'locationTick') return 'tick';
+    if (b.kind === 'renown' || b.kind === 'gold') return 'pops';
+    if (b.kind === 'effect') return `effect:${e.name}:${e.op}`;
+    return null;
+  }
+  // An effect caused by the On Dawn or On Dusk trigger just before it joins that trigger's member.
+  const followsTrigger = (b) => b.kind === 'effect' && b.ev?.kind === 'trigger';
+  function mergedCaption(key, members) {
+    const all = members.flat();
+    const strip = (c) => String(c ?? '').replace(/\.$/, '');
+    if (key === 'defeat') {
+      const names = members.map((m) => m[0].ev?.name ?? 'a creature');
+      return `${names.length} creatures are defeated: ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}.`;
+    }
+    if (key.startsWith('effect:')) {
+      const e = all[0].ev;
+      const n = all.reduce((k, b) => k + (b.ev?.targets?.length ?? 1), 0);
+      const side = all.every((b) => (b.ev?.targets ?? []).every((t) => t.who !== e.who)) ? 'enemy creatures' : all.every((b) => (b.ev?.targets ?? []).every((t) => t.who === e.who)) ? `${e.who === HUMAN ? 'your' : 'their'} creatures` : 'creatures';
+      return `${e.name}: ${describeOp(e)} to ${n} ${side}.`;
+    }
+    return `${[...new Set(all.map((b) => strip(b.caption)))].join(' · ')}.`;
+  }
+  function groupBeats(beats) {
+    const out = [];
+    for (let i = 0; i < beats.length;) {
+      const key = groupKey(beats[i]);
+      if (!key) { out.push(beats[i]); i += 1; continue; }
+      const members = [];
+      let j = i;
+      while (j < beats.length && groupKey(beats[j]) === key) {
+        const member = [beats[j]];
+        j += 1;
+        while (key.startsWith('point:') && j < beats.length && followsTrigger(beats[j])) { member.push(beats[j]); j += 1; }
+        // (A defeat carries what it causes: its Gold and Renown, and its On Defeat with that trigger's effects.)
+        if (key === 'defeat') {
+          const d = member[0].ev;
+          const ownOnDefeat = (b) => b.kind === 'trigger' && b.ev?.type === 'trigger' && b.ev.point === 'defeat' && b.ev.uid === d.uid;
+          while (j < beats.length && (((beats[j].kind === 'renown' || beats[j].kind === 'gold') && beats[j].ev?.source === `defeating ${d.name}`) || (beats[j].kind === 'quest' && beats[j].ev?.type === 'questProgress') || ownOnDefeat(beats[j]) || (followsTrigger(beats[j]) && member.some(ownOnDefeat)))) { member.push(beats[j]); j += 1; }
+        }
+        members.push(member);
+      }
+      if (members.length === 1) { out.push(...members[0]); i = j; continue; }
+      const playAll = (pick) => async (ctx) => {
+        await Promise.all(members.map(async (m, k) => {
+          if (k) await ctx.wait(RIPPLE * k);
+          // (Inside a member, consecutive number pops (Gold, Renown, a Quest's step) also land together.)
+          const POP = new Set(['renown', 'gold', 'quest']);
+          const steps = [];
+          for (const b of m) { const last = steps[steps.length - 1]; if (last && POP.has(b.kind) && last.every((x) => POP.has(x.kind))) last.push(b); else steps.push([b]); }
+          for (const step of steps) await Promise.all(step.map((b) => Promise.resolve().then(() => pick(b)(ctx)).catch((err) => console.warn('beat failed', b.kind, err))));
+        }));
+      };
+      out.push({ kind: members[0][0].kind, caption: mergedCaption(key, members), run: playAll((b) => b.run), gl: playAll((b) => b.gl ?? b.run), gold: false, group: members.length, ev: members[0][0].ev });
+      i = j;
+    }
+    return out;
   }
   function tag(ctx, text, at) {
     const el = add(esc(text), at.cx, at.y + 18, 'trigger-tag');
@@ -1950,7 +2027,10 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
       lastCaption = b.caption;
       // (Stage X3: no caption in the cinematic's bars: the subtitle line says it, in gold, once it has landed.)
       onBeat?.({ kind: b.kind, caption: b.caption, started, done, cine: vfx?.on ? b.cine ?? null : null });
+      const t0 = performance.now();
       try { await (vfx?.on && b.gl ? b.gl(ctx) : b.run(ctx)); } catch (err) { console.warn('beat failed', b.kind, err); }
+      beatLog.push({ kind: b.kind, caption: b.caption, group: b.group ?? 1, ms: Math.round(performance.now() - t0) });
+      if (beatLog.length > 200) beatLog.shift();
       done += 1;
       current = null;
       if (vfx?.on && b.cine && b.cineLast) { cineClose(); cine = null; }
@@ -1967,6 +2047,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     skip: () => { if (cine) cine.skip = true; if (current) current.skip(); },
     get busy() { return !!current; },
     get counts() { return { started, done }; },
+    beatLog: () => beatLog.slice(),
     // Stage X2: a small painted moment outside the beats (Energy and Exert spent as a card is paid for): it runs on its
     // own, holding nothing up.
     flourish: (id, env = {}) => (vfx?.on && !settings().lowMotion ? runEffect(beatCtx(), vfx, id, { anchors: { centre: { cx: 960, cy: 540, x: 860, y: 440, w: 200, h: 200 }, ...(env.anchors ?? {}) }, lists: env.lists ?? {} }).catch(() => {}) : null),

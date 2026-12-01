@@ -802,6 +802,33 @@ export function startApp(params) {
     },
   };
   Object.assign(R_SCENES, BP1_SCENES);
+  // Stage FX1: beats that play together. Volley in hand against five enemy creatures (two at 1 Health, so its Strat
+  // defeats them together); Mistveil Marshes over lanes 1–4 and The Sunlit Shrine over lanes 5–7, each holding damaged
+  // creatures of yours, so the next Dusk scores two dominances and the next Dawn heals several at once.
+  const FX1_SCENES = {
+    'fx1-group': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      const place = (id, start) => { const c = cardAtRound(id, s.round, `fx1-${id}`); s.locations.push({ uid: `loc-fx1-${id}`, owner: HUMAN, card: c, name: c.name, start, width: c.width, roundsLeft: 3, passive: c.passive }); };
+      s.locations = [];
+      place('mistveil-marshes', 0); place('the-sunlit-shrine', 4);
+      me.row[0] = L('oathsworn-recruit', 4, 'fx1-g', { currentHealth: 1 });
+      me.row[2] = L('stonewatch-bulwark', 4, 'fx1-h', { currentHealth: 1 });
+      me.row[4] = L('deepforge-acolyte', 4, 'fx1-b', { currentHealth: 1 });
+      me.row[6] = L('hearthbell-chaplain', 4, 'fx1-t', { currentHealth: 1 });
+      them.row[1] = L('ironhide-brawler', 3, 'fx1-e1', { currentHealth: 1 });
+      them.row[3] = L('ironhide-brawler', 3, 'fx1-e2', { currentHealth: 1 });
+      them.row[5] = L('thornheart-grovewarden', 5, 'fx1-e3');
+      them.row[7] = L('wavecutter-harpooner', 5, 'fx1-e4');
+      them.hand = []; them.gold = 0; s.market.onSale = null;   // (the enemy does nothing: only the beats being timed play)
+      me.hand = [cardAtRound('volley', s.round, 'fx1-volley'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      syncBonuses(s);
+    },
+  };
+  Object.assign(R_SCENES, FX1_SCENES);
 
   function apply(a) {
     const before = s.log.length;
@@ -2331,7 +2358,7 @@ export function startApp(params) {
   // (Stage X3, a dev aid for the clips and checks: the first legal action of yours whose fields match, played as if
   // you had clicked it.)
   const actWhere = (m) => { const a = mine().find((x) => Object.entries(m).every(([k, v]) => x[k] === v)); if (a) act(a); return a ?? null; };
-  if (params.has('dev')) window.__match = { actWhere, legal: () => mine(), act: (a) => act(a), ui: () => ui, subs: () => subs.state(), loader: () => loader.stats(), get seed() { return seed; }, get screen() { return screen; }, state: () => s, fxDemo, presenting: () => presenting, beats: () => presenter.counts, boardProblems, vfx: () => vfx.stats(), vfxApi: vfx, resetVfxStats: () => vfx.resetStats(), layering: () => presenter.layering(), tip: () => ({ key: tip.key, pending: tip.pending, now: termUnderPointer()?.id ?? null }) };
+  if (params.has('dev')) window.__match = { actWhere, legal: () => mine(), act: (a) => act(a), ui: () => ui, subs: () => subs.state(), loader: () => loader.stats(), get seed() { return seed; }, get screen() { return screen; }, state: () => s, fxDemo, presenting: () => presenting, beats: () => presenter.counts, beatLog: () => presenter.beatLog(), boardProblems, vfx: () => vfx.stats(), vfxApi: vfx, resetVfxStats: () => vfx.resetStats(), layering: () => presenter.layering(), tip: () => ({ key: tip.key, pending: tip.pending, now: termUnderPointer()?.id ?? null }) };
 }
 
 export { esc };
