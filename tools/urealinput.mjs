@@ -20,7 +20,7 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Playwrigh
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shots = join(root, 'tools', 'screenshots');
 await mkdir(shots, { recursive: true });
-const SIZES = process.env.ONE ? [[1920, 1080]] : [[1920, 1080], [1366, 768], [1280, 720]];
+const SIZES = process.env.ONE ? [(process.env.ONE.split('x').length === 2 ? process.env.ONE.split('x').map(Number) : [1920, 1080])] : [[1920, 1080], [1366, 768], [1280, 720]];
 const LANE = 1532 / 8;
 const laneX = (l) => 24 + l * LANE;   // (stage px: a lane's left edge; +LANE/2 its centre)
 

@@ -1159,3 +1159,30 @@ Built from `docs/57-stage-b3-prompt.md`, with docs/49 (set 3) and docs/51 (set 4
   - a signature for every new Action, Event, Item, Location and the Campaign.
 - **Also fixed:** an Action's mode text is estimated by word wrap. Frost Lance's long Strat ran out of its box at full size; it's now set denser. No other card changed size.
 - **Scenes:** `b3-foresee`, `b3-mott`, `b3-nessa`, `b3-sanctuary` and `b3-realms` (dev aids, `?scene=`). The layout scenes include a Foresee choice made by real clicks, checked against the Draw Pile afterwards, and a Released Pile return by real clicks, at all three sizes. `tools/libinput.mjs` counts the 120-card pool.
+- **Checks:**
+  - tests: 59 of 59, including the new `b3-rules` (14 tests) and `b3-ai` (3 tests);
+  - layout at all three sizes: every B3 scene passes at each size, including the Foresee choice made by clicks (checked against the hand and the Draw Pile's bottom card afterwards) and Mott's Released Pile menu and return by clicks;
+  - Library input (43 real inputs at each size, with the 120-card counts): passes;
+  - real input (a whole match by clicks at each size), B1 real input, presenter, and the two-browser online match (lobby, a whole match by real clicks with a refresh on each side, rematch and leave): all pass;
+  - card text: every render passes once Frost Lance is set denser; card contrast passes (lowest 4.87:1);
+  - 300 random-deck matches: no crash, stall or illegal state; 7.8 Rounds on average; 119 of 120 cards played (never The Smuggler's Run);
+  - effects check: passes;
+  - Stage U real input: every check passes except "dragged where it fits", which fails at one size in some runs. It fails the same way on B2's commit with B2's own copy of the check (one run of two), so it predates this stage. When it fails, the placement preview still shows the earlier refusal while the pointer is over a space where the Location fits.
+- **Differences from the prompt:**
+  - Card wording comes from the templates (reading 105).
+  - The counts are 120 deck cards and 14 Market Items, not 122 and 15 (reading 106).
+  - The screenshot of The Realms United is taken just after it completes (Aelinor in the hand and the Quest Log's "Complete" row), not mid-effect.
+  - The real-input checks for the Foresee choice and the Released Pile return are part of the layout scenes (clicks at three sizes), not a separate tool.
+- **Readings needing Elliott's approval:**
+  - rulebook "Readings from stage B3": 89–106;
+  - `docs/03-look-and-feel.md` section 30: 1–7;
+  - still open from B2: 73–88 and section 29.
+- **Screenshots** in `tools/screenshots/`:
+  - `b3-contact-sheet`;
+  - `b3-b3-foresee` (a Foresee choice) and `b3-b3-foresee-done`;
+  - `b3-moment-mott-return`, `b3-b3-mott-menu` and `b3-b3-mott-after`;
+  - `b3-moment-nessa-shield`;
+  - `b3-moment-sanctuary` and `b3-b3-sanctuary-moment`;
+  - `b3-b3-realms-after`;
+  - `b3-b3-library`;
+  - the strips `b3-strip-nessa`, `b3-strip-mott` and `b3-strip-sanctuary`.
