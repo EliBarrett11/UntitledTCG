@@ -39,11 +39,19 @@ export function flatten(id, flags = {}, depth = 0, base = {}) {
 
 // Runs an effect. env: { anchors: { src, dst, ... boxes }, els: { src, dst }, targets: [{ box, el }],
 // tint, tint2, sideTint, amount, flags, vars, hooks }. Resolves when the effect's time has passed.
+// (Stage FX1: the recent effects, so a defeat can fade the blow's lingering tail first: its slashes and sparks never
+// cover the neighbours while the card burns.)
+const recent = [];
+export function fadeRecent(vfx, test) {
+  for (const r of recent) if (test(r.id)) { try { vfx.kill(r.group); } catch { /* ignore */ } }
+}
 export async function runEffect(ctx, vfx, id, env) {
   const def = EFFECTS[id];
   if (!def) return;
   const steps = flatten(id, env.flags ?? {});
   const group = ++groupSeq;
+  recent.push({ id, group, vfx });
+  if (recent.length > 24) { const old = recent.shift(); try { old.vfx.release(old.group); } catch { /* ignore */ } }
   const low = !!vfx.lowMotion;
   const f = Math.max(0.05, ctx.ms(1000) / 1000);   // speed factor: times × f
   const dmgK = Math.max(0, Math.min(1, ((env.amount ?? 1) - 1) / 7));
@@ -393,7 +401,9 @@ export async function runEffect(ctx, vfx, id, env) {
   }
   if (!ctx.skipping && def.duration > cursor) await ctx.wait(def.duration - cursor);
   await Promise.all(pending);
-  vfx.release(group);
+  // (Stage FX1: a group stays known while it is among the recent ones, so fadeRecent can still fade its tail; it is
+  // released as it leaves the list.)
+  if (!recent.some((x) => x.group === group)) vfx.release(group);
 }
 
 // Stage E: a card burns away along a painted noise, from its edges inward, with a thin bright edge (an SVG filter on
@@ -503,6 +513,8 @@ function domMotion(ctx, s, env, box, low) {
     return ctx.anim(el, [{ transform: 'scale(1.06) translateY(-6px)' }, { transform: 'scale(0.97, 1.02) translateY(1px)', offset: 0.35, easing: 'ease-out' }, { transform: 'scale(1.01) translateY(-1px)', offset: 0.65 }, { transform: 'scale(1) translateY(0)' }], { duration: d, fill: 'none' });
   }
   if (s.name === 'pulse') return ctx.anim(el, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.8) drop-shadow(0 0 10px #ffb070)', offset: 0.3 }, { filter: 'brightness(1)' }], { duration: d, fill: 'none' });
+  // (Stage FX1: in low motion a defeated card still fades, without moving.)
+  if (s.name === 'sink' && low) return ctx.anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: d, fill: 'forwards', easing: 'ease-in-out' });
   if (low) return null;
   const a = box('src', s); const b = box('dst', s);
   const dx = b && a ? b.cx - a.cx : 0; const dy = b && a ? b.cy - a.cy : 0;
@@ -544,6 +556,9 @@ function domMotion(ctx, s, env, box, low) {
     // A quick hop (the Knifemaster).
     case 'hop':
       return ctx.anim(el, [{ transform: 'translateY(0)' }, { transform: 'translateY(-26px) rotate(-3deg)', offset: 0.35, easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translateY(2px)', offset: 0.75 }, { transform: 'translateY(0)' }], { duration: d, fill: 'none' });
+    // (Stage FX1: a defeated card fades and sinks a little, eased smoothly at both ends: no pop or jump.)
+    case 'sink':
+      return ctx.anim(el, [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(0.96)' }], { duration: d, fill: 'forwards', easing: 'cubic-bezier(.45,0,.55,1)' });
     case 'shudder':
       return ctx.anim(el, [{ transform: 'translate(0,0)', filter: 'brightness(1)' }, { transform: 'translate(-5px,1px)', filter: 'brightness(1.7)', offset: 0.2 }, { transform: 'translate(4px,-1px)', offset: 0.45 }, { transform: 'translate(-2px,0)', offset: 0.7 }, { transform: 'translate(0,0)', filter: 'brightness(1)' }], { duration: d, fill: 'none' });
     case 'slam':

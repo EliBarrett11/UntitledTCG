@@ -52,7 +52,8 @@ test('attacks: every kind has its own moment, with the five layers, its hit-stop
 
 test('defeats by kind, Undying, summons by weight, and the smaller moments', () => {
   const d = (flags) => flatten('defeat', flags).map((s) => s.tex);
-  assert.ok(d({ stone: 1 }).includes('vfx-earth-burst') && d({ undead: 1 }).includes('vfx-bone-shards') && d({ treant: 1 }).includes('vfx-leaves') && d({ ice: 1 }).includes('vfx-ice-shards'));
+  // (Stage FX1: each kind keeps its look, now inside the card's frame: a few stones, ghostlight, a few leaves, frost.)
+  assert.ok(d({ stone: 1 }).includes('vfx-debris') && d({ undead: 1 }).includes('vfx-ghostlight-flames') && d({ treant: 1 }).includes('vfx-leaves') && d({ ice: 1 }).includes('vfx-frost-crust'));
   assert.ok(!d({}).includes('vfx-leaves'), 'the plain burn has no variant');
   assert.ok(attackVars({ id: 'mossback-ancient', traits: { kind: 'Treant' } }).flags.treant && attackVars({ id: 'rime-elemental', traits: { kind: 'Elemental' } }).flags.ice);
   for (const [id, b] of [['summon.light', 'summonX'], ['summon', 'summonX'], ['summon.heavy', 'summonHeavy']]) {

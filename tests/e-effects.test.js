@@ -92,7 +92,7 @@ test('the three moments: built from the new kit, within their budgets, and used 
   assert.ok(EFFECTS['e.prime'].steps.some((s) => s.op === 'pushin'));
   assert.ok(EFFECTS['e.firebolt'].steps.some((s) => s.mark && s.tex === 'vfx-scorch-mark'));
   assert.ok(EFFECTS['e.defeat'].steps.some((s) => s.op === 'dom' && s.name === 'erode'));
-  assert.ok(EFFECTS['e.defeat'].steps.some((s) => s.mark && s.tex === 'vfx-crack'));
+  assert.ok(!EFFECTS['e.defeat'].steps.some((s) => s.mark) && EFFECTS['e.defeat'].steps.some((s) => s.tex === 'vfx-crack'), 'stage FX1: a small crack in the card, and no mark left on the board');
   // Every new shape erodes rather than fading (fadeOut 1: no fade).
   for (const id of ids) for (const s of EFFECTS[id].steps) if (s.erode) assert.equal(s.fadeOut, 1, `${id} at ${s.at}: ${s.tex}`);
   // Where they're used: Garrick's attack, Firebolt at each size; every other attack and effect unchanged.

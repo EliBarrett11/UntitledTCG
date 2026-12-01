@@ -69,21 +69,20 @@ export function stageEffects({ GUARD, GOLD }) {
     ] },
 
     // --- A. The defeat: the card burns away from its edges inward ----------------------------------------------------
-    'e.defeat': { budget: 'defeat', duration: 1000, stageE: true, steps: [
+    // (Stage FX1, part 3: tight and smooth, about 0.5 s, all inside the card's own frame: a quick shudder and crack, the
+    // card burns from its edges and sinks into a few embers that barely drift, then a thin, short ember trail to the
+    // Released Pile. No light, dust burst, smoke or board mark spreads onto the neighbours.)
+    'e.defeat': { budget: 'defeatFX', duration: 650, stageE: true, steps: [
       { at: 0, op: 'call', fn: 'ghost' },
-      { at: 0, op: 'dom', name: 'shudder', el: 'ghost', dur: 120 },
-      // The burn: along vfx-noise-brush, edges first, a bright painted edge (vfx-burn-edge); ash lifts off.
-      { at: 100, op: 'dom', name: 'erode', el: 'ghost', dur: 640, noise: 'vfx-noise-brush', edge: 0.07, edgeWeight: 0.45 },
-      { at: 100, op: 'light', on: 'card', palette: 'fire', tone: 'mid', radius: 200, peak: 0.35, attack: 80, hold: 300, decay: 400 },
-      { at: 120, op: 'emit', tex: 'vfx-ash', on: 'card', area: 'card', rate: 55, dur: 620, speed: [20, 70], angle: 'up', spread: 70, life: [600, 900], size: [8, 18], gravity: -120, drag: 0.8, spin: [-200, 200], alpha: 0.95 },
-      { at: 120, op: 'emit', tex: 'vfx-sparks', on: 'card', ring: [1.0, 0.35], rate: 80, dur: 600, speed: [20, 80], angle: 'up', spread: 80, life: [260, 460], size: [7, 15], gravity: -220, ...FIRE, if: '!undead' },
-      // A ghostlight wisp rises if the card is Barrow.
-      { at: 140, op: 'sprite', tex: 'vfx-ghost-veil', on: 'card', dy: -70, rot: -90, size: 300, h: 120, scale: [0.8, 1.1], life: 900, alpha: 1.2, ...burn(0.45, 'vfx-noise-wisps', { flow: 0.2, scroll: [0, -0.5] }), palette: 'ghostlight', paletteK: 0.6, if: 'undead' },
-      { at: 140, op: 'emit', tex: 'vfx-ghostlight-flames', on: 'card', area: 'card', rate: 14, dur: 500, speed: [40, 110], angle: 'up', spread: 30, life: [500, 800], size: [40, 70], gravity: -60, seq: { start: 0, count: 9, fps: 14 }, palette: 'ghostlight', paletteK: 0.5, if: 'undead' },
-      // A dust burst and a short board mark where it stood.
-      { at: 700, op: 'sprite', tex: 'vfx-dust-burst', on: 'card', dy: 50, sizeK: 1.35, scale: [0.6, 1.15], curve: 'out', life: 700, alpha: 0.85, ...burn(0.4, 'vfx-noise-cells') },
-      { at: 700, op: 'sprite', tex: 'vfx-crack', on: 'card', mark: true, dy: 30, sizeK: 1.15, scale: [0.9, 1], curve: 'out', life: 1500, alpha: 0.75, ...burn(0.55, 'vfx-noise-brush'), palette: 'earth', paletteK: 0.4 },
-      { at: 900, op: 'dom', name: 'pulse', el: 'pile', dur: 400 },
+      { at: 0, op: 'dom', name: 'shudder', el: 'ghost', dur: 140 },
+      { at: 0, op: 'sprite', tex: 'vfx-crack', on: 'card', sizeK: 0.7, scale: [0.85, 1], curve: 'out', life: 320, alpha: 0.7, ...burn(0.35, 'vfx-noise-brush'), palette: 'earth', paletteK: 0.4 },
+      { at: 80, op: 'dom', name: 'erode', el: 'ghost', dur: 380, noise: 'vfx-noise-brush', edge: 0.07, edgeWeight: 0.45 },
+      { at: 80, op: 'dom', name: 'sink', el: 'ghost', dur: 440 },
+      { at: 120, op: 'emit', tex: 'vfx-sparks', on: 'card', area: 'card', rate: 40, dur: 300, speed: [4, 18], angle: 'up', spread: 60, life: [200, 340], size: [5, 10], gravity: -40, ...FIRE, if: '!undead' },
+      { at: 120, op: 'emit', tex: 'vfx-ash', on: 'card', area: 'card', rate: 30, dur: 300, speed: [4, 16], angle: 'up', spread: 60, life: [220, 360], size: [5, 10], gravity: -30, drag: 1, alpha: 0.8 },
+      { at: 140, op: 'emit', tex: 'vfx-ghostlight-flames', on: 'card', area: 'card', rate: 10, dur: 260, speed: [6, 20], angle: 'up', spread: 30, life: [240, 360], size: [22, 34], gravity: -40, seq: { start: 0, count: 9, fps: 16 }, palette: 'ghostlight', paletteK: 0.5, if: 'undead' },
+      { at: 380, op: 'projectile', tex: 'fx-dot', from: 'card', to: 'pile', dur: 260, count: 3, stagger: 40, size: 7, tint: '#ffd9a0', tintK: 1, trail: { tex: 'fx-dot', rate: 60, life: [120, 200], size: [2, 4], speed: [0, 8], spread: 360, alpha: 0.8, tint: '#ff9a4a', tintK: 1 } },
+      { at: 480, op: 'dom', name: 'pulse', el: 'pile', dur: 160 },
     ] },
 
     // --- B. Firebolt (Fire): the Adapt in full; the React (layers 2, 3 and 5); the Strat with a vortex ---------------

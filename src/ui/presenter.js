@@ -10,7 +10,7 @@ import { renderCard, cardBack, TOKEN_W, TOKEN_H } from './cards.js';
 import { accentOf, esc, HUMAN, AI, artOf, tintOf, foe, foes } from './text.js';
 import { handLayout, LANE_W, HAND, tileArt, mapHtml } from './view.js';
 import { hasGuard, mightOf, opponentOf } from '../engine/game.js';
-import { runEffect } from './vfx/runner.js';
+import { runEffect, fadeRecent } from './vfx/runner.js';
 import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
 import { gameParams } from './devparams.js';
@@ -793,6 +793,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             const wide = (prevCard(e.who, e.space)?.width ?? 1) > 1;
             const g0 = q(`[data-ghost="${e.who}:${e.space}"]`);
             if (g0) { const gb = box(g0); env.anchors.card = gb; if (wide) { env.anchors.dst = gb; focus = gb; } }
+            // (Stage FX1: the blow's tail fades first, so nothing but the burn sits over the neighbours.)
+            if (vfx) fadeRecent(vfx, (id) => /^(attack|riposte|counter|impact|e\.attack|spell|claw|cleave)/.test(id));
             const run = fxRun(ctx, wide ? 'defeat.legendary' : 'defeat', env);
             // (Stage X3: its own Location follows on as the token finishes burning, under the defeat's long tail: one
             // sequence. The Location's beat then waits for that burn rather than starting another.)

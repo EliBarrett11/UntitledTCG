@@ -827,6 +827,22 @@ export function startApp(params) {
       me.baseEnergy = Math.max(me.baseEnergy, 6);
       syncBonuses(s);
     },
+    // A defeat between two neighbours: enemy creatures in spaces 3, 4 and 5 (the middle one at 1 Health); with &go=1
+    // your Ready creature across from space 4 attacks it.
+    'fx1-defeat': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null);
+      s.locations = [];
+      them.row[3] = L('ironhide-brawler', 4, 'fx1-left');
+      them.row[4] = L('hollowfoot-cutpurse', 4, 'fx1-mid', { currentHealth: 1 });
+      them.row[5] = L('cinderwick-prodigy', 4, 'fx1-right');
+      me.row[4] = L('oathsworn-recruit', 6, 'fx1-mine', { spent: false });
+      them.hand = []; them.gold = 0;
+      syncBonuses(s);
+      if (params.get('go')) setTimeout(() => { const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 4 && x.target?.kind === 'creature' && x.target.space === 4); if (a) act(a); }, 1500);
+    },
   };
   Object.assign(R_SCENES, FX1_SCENES);
 

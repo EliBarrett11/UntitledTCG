@@ -339,78 +339,46 @@ export function coreEffects() {
   ] };
 
   // --- Defeats -----------------------------------------------------------------------------------------------------------
-  // The card burns away from its edges inward along painted noise (the template's card burn); embers tear off it on the
-  // flow field, ash lifts, the light of it burning; then a dust burst, smoke and the marks. Variants by kind add their
-  // material: stone, ghostlight with bone, leaves, ice.
-  E['e.defeat'] = { budget: 'defeatX', duration: 1600, stageE: true, steps: [
+  // (Stage FX1, part 3: tight and smooth, about 0.5 s, all inside the card's own frame: a quick shudder and a small crack,
+  // the card burns from its edges and sinks into a few embers that barely drift, then a thin, short ember trail to the
+  // Released Pile. No hit-stop, light, heat, dust burst, smoke or board mark spreads onto the neighbours.)
+  E['e.defeat'] = { budget: 'defeatFX', duration: 650, stageE: true, steps: [
     { at: 0, op: 'call', fn: 'ghost' },
-    { at: 0, op: 'dom', name: 'shudder', el: 'ghost', dur: 120 },
-    { at: 0, op: 'hitstop', weight: 'medium' },
-    { at: 0, op: 'dip', on: 'card', radius: 360, peak: 0.28, attack: 120, hold: 700, decay: 700 },
-    { at: 100, op: 'dom', name: 'erode', el: 'ghost', dur: 700, noise: 'vfx-noise-brush', edge: 0.07, edgeWeight: 0.45 },
-    { at: 100, op: 'light', on: 'card', col: '#ff8a2a', radius: 320, peak: 0.42, attack: 80, hold: 500, decay: 700 },
-    { at: 100, op: 'heat', on: 'card', radius: 220, strength: 2.5, dur: 1200 },
-    { at: 110, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 600, dur: 600, speed: [60, 280], angle: 'up', spread: 90, life: [500, 1100], size: [5, 12], scaleEnd: 0.15, gravity: -200, drag: 1.2, curl: 120, stretch: 0.02, alpha: 1, tint: '#fff2b8', tint1: '#ff3008', tintK: 1, if: '!undead' },
-    { at: 110, op: 'emit', tex: 'vfx-ash', on: 'card', area: 'card', rate: 70, dur: 600, speed: [40, 120], angle: 'up', spread: 70, life: [700, 1200], size: [14, 26], gravity: -80, drag: 1, spin: [-170, 170], curl: 80, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: '#403030', tintK: 0.5 },
-    { at: 110, op: 'emit', tex: 'vfx-fire-tongues', on: 'card', ring: [1.0, 0.5], rate: 26, dur: 520, speed: [40, 120], angle: 'up', spread: 30, life: [380, 380], size: [70, 120], scaleEnd: 0.3, seq: { start: 0, count: 16, fps: 24 }, alpha: 0.9, ...burn(0.3, 'vfx-noise-embers'), if: '!undead' },
-    // Ghostlight (Undead): a veil rises and green-white flames, embers in ghostlight.
-    { at: 120, op: 'sprite', tex: 'vfx-ghost-veil', on: 'card', dy: -70, rot: -90, size: 340, h: 130, scale: [0.8, 1.15], life: 1000, alpha: 1.2, ...burn(0.45, 'vfx-noise-wisps', { flow: 0.2, scroll: [0, -0.5] }), ...P('ghostlight', 0.6), if: 'undead' },
-    { at: 120, op: 'emit', tex: 'vfx-ghostlight-flames', on: 'card', area: 'card', rate: 26, dur: 600, speed: [40, 110], angle: 'up', spread: 30, life: [500, 800], size: [40, 70], gravity: -60, seq: { start: 0, count: 9, fps: 14 }, ...P('ghostlight', 0.5), if: 'undead' },
-    { at: 110, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 500, dur: 600, speed: [60, 260], angle: 'up', spread: 90, life: [500, 1100], size: [5, 12], scaleEnd: 0.15, gravity: -200, drag: 1.2, curl: 120, alpha: 1, tint: '#eafff8', tint1: '#1f8a7a', tintK: 1, if: 'undead' },
-    { at: 140, op: 'burst', tex: 'vfx-bone-shards', on: 'card', area: 'card', n: 14, speed: [140, 420], spread: 360, life: [560, 800], size: [16, 30], gravity: 1100, drag: 1, spin: [-360, 360], ...burn(0.5, 'vfx-noise-cells'), if: 'undead' },
-    // The settle: dust, smoke burning away, the marks.
-    { at: 760, op: 'sprite', tex: 'vfx-dust-burst', on: 'card', dy: 50, sizeK: 1.6, scale: [0.6, 1.15], curve: 'out', life: 800, alpha: 0.85, ...burn(0.4, 'vfx-noise-cells') },
-    { at: 760, op: 'burst', tex: 'vfx-smoke-puffs', on: 'card', n: 9, area: [60, 40], speed: [40, 110], angle: 'up', spread: 60, life: [1400, 2000], size: [100, 140], scaleEnd: 2.6, gravity: -30, drag: 0.6, spin: [-46, 46], curl: 60, alpha: 0.45,
-      ...burn(0.35, 'vfx-noise-wisps', { flow: 0.15, noiseScale: 0.35 }), tint: '#6a5a5c', tintK: 0.8 },
-    { at: 700, op: 'sprite', tex: 'vfx-scorch-mark', on: 'card', mark: true, size: 320, dy: 30, life: 3000, alpha: 0.9, ...burn(0.55, 'vfx-noise-brush', { edge: 0.07 }), tint: '#e6d8cc', tintK: 0.1, if: '!undead' },
-    { at: 700, op: 'sprite', tex: 'vfx-crack', on: 'card', mark: true, size: 280, dy: 30, life: 2200, alpha: 0.85, ...burn(0.45, 'vfx-noise-brush', { edge: 0.1 }), ...P('earth', 0.4) },
-    { at: 1000, op: 'dom', name: 'pulse', el: 'pile', dur: 400 },
-  ] };
-  E.defeat = { budget: 'defeatX', duration: 1600, stageE: true, steps: [
-    { at: 0, op: 'use', id: 'e.defeat' },
-    // Stone (the Basilisk line): it breaks into earth and debris, the board shakes.
-    { at: 140, op: 'sprite', tex: 'vfx-earth-burst', on: 'card', size: 300, scale: [0.4, 1.1], curve: 'out', life: 760, alpha: 1, ...burn(0.45, 'vfx-noise-cells'), if: 'stone' },
-    { at: 160, op: 'burst', tex: 'vfx-debris', on: 'card', area: 'card', n: 22, speed: [240, 640], spread: 360, life: [620, 900], size: [20, 44], gravity: 1600, drag: 1, spin: [-420, 420], ...burn(0.55, 'vfx-noise-cells'), if: 'stone' },
-    { at: 160, op: 'shake', weight: 'heavy', if: 'stone' },
-    { at: 160, op: 'wave', on: 'card', radius: 700, strength: 22, dur: 700, if: 'stone' },
-    // Leaves (Treants): they scatter on the wind, a green light.
-    { at: 140, op: 'burst', tex: 'vfx-leaves', on: 'card', area: 'card', n: 30, speed: [80, 300], angle: 'up', spread: 160, life: [1100, 1700], size: [18, 34], gravity: 120, drag: 1.6, spin: [-300, 300], curl: 70, ...burn(0.6, 'vfx-noise-cells'), if: 'treant' },
-    { at: 140, op: 'light', on: 'card', palette: 'nature', tone: 'mid', radius: 300, peak: 0.32, attack: 60, hold: 300, decay: 600, if: 'treant' },
-    // Ice (Elementals): frost closes over it, then it shatters into shards.
-    { at: 120, op: 'sprite', tex: 'vfx-frost-crust', on: 'card', size: 300, scale: [1.2, 1], curve: 'out', life: 520, alpha: 0.8, ...burn(0.5, 'vfx-noise-cells'), if: 'ice' },
-    { at: 300, op: 'burst', tex: 'vfx-ice-shards', on: 'card', area: 'card', n: 28, speed: [280, 760], spread: 360, life: [480, 760], size: [18, 38], gravity: 1200, drag: 1.2, spin: [-400, 400], ...burn(0.5, 'vfx-noise-cells'), if: 'ice' },
-    { at: 300, op: 'burst', tex: 'fx-dot', on: 'card', n: 120, speed: [80, 600], spread: 360, life: [700, 1600], size: [3, 9], scaleEnd: 0.15, gravity: -60, drag: 2.4, curl: 120, alpha: 1, tint: '#f6feff', tint1: '#3a6ad0', tintK: 1, if: 'ice' },
-    { at: 300, op: 'light', on: 'card', palette: 'frost', tone: 'mid', radius: 320, peak: 0.4, attack: 30, hold: 160, decay: 600, if: 'ice' },
+    { at: 0, op: 'dom', name: 'shudder', el: 'ghost', dur: 140 },
+    { at: 0, op: 'sprite', tex: 'vfx-crack', on: 'card', sizeK: 0.7, scale: [0.85, 1], curve: 'out', life: 320, alpha: 0.7, ...burn(0.35, 'vfx-noise-brush'), ...P('earth', 0.4) },
+    { at: 80, op: 'dom', name: 'erode', el: 'ghost', dur: 380, noise: 'vfx-noise-brush', edge: 0.07, edgeWeight: 0.45 },
+    { at: 80, op: 'dom', name: 'sink', el: 'ghost', dur: 440 },
+    { at: 120, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 90, dur: 300, speed: [4, 18], angle: 'up', spread: 60, life: [200, 340], size: [4, 8], scaleEnd: 0.3, gravity: -40, alpha: 1, tint: '#fff2b8', tint1: '#ff3008', tintK: 1, if: '!undead' },
+    { at: 120, op: 'emit', tex: 'vfx-ash', on: 'card', area: 'card', rate: 30, dur: 300, speed: [4, 16], angle: 'up', spread: 60, life: [220, 360], size: [6, 12], gravity: -30, drag: 1, alpha: 0.8, tint: '#403030', tintK: 0.5 },
+    { at: 120, op: 'emit', tex: 'vfx-ghostlight-flames', on: 'card', area: 'card', rate: 10, dur: 260, speed: [6, 20], angle: 'up', spread: 30, life: [240, 360], size: [22, 34], gravity: -40, seq: { start: 0, count: 9, fps: 16 }, ...P('ghostlight', 0.5), if: 'undead' },
+    { at: 380, op: 'projectile', tex: 'fx-dot', from: 'card', to: 'pile', dur: 260, count: 3, stagger: 40, size: 7, tint: '#ffd9a0', tintK: 1, trail: { tex: 'fx-dot', rate: 60, life: [120, 200], size: [2, 4], speed: [0, 8], spread: 360, alpha: 0.8, tint: '#ff9a4a', tintK: 1 } },
+    { at: 480, op: 'dom', name: 'pulse', el: 'pile', dur: 160 },
   ] };
 
-  // Stage X3: a Legendary's defeat, on its full 3-lane token at its own place: the same burn at the legendary weight
-  // (a harder hit-stop and shake, a wider dip and light, twice the embers and ash, a slower erosion), then a longer
-  // tail: a second wave of embers and smoke rolling off the whole width, and larger marks.
-  const BIG = (steps) => steps.map((s0) => {
-    const o = { ...s0, at: Math.round(s0.at * 1.3) };
-    if (o.op === 'hitstop') o.weight = 'legendary';
-    if (o.radius) o.radius = Math.round(o.radius * 1.9);
-    if (typeof o.size === 'number') o.size = Math.round(o.size * 1.8); else if (Array.isArray(o.size)) o.size = o.size.map((v) => Math.round(v * 1.35));
-    if (o.sizeK) o.sizeK *= 1.7;
-    if (o.n) o.n = Math.round(o.n * 2.2);
-    if (o.rate) o.rate = Math.round(o.rate * 1.8);
-    if (o.op === 'emit') o.dur = Math.round(o.dur * 1.7);
-    if (o.op === 'dom' && o.name === 'erode') o.dur = 1350;
-    if (o.op === 'heat') o.dur = Math.round(o.dur * 1.6);
-    if (Array.isArray(o.life)) o.life = o.life.map((v) => Math.round(v * 1.35)); else if (typeof o.life === 'number') o.life = Math.round(o.life * 1.35);
-    if (o.hold) o.hold = Math.round(o.hold * 1.6);
-    if (o.decay) o.decay = Math.round(o.decay * 1.4);
-    if (o.peak) o.peak = Math.min(0.6, o.peak * 1.2);
-    return o;
-  });
-  E['defeat.legendary'] = { duration: 2900, stageE: true, steps: [
-    ...BIG(E.defeat.steps.filter((x) => x.op !== 'use')), ...BIG(E['e.defeat'].steps),
-    { at: 140, op: 'shake', weight: 'legendary' },
-    { at: 140, op: 'wave', on: 'card', radius: 1200, strength: 20, dur: 900 },
-    { at: 1100, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 420, dur: 1100, speed: [40, 220], angle: 'up', spread: 80, life: [900, 1800], size: [4, 11], scaleEnd: 0.15, gravity: -160, drag: 1, curl: 140, stretch: 0.02, alpha: 0.95, tint: '#fff2b8', tint1: '#ff3008', tintK: 1, if: '!undead' },
-    { at: 1100, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 360, dur: 1100, speed: [40, 200], angle: 'up', spread: 80, life: [900, 1800], size: [4, 11], scaleEnd: 0.15, gravity: -160, drag: 1, curl: 140, alpha: 0.95, tint: '#eafff8', tint1: '#1f8a7a', tintK: 1, if: 'undead' },
-    { at: 1250, op: 'burst', tex: 'vfx-smoke-puffs', on: 'card', n: 10, area: 'card', speed: [30, 90], angle: 'up', spread: 60, life: [1800, 2600], size: [150, 210], scaleEnd: 2.4, gravity: -30, drag: 0.6, spin: [-40, 40], curl: 60, alpha: 0.38,
-      ...burn(0.35, 'vfx-noise-wisps', { flow: 0.15, noiseScale: 0.35 }), tint: '#6a5a5c', tintK: 0.8 },
+  // (Stage FX1, part 3: the defeat by kind keeps its look inside the card's frame: a little stone, a few leaves, frost.)
+  E.defeat = { budget: 'defeatFX', duration: 650, stageE: true, steps: [
+    { at: 0, op: 'use', id: 'e.defeat' },
+    // Stone (the Basilisk line): it cracks into a few small pieces that fall inside its frame.
+    { at: 100, op: 'burst', tex: 'vfx-debris', on: 'card', area: 'card', n: 6, speed: [10, 40], spread: 360, life: [260, 380], size: [10, 18], gravity: 400, drag: 1, spin: [-200, 200], ...burn(0.55, 'vfx-noise-cells'), if: 'stone' },
+    // Leaves (Treants): a few leaves drop.
+    { at: 100, op: 'burst', tex: 'vfx-leaves', on: 'card', area: 'card', n: 6, speed: [6, 24], angle: 'up', spread: 120, life: [300, 420], size: [12, 20], gravity: 120, drag: 1.6, spin: [-200, 200], ...burn(0.6, 'vfx-noise-cells'), if: 'treant' },
+    // Ice (Elementals): frost closes over it.
+    { at: 60, op: 'sprite', tex: 'vfx-frost-crust', on: 'card', sizeK: 0.9, scale: [1, 0.95], curve: 'out', life: 420, alpha: 0.75, ...burn(0.5, 'vfx-noise-cells'), if: 'ice' },
+  ] };
+
+  // A Legendary's (or a wide Monster's) defeat: the same idea inside its own wide frame, a little longer. No shake,
+  // wave, smoke or light spreads past the frame.
+  E['defeat.legendary'] = { budget: 'defeatWideFX', duration: 1000, stageE: true, steps: [
+    { at: 0, op: 'call', fn: 'ghost' },
+    { at: 0, op: 'dom', name: 'shudder', el: 'ghost', dur: 180 },
+    { at: 0, op: 'sprite', tex: 'vfx-crack', on: 'card', sizeK: 0.6, scale: [0.85, 1], curve: 'out', life: 420, alpha: 0.7, ...burn(0.35, 'vfx-noise-brush'), palette: 'earth', paletteK: 0.4 },
+    { at: 100, op: 'dom', name: 'erode', el: 'ghost', dur: 620, noise: 'vfx-noise-brush', edge: 0.07, edgeWeight: 0.45 },
+    { at: 100, op: 'dom', name: 'sink', el: 'ghost', dur: 680 },
+    { at: 140, op: 'emit', tex: 'vfx-sparks', on: 'card', area: 'card', rate: 80, dur: 520, speed: [4, 20], angle: 'up', spread: 60, life: [220, 380], size: [6, 12], gravity: -40, ...P('fire', 0.15), if: '!undead' },
+    { at: 140, op: 'emit', tex: 'vfx-ash', on: 'card', area: 'card', rate: 60, dur: 520, speed: [4, 18], angle: 'up', spread: 60, life: [240, 400], size: [6, 12], gravity: -30, drag: 1, alpha: 0.8 },
+    { at: 160, op: 'emit', tex: 'vfx-ghostlight-flames', on: 'card', area: 'card', rate: 16, dur: 480, speed: [6, 20], angle: 'up', spread: 30, life: [260, 380], size: [26, 40], gravity: -40, seq: { start: 0, count: 9, fps: 16 }, palette: 'ghostlight', paletteK: 0.5, if: 'undead' },
+    { at: 680, op: 'projectile', tex: 'fx-dot', from: 'card', to: 'pile', dur: 300, count: 4, stagger: 40, size: 8, tint: '#ffd9a0', tintK: 1, trail: { tex: 'fx-dot', rate: 60, life: [120, 200], size: [2, 4], speed: [0, 8], spread: 360, alpha: 0.8, tint: '#ff9a4a', tintK: 1 } },
+    { at: 820, op: 'dom', name: 'pulse', el: 'pile', dur: 160 },
   ] };
 
   // --- Undying: it would fall; ghostlight takes it and stands it up at 1 Health ----------------------------------------
