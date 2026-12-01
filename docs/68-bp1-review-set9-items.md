@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 9: Items (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 9: Items (approved by Elliott, 1 December 2026)
 
 All 14 Market Items. Budget = 1.5 × price; a Held Item's bonuses count for good on its holder, × 0.8 (docs/58). Rarity is unchanged (it only sets how long an Item is on sale).
 
