@@ -14,28 +14,36 @@ The unit is the **value point (VP)**. **1 stat point (1 Attack or 1 Health) = 1 
 | 1 Renown | 1.5 | Renown wins the match, but it comes from many sources. |
 | 1 Exert | 1.5 | Like an Energy, but it costs you later Rounds. |
 
-## 2. Creatures: a varied Energy cost (Elliott, 1 December 2026)
+## 2. Creatures: cost from 0 to the Round's Energy + 1 (Elliott, 1 December 2026)
 
-**The level-based cost becomes a reference, not a rule.** Each form's **base cost** stays Level ÷ 2, rounded up. Each series may set a **cost offset** for each of its forms, from −1 to +2 (the cost never below 1). The offset buys or sells budget:
+**A creature's cost is tied to the Round its form is played in, never above what that Round can pay.** A form's Round is its Level for Light series, its Level − 1 for Mid and its Level − 2 for Heavy. Each form's cost is chosen freely from:
 
-> **Budget = Level + 2 + 2 × (cost − base cost)**, plus **2 VP at the Prime Level** (today's +1/+1).
+- **0**, the weakest: a free creature, which leaves the whole turn for other cards;
+- up to **the Round's Base Energy**: the strongest creature playable on the first turn of that Round (no dead draws);
+- up to **the Round's Base Energy + 1**, the strongest of all. A player reaches it with a strategic Pass (+1 Base Energy for the Round) or with Exert.
 
-Some examples at Level 5 (base cost 3, so 7 VP):
+Base Energy is capped at 10, so the highest cost is 11.
 
-| Cost | Budget | What it could look like |
+> **Budget = 2 + 2 × cost**, plus **2 VP at the Prime Level**.
+
+| Cost | Budget | For example |
 |---|---|---|
-| 2 (offset −1) | 5 VP | a cheap 3/2 with no ability: tempo |
-| 3 (no offset) | 7 VP | today's cards |
-| 4 (offset +1) | 9 VP | a 5/4, or a 3/3 with a strong On Summon |
-| 5 (offset +2) | 11 VP | a big creature with two strong abilities |
+| 0 | 2 VP | a 1/1, or a 0/1 with Patient |
+| 1 | 4 VP | a 2/1 with Veiled |
+| 3 | 8 VP | a 3/2 with Veiled and a Triumph |
+| 5 | 12 VP | a 5/4 with Shield and Inspire 1 |
+| 6 (Round 5 + 1) | 14 VP | a 6/5 with two strong abilities |
 
-The budget is spent on stats (1 VP each) and on abilities (section 3).
+The budget is spent on stats (1 VP each) and on abilities (section 3). **Lower cost means weaker but more flexible**: more creatures, Actions and Campaign Orders in the same Round. **Higher cost means stronger**: one creature is the turn.
 
 **Rules for variety:**
 - Health is at least 1. Attack may be 0 (a wall).
 - Speed still sets the lean: Swift towards Attack, Slow towards Health.
-- A series may deliberately go up to **1 VP over or under budget** on a form. The design note records why.
-- The cost shows on each form, so a series can change price as it grows: a cheap young form and an expensive elder, or the other way round.
+- A form may deliberately go up to **1 VP over or under budget**. The design note records why.
+- Each form shows its own cost, so a series can change price as it grows: a cheap young form and an expensive elder, or the other way round.
+- **Open:** whether the Monster bonus (+1 Attack, +2 Health) stays on top of the budget as Monsters' trademark, or is counted inside it.
+
+*Examples (from the design chat, 1 December 2026):* **Snikkit** (Light) stays cheap: cost 1, 1, 2, 2, 3, 3 across Levels 1–6, so he's always one of several plays in a turn. **Brakka** (Heavy) costs the Round's full Energy: cost 1 to 6 across Rounds 1–6, ending as a 5/5 with Shield and Inspire 2. When you play her, she's your turn.
 
 ## 3. Ability values
 
@@ -144,7 +152,7 @@ Check prices against the Gold players actually earn: +1 at each Dawn, +1 for eac
 
 ## 9. Decisions for Elliott
 1. The exchange rates (section 1) and the ability values (section 3) as starting values.
-2. **The creature cost offset: −1 to +2 per form.** Should costs be able to go higher still (for example a cost of 6 for big elders)?
+2. ~~The creature cost offset~~ Settled (1 December 2026): costs run from 0 to the Round's Base Energy + 1. **Still open:** does the Monster bonus sit on top of the budget or inside it?
 3. Should Shield, Ward and "Prime:" lines carry a value from now on?
 4. Should Action mode costs be able to vary (section 4)?
 5. Should the Prime bonus stay at 2 VP?
