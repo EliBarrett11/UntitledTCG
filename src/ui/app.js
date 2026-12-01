@@ -786,6 +786,17 @@ export function startApp(params) {
     },
   };
   Object.assign(R_SCENES, B3_SCENES);
+  // Stage BP1b: The Hollow Hills, now 4 lanes wide, over lanes 1–4 (the tile's crop at its new width).
+  const BP1_SCENES = {
+    'bp1-hills': () => {
+      B2_SCENES['b2-board']();
+      const hills = cardAtRound('the-hollow-hills', s.round, 'bp1-hills');
+      s.locations = s.locations.filter((l) => l.start >= 4);
+      s.locations.push({ uid: 'loc-bp1-hills', owner: HUMAN, card: hills, name: hills.name, start: 0, width: hills.width, roundsLeft: hills.rounds, passive: hills.passive });
+      syncBonuses(s);
+    },
+  };
+  Object.assign(R_SCENES, BP1_SCENES);
 
   function apply(a) {
     const before = s.log.length;

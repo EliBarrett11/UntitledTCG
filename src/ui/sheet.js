@@ -41,6 +41,17 @@ export function runSheet(params) {
   const cell = (label, html) => `<div class="sheet-cell"><div class="sheet-label">${esc(label)}</div>${html}</div>`;
   let html = '';
   if (mode.startsWith('v4-')) { document.body.innerHTML = compareSheet(mode.slice(3)); document.body.dataset.done = 'true'; return; }
+  // Stage BP1b: ?sheet=pick&cards=id@Level,id,… shows those cards at Full size (a series at the Level given).
+  if (mode === 'pick') {
+    const picks = (params.get('cards') ?? '').split(',').filter(Boolean).map((x, i) => {
+      const [id, lv] = x.split('@');
+      const d = cardDef(id);
+      return isCreature(d) && lv ? creatureAtLevel(d, Number(lv), `pick-${i}`) : cardAtRound(id, 1, `pick-${i}`);
+    });
+    document.body.innerHTML = `<div class="sheet-grid">${picks.map((c) => cell(`${c.name}${c.level ? ` · Level ${c.level}` : ''}`, `<div class="sheet-card" data-sheet-card>${renderCard(c, { size: 'full' })}</div>`)).join('')}</div>`;
+    document.body.dataset.done = 'true';
+    return;
+  }
   if (mode === 'g-types') { document.body.innerHTML = typesSheet(); document.body.dataset.done = 'true'; return; }
   if (mode === 'prime') { document.body.innerHTML = primeSheet(params.get('series') ?? 'oathsworn-recruit', Number(params.get('round') ?? 2)); document.body.dataset.done = 'true'; return; }
   if (mode === 'foil') {
