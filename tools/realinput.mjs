@@ -83,7 +83,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     throw new Error(`a click had no effect: ${what} at (${Math.round(p.x)}, ${Math.round(p.y)}); ${why}`);
   }
   const count = (sel) => page.evaluate((s) => document.querySelectorAll(s).length, sel);
-  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]') }));
+  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]'), foresee: !!document.querySelector('[data-region="foresee"] [data-act="fs-done"]') }));
 
   // Stage G: the hover check. Moves the pointer onto hand cards and off the hand in many ways (fast, slow,
   // diagonally, to the map, the column and the window's edges), at any moment (during animations, the AI's turn,
@@ -247,6 +247,12 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     const off = await page.evaluate(() => window.__match.boardProblems());
     if (off.length) throw new Error(`the board is out of step with the state: ${off.slice(0, 3).join('; ')}`);
     if (st.version === lastVersion) { if (++sameTurnTries > 25) throw new Error(`stall: no progress on the player's turn (step ${st.step})`); } else { lastVersion = st.version; sameTurnTries = 0; }
+    // (Stage BP1b: Foresee resolves at once, so its choice can come on either player's turn: confirm it as it stands.
+    // Reordering the cards is checked in the layout scene b3-foresee-done.)
+    if (st.foresee) {
+      await click('[data-act="fs-done"]', 0, 'Foresee: done');
+      continue;
+    }
     if (st.react) {
       if (pick() < 0.25) await codexCheck('in a React moment');
       const opts = await count('.react-opt');

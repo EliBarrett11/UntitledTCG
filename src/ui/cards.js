@@ -278,7 +278,7 @@ function fullRules(c, opts, dense = false) {
   switch (c.cardType) {
     case 'Action': {
       const rows = Object.entries(c.modes).map(([m, x], i, all) => `<div class="cv-mode${i === all.length - 1 ? ' last' : ''}" data-z="text"><span class="cv-mode-name nowrap" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span><span class="cv-mode-text">${modeHtml(x.text)}</span><span class="cv-mode-cost nowrap">${CRYSTAL_ICON}${x.cost}</span></div>`);
-      const lines = Object.values(c.modes).reduce((n, x) => n + wrapLinesAt(x.text, dense ? 41 : 34), 0);
+      const lines = Object.values(c.modes).reduce((n, x) => n + wrapLinesAt(x.text, dense ? 39 : 32), 0);   // (stage BP1b: a mode's column holds about 32 characters a line; 34 let Chain Lightning's three long modes overflow)
       add(`<div class="cv-modes">${rows.join('')}</div>`, lines, Object.keys(c.modes).length * 12);
       // One target for every mode: its words, from the wording templates.
       const specs = [...new Set(Object.values(c.modes).map((x) => x.target))];
@@ -399,7 +399,9 @@ export function renderCard(c, opts = {}) {
     const bottom = creature ? 64 : 24;
     // (The rules start 70 px below the panel line: the name and the type line come first; a title line adds TITLE_H.)
     const want = H - bottom - 70 - titleH - rules.h - 10;
-    panel = Math.round(Math.max((creature ? 250 : 236) - titleH, Math.min(creature ? 318 : 300, want)));
+    // (Stage BP1b: a dense Action with three long modes, like Chain Lightning, may raise its panel line 20 px more.)
+    const top = creature ? 250 : rules.dense && c.cardType === 'Action' ? 216 : 236;
+    panel = Math.round(Math.max(top - titleH, Math.min(creature ? 318 : 300, want)));
   }
 
   const o = outline(kind, 0);
