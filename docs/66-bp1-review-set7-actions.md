@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 7: Actions (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 7: Actions (approved by Elliott, 1 December 2026)
 
 All 17 Actions, mode by mode. Budget = 2 × cost, React − 0.5 (docs/58). Mode costs may run 0–5, React cheapest, then Adapt, then Strat; two modes may share a cost.
 
