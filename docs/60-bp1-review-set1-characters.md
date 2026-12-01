@@ -1,4 +1,6 @@
-# Balance Patch 1, review set 1: Characters (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 1: Characters (approved by Elliott, 1 December 2026)
+
+**Checked with the audit tool's own scoring** (the proposed abilities written as card data, at the proposed costs): all 60 forms are within ±0.5 VP of budget. Hilde's Prime Thane carries a Prime extra the hand count missed, so she's 3/6, not 4/7. Two scoring gaps for the coding session to fix in the audit tool: "choose one" triggers (stored as `choose`, not `modes`) score 0, and Maren's "Prime: choose both" is still unpriced; both were counted by hand here.
 
 Ten Character series rebuilt to two standards Elliott set on 1 December 2026:
 1. **The cost model** (`docs/58`, section 2): each form costs 0 to its Round's Base Energy + 1, and its stats fill its budget (2 + 2 × cost, +2 at Prime).
@@ -147,5 +149,5 @@ Reading the tables: **Level (Round)** is the form's Level and the Round it's pla
 | 4 (R2) | Stonewatch Warden | 2 → **2** | 1/4 → **2/2** | Shield. **Rally (Fighter):** +1 Health to it. |
 | 5 (R3) | Stonewatch Bulwark | 3 → **3** | 2/4 → **2/4** | ***Shield. Rally (Fighter): +1 Health to it and to that creature.*** |
 | 6 (R4) | Stonewatch Bulwark | 3 → **4** | 2/5 → **3/5** | ***Shield. Rally (Fighter): +1 Health to it and to that creature.*** |
-| 7 **Prime** (R5) | Stonewatch Thane | 4 → **5** | 4/6 → **4/7** | ***Shield. Rally (Fighter): +2 Health to it and +1 Health to that creature.*** |
+| 7 **Prime** (R5) | Stonewatch Thane | 4 → **5** | 4/6 → **3/6** | ***Shield. Rally (Fighter): +2 Health to it and +1 Health to that creature.*** |
 | 8 (R6) | Stonewatch Thane | 4 → **6** | 3/6 → **4/7** | ***Shield. Rally (Fighter): +2 Health to it and +1 Health to that creature.*** |
