@@ -544,6 +544,36 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
      - "heal … fully" reads "Fully heal …".
 106. **Counts:** sets 3 and 4 bring the pool to 120 deck cards (docs/57 says 122: 29 + 31 + 60) and the Market to 14 Items (docs/57 says 15: the 8 before Batch 2 and its 6).
 
+### Readings from stage BP1a (the balance audit): needing Elliott's approval
+
+*How `tools/balance-audit.mjs` reads docs/58 where it is silent or its examples differ from its formulas. No card or rule changed.*
+
+107. **The worked examples' budgets.**
+    - **Snikkit, the Gutterknife Cutthroat (Level 3):** docs/58 gives a budget of 5 + 2 = 7 VP. Its own formula (2 + 2 × cost, +2 at Prime) at today's cost of 2 gives 8, so the audit says 7.88 VP against 8: about right, not over.
+    - **Lady Corwen's Commission:** docs/58's example uses 6, without section 7's +1 for a long Campaign. The audit uses 2 × 2 + 2 + 1 = 7.
+    - In both, the audit follows the formulas; the values match docs/58 exactly.
+108. **Campaign Creatures** are rewards, summoned for free. The audit gives each a value but no budget, and lists them apart.
+109. **Legendaries** (always Level 8, always at their Prime) take the Prime bonus of 2 VP. Their Round counts as a Heavy creature's: Level − 2 = 6.
+110. **How many creatures an effect reaches:**
+    - Damage to each enemy creature in a Location has its own rate (1 VP a point).
+    - Any other effect on each creature in a Location is counted × 1.5, docs/58's "about 1.5 targets on average".
+    - Effects on each creature on a side (Harvest Festival, Volley's Strat), or on the creatures beside one (Cleave-like effects), are unpriced. The design chat can give them a multiplier in `docs/balance/values.json` (`scopes`).
+111. **Smaller valuations:**
+    - A trigger written as a "Prime:" line counts only at the Prime Level, × 0.5.
+    - A Prime extra counts as the difference it makes. Posy's "draws 2 instead" is one more card; Mott's "returns two instead" is one more return.
+    - "Return a creature to its owner's hand" is valued at the highest Level it may take (Spring Tide: Level 3; its Favour: Level 5).
+    - A Held Item's bonuses count "for good", × 0.8, as docs/58 says.
+112. **Unpriced, counted as 0 and listed** (docs/58 gives them no value yet):
+    - Spent, a keyword until Dusk, a Ward until Dusk, heal fully;
+    - "+N damage when…" (attackBonus), damage reduction and cancelling (Parry), Sanctuary's "takes no damage", Veiled given by an effect, the Wand's attack kind;
+    - the Location passives (Dawn heal, Dusk damage, "can't be healed", The Hollow Hills' draw);
+    - Action modes with an Exerted alternative, and five Prime extras (Maren's "choose both", Hester's Drain to the Warlord, Brakka's Inspire Health, the Gloamtide's "for good", "the creature beside too");
+    - a budget for Locations.
+113. **Card statistics:**
+    - "Survives on the field" is measured in Rounds, from its summon to its defeat; those still standing at the end are counted apart.
+    - "Stuck in hand" counts each card held at a Dusk. It is *unplayable* if no legal action played it that Round (Retaining doesn't count), and *held* if it could have been played but the AI didn't.
+    - A Campaign Creature's plays count for its Campaign.
+
 ### Open questions
 
 1. **Monsters:** how will they differ from Characters? Since stage U every Monster is 2 lanes wide with +1 Attack and +2 Health (7.3); otherwise they're identical. Monsters carry a **Kind** (Beast, Undead, Dragon and so on) in place of a Class and a Race.
