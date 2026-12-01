@@ -30,3 +30,5 @@ The standards every new card is designed against. This is built up from the card
 **Character art across forms** (Elliott, 30 November 2026): a Character's three forms show growth in expertise, gear and power, at the same age. Never make the elder form old.
 
 **Effect identity across forms** (Elliott, 1 December 2026): every Character's effect identity is **established in its first form, developed in its second and mastered in its third**. Later forms add to the identity (a bigger number, a wider reach, a second effect that combines with it), never replace it. No form is only stats. The identity can be one effect that grows (Corvin's summon damage) or several that develop together.
+
+- **Effect identity applies to Monsters too** (Elliott, 1 December 2026): established in form 1, developed in form 2, mastered in form 3. Legendaries (one form) are exempt.

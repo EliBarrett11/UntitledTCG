@@ -19,7 +19,7 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | 3 (R2) | Starglass Student | 2 → **2** | 2/2 → **2/2** | Ward. Cleave |
 | 4 (R3) | Starglass Arcanist | 2 → **3** | 2/2 → **2/2** | Ward. Cleave. **On Summon:** 1 damage to an enemy creature. |
 | 5 (R4) | Starglass Arcanist | 3 → **3** | 2/3 → **2/2** | Ward. Cleave. **On Summon:** 1 damage to an enemy creature. |
-| 6. **Prime** (R5) | Starglass Astromancer | 3 → **4** | 4/4 → **3/3** | Ward. Cleave. **On Summon:** 2 damage to an enemy creature. |
+| 6 **Prime** (R5) | Starglass Astromancer | 3 → **4** | 4/4 → **3/3** | Ward. Cleave. **On Summon:** 2 damage to an enemy creature. |
 | 7 (R6) | Starglass Astromancer | 4 → **5** | 3/4 → **4/3** | Ward. Cleave. **On Summon:** 2 damage to an enemy creature. |
 
 ## Bramwell (Halfling Ranger, Light, Swift; Prime 5)
@@ -33,7 +33,7 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | 2 (R2) | Hedgewarden Slinger | 1 → **1** | 2/1 → **2/1** | **On Summon:** 1 damage to an enemy creature. |
 | 3 (R3) | Hedgewarden Tracker | 2 → **2** | 2/1 → **2/1** | **On Summon:** 1 damage to an enemy creature. **Triumph:** Draw 1 card. |
 | 4 (R4) | Hedgewarden Tracker | 2 → **2** | 3/1 → **2/1** | **On Summon:** 1 damage to an enemy creature. **Triumph:** Draw 1 card. |
-| 5. **Prime** (R5) | Hedgewarden Marksman | 3 → **3** | 4/3 → **3/2** | **On Summon:** 2 damage to an enemy creature. **Triumph:** Draw 1 card. |
+| 5 **Prime** (R5) | Hedgewarden Marksman | 3 → **3** | 4/3 → **3/2** | **On Summon:** 2 damage to an enemy creature. **Triumph:** Draw 1 card. |
 | 6 (R6) | Hedgewarden Marksman | 3 → **4** | 4/2 → **4/2** | **On Summon:** 2 damage to an enemy creature. **Triumph:** Draw 1 card. |
 
 ## Aveline (Human Cleric, Mid, Slow, Ward; Prime 3)
@@ -44,7 +44,7 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | Level (Round) | Form | Cost | Stats | Abilities |
 |---|---|---|---|---|
 | 2 (R1) | Dawnlight Novice | 1 → **2** | 1/2 → **1/1** | Ward. **On Dawn:** Heal 2 to each creature beside it. |
-| 3. **Prime** (R2) | Dawnlight Novice | 2 → **2** | 2/4 → **2/2** | Ward. **On Dawn:** Heal 2 to each creature beside it. |
+| 3 **Prime** (R2) | Dawnlight Novice | 2 → **2** | 2/4 → **2/2** | Ward. **On Dawn:** Heal 2 to each creature beside it. |
 | 4 (R3) | Dawnlight Priestess | 2 → **3** | 1/4 → **1/2** | ***Ward. On Dawn: Heal 3 to each creature beside it.*** |
 | 5 (R4) | Dawnlight Priestess | 3 → **3** | 2/4 → **1/2** | ***Ward. On Dawn: Heal 3 to each creature beside it.*** |
 | 6 (R5) | Dawnlight Lightbearer | 3 → **5** | 2/5 → **2/2** | Ward. **On Dawn:** Heal 3 to each creature beside it. +1 Health to each creature beside it. |
@@ -60,7 +60,7 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | 3 (R1) | Ironhorn Scrapper | 2 → **1** | 2/2 → **1/1** | Shield. Tinker |
 | 4 (R2) | Ironhorn Scrapper | 2 → **2** | 2/3 → **2/2** | Shield. Tinker |
 | 5 (R3) | Ironhorn Engineer | 3 → **3** | 2/3 → **3/3** | Shield. Tinker Siege 1 |
-| 6. **Prime** (R4) | Ironhorn Engineer | 3 → **4** | 4/4 → **5/4** | Shield. Tinker Siege 1 |
+| 6 **Prime** (R4) | Ironhorn Engineer | 3 → **4** | 4/4 → **5/4** | Shield. Tinker Siege 1 |
 | 7 (R5) | Ironhorn Warsmith | 4 → **4** | 3/4 → **4/3** | Shield. Tinker Siege 2 |
 | 8 (R6) | Ironhorn Warsmith | 4 → **5** | 4/4 → **5/4** | Shield. Tinker Siege 2 |
 
@@ -74,7 +74,7 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | 2 (R1) | Cinderfuse Tinkerer | 1 → **1** | 1/2 → **2/1** | Tinker |
 | 3 (R2) | Cinderfuse Tinkerer | 2 → **2** | 2/2 → **3/2** | Tinker |
 | 4 (R3) | Cinderfuse Bombardier | 2 → **2** | 2/2 → **2/2** | Tinker. **On Summon:** 1 damage to each enemy creature in its Location. |
-| 5. **Prime** (R4) | Cinderfuse Bombardier | 3 → **3** | 4/3 → **4/3** | Tinker. **On Summon:** 1 damage to each enemy creature in its Location. |
+| 5 **Prime** (R4) | Cinderfuse Bombardier | 3 → **3** | 4/3 → **4/3** | Tinker. **On Summon:** 1 damage to each enemy creature in its Location. |
 | 6 (R5) | Cinderfuse Mastermind | 3 → **4** | 3/3 → **4/3** | Tinker. **On Summon:** 2 damage to each enemy creature in its Location. |
 | 7 (R6) | Cinderfuse Mastermind | 4 → **5** | 3/4 → **5/4** | Tinker. **On Summon:** 2 damage to each enemy creature in its Location. |
 
@@ -90,4 +90,4 @@ Reading the tables: **Cost** and **Stats** show today → proposed. Changed abil
 | 5 (R3) | Thornheart Grovewarden | 3 → **3** | 1/4 → **2/3** | Ward. Regrow 1. **Conquest:** +1 Health to each of your creatures in its Location. |
 | 6 (R4) | Thornheart Grovewarden | 3 → **3** | 2/4 → **2/3** | Ward. Regrow 1. **Conquest:** +1 Health to each of your creatures in its Location. |
 | 7 (R5) | Thornheart Wildshaper | 4 → **4** | 2/5 → **2/4** | Ward. Regrow 1. **Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location. |
-| 8. **Prime** (R6) | Thornheart Wildshaper | 4 → **6** | 4/6 → **4/7** | Ward. Regrow 1. **Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location. |
+| 8 **Prime** (R6) | Thornheart Wildshaper | 4 → **6** | 4/6 → **4/7** | Ward. Regrow 1. **Conquest:** +1 Attack to each of your creatures in its Location. +1 Health to each of your creatures in its Location. |
