@@ -318,6 +318,15 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   // The Warlords' colours, for banners planted at Dusk (yours crimson, the enemy's blue).
   const BANNER_TINT = new Proxy({}, { get: (_, who) => (who === HUMAN ? '#c0303a' : '#3a66c8') });
   const boxOf = (el) => (el ? box(el) : null);
+  // (Stage FX1, part 6: reaching a Renown milestone (every 10) pulses the Warlord's dial once, with the new ten.)
+  function milestone(who, before, after) {
+    if (before == null || after == null || Math.floor(after / 10) <= Math.floor(before / 10)) return;
+    const d = dialEl(who)?.parentElement;
+    if (!d) return;
+    d.classList.remove('milestone'); void d.offsetWidth; d.classList.add('milestone');
+    d.dataset.milestone = String(Math.floor(after / 10) * 10);
+    setTimeout(() => d.classList.remove('milestone'), 1000);
+  }
   // V3: a Warlord's banner ripples when its Warlord gains Renown or takes damage (not in low motion).
   function ripple(who) {
     const el = q(`[data-banner="${who}"]`);
@@ -1173,13 +1182,14 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             await ribbon(ctx, focus, dial, e.who === HUMAN ? '#ffd98a' : '#a9c6ff');
             setText(dial, after);
             ripple(e.who);
+            milestone(e.who, before, after);
             if (dial) await Promise.all([pulse(ctx, warlordEl(e.who)), ink(ctx, `+${e.amount} Renown`, box(dial), 'renown')]);
           }, async (ctx) => {
             const dial = dialEl(e.who);
             setText(dial, before);
             await fxRun(ctx, e.kind === 'favour' ? 'renown.favour' : 'renown', {
               anchors: anchors({ src: focus, dial: dial ? box(dial) : centre }), tint: e.who === HUMAN ? '#ffd98a' : '#a9c6ff',
-              hooks: { tick: () => { setText(dial, after); ripple(e.who); if (dial) { pulse(ctx, warlordEl(e.who)); ink(ctx, `+${e.amount} Renown`, box(dial), 'renown'); } } },
+              hooks: { tick: () => { setText(dial, after); ripple(e.who); milestone(e.who, before, after); if (dial) { pulse(ctx, warlordEl(e.who)); ink(ctx, `+${e.amount} Renown`, box(dial), 'renown'); } } },
             });
           });
           break;
@@ -1666,7 +1676,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
                   el.style.width = `${bb.x + bb.w - ba.x}px`;
                   return ctx.anim(el, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 600 });
                 },
-                tick: () => { if (rn && dial) { setText(dial, rAfter); ripple(e.who); pulse(ctx, warlordEl(e.who)); ink(ctx, `+${rn.amount} Renown`, box(dial), 'renown'); } },
+                tick: () => { if (rn && dial) { setText(dial, rAfter); ripple(e.who); milestone(e.who, rBefore, rAfter); pulse(ctx, warlordEl(e.who)); ink(ctx, `+${rn.amount} Renown`, box(dial), 'renown'); } },
               } });
           });
           break;

@@ -600,7 +600,10 @@ export function x2Effects() {
     { at: 0, op: 'sprite', tex: 'vfx-shield-sigil', on: 'banner', size: 90, scale: [1.6, 1], curve: 'out', life: 1700, alpha: 1, ...burn(0.85, 'vfx-noise-cells'), tint: 'side', tintK: 0.7 },
     { at: 140, op: 'burst', tex: 'vfx-dust-burst', on: 'banner', n: 2, speed: [10, 30], spread: 180, life: [400, 600], size: [120, 160], scaleEnd: 1.4, alpha: 0.5, ...burn(0.3, 'vfx-noise-wisps') },
     { at: 140, op: 'shake', weight: 'light' },
-    ...renownTo('banner', { at: 120, travel: 320 }).map((s) => ({ ...s, if: 'renown', ...(s.op === 'call' ? { at: 520, if: undefined } : {}) }))] };
+    ...renownTo('banner', { at: 120, travel: 320 }).map((s) => ({ ...s, if: 'renown', ...(s.op === 'call' ? { at: 520, if: undefined } : {}) })),
+    // (Stage FX1, part 6: a few points of light fly with the ribbon, not one line alone.)
+    { at: 160, op: 'projectile', tex: 'fx-dot', from: 'banner', to: 'dial', dur: 340, count: 5, stagger: 35, spread: 24, arc: -220, size: 9, tint: '#fff2c0', tintK: 1, if: 'renown',
+      trail: { tex: 'fx-dot', rate: 70, life: [140, 240], size: [2, 5], speed: [0, 10], spread: 360, alpha: 0.85, tint: '#ffd27a', tintK: 1 } }] };
   E['cine.last'] = { budget: 'lastBattle', duration: 3000, stageE: true, steps: [
     { at: 0, op: 'call', fn: 'cineOpen' },
     { at: 0, op: 'call', fn: 'scorch' },
