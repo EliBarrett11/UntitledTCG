@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 4: Characters (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 4: Characters (approved by Elliott, 1 December 2026)
 
 The last six Character series: Quill, Bramwell, Aveline, Gorza, Grizzik and Faelan. They follow the same standards as sets 1 to 3. With this set, all 36 Characters are reviewed.
 
