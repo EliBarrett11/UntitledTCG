@@ -156,3 +156,5 @@ Check prices against the Gold players actually earn: +1 at each Dawn, +1 for eac
 3. Shield, Ward and "Prime:" lines are valued like every other ability.
 4. Action mode costs may vary from 0 to 5.
 5. The Prime bonus stays at 2 VP.
+
+**Campaign Creatures' budget** (Elliott, 1 December 2026, docs/65): a creature at its Prime costing its Level's full Base Energy, with Round = Level: Side-Quest (Level 4) 12 VP, Mid-length (Level 6) 16 VP, Long (Level 8) 20 VP; Monsters +3. Tolerance ±0.5.

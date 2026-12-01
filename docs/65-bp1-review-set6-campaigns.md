@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 6: Campaigns (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 6: Campaigns (approved by Elliott, 1 December 2026)
 
 All 9 Campaigns: each one's **Order** and its **Campaign Creature**. The Quests are unchanged.
 
