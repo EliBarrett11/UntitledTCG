@@ -133,6 +133,9 @@ function row(s, who, ui) {
       // Undying's ghostlight veil until it's used, and Armour's plates, Ward's hex and Shield's sigil as small painted
       // marks at its corners, clear of its text.)
       const marks = [
+        // (Stage FX1: at its Prime, a soft, slow gold glow round its edge; Ward also draws a thin pale outline.)
+        c.stage === 'prime' && (c.cardType === 'Character' || c.cardType === 'Monster') ? '<div class="mk mk-prime" title="At its Prime"></div>' : '',
+        hasKeyword(c, 'ward') || String(c.guard ?? '').toLowerCase() === 'ward' ? '<div class="mk mk-ward-line"></div>' : '',
         (c.frenzyAttack ?? 0) > 0 ? '<div class="mk mk-rage"></div>' : '',
         undyingReady(c) ? '<div class="mk mk-undying"></div>' : '',
         // (Stage B1: Veiled: a soft shadow veil shimmers over it until it attacks.)

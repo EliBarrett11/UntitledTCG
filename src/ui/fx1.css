@@ -1,0 +1,36 @@
+/* Stage FX1, part 5: a board you can read at a glance. Each lasting state has a quiet idle look on the creature's
+   token, kept clear of its stats, cost and name, and distinct from the others so two on one card both show:
+     Prime    a soft, slow gold glow round the edge (outside it);
+     Veiled   a faint shimmer over the upper art only;
+     Frozen   frost at the corners, along the frame's rim;
+     Spent    the dimming, as before;
+     Shroud   a thin silver outline (outside the edge); Ward a thin pale cyan line just inside it;
+     Undying  a faint ember glow under its base.
+   Low motion shows them all still. */
+.mk-prime { inset: -5px; z-index: 3; mix-blend-mode: normal; border-radius: 14px;
+  box-shadow: 0 0 0 1.5px rgba(242, 204, 120, 0.85), 0 0 14px 3px rgba(240, 190, 90, 0.45);
+  animation: fx1-prime 3.6s ease-in-out infinite alternate; }
+@keyframes fx1-prime { from { opacity: 0.55; } to { opacity: 1; } }
+.wide .mk-prime { border-radius: 16px; }
+
+/* Veiled: the shimmer stays in the art's upper part (the name and stats are below it). */
+.mk-veil { -webkit-mask: linear-gradient(#000 0%, #000 38%, transparent 58%); mask: linear-gradient(#000 0%, #000 38%, transparent 58%); opacity: .42; }
+@keyframes mk-veil { from { background-position: 0% 30%; opacity: .3; } to { background-position: 100% 70%; opacity: .5; } }
+
+/* Frozen: frost only along the rim at the corners (the stat boxes sit inside it). */
+.frost-crust { -webkit-mask: radial-gradient(circle at 0 0, #000 0 26px, transparent 46px), radial-gradient(circle at 100% 0, #000 0 26px, transparent 46px), radial-gradient(circle at 0 100%, #000 0 7px, transparent 14px), radial-gradient(circle at 100% 100%, #000 0 7px, transparent 14px);
+  mask: radial-gradient(circle at 0 0, #000 0 26px, transparent 46px), radial-gradient(circle at 100% 0, #000 0 26px, transparent 46px), radial-gradient(circle at 0 100%, #000 0 7px, transparent 14px), radial-gradient(circle at 100% 100%, #000 0 7px, transparent 14px);
+  box-shadow: 0 0 10px 1px rgba(200, 238, 255, 0.55); }
+
+/* Shroud: a thin silver outline outside the edge (it no longer mists over the face). */
+.mk-shroud { inset: -7px; border-radius: 15px; background: none; -webkit-mask: none; mask: none; filter: none; mix-blend-mode: normal;
+  box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.75), 0 0 8px 1px rgba(210, 220, 235, 0.35); animation: fx1-shroud 4.2s ease-in-out infinite alternate; }
+@keyframes fx1-shroud { from { opacity: 0.6; } to { opacity: 1; } }
+/* Ward: a thin pale cyan line just inside the edge (beside its hex at the corner). */
+.mk-ward-line { inset: 2px; z-index: 3; border-radius: 9px; mix-blend-mode: normal; box-shadow: inset 0 0 0 1px rgba(170, 235, 255, 0.7); }
+
+/* Undying: a faint ember glow under its base, outside the card (not over its name). */
+.mk-undying { inset: auto 18% -12px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, rgba(170, 255, 225, 0.85), rgba(60, 170, 140, 0.35) 45%, transparent 72%);
+  mix-blend-mode: screen; opacity: 0.8; animation: mk-breathe 2.6s ease-in-out infinite alternate; }
+
+body.low-motion .mk-prime, body.low-motion .mk-shroud, body.low-motion .mk-undying, body.low-motion .mk-veil { animation: none; }
