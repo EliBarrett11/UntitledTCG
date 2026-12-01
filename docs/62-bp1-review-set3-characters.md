@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 3: Characters (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 3: Characters (approved by Elliott, 1 December 2026)
 
 The next ten Character series: Caddoc, Durgan, Vix, Posy, Kestra, Ruk, Oriel, Mott, Nessa and Vaelith. They follow the same standards as sets 1 and 2: the cost model, and **effect identity established in the first form, developed in the second and mastered in the third**.
 
