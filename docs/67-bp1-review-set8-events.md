@@ -1,4 +1,4 @@
-# Balance Patch 1, review set 8: Events (proposal for Elliott's approval, 1 December 2026)
+# Balance Patch 1, review set 8: Events (approved by Elliott, 1 December 2026)
 
 All 11 Events. Budget = 2.5 × Release N (docs/58). A **Favour** may add up to 50% of the budget when its condition is met (so +1.25 at Release 1, +2.5 at Release 2).
 
