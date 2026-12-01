@@ -1,0 +1,2157 @@
+{
+ "about": "BP1 per-Level cost and printed stats for every Character and Monster, taken from the approved review docs 60-64. Monster stats are printed stats: the build no longer adds +1/+2.",
+ "creatures": {
+  "oathsworn-recruit": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Oathsworn Recruit"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Oathsworn Recruit"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Oathsworn Captain"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Oathsworn Captain"
+   },
+   "6": {
+    "cost": 5,
+    "attack": 2,
+    "health": 3,
+    "form": "Oathsworn Lord-Commander"
+   },
+   "7": {
+    "cost": 6,
+    "attack": 4,
+    "health": 3,
+    "form": "Oathsworn Lord-Commander"
+   }
+  },
+  "hollowfoot-cutpurse": {
+   "1": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hollowfoot Cutpurse"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 2,
+    "form": "Hollowfoot Cutpurse"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hollowfoot Knifemaster"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Hollowfoot Knifemaster"
+   },
+   "5": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Hollowfoot Guildmaster"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "form": "Hollowfoot Guildmaster"
+   }
+  },
+  "ashen-spire-apprentice": {
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Ashen Spire Apprentice"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Ashen Spire Apprentice"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Spire Magus"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "form": "Spire Magus"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 4,
+    "form": "Archmagus of the Ashen Spire"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 4,
+    "health": 5,
+    "form": "Archmagus of the Ashen Spire"
+   }
+  },
+  "deepforge-acolyte": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Deepforge Acolyte"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Deepforge Acolyte"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Deepforge Priest"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "form": "Deepforge Priest"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Deepforge High Priest"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 2,
+    "health": 3,
+    "form": "Deepforge High Priest"
+   }
+  },
+  "thornwood-scout": {
+   "1": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Thornwood Scout"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Thornwood Scout"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Thornwood Pathfinder"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Thornwood Pathfinder"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 1,
+    "form": "Thornwood Warden"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Thornwood Warden"
+   }
+  },
+  "ironhide-brawler": {
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "form": "Ironhide Brawler"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 4,
+    "health": 5,
+    "form": "Ironhide Brawler"
+   },
+   "5": {
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "form": "Ironhide Champion"
+   },
+   "6": {
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "form": "Ironhide Champion"
+   },
+   "7": {
+    "cost": 6,
+    "attack": 4,
+    "health": 7,
+    "form": "Ironhide Warchief"
+   },
+   "8": {
+    "cost": 7,
+    "attack": 5,
+    "health": 8,
+    "form": "Ironhide Warchief"
+   }
+  },
+  "cinderwick-prodigy": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cinderwick Prodigy"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cinderwick Prodigy"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Cinderwick Adept"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Cinderwick Adept"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Cinderwick Pyromancer"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Cinderwick Pyromancer"
+   }
+  },
+  "duskmere-oracle": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Duskmere Novice"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Duskmere Novice"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Duskmere Oracle"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Duskmere Oracle"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "form": "Duskmere Sibyl"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 5,
+    "form": "Duskmere Sibyl"
+   }
+  },
+  "lanternhall-minstrel": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Lanternhall Busker"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Lanternhall Busker"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "form": "Lanternhall Minstrel"
+   },
+   "5": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Lanternhall Minstrel"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Lanternhall Loremaster"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "form": "Lanternhall Loremaster"
+   }
+  },
+  "stonewatch-bulwark": {
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Stonewatch Warden"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Stonewatch Warden"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "form": "Stonewatch Bulwark"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "form": "Stonewatch Bulwark"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 6,
+    "form": "Stonewatch Thane"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 4,
+    "health": 7,
+    "form": "Stonewatch Thane"
+   }
+  },
+  "nightglass-blade": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Nightglass Cutthroat"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Nightglass Cutthroat"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Nightglass Blade"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Nightglass Blade"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "form": "Nightglass Shadowmaster"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Nightglass Shadowmaster"
+   }
+  },
+  "hearthmoor-keeper": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hearthmoor Novice"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hearthmoor Novice"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Hearthmoor Keeper"
+   },
+   "5": {
+    "cost": 4,
+    "attack": 2,
+    "health": 2,
+    "form": "Hearthmoor Keeper"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Hearthmoor Matriarch"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "form": "Hearthmoor Matriarch"
+   }
+  },
+  "redmaw-shaman": {
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Redmaw Bonecaster"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Redmaw Bonecaster"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Redmaw Shaman"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Redmaw Shaman"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 2,
+    "health": 2,
+    "form": "Redmaw Stormcaller"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 3,
+    "form": "Redmaw Stormcaller"
+   }
+  },
+  "cogwright-inventor": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cogwright Apprentice"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cogwright Apprentice"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Cogwright Inventor"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Cogwright Inventor"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Cogwright Master-Engineer"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Cogwright Master-Engineer"
+   }
+  },
+  "gutterknife-cutthroat": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Gutterknife Sneak"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Gutterknife Sneak"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Gutterknife Cutthroat"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Gutterknife Cutthroat"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Gutterknife Kingpin"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Gutterknife Kingpin"
+   }
+  },
+  "saltwhisper-tidecaller": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Saltwhisper Novice"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Saltwhisper Novice"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Tidecaller"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Tidecaller"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "form": "Deepmother"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "form": "Deepmother"
+   }
+  },
+  "cairnbound-hexer": {
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cairnbound Initiate"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnbound Initiate"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnbound Hexer"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnbound Hexer"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Cairnbound Witch-Queen"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 3,
+    "form": "Cairnbound Witch-Queen"
+   }
+  },
+  "rimeguard-huscarl": {
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Rimeguard Shieldbearer"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Rimeguard Shieldbearer"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Rimeguard Huscarl"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "form": "Rimeguard Huscarl"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 3,
+    "form": "Rimeguard Warchief"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 4,
+    "health": 3,
+    "form": "Rimeguard Warchief"
+   }
+  },
+  "hearthbell-chaplain": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hearthbell Acolyte"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hearthbell Acolyte"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Hearthbell Chaplain"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "form": "Hearthbell Chaplain"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Hearthbell Abbot"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "form": "Hearthbell Abbot"
+   }
+  },
+  "wavecutter-harpooner": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Wavecutter Spearfisher"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 2,
+    "form": "Wavecutter Spearfisher"
+   },
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Wavecutter Harpooner"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Wavecutter Harpooner"
+   },
+   "5": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Wavecutter Stormhunter"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "form": "Wavecutter Stormhunter"
+   }
+  },
+  "gallant-knight": {
+   "3": {
+    "cost": 1,
+    "attack": 2,
+    "health": 2,
+    "form": "Gallant Squire"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 2,
+    "form": "Gallant Squire"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Gallant Knight"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 6,
+    "health": 4,
+    "form": "Gallant Knight"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "form": "Gallant Champion"
+   },
+   "8": {
+    "cost": 5,
+    "attack": 6,
+    "health": 4,
+    "form": "Gallant Champion"
+   }
+  },
+  "hammerchant-warsinger": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Hammerchant Drummer"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Hammerchant Drummer"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Hammerchant Warsinger"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Hammerchant Warsinger"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 2,
+    "form": "Hammerchant Skald"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 3,
+    "form": "Hammerchant Skald"
+   }
+  },
+  "ashbound-pyrebinder": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Ashbound Firestarter"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Ashbound Firestarter"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Ashbound Pyrebinder"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Ashbound Pyrebinder"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Ashbound Cinderlord"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Ashbound Cinderlord"
+   }
+  },
+  "tealeaf-diviner": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Tealeaf Reader"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Tealeaf Reader"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 1,
+    "health": 1,
+    "form": "Tealeaf Diviner"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Tealeaf Diviner"
+   },
+   "5": {
+    "cost": 4,
+    "attack": 2,
+    "health": 2,
+    "form": "Tealeaf Oracle"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 2,
+    "health": 2,
+    "form": "Tealeaf Oracle"
+   }
+  },
+  "hoarfrost-mage": {
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Hoarfrost Apprentice"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Hoarfrost Apprentice"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Hoarfrost Mage"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "form": "Hoarfrost Mage"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Hoarfrost Archmage"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "form": "Hoarfrost Archmage"
+   }
+  },
+  "dustrunner-raider": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Dustrunner Scout"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Dustrunner Scout"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Dustrunner Raider"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Dustrunner Raider"
+   },
+   "5": {
+    "cost": 4,
+    "attack": 4,
+    "health": 2,
+    "form": "Dustrunner Khan"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "form": "Dustrunner Khan"
+   }
+  },
+  "reedsong-cantor": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Reedsong Piper"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Reedsong Piper"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Reedsong Cantor"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Reedsong Cantor"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 2,
+    "form": "Reedsong Tidesinger"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 4,
+    "form": "Reedsong Tidesinger"
+   }
+  },
+  "lichlamp-mourner": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Lichlamp Gravedigger"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Lichlamp Gravedigger"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 1,
+    "health": 2,
+    "form": "Lichlamp Mourner"
+   },
+   "5": {
+    "cost": 4,
+    "attack": 2,
+    "health": 3,
+    "form": "Lichlamp Mourner"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 2,
+    "health": 3,
+    "form": "Lichlamp Gravelord"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 3,
+    "health": 5,
+    "form": "Lichlamp Gravelord"
+   }
+  },
+  "deepdelver-sapper": {
+   "3": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Deepdelver Tunneller"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Deepdelver Tunneller"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Deepdelver Sapper"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Deepdelver Sapper"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Deepdelver Vaultbreaker"
+   },
+   "8": {
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "form": "Deepdelver Vaultbreaker"
+   }
+  },
+  "thornpact-hexblade": {
+   "3": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Thornpact Oathtaker"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 2,
+    "form": "Thornpact Oathtaker"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Thornpact Hexblade"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 2,
+    "form": "Thornpact Hexblade"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 3,
+    "form": "Thornpact Briarlord"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 5,
+    "health": 4,
+    "form": "Thornpact Briarlord"
+   }
+  },
+  "starglass-arcanist": {
+   "2": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Starglass Student"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Starglass Student"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Starglass Arcanist"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 2,
+    "form": "Starglass Arcanist"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "form": "Starglass Astromancer"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 3,
+    "form": "Starglass Astromancer"
+   }
+  },
+  "hedgewarden-tracker": {
+   "1": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Hedgewarden Slinger"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Hedgewarden Slinger"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Hedgewarden Tracker"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
+    "form": "Hedgewarden Tracker"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "form": "Hedgewarden Marksman"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 2,
+    "form": "Hedgewarden Marksman"
+   }
+  },
+  "dawnlight-priestess": {
+   "2": {
+    "cost": 2,
+    "attack": 1,
+    "health": 1,
+    "form": "Dawnlight Novice"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Dawnlight Novice"
+   },
+   "4": {
+    "cost": 3,
+    "attack": 1,
+    "health": 2,
+    "form": "Dawnlight Priestess"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 1,
+    "health": 2,
+    "form": "Dawnlight Priestess"
+   },
+   "6": {
+    "cost": 5,
+    "attack": 2,
+    "health": 2,
+    "form": "Dawnlight Lightbearer"
+   },
+   "7": {
+    "cost": 6,
+    "attack": 2,
+    "health": 4,
+    "form": "Dawnlight Lightbearer"
+   }
+  },
+  "ironhorn-engineer": {
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Ironhorn Scrapper"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Ironhorn Scrapper"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "form": "Ironhorn Engineer"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 4,
+    "form": "Ironhorn Engineer"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Ironhorn Warsmith"
+   },
+   "8": {
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "form": "Ironhorn Warsmith"
+   }
+  },
+  "cinderfuse-bombardier": {
+   "2": {
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "form": "Cinderfuse Tinkerer"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Cinderfuse Tinkerer"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Cinderfuse Bombardier"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Cinderfuse Bombardier"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 3,
+    "form": "Cinderfuse Mastermind"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 4,
+    "form": "Cinderfuse Mastermind"
+   }
+  },
+  "thornheart-grovewarden": {
+   "3": {
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "form": "Thornheart Seedkeeper"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "form": "Thornheart Seedkeeper"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "form": "Thornheart Grovewarden"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "form": "Thornheart Grovewarden"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 2,
+    "health": 4,
+    "form": "Thornheart Wildshaper"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 4,
+    "health": 7,
+    "form": "Thornheart Wildshaper"
+   }
+  },
+  "gloomfang-wolf": {
+   "1": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Gloomfang Whelp"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Gloomfang Whelp"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 5,
+    "health": 4,
+    "form": "Gloomfang Wolf"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Gloomfang Wolf"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Gloomfang Alpha"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 4,
+    "form": "Gloomfang Alpha"
+   }
+  },
+  "barrow-shade": {
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 3,
+    "form": "Barrow Wisp"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Barrow Wisp"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Barrow Shade"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 5,
+    "health": 4,
+    "form": "Barrow Shade"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 6,
+    "health": 6,
+    "form": "Barrow Lord"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 6,
+    "health": 6,
+    "form": "Barrow Lord"
+   }
+  },
+  "stonehide-basilisk": {
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 5,
+    "form": "Stonehide Hatchling"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 5,
+    "form": "Stonehide Hatchling"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Stonehide Basilisk"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 7,
+    "form": "Stonehide Basilisk"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 7,
+    "form": "Elder Stonehide"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 5,
+    "health": 8,
+    "form": "Elder Stonehide"
+   }
+  },
+  "mossback-ancient": {
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Mossback Sapling"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Mossback Sapling"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Mossback Treant"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 6,
+    "form": "Mossback Treant"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 7,
+    "form": "Mossback Ancient"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 5,
+    "health": 8,
+    "form": "Mossback Ancient"
+   }
+  },
+  "the-ashen-wyrm": {
+   "8": {
+    "cost": 5,
+    "attack": 9,
+    "health": 6,
+    "form": "The Ashen Wyrm"
+   }
+  },
+  "mirefang-stalker": {
+   "1": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Mirefang Spiderling"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Mirefang Spiderling"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 5,
+    "health": 3,
+    "form": "Mirefang Stalker"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 2,
+    "form": "Mirefang Stalker"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Mirefang Broodmother"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 4,
+    "form": "Mirefang Broodmother"
+   }
+  },
+  "cairn-revenant": {
+   "3": {
+    "cost": 2,
+    "attack": 2,
+    "health": 4,
+    "form": "Cairn Risen"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 4,
+    "form": "Cairn Risen"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 4,
+    "form": "Cairn Revenant"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 7,
+    "form": "Cairn Revenant"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "form": "Cairn Dread Lord"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 5,
+    "health": 7,
+    "form": "Cairn Dread Lord"
+   }
+  },
+  "skyreach-wyvern": {
+   "2": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Skyreach Wyvernling"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 5,
+    "health": 3,
+    "form": "Skyreach Wyvernling"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 5,
+    "health": 4,
+    "form": "Skyreach Wyvern"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 5,
+    "health": 4,
+    "form": "Skyreach Wyvern"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 6,
+    "health": 4,
+    "form": "Skyreach Stormwing"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 7,
+    "health": 5,
+    "form": "Skyreach Stormwing"
+   }
+  },
+  "rime-elemental": {
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Rime Sprite"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Rime Sprite"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Rime Elemental"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 6,
+    "form": "Rime Elemental"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 7,
+    "form": "Rime Colossus"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 5,
+    "health": 8,
+    "form": "Rime Colossus"
+   }
+  },
+  "ironclaw-bear": {
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 3,
+    "form": "Ironclaw Cub"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Ironclaw Cub"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Ironclaw Bear"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 5,
+    "health": 4,
+    "form": "Ironclaw Bear"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 6,
+    "health": 5,
+    "form": "Ironclaw Warbear"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 6,
+    "health": 6,
+    "form": "Ironclaw Warbear"
+   }
+  },
+  "the-deepmaw": {
+   "8": {
+    "cost": 5,
+    "attack": 6,
+    "health": 9,
+    "form": "The Deepmaw"
+   }
+  },
+  "frosthewn-giant": {
+   "3": {
+    "cost": 1,
+    "attack": 2,
+    "health": 4,
+    "form": "Frosthewn Youngling"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 5,
+    "form": "Frosthewn Youngling"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 6,
+    "form": "Frosthewn Giant"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 8,
+    "form": "Frosthewn Giant"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 7,
+    "form": "Frosthewn Jarl"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 6,
+    "health": 8,
+    "form": "Frosthewn Jarl"
+   }
+  },
+  "cairnlight-shade": {
+   "1": {
+    "cost": 1,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnlight Wisp"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnlight Wisp"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "form": "Cairnlight Shade"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Cairnlight Shade"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
+    "form": "Cairnlight Revenant"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 3,
+    "form": "Cairnlight Revenant"
+   }
+  },
+  "gloamtide-maw": {
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 3,
+    "form": "Gloamtide Lurker"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Gloamtide Lurker"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Gloamtide Maw"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 6,
+    "health": 5,
+    "form": "Gloamtide Maw"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 5,
+    "form": "Gloamtide Horror"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 6,
+    "health": 6,
+    "form": "Gloamtide Horror"
+   }
+  },
+  "cogforged-golem": {
+   "3": {
+    "cost": 1,
+    "attack": 2,
+    "health": 3,
+    "form": "Cogforged Sentry"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Cogforged Sentry"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Cogforged Golem"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Cogforged Golem"
+   },
+   "7": {
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "form": "Cogforged Colossus"
+   },
+   "8": {
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "form": "Cogforged Colossus"
+   }
+  },
+  "cinderborn-flamewalker": {
+   "2": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Cinderborn Spark"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 5,
+    "health": 3,
+    "form": "Cinderborn Spark"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Cinderborn Flamewalker"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 5,
+    "health": 4,
+    "form": "Cinderborn Flamewalker"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 7,
+    "health": 5,
+    "form": "Cinderborn Inferno"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 8,
+    "health": 5,
+    "form": "Cinderborn Inferno"
+   }
+  },
+  "the-mere-queen": {
+   "8": {
+    "cost": 5,
+    "attack": 9,
+    "health": 8,
+    "form": "The Mere-Queen"
+   }
+  },
+  "rimebound-barrow-knight": {
+   "3": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Rimebound Thrall"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 4,
+    "form": "Rimebound Thrall"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 3,
+    "health": 5,
+    "form": "Rimebound Barrow-Knight"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 6,
+    "form": "Rimebound Barrow-Knight"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "form": "Rimebound Frost-King"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 6,
+    "health": 8,
+    "form": "Rimebound Frost-King"
+   }
+  },
+  "bramblehog": {
+   "1": {
+    "cost": 1,
+    "attack": 3,
+    "health": 3,
+    "form": "Bramblehog Hoglet"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 3,
+    "form": "Bramblehog Hoglet"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Bramblehog"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Bramblehog"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 4,
+    "form": "Bramblehog Tusker"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 4,
+    "health": 4,
+    "form": "Bramblehog Tusker"
+   }
+  },
+  "stormcrest-drake": {
+   "2": {
+    "cost": 1,
+    "attack": 4,
+    "health": 2,
+    "form": "Stormcrest Hatchling"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 5,
+    "health": 3,
+    "form": "Stormcrest Hatchling"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 5,
+    "health": 3,
+    "form": "Stormcrest Drake"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 6,
+    "health": 4,
+    "form": "Stormcrest Drake"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 5,
+    "health": 4,
+    "form": "Stormcrest Dragon"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 7,
+    "health": 5,
+    "form": "Stormcrest Dragon"
+   }
+  },
+  "boulderback-hurler": {
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 4,
+    "form": "Boulderback Runt"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 5,
+    "form": "Boulderback Runt"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 2,
+    "health": 4,
+    "form": "Boulderback Hurler"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 6,
+    "form": "Boulderback Hurler"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 4,
+    "health": 6,
+    "form": "Boulderback Titan"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 5,
+    "health": 7,
+    "form": "Boulderback Titan"
+   }
+  },
+  "fathomless-stalker": {
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Fathomless Spawn"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 4,
+    "health": 4,
+    "form": "Fathomless Spawn"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 5,
+    "health": 4,
+    "form": "Fathomless Stalker"
+   },
+   "6": {
+    "cost": 4,
+    "attack": 6,
+    "health": 5,
+    "form": "Fathomless Stalker"
+   },
+   "7": {
+    "cost": 5,
+    "attack": 6,
+    "health": 6,
+    "form": "Fathomless Dread"
+   },
+   "8": {
+    "cost": 6,
+    "attack": 7,
+    "health": 6,
+    "form": "Fathomless Dread"
+   }
+  },
+  "brassbound-sentinel": {
+   "1": {
+    "cost": 1,
+    "attack": 3,
+    "health": 2,
+    "form": "Brassbound Windup"
+   },
+   "2": {
+    "cost": 1,
+    "attack": 3,
+    "health": 2,
+    "form": "Brassbound Windup"
+   },
+   "3": {
+    "cost": 2,
+    "attack": 4,
+    "health": 3,
+    "form": "Brassbound Sentinel"
+   },
+   "4": {
+    "cost": 2,
+    "attack": 3,
+    "health": 3,
+    "form": "Brassbound Sentinel"
+   },
+   "5": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Brassbound Guardian"
+   },
+   "6": {
+    "cost": 3,
+    "attack": 4,
+    "health": 3,
+    "form": "Brassbound Guardian"
+   }
+  }
+ }
+}

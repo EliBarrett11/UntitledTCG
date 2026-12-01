@@ -25,6 +25,7 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 26–33 | New Cards Batch 1 (sets 1–4) and their art prompts |
 | 35-fixes-after-stage-n.md | Knives in the Dark, Chill's Frozen, six textures |
 | 37-vfx-rebuild-plan.md, 38-stage-x-prompts.md, 39-vfx-final-textures.md | The effects and animation rebuild (stages X1–X3) and the complete painted kit |
+| 58-balance-model.md, 60–69 (bp1-review-…), 70-stage-bp1b-prompt.md | Balance Patch 1: the value model, the approved card-by-card review, and the build prompt |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
 | shots/ | The current key screens (the checks' full output stays local, out of git) |
 | balance/, mockups/ | Simulation reports and approved mockups |
