@@ -52,6 +52,20 @@ test('Foresee N (Posy): a choice through legalActions: any to the bottom, the re
   assert.ok(!s.choices);
 });
 
+test('Foresee: a card seen that left the Draw Pile before the choice is left out, never put back as nothing (stage BP1a fix)', () => {
+  let s = blank(1, { round: 3 });
+  const [a, b, c, d] = pile(s, 'p1', ['firebolt', 'parry', 'oathsworn-recruit', 'mending-prayer']);
+  s = summon(s, 'p1', 'tealeaf-diviner', 0);
+  // (As when the attack a React Foresee answered goes on and something draws one of the cards seen.)
+  s = structuredClone(s);
+  const gone = s.players.p1.drawPile.findIndex((x) => x.uid === b);
+  s.players.p1.hand.push(...s.players.p1.drawPile.splice(gone, 1));
+  s = act(s, { type: 'foresee', who: 'p1', top: [c, b], bottom: [a] });
+  assert.ok(s.players.p1.drawPile.every(Boolean), 'no empty place in the Draw Pile');
+  assert.deepEqual(s.players.p1.drawPile.map((x) => x.uid), [d, a], 'c drawn by the Foresee\'s own draw; d, then a at the bottom');
+  assert.ok(s.players.p1.hand.some((x) => x.uid === b) && s.players.p1.hand.some((x) => x.uid === c));
+});
+
 test('Foresee with fewer cards looks at what is there; with none it does nothing (reading 90); Foresight\'s Adapt', () => {
   let s = blank(1, { round: 1 });
   pile(s, 'p1', ['firebolt']);

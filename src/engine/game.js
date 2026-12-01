@@ -725,7 +725,9 @@ const ACTIONS = {
     const seen = new Set(c.uids);
     const byUid = Object.fromEntries(p.drawPile.filter((x) => seen.has(x.uid)).map((x) => [x.uid, x]));
     const restPile = p.drawPile.filter((x) => !seen.has(x.uid));
-    p.drawPile = [...top.map((u) => byUid[u]), ...restPile, ...bottom.map((u) => byUid[u])];
+    // (Stage BP1a fix: a card seen may have left the Draw Pile before the choice was made, e.g. drawn by an effect while
+    // the attack a React answered went on resolving. Only the cards still there are moved.)
+    p.drawPile = [...top.map((u) => byUid[u]).filter(Boolean), ...restPile, ...bottom.map((u) => byUid[u]).filter(Boolean)];
     emit(s, 'foreseen', { who, top: top.length, bottom: bottom.length, name: c.name });
     log(s, `${NAME[who]} put ${top.length} back on top and ${bottom.length} on the bottom of their Draw Pile.`);
     if (c.rest?.length) runEffect(s, c.ctx, c.rest);

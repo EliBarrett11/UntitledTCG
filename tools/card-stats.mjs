@@ -59,14 +59,14 @@ function blankStats() {
   return { decks: 0, drawn: 0, plays: 0, sides: 0, wins: 0, base: 0, renownOwn: 0, renownDefeat: 0, stuckUnplayable: 0, stuckHeld: 0, lifetimes: [], survived: 0, boughtMarket: 0, boughtHand: 0 };
 }
 
-export function runStats(matches, firstSeed = 1, { log = () => {} } = {}) {
+export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = {}) {
   const stats = {};
   const S = (id) => (stats[id] ??= blankStats());
   const seatWins = { p1: 0, p2: 0 };
   let draws = 0;
   let rounds = 0;
   const sideRecords = [];   // { seat, won, played: Set }
-  for (let i = 0; i < matches; i++) {
+  for (let i = from; i < matches; i++) {
     const seed = firstSeed + i;
     // (Each pair of matches shares its two decks, with the seats swapped.)
     const pair = Math.floor(i / 2);
@@ -190,7 +190,7 @@ export function report(R, { rows, abilities }) {
   out.push('# Card statistics (stage BP1a)', '');
   out.push('> **Read these with care.** They come from the AI playing itself with random decks. The AI\'s own choices skew them: what it likes to play, what it holds back, how it aims. **They point to where to look; they aren\'t verdicts.** A figure resting on fewer than 100 plays is marked *low* (low confidence).', '');
   out.push(`Written by \`tools/card-stats.mjs\`: ${R.matches} AI-versus-AI matches (seeds ${R.firstSeed}–${R.firstSeed + R.matches - 1}), random legal decks from the whole pool, each pair of decks played twice with the seats swapped. ${R.avgRounds.toFixed(1)} Rounds on average. Seat 1 won ${R.seatWins.p1}, seat 2 won ${R.seatWins.p2}${R.draws ? `, ${R.draws} drawn` : ''}.`, '');
-  out.push('**Columns.** *Win rate*: how often the side that played the card won (once per match and side). *Edge*: that, minus the same side\'s seat win rate over all matches. *Renown/play*: Renown from the card\'s own attacks and effects (Warlord damage, Favours, a Prime summon), and from defeats of enemies (an attack\'s go to the attacker, an effect\'s to the card played). *Stuck*: each time it was in hand at a Dusk, per draw; *unplayable* means no legal action used it that Round, *held* means it was playable but the AI didn\'t play it. *Life*: Rounds on the field, for those defeated (the number in brackets were still there at the end).', '');
+  out.push('**Columns.** *Win rate*: how often the side that played the card won (once per match and side). *Edge*: that, minus the same side\'s seat win rate over all matches. *Renown/play*: Renown from the card\'s own attacks and effects (Warlord damage, Favours, a Prime summon), and from defeats of enemies (an attack\'s go to the attacker, an effect\'s to the card played). *Stuck*: each time it was in hand at a Dusk, per draw; *unplayable* means no legal action used it that Round, *held* means it was playable but the AI didn\'t play it. *Life*: Rounds on the field, for those defeated (the number in brackets were still there at the end). Characters and Monsters are named by their first form; their figures cover every form of the series. A Campaign Creature counts for its Campaign.', '');
   const byType = {};
   for (const r of rows) (byType[r.type] ??= []).push(r);
   // Highest and lowest win rates, by type, among cards with enough plays.
@@ -198,7 +198,7 @@ export function report(R, { rows, abilities }) {
   for (const [type, rs] of Object.entries(byType).sort()) {
     const ok = rs.filter((r) => !r.low && r.edge != null).sort((a, b) => b.edge - a.edge);
     if (!ok.length) { out.push(`### ${type}s`, '', 'No card of this type has 100 plays.', ''); continue; }
-    const n = Math.min(10, Math.ceil(ok.length / 2));
+    const n = Math.min(10, Math.floor(ok.length / 2));
     const line = (r) => [r.name, r.plays, pct(r.winRate), pct(r.baseline), `${r.edge >= 0 ? '+' : ''}${(r.edge * 100).toFixed(1)}`];
     out.push(`### ${type}s`, '', '**Highest:**', '', table(['Card', 'Plays', 'Win rate', 'Seat rate', 'Edge (points)'], ok.slice(0, n).map(line)), '', '**Lowest:**', '', table(['Card', 'Plays', 'Win rate', 'Seat rate', 'Edge (points)'], ok.slice(-n).reverse().map(line)), '');
   }

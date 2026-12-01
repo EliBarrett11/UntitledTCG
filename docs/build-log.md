@@ -1186,3 +1186,38 @@ Built from `docs/57-stage-b3-prompt.md`, with docs/49 (set 3) and docs/51 (set 4
   - `b3-b3-realms-after`;
   - `b3-b3-library`;
   - the strips `b3-strip-nessa`, `b3-strip-mott` and `b3-strip-sanctuary`.
+
+### BP1a: the balance audit and card statistics (1 December 2026)
+Built from `docs/59-stage-bp1a-prompt.md`, with the value model of `docs/58-balance-model.md`. No card, rule, AI or interface changed; one engine crash fix (below).
+- **Values:** every number of docs/58 is in `docs/balance/values.json`: exchange rates, the creature budget, keywords, effects, triggers and conditions, and the Action, Event, Item and Order budgets. Whatever docs/58 doesn't price is `null`.
+- **Audit:** `tools/balance-audit.mjs` scores every card and writes `docs/balance/audit.md` and `audit.json`:
+  - every creature form at every Level: value, budget at today's cost, difference, and the cost that fits (0 to the Round's Base Energy + 1);
+  - Action modes, Events (with the Favour apart), Items, Campaign Orders, Campaign Creatures and Locations;
+  - the 25 most over and under by type, every card's line, the spread (costs by Round, Attack against Health, abilities per form, keyword and trigger counts) and the unpriced list.
+- **Card statistics:** `tools/card-stats.mjs` writes `docs/balance/card-stats.md` and `.json`:
+  - 1,000 AI matches with random decks, each pair of decks twice with the seats swapped, 986 s;
+  - per card: in decks, drawn, played, win rate when played against the seat's, Renown per play (own, and from defeats), stuck in hand, life on the field, and Items bought from the Market or hand;
+  - per keyword and trigger: the same figures;
+  - low confidence under 100 plays, and the note that the AI skews these figures.
+- **Fixed (an engine change; the prompt asked for none):** the card statistics crashed in match 572.
+  - The cause: Foresight's React Foresee waited for its choice while the attack it answered went on resolving, and a card seen was drawn in between. The choice then put an empty place into the Draw Pile, which crashed the AI's view.
+  - The choice now moves only the cards still in the Draw Pile (`src/engine/game.js`), with a test in `tests/b3-rules.test.js`.
+  - The bug came from stage B3. The 300-match check never met it.
+- **Checks:** tests 60 of 60, including the new `bp1a-audit` (Snikkit, Firebolt and Lady Corwen's Commission, worked as in docs/58) and the Foresee fix. 1,000 matches with no crash after the fix.
+- **The audit's summary** (VP; + over budget, − under):
+  - creature lines: 233 of 339 within ±1 VP, 80 more than 1 over, 26 more than 1 under;
+  - **most over:** Elowen, Duskmere Sibyl L6 Prime +4.5 · Corvin, Archmagus L8 +3.75 · Posy, Tealeaf Diviner L4 Prime +3.75 · Call to Arms +3.5 (draw 3 for Release 1) · Tobin, Hearthbell Chaplain L4 Prime +3.38 · Tobin, Hearthbell Abbot L6 +3.38 · Faelan, Thornheart Wildshaper L8 Prime +3.38 · Vaelith, Thornpact Briarlord L8 +3.1 · Brakka, Rimeguard Warchief L8 +3 · Quill, Starglass Astromancer L6 Prime +3 (partial);
+  - **most under** (fully priced): Siege Ladders' Strat −5.25 · The Ember Crown's Order −4.5 · The Grove Accord's Order −4.25 · Chain Lightning's Strat −4 · The Mere-Queen −3.5 · Volley's Adapt −3 · Eruption −3 · Wild Growth's Strat −3 · Second Wind's Strat −3 · Lady Corwen's Commission's Order −3;
+  - **unpriced** (27): a budget for Locations; Spent; a keyword or a Ward until Dusk; heal fully; effects on a whole side or beside a creature; attackBonus; damage reduction and cancelling; "takes no damage"; Veiled given by an effect; the Wand's attack kind; the Location passives; Exerted Action alternatives; five Prime extras. The full list, with each card, ends `docs/balance/audit.md`.
+- **The statistics' summary** (win rate when played; edge in points over the seat's rate; 100 plays or more):
+  - **highest:** The Grove Accord 66.7% (+16.7) · The Realms United 64.8% (+14.8) · The Drowned Fleet 64.4% (+14.4) · The Siege of Greywater 60.4% (+10.4) · The Sunlit Shrine 59.7% (+9.7) · Brassbound Windup 59.5% (+9.5) · Emberfall Ruins 59.0% (+9.0) · The Bounty Board 58.8% (+8.8) · The Thundering Plains 57.7% (+7.7) · Cogforged Sentry 57.1% (+7.1);
+  - **lowest:** Vix, the Ashbound Firestarter 37.3% (−12.7) · Grusha, the Redmaw Bonecaster 38.5% (−11.5) · Posy, the Tealeaf Reader 38.8% (−11.2) · Oriel, the Reedsong Piper 40.4% (−9.6) · Volley 41.6% (−8.4) · Call to Arms 41.6% (−8.4) · Boulderback Runt 41.6% (−8.4) · Barrow Wisp 41.9% (−8.1) · Smoke and Mirrors 42.5% (−7.5) · Snikkit, the Gutterknife Sneak 42.5% (−7.5);
+  - the lists by type are in `docs/balance/card-stats.md`. Only Night Raid (47 plays) and Lady Corwen's Commission (95) are low confidence.
+- **What surprised me:**
+  - Every Campaign and every Location but one shows a positive edge. That's very likely selection: they're played by a side with time and Energy to spare, which is a side already doing well. It needs a careful look before anyone reads them as too strong.
+  - The two cards most over budget by the audit (Elowen, Posy) show low win rates when played. Cards strong on paper aren't winning for the AI, perhaps because it plays them early, in their weak forms.
+  - Call to Arms is the most over-budget Event on paper (draw 3 for Release 1), yet one of the lowest win rates. Releasing a card for three cards may cost more tempo than the model says.
+  - Among abilities, On Dawn (+4.7), Inspire (+3.5) and On Attack (+3.0) win most. On Dusk (−11.5), On Wounded (−10.0), Frenzy (−8.3) and Patient (−8.0) win least.
+  - Most creature forms sit within ±1 VP, so docs/58's starting values fit today's cards fairly well. The fit leans over budget: 80 lines over against 26 under. Several Round 1 forms fit cost 0.
+  - The Snikkit and Lady Corwen worked examples in docs/58 use budgets of 7 and 6 where its formulas give 8 and 7 (reading 107).
+- **Readings needing Elliott's approval:** rulebook "Readings from stage BP1a", 107–113.
