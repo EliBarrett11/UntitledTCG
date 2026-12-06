@@ -93,7 +93,8 @@ for (const [w, h] of SIZES) {
       if (shot) await p.screenshot({ path: join(shots, shot) });
       if (process.env.ONE) console.log('  during drag:', JSON.stringify(await p.evaluate(() => ({ place: document.body.dataset.place, layer: !!document.querySelector('[data-region="place"]'), ghostHidden: document.querySelector('.place-ghost')?.hidden, cls: document.querySelector('.place-ghost')?.className, dg: !!document.querySelector('.drag-ghost') }))));
       const ghost = await p.evaluate(() => ({ bad: !!document.querySelector('.place-ghost.bad:not([hidden])'), ok: !!document.querySelector('.place-ghost.ok:not([hidden])'), say: document.querySelector('.place-ghost:not([hidden]) .pg-say')?.textContent ?? '' }));
-      await p.mouse.up(); await p.waitForTimeout(700);
+      // (Stage PT1: at the restored Normal pace a refused card takes longer to fly home: wait for it before the next drag.)
+      await p.mouse.up(); await p.waitForTimeout(1500);
       return ghost;
     };
     let g = await drag('scene-pass', laneX(3) + 20, 450, `u-ri-drag-loc-refused-${tag}.png`);
