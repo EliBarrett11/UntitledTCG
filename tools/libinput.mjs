@@ -34,7 +34,7 @@ async function run([w, h]) {
   p.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   const steps = [];
-  const sig = () => p.evaluate(() => `${document.body.dataset.screen}|${document.body.dataset.step}|${document.getElementById('stage').innerHTML.length}|${document.getElementById('stage').innerHTML.slice(0, 4000)}|${document.querySelector('#codex')?.hidden}|${document.querySelector('[data-region="lib-grid"]')?.innerHTML.length}`);
+  const sig = () => p.evaluate(() => `${document.body.dataset.screen}|${document.body.dataset.step}|${document.getElementById('stage').innerHTML.length}|${document.getElementById('stage').innerHTML.slice(0, 4000)}|${[...document.getElementById('stage').innerHTML].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 0)}|${document.querySelector('#codex')?.hidden}|${document.querySelector('[data-region="lib-grid"]')?.innerHTML.length}`);
   // The middle of the element, scrolled into view, where it's on top (as a person would click it).
   async function point(sel, i = 0) {
     const loc = p.locator(sel).nth(i);
@@ -102,16 +102,18 @@ async function run([w, h]) {
     await click('[data-lib="clear-all"]', 'clear all filters');
     // Building a deck.
     await click('[data-lib="new"]', 'New deck');
-    for (let k = 0; k < 3; k++) await click('[data-lib-card="firebolt"] .lib-card', `add Firebolt (${k + 1})`);
-    await expect(/Firebolt: 3 copies, the most is 2/.test(await text('[data-region="deck-issues"]')), 'the rule check names the third Firebolt');
-    await click('[data-lib-card="firebolt"] .lib-card', 'right-click: remove a Firebolt', { button: 'right' });
+    // (Stage PT1: copies by rarity; Night Raid is Rare, at most 2.)
+    for (let k = 0; k < 3; k++) await click('[data-lib-card="night-raid"] .lib-card', `add Night Raid (${k + 1})`);
+    await expect(/Night Raid: 3 copies, the most is 2 \(a Rare card\)/.test(await text('[data-region="deck-issues"]')), 'the rule check names the third Night Raid');
+    await expect((await text('[data-lib-card="night-raid"] .lib-copies')).includes('3 / 2'), 'its tile shows 3 / 2');
+    await click('[data-lib-card="night-raid"] .lib-card', 'right-click: remove a Night Raid', { button: 'right' });
     await drag('[data-lib-card="parry"] .lib-card', await centre('[data-region="lib-deck"]'), 'drag Parry into the deck');
     await expect((await text('[data-lib-card="parry"] .lib-copies')).includes('1'), 'Parry added by drag');
     const gridMid = await centre('[data-region="lib-grid"]');
     await drag('[data-lib-row="parry"] .ld-cn', gridMid, 'drag Parry\'s row out of the deck');
     await expect((await p.locator('[data-lib-row="parry"]').count()) === 0, 'Parry removed by drag');
-    await click('[data-lib="plus"][data-id="firebolt"]', '+ on a row');
-    await click('[data-lib="minus"][data-id="firebolt"]', '− on a row');
+    await click('[data-lib="plus"][data-id="night-raid"]', '+ on a row');
+    await click('[data-lib="minus"][data-id="night-raid"]', '− on a row');
     await expect((await text('[data-region="deck-count"]')).startsWith('2'), `deck count ${await text('[data-region="deck-count"]')}`);
     await click('.ld-foot [data-lib="rename"]', 'Rename');
     await p.fill('.ld-dialog input', 'Bolts');
