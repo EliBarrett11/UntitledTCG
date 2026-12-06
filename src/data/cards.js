@@ -3889,7 +3889,7 @@ export const CARDS = [
             "cost": 1
           },
           "4": {
-            "attack": 3,
+            "attack": 2,
             "health": 2,
             "text": [
               "Tinker",
@@ -4051,7 +4051,7 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 5,
-            "health": 7,
+            "health": 8,
             "cost": 5
           },
           "8": {
@@ -4870,7 +4870,7 @@ export const CARDS = [
         "levels": {
           "7": {
             "attack": 3,
-            "health": 3,
+            "health": 4,
             "prime": {
               "inspireHealth": 2
             },
@@ -4883,7 +4883,7 @@ export const CARDS = [
           },
           "8": {
             "attack": 4,
-            "health": 3,
+            "health": 4,
             "cost": 6
           }
         },
@@ -6755,8 +6755,8 @@ export const CARDS = [
         "cardX": 680,
         "levels": {
           "8": {
-            "attack": 9,
-            "health": 8,
+            "attack": 7,
+            "health": 7,
             "cost": 5
           }
         },

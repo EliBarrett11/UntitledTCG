@@ -5041,18 +5041,18 @@
    "round": 4,
    "stage": "prime",
    "cost": 2,
-   "attack": 3,
+   "attack": 2,
    "health": 2,
-   "value": 9,
+   "value": 8,
    "budget": 8,
-   "diff": 1,
+   "diff": 0,
    "fits": 2,
    "maxCost": 5,
    "abilities": 2,
    "parts": [
     [
      "stats",
-     5
+     4
     ],
     [
      "tinker",
@@ -5344,17 +5344,17 @@
    "stage": "prime",
    "cost": 5,
    "attack": 5,
-   "health": 7,
-   "value": 16.25,
+   "health": 8,
+   "value": 17.25,
    "budget": 17,
-   "diff": -0.75,
+   "diff": 0.25,
    "fits": 5,
    "maxCost": 6,
    "abilities": 3,
    "parts": [
     [
      "stats",
-     12
+     13
     ],
     [
      "chill",
@@ -6640,17 +6640,17 @@
    "stage": "prime",
    "cost": 5,
    "attack": 3,
-   "health": 3,
-   "value": 13,
+   "health": 4,
+   "value": 14,
    "budget": 14,
-   "diff": -1,
-   "fits": 4,
+   "diff": 0,
+   "fits": 5,
    "maxCost": 6,
    "abilities": 4,
    "parts": [
     [
      "stats",
-     6
+     7
     ],
     [
      "inspire",
@@ -6689,17 +6689,17 @@
    "stage": "waning",
    "cost": 6,
    "attack": 4,
-   "health": 3,
-   "value": 13,
+   "health": 4,
+   "value": 14,
    "budget": 14,
-   "diff": -1,
-   "fits": 5,
+   "diff": 0,
+   "fits": 6,
    "maxCost": 7,
    "abilities": 3,
    "parts": [
     [
      "stats",
-     7
+     8
     ],
     [
      "inspire",
@@ -9783,18 +9783,18 @@
    "round": 6,
    "stage": "prime",
    "cost": 5,
-   "attack": 9,
-   "health": 8,
-   "value": 20.5,
+   "attack": 7,
+   "health": 7,
+   "value": 17.5,
    "budget": 17,
-   "diff": 3.5,
-   "fits": 7,
+   "diff": 0.5,
+   "fits": 5,
    "maxCost": 7,
    "abilities": 3,
    "parts": [
     [
      "stats",
-     17
+     14
     ],
     [
      "shroud",

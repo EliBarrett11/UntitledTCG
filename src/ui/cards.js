@@ -77,7 +77,8 @@ function outline(kind, i) {
     top += ` H${W - i - s} A${s},${s} 0 0 0 ${W - i},${i + s}`;
     return `${top} ${bot} Z`;
   }
-  if (kind === 'action') return `M${i + r},${i} H${W / 2 - 30} C${W / 2 - 18},${i} ${W / 2 - 16},${i + 14} ${W / 2},${i + 14} C${W / 2 + 16},${i + 14} ${W / 2 + 18},${i} ${W / 2 + 30},${i} H${W - i - r} Q${W - i},${i} ${W - i},${i + r} ${bot} V${i + r} Q${i},${i} ${i + r},${i} Z`;
+  // (Stage BP1c: an Action's cost sits in the top-left corner, where every other card's does, in the same socket bite.)
+  if (kind === 'action') { const s = 34 - i; return `M${i},${i + s} A${s},${s} 0 0 0 ${i + s},${i} H${W - i - r} Q${W - i},${i} ${W - i},${i + r} ${bot} Z`; }
   if (kind === 'event') return `M${i},${i + 22} Q${W / 2},${i - 12} ${W - i},${i + 22} ${bot} Z`;
   if (kind === 'item') return `M${i + 16},${i} H${W / 2 - 16} A16,16 0 0 0 ${W / 2 + 16},${i} H${W - i - 16} Q${W - i},${i} ${W - i},${i + 16} V${H - i - 16} Q${W - i},${H - i} ${W - i - 16},${H - i} H${i + 16} Q${i},${H - i} ${i},${H - i - 16} V${i + 16} Q${i},${i} ${i + 16},${i} Z`;
   if (kind === 'campaign') return `M${i},${i + 18} L${W / 2 - 46},${i + 18} L${W / 2},${i - 4} L${W / 2 + 46},${i + 18} L${W - i},${i + 18} ${bot} Z`;
@@ -470,7 +471,7 @@ export function renderCard(c, opts = {}) {
     // crystal is its Order's cost. Events and Locations cost no Energy and show no well.)
     const badge = costBadge(c);
     if (badge) {
-      const [cx, cy] = { Action: [W / 2, 22], Item: [32, 32], Campaign: [36, 58] }[type] ?? [36, 50];
+      const [cx, cy] = { Action: [30, 30], Item: [32, 32], Campaign: [36, 58] }[type] ?? [36, 50];
       const item = badge.kind === 'gold';
       s += item ? coin(cx, cy, 21, `cco${n}`) : crystal(cx, cy, 24, `cyc${n}`);
       // (Stage U2, docs/44 B4: in the Market, the coin shows the price you pay now; in Fresh Stock and Clearance the

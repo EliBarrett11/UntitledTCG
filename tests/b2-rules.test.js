@@ -38,7 +38,7 @@ test('the 15 cards, The Weeping Mere and Saelin: valid, worded from their data, 
     for (const [lv, n] of Object.entries(BP1[id])) { const c = creatureAtLevel(cardDef(id), Number(lv), 'x'); assert.deepEqual([c.cost, c.attack, c.health], [n.cost, n.attack, n.health], `${id} L${lv}`); }
   }
   const q = cardDef('the-mere-queen');
-  assert.deepEqual([q.series, q.forms[0].levels[8].attack, q.forms[0].levels[8].health, q.guard, q.traits.kind, q.traits.realm, q.ownLocation ?? q.location], ['Legendary', 9, 8, 'Ward', 'Spirit', 'The Mistveil', 'the-weeping-mere']);   // (9/8 printed in BP1)
+  assert.deepEqual([q.series, q.forms[0].levels[8].attack, q.forms[0].levels[8].health, q.guard, q.traits.kind, q.traits.realm, q.ownLocation ?? q.location], ['Legendary', 7, 7, 'Ward', 'Spirit', 'The Mistveil', 'the-weeping-mere']);   // (7/7 printed since BP1c)
   // Primes: Round 2 to Round 6.
   const primes = Object.fromEntries(['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker'].map((id) => [id, cardDef(id).prime]));
   assert.deepEqual(primes, { 'wavecutter-harpooner': 2, 'cinderfuse-bombardier': 5, 'thornheart-grovewarden': 8, 'gallant-knight': 6, 'hammerchant-warsinger': 3, 'ashbound-pyrebinder': 5, 'cogforged-golem': 5, 'cinderborn-flamewalker': 6 });

@@ -4,15 +4,9 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 **Creatures:** each form at each Level, at the cost printed for that Level (Legendaries 5) and its printed stats (no Monster stat bonus since stage BP1b). Budget = 2 + 2 × cost, +2 at the Prime Level, +3 for Monsters. **Fits** is the cost, from 0 to the Round's Base Energy + 1, whose budget is nearest the value. Round = Level for Light, Level − 1 for Mid, Level − 2 for Heavy (and Legendary).
 
-## Lines outside ±0.5 VP (5)
+## Lines outside ±0.5 VP (0)
 
-| Type | Card | Value | Budget | Diff |
-|---|---|---|---|---|
-| Character | Pell, Cogwright Inventor (L4, Prime) | 9 | 8 | +1 |
-| Monster | Rime Colossus (L7, Prime) | 16.25 | 17 | -0.75 |
-| Character | Brakka, Rimeguard Warchief (L7, Prime) | 13 | 14 | -1 |
-| Character | Brakka, Rimeguard Warchief (L8) | 13 | 14 | -1 |
-| Monster | The Mere-Queen (L8, Prime) | 20.5 | 17 | +3.5 |
+None.
 
 ## The 25 most over budget and the 25 most under, by type
 
@@ -22,8 +16,6 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
-| The Mere-Queen (L8, Prime) | 20.5 | 17 | +3.5 | cost 5, fits 7 |
-| Pell, Cogwright Inventor (L4, Prime) | 9 | 8 | +1 | cost 2, fits 2 |
 | Garrick, Oathsworn Recruit (L2) | 4.5 | 4 | +0.5 | cost 1, fits 1 |
 | Garrick, Oathsworn Recruit (L3) | 6.5 | 6 | +0.5 | cost 2, fits 2 |
 | Fennick, Hollowfoot Cutpurse (L2, Prime) | 6.5 | 6 | +0.5 | cost 1, fits 1 |
@@ -47,14 +39,13 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Hilde, Stonewatch Bulwark (L6) | 10.5 | 10 | +0.5 | cost 4, fits 4 |
 | Mirefang Spiderling (L1) | 7.5 | 7 | +0.5 | cost 1, fits 1 |
 | Mirefang Spiderling (L2) | 7.5 | 7 | +0.5 | cost 1, fits 1 |
+| Cairn Revenant (L5) | 11.5 | 11 | +0.5 | cost 3, fits 3 |
+| Cairn Revenant (L6, Prime) | 15.5 | 15 | +0.5 | cost 4, fits 4 |
 
 **Most under:**
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
-| Brakka, Rimeguard Warchief (L8) | 13 | 14 | -1 | cost 6, fits 5 |
-| Brakka, Rimeguard Warchief (L7, Prime) | 13 | 14 | -1 | cost 5, fits 4 |
-| Rime Colossus (L7, Prime) | 16.25 | 17 | -0.75 | cost 5, fits 5 |
 | Frosthewn Giant (L6, Prime) | 14.5 | 15 | -0.5 | cost 4, fits 4 |
 | Corvin, Spire Magus (L6, Prime) | 11.5 | 12 | -0.5 | cost 4, fits 4 |
 | Corvin, Spire Magus (L5) | 7.5 | 8 | -0.5 | cost 3, fits 3 |
@@ -77,6 +68,9 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Oriel, Reedsong Piper (L3) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
 | Oriel, Reedsong Piper (L2) | 3.75 | 4 | -0.25 | cost 1, fits 1 |
 | Kestra, Hoarfrost Mage (L4, Prime) | 7.75 | 8 | -0.25 | cost 2, fits 2 |
+| Posy, Tealeaf Diviner (L4, Prime) | 9.75 | 10 | -0.25 | cost 3, fits 3 |
+| Posy, Tealeaf Diviner (L3) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
+| Cinderborn Flamewalker (L5) | 10.75 | 11 | -0.25 | cost 3, fits 3 |
 
 ### Actions (49 lines)
 
@@ -272,8 +266,8 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Brakka, Rimeguard Huscarl | Heavy | 6 | 4 | 4 | 3/3 | inspire 3, shield 1 | 10 | 10 | 0 | 4 |
 | Character | Brakka, Rimeguard Shieldbearer | Heavy | 3 | 1 | 1 | 1/1 | inspire 1.5, shield 1 | 4.5 | 4 | +0.5 | 1 |
 | Character | Brakka, Rimeguard Shieldbearer | Heavy | 4 | 2 | 2 | 2/2 | inspire 1.5, shield 1 | 6.5 | 6 | +0.5 | 2 |
-| Character | Brakka, Rimeguard Warchief | Heavy | 7 ★ | 5 | 5 | 3/3 | inspire 3, shield 1, beside +Health 2, Prime: inspireHealth 1 | 13 | 14 | -1 | 4 |
-| Character | Brakka, Rimeguard Warchief | Heavy | 8 | 6 | 6 | 4/3 | inspire 3, shield 1, beside +Health 2 | 13 | 14 | -1 | 5 |
+| Character | Brakka, Rimeguard Warchief | Heavy | 7 ★ | 5 | 5 | 3/4 | inspire 3, shield 1, beside +Health 2, Prime: inspireHealth 1 | 14 | 14 | 0 | 5 |
+| Character | Brakka, Rimeguard Warchief | Heavy | 8 | 6 | 6 | 4/4 | inspire 3, shield 1, beside +Health 2 | 14 | 14 | 0 | 6 |
 | Character | Bramwell, Hedgewarden Marksman | Light | 5 ★ | 5 | 3 | 3/2 | On summon 2.5, On triumph 1.5, Prime: ambush 0.75 | 9.75 | 10 | -0.25 | 3 |
 | Character | Bramwell, Hedgewarden Marksman | Light | 6 | 6 | 4 | 4/2 | On summon 2.5, On triumph 1.5 | 10 | 10 | 0 | 4 |
 | Character | Bramwell, Hedgewarden Slinger | Light | 1 | 1 | 1 | 2/1 | On summon 1.25 | 4.25 | 4 | +0.25 | 1 |
@@ -415,7 +409,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Pell, Cogwright Apprentice | Light | 1 | 1 | 1 | 2/1 | tinker 1 | 4 | 4 | 0 | 1 |
 | Character | Pell, Cogwright Apprentice | Light | 2 | 2 | 1 | 2/1 | tinker 1 | 4 | 4 | 0 | 1 |
 | Character | Pell, Cogwright Inventor | Light | 3 | 3 | 1 | 1/1 | tinker 1, On summon 1.5 | 4.5 | 4 | +0.5 | 1 |
-| Character | Pell, Cogwright Inventor | Light | 4 ★ | 4 | 2 | 3/2 | tinker 1, On summon 3 | 9 | 8 | +1 | 2 |
+| Character | Pell, Cogwright Inventor | Light | 4 ★ | 4 | 2 | 2/2 | tinker 1, On summon 3 | 8 | 8 | 0 | 2 |
 | Character | Pell, Cogwright Master-Engineer | Light | 5 | 5 | 3 | 2/2 | tinker 1, On summon 3 | 8 | 8 | 0 | 3 |
 | Character | Pell, Cogwright Master-Engineer | Light | 6 | 6 | 3 | 2/2 | tinker 1, On summon 3 | 8 | 8 | 0 | 3 |
 | Character | Posy, Tealeaf Diviner | Light | 3 | 3 | 2 | 1/1 | ward 1, On summon 2.75 | 5.75 | 6 | -0.25 | 2 |
@@ -570,7 +564,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Mossback Sapling | Heavy | 4 | 2 | 2 | 3/4 | regrow 1, shield 1 | 9 | 9 | 0 | 2 |
 | Monster | Mossback Treant | Heavy | 5 | 3 | 3 | 3/5 | regrow 2, shield 1 | 11 | 11 | 0 | 3 |
 | Monster | Mossback Treant | Heavy | 6 | 4 | 4 | 4/6 | regrow 2, shield 1 | 13 | 13 | 0 | 4 |
-| Monster | Rime Colossus | Heavy | 7 ★ | 5 | 5 | 5/7 | chill 1, ward 1, On summon 2.25 | 16.25 | 17 | -0.75 | 5 |
+| Monster | Rime Colossus | Heavy | 7 ★ | 5 | 5 | 5/8 | chill 1, ward 1, On summon 2.25 | 17.25 | 17 | +0.25 | 5 |
 | Monster | Rime Colossus | Heavy | 8 | 6 | 6 | 5/8 | chill 1, ward 1, On summon 2.25 | 17.25 | 17 | +0.25 | 6 |
 | Monster | Rime Elemental | Heavy | 5 | 3 | 3 | 3/5 | chill 1, ward 1, On summon 1.5 | 11.5 | 11 | +0.5 | 3 |
 | Monster | Rime Elemental | Heavy | 6 | 4 | 4 | 4/6 | chill 1, ward 1, On summon 1.5 | 13.5 | 13 | +0.5 | 4 |
@@ -600,7 +594,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Stormcrest Hatchling | Mid | 3 | 2 | 2 | 5/3 | soaring 1 | 9 | 9 | 0 | 2 |
 | Monster | The Ashen Wyrm | Legendary | 8 ★ | 6 | 5 | 9/6 | On summon 2 | 17 | 17 | 0 | 5 |
 | Monster | The Deepmaw | Legendary | 8 ★ | 6 | 5 | 6/9 | On summon 2.25 | 17.25 | 17 | +0.25 | 5 |
-| Monster | The Mere-Queen | Legendary | 8 ★ | 6 | 5 | 9/8 | shroud 1, ward 1, On summon 1.5 | 20.5 | 17 | +3.5 | 7 |
+| Monster | The Mere-Queen | Legendary | 8 ★ | 6 | 5 | 7/7 | shroud 1, ward 1, On summon 1.5 | 17.5 | 17 | +0.5 | 5 |
 
 ### Actions
 
@@ -728,20 +722,20 @@ The cost that fits each form's value:
 | 2 | 0–3 | 21 | 34 | 1 |  |  |  |  |
 | 3 | 0–4 | 3 | 29 | 23 | 1 |  |  |  |
 | 4 | 0–5 |  | 15 | 25 | 15 | 1 |  |  |
-| 5 | 0–6 |  | 2 | 15 | 26 | 12 | 1 |  |
-| 6 | 0–7 |  |  | 9 | 11 | 24 | 13 | 2 |
+| 5 | 0–6 |  | 2 | 15 | 25 | 13 | 1 |  |
+| 6 | 0–7 |  |  | 9 | 11 | 24 | 14 | 1 |
 
 ### Attack against Health
 
 | Lean | Forms | Swift | Steady | Slow |
 |---|---|---|---|---|
-| Health 3+ over Attack | 13 | 0 | 0 | 13 |
-| Health 1–2 over | 68 | 0 | 4 | 64 |
-| Even | 112 | 20 | 72 | 20 |
-| Attack 1–2 over | 144 | 87 | 57 | 0 |
+| Health 3+ over Attack | 14 | 0 | 0 | 14 |
+| Health 1–2 over | 68 | 0 | 5 | 63 |
+| Even | 114 | 20 | 74 | 20 |
+| Attack 1–2 over | 141 | 87 | 54 | 0 |
 | Attack 3+ over Health | 2 | 2 | 0 | 0 |
 
-Across all 339 creature lines: 1079 Attack and 1043 Health (1.03 Attack per Health).
+Across all 339 creature lines: 1076 Attack and 1045 Health (1.03 Attack per Health).
 
 ### Abilities per form
 
