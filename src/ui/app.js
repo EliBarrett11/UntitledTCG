@@ -481,9 +481,9 @@ export function startApp(params) {
       const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), ...over });
       const camp = (who, id, progress, complete = false) => {
         const c = cardAtRound(id, s.round, `scene-camp-${who}-${id}`);
-        return { uid: `quest-scene-${who}-${id}`, cardUid: c.uid, id, name: c.name, quest: c.quest, progress, complete, completedRound: complete ? s.round - 1 : undefined };
+        return { uid: `quest-scene-${who}-${id}`, cardUid: c.uid, id, name: c.name, quest: c.quest, progress: progress < 0 ? c.quest.need + progress : progress, complete, completedRound: complete ? s.round - 1 : undefined };   // (a negative progress: that many short of its number, whatever the number is)
       };
-      me.quests = [camp(HUMAN, 'the-bounty-board', 2), camp(HUMAN, 'the-ember-crown', 3), camp(HUMAN, 'lady-corwens-commission', 1)];
+      me.quests = [camp(HUMAN, 'the-bounty-board', -1), camp(HUMAN, 'the-ember-crown', 3), camp(HUMAN, 'lady-corwens-commission', 1)];
       them.quests = [camp(AI, 'the-siege-of-greywater', 4), camp(AI, 'the-grove-accord', 3, true), camp(AI, 'the-smugglers-run', 1)];
       if (!them.hand.some((c) => c.reward)) them.hand.push({ ...campaignCreatureOf(cardDef('the-grove-accord'), 'scene-oak'), reward: true, campaignId: 'the-grove-accord' });
       me.row = me.row.map(() => null); them.row = them.row.map(() => null);
