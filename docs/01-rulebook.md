@@ -595,6 +595,16 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
     - The Rime Colossus, Level 7 (Prime): 16.25 against 17 (−0.75). docs/64 gives no figure; the difference may be its old Prime Armour, removed under 118.
     - The Mere-Queen: 20.5 against 17 (+3.5). The review scored her "−1 Attack to each enemy creature in its Location" as a minus against her (17.5); at its size it's +1.5.
 
+### Readings from stage BP1c (Balance Patch 1 follow-ups): need Elliott's approval
+
+121. **Quests that can't reach their band** (docs/71 section 3: the nearer number is kept and flagged). In 300 AI matches with random decks:
+    - **The Smuggler's Run** (Side-Quest, 60–70%): Buy 7 Items is 75%, Buy 8 is 57%. Kept at **8**.
+    - **The Drowned Fleet** (Mid-length, 40–50%): Place 2 Locations is 63%, Place 3 was 14% (stage BP1b). Kept at **2**.
+    - **The Realms United** (Long, 25–35%): 7 Realms is 51%, 8 Realms is 22%. Kept at **8**.
+122. **Snikkit:** the AI already kept his Veil unless the blow paid (a defeat, a Triumph or the Warlord); no AI change was needed. His losses look like his 3/2 body being defeated once he has struck, a card question for the design chat, not the AI's.
+123. **The AI holds no card that draws or Foresees on summon for its Prime** (Posy): its cards help more now than its Prime's +1 Renown a Round later. Other cards still wait for their Prime when it's next Round.
+124. **The AI's Foresee keeps on top** what it could play next Round: a creature costing more than the next Round's Base Energy + 1 goes to the bottom (unless its Prime is next Round), and an Event counts like an Action.
+
 ### Open questions
 
 1. **Monsters:** how will they differ from Characters? Since stage U every Monster is 2 lanes wide (7.3), and since Balance Patch 1 their strength comes from a larger budget, not a stat bonus; otherwise they're identical. Monsters carry a **Kind** (Beast, Undead, Dragon and so on) in place of a Class and a Race.
