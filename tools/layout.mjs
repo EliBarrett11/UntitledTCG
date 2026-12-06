@@ -486,10 +486,12 @@ for (const [w, h] of SIZES) {
     page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
     await page.goto(withDev(`${url}${sc.query}`), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    if (sc.steps) await sc.steps(page);
+    // (Stage BP1c: a scene whose steps time out is a FAIL with the reason, not the end of the whole run.)
+    let stepError = null;
+    if (sc.steps) await sc.steps(page).catch((e) => { stepError = `its steps failed: ${String(e.message).split('\n')[0]}`; });
     // (Stage X2: the Codex slides in over 0.18 s: measure it once it has, not mid-slide on a loaded machine.)
     await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.target?.id === 'codex').map((a) => a.finished.catch(() => {})))).catch(() => {});
-    const problems = [];
+    const problems = stepError ? [stepError] : [];
     if (sc.need && !(await page.$(sc.need))) problems.push(`the scene didn't reach ${sc.need}`);
     if (sc.preview && !(await page.$('.preview:not([hidden]) .card-full'))) problems.push('the hover preview did not show');
     problems.push(...(await page.evaluate(inspect)), ...errors);
