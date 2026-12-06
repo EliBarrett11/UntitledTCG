@@ -154,3 +154,10 @@ body.sheet #viewport { position: static; }
 @keyframes frenzy-pulse { 50% { filter: drop-shadow(0 0 9px rgba(255, 74, 50, 1)) drop-shadow(0 0 22px rgba(255, 74, 50, 0.7)); } }
 @media (prefers-reduced-motion: reduce) { .card.frenzied { animation: none; } }
 .low-motion .card.frenzied { animation: none; }
+/* Stage PT1, part 2: the attack kind and guard icons, beside the Attack and Health numbers. */
+.card .kind-icon { position: absolute; z-index: 4; border-radius: 50%; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.8)); pointer-events: auto; user-select: none; }
+.card-wide .wide-ki-atk, .card-wide .wide-ki-guard { bottom: 8px; width: 40px; height: 40px; }
+.card-wide .wide-ki-atk { left: 66px; }
+.card-wide .wide-ki-guard { right: 66px; }
+.card .kind-icon.guard-pulse { animation: guard-pulse 0.7s ease-in-out 3; }
+@keyframes guard-pulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 1px 2px #000); } 50% { transform: scale(1.35); filter: drop-shadow(0 0 10px #fff4c0) drop-shadow(0 0 22px #ffd060); } }

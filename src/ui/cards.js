@@ -59,6 +59,15 @@ const gi = (k, s, col) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" s
 const SPEEDN = { Slow: 1, Steady: 2, Swift: 3 };
 const ATK = { Martial: ['sword', '#f0a050'], Arcane: ['star', '#b49cff'] };
 const HP = { none: ['heart', '#f08a9a'], Shield: ['shield', '#c9d2dc'], Ward: ['ward', '#7fd8f0'] };
+// Stage PT1, part 2: the attack kind and guard icons (assets/icons, 256 px, round), each with a one-line tooltip.
+export const KIND_TIPS = {
+  Martial: 'Martial attack: a Shield guards against it',
+  Arcane: 'Arcane attack: a Ward guards against it',
+  Shield: 'Shield: guards against Martial attacks',
+  Ward: 'Ward: guards against Arcane attacks',
+};
+const kindIcon = (k, cls, style = '') => `<img class="kind-icon ${cls}" src="assets/icons/${k.toLowerCase()}.png" alt="${k}" title="${KIND_TIPS[k]}" data-kind-icon="${k}" data-z="badge" draggable="false"${style ? ` style="${style}"` : ''}>`;
+const guardOf = (c) => { const g = guards(c); return g.includes('Shield') ? 'Shield' : g.includes('Ward') ? 'Ward' : null; };
 const MODE_COL = { react: '#f0a050', adapt: '#7fd0c0', strat: '#b49cff' };
 const UP = '#9ff08a';
 const DOWN = '#ff8a7a';
@@ -455,7 +464,11 @@ export function renderCard(c, opts = {}) {
     const [ak, ac] = ATK[c.attackKind] ?? ATK.Martial;
     const [hk, hc] = HP[hpKind];
     const ty = H - 7 - TH;
-    s += glyph(ak, 13, ty + 7, 14, ac) + glyph(hk, W - 7 - 20, ty + 7, 14, hc);
+    // (Stage PT1: the attack kind beside the Attack number and the guard beside the Health number, as icons; a creature
+    // with no guard keeps the small heart in its Health tab.)
+    if (hpKind === 'none') s += glyph(hk, W - 7 - 20, ty + 7, 14, hc);
+    h += kindIcon(c.attackKind ?? 'Martial', 'ki-atk', box(7 + TW - 2, H - 62, 58, 58));
+    if (hpKind !== 'none') h += kindIcon(hpKind, 'ki-guard', box(W - 7 - TW - 56, H - 62, 58, 58));
     const v = statValues(c, opts.live);
     const npx = token ? 34 : 27;
     h += tabNum('tab-a', 14, ty + 8, v.atk, v.at, npx, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`);
@@ -585,6 +598,7 @@ export function renderWideToken(c, w, h, opts = {}) {
     <div class="wide-sub" data-z="text" style="color:${acc}">${esc(sub)}</div></div>
     <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
     <div class="wide-hp">${num('tab-h', v.hp, v.ht, v.hTitle, `Health ${v.hp}`)}</div>
+    ${kindIcon(c.attackKind ?? 'Martial', 'ki-atk wide-ki-atk')}${guardOf(c) ? kindIcon(guardOf(c), 'ki-guard wide-ki-guard') : ''}
     ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}
     ${c.held ? `<div class="wide-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}">${esc(c.held.name.toUpperCase())}</div>` : ''}
     <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg><span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>

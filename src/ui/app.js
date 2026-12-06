@@ -14,7 +14,7 @@ import { chooseAction } from '../ai/ai.js';
 import { makeRng } from '../engine/random.js';
 import { render, fitLabels, primeNextTab, ROW_Y } from './view.js';
 import { fitMarket } from './hud.js';
-import { renderCard, seriesLine, TOKEN_H } from './cards.js';
+import { renderCard, seriesLine, TOKEN_H, KIND_TIPS } from './cards.js';
 import { HAND as HAND_MOTION, fly } from './motion.js';
 import { displayLine, HUMAN, AI, esc, foe, foes, setSeat, protectionText } from './text.js';
 import { createPresenter } from './presenter.js';
@@ -1149,7 +1149,15 @@ export function startApp(params) {
       if (['action', 'react', 'event', 'buyItem'].includes(sel.cands[0].type)) {
         for (const { card, space } of creaturesOf(s, AI)) if (hasKeyword(card, 'shroud') && !p.creature[`${AI}:${space}`]) p.refuse[`${AI}:${space}`] = SHROUD_WHY(card);
       }
-      ui.prompt = `${sel.label}: choose a target · Esc to cancel`;
+      // (Stage PT1, part 2: an enemy a guard keeps out of an attack's reach is refused with its reason, and the prompt
+      // says what guards: "Shield: guards against Martial attacks".)
+      let why = '';
+      if (sel.cands[0].type === 'attack') {
+        const prot = protections(s, HUMAN, sel.cands[0].from);
+        for (const pr of prot) if (pr.target.kind === 'creature' && !p.creature[`${AI}:${pr.target.space}`]) p.refuse[`${AI}:${pr.target.space}`] = guardWhy(pr.by);
+        if (prot.length) why = ` · ${KIND_TIPS[prot[0].by[0].guard]}`;
+      }
+      ui.prompt = `${sel.label}: choose a target${why} · Esc to cancel`;
     } else if (field === 'aux') {
       // Stage B1 (reading 70): an On Attack that hits "another enemy creature in its target's Location" (Cairnlight
       // Shade): that creature is chosen with the attack, after its target.
@@ -1315,6 +1323,15 @@ export function startApp(params) {
   }
 
   // Stage B2: why a Shroud creature can't be chosen (rulebook 12.1).
+  const guardWhy = (by) => `${protectionText(by)}. ${KIND_TIPS[by[0].guard]}.`;
+  // (Stage PT1: the guard icons on these creatures pulse, to show what is in the way.)
+  const pulseGuards = (by) => {
+    for (const g of by) {
+      const ic = stage.querySelector(`.slot-card[data-who="${g.who}"][data-space="${g.space}"] .kind-icon.ki-guard`);
+      if (!ic) continue;
+      ic.classList.remove('guard-pulse'); void ic.offsetWidth; ic.classList.add('guard-pulse');
+    }
+  };
   const SHROUD_WHY = (card) => `${card.name} has Shroud: enemy Actions, Events and Items can't target it.`;
   function toast(msg) {
     ui.toast = msg;
@@ -1443,7 +1460,7 @@ export function startApp(params) {
         const lab = document.createElement('div');
         lab.className = 'protect-label';
         lab.dataset.region = 'protect';
-        lab.textContent = text;
+        lab.innerHTML = `${esc(text)}<span class="protect-why">${esc(KIND_TIPS[p.by[0].guard])}</span>`;
         el.appendChild(lab);
       } else {
         const w = stage.querySelector(`[data-region="warlord-${AI}"]`);
@@ -1460,6 +1477,7 @@ export function startApp(params) {
         stage.appendChild(lab);
       }
       for (const g of p.by) stage.querySelector(`.slot-card[data-who="${g.who}"][data-space="${g.space}"]`)?.classList.add('guard-hint');
+      pulseGuards(p.by);
     }
   }
   function clearProtect() {
@@ -1774,6 +1792,7 @@ export function startApp(params) {
         tok?.animate(HAND_MOTION.refuse(), { duration: 380, easing: 'ease-out' });
         document.body.dataset.refused = el.dataset.why;
         ui.refusedAt = el.dataset.cell;
+        if (ui.sel?.cands?.[0]?.type === 'attack') { const [, sp] = (el.dataset.cell ?? '').split(':'); const pr = protections(s, HUMAN, ui.sel.cands[0].from).find((x) => x.target.kind === 'creature' && x.target.space === Number(sp)); if (pr) pulseGuards(pr.by); }
         return toast(el.dataset.why);
       }
       case 'react': {
