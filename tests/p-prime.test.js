@@ -1,7 +1,7 @@
 // Stage P: Prime Summons and the new stat curve (docs/01-rulebook.md section 7.1, from docs/12-prime-summons.md).
 // Prime stages by Round, "Prime:" abilities, On Retain, Patient and the draw, the +1 Renown (and the Last Battle's
 // bonus on it), the deck, and the curve itself.
-import { test, run, assert, blank, give, act, put, endPhase, legalActions } from './helpers.js';
+import { test, run, assert, blank, give, act, put, endPhase, legalActions, passTurn } from './helpers.js';
 import { defineCards, cardDef, cardAtRound, creatureAtLevel, levelsOf, deckProblems, isCreature, campaignCreatureOf, stageAt } from '../src/engine/cards.js';
 import { CARDS, FIRST_DECK, DECKS } from '../src/data/cards.js';
 import { SERIES_RANGE, RULES } from '../src/engine/rules.js';
@@ -115,7 +115,7 @@ test('Patient: Retaining it doesn\'t reduce your next draw; any other Retained c
     let s = blank(1, { round: 2 });
     for (const id of ids) {
       s = act(s, { type: 'retain', who: s.turn, uid: give(s, s.turn, id) });
-      if (s.turn !== 'p1') s = act(s, { type: 'pass', who: s.turn });
+      if (s.turn !== 'p1') s = passTurn(s);
     }
     s.players.p1.drawPile = Array.from({ length: 12 }, (_, i) => cardAtRound('parry', 3, `p1-d${i}`));
     s = endPhase(s);

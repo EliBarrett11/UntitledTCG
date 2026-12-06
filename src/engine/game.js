@@ -31,7 +31,7 @@ export function createGame(seed, { decks }) {
     const drawPile = shuffle(s, decks[who].map((id, i) => cardAtRound(id, 1, `${who}-${i}`)));
     const p = {
       drawPile, hand: [], discard: [], released: [], row: Array(RULES.lanes).fill(null),
-      ...newEnergy(), renown: 0, gold: 0, quests: [], retainedNext: 0,
+      ...newEnergy(), renown: 0, gold: 0, quests: [], retainedNext: 0, acted: false,
       mulliganed: false, warlordDamage: 0, renownLog: [],
     };
     // Step 2: one Quest tracker per Campaign card, active from Round 1, free, at progress 0.
@@ -373,7 +373,8 @@ export function legalActions(s, who, only = null) {
     return out;
   }
   if (s.phase !== 'battle') return out;
-  if (want('pass') && !passBlockers(s, who).length) out.push({ type: 'pass', who });
+  // (5.2: Pass is listed last, once the other actions are known: no opening Pass while another action is available.)
+  const passOk = want('pass') && !passBlockers(s, who).length;
   for (const c of p.hand) {
     if (isCreature(c) && want('summon') && canPay(p, c.cost)) {
       // 12.2: an On Summon that needs a chosen target: one Summon per legal target, or none if there's none. Stage N:
@@ -409,6 +410,9 @@ export function legalActions(s, who, only = null) {
   }
   if (want('buyItem') && s.market.onSale) out.push(...buyOptions(s, who, s.market.onSale, { from: 'market', uid: s.market.onSale.uid }));
   if (want('attack')) for (const from of readySpaces(s, who)) for (const target of attackTargets(s, who, from)) for (const aux of attackAux(s, who, from, target)) out.push({ type: 'attack', who, from, target, ...(aux ? { aux } : {}) });
+  // 5.2 (Elliott, 6 December 2026): a player can't Pass as their first action of a Round unless they have no other
+  // action they can take; Retain alone doesn't count as one.
+  if (passOk && !(p.acted === false && (only ? legalActions(s, who) : out).some((a) => a.type !== 'pass' && a.type !== 'retain'))) out.unshift({ type: 'pass', who });
   return out;
 }
 // Stage B1 (reading a): whether a play is offered plainly, "Exerted", or both. Without an "Exerted:" line nothing changes.
@@ -518,6 +522,8 @@ export function applyAction(state, action) {
   const s = structuredClone(state);
   s.events = [];
   s.actionsThisRound += 1;
+  // (5.2, stage PT1: a player's first action of the Round; React, letting it happen and a Foresee choice don't count.)
+  if (s.phase === 'battle' && !['react', 'decline', 'foresee', 'mulligan'].includes(action.type)) s.players[action.who].acted = true;
   ACTIONS[action.type](s, action);
   drainTriggers(s);
   syncBonuses(s);
@@ -1630,6 +1636,7 @@ function dawn(s, round) {
   s.round = round;
   s.phase = 'dawn';
   s.actionsThisRound = 0;
+  for (const w of PLAYERS) s.players[w].acted = false;   // (5.2, stage PT1: no opening Pass)
   if (round > 1) s.initiative = opponentOf(s.initiative);
   emit(s, 'dawn', { round });
   log(s, `Round ${round} · Dawn.`);

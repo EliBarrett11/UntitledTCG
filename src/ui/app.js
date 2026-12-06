@@ -1237,7 +1237,11 @@ export function startApp(params) {
     for (const a of acts) if (a.type === 'attack') p.attacker[a.from] = true;
     p.pass = acts.some((a) => a.type === 'pass');
     p.marketBuy = acts.some((a) => a.type === 'buyItem' && a.from === 'market');
-    ui.passNote = !p.pass && actor(s) === HUMAN && s.phase === 'battle' && passBlockers(s, HUMAN).length ? 'You can\'t Pass yet: a Ready creature of yours is faster than anything the enemy has. Attack first.' : null;
+    ui.passNote = !p.pass && actor(s) === HUMAN && s.phase === 'battle' && !s.reactWindow
+      ? (passBlockers(s, HUMAN).length ? 'You can\'t Pass yet: a Ready creature of yours is faster than anything the enemy has. Attack first.'
+        // (5.2, stage PT1: no opening Pass while there's anything else to do.)
+        : s.players[HUMAN].acted === false ? 'You can\'t Pass as your first action of a Round while you can do something else. Retaining alone doesn\'t count.' : null)
+      : null;
     return p;
   }
 

@@ -1,6 +1,6 @@
 // Lady Corwen's Commission: "Dominate at Dusk 8 times". Each Location dominated at a Dusk counts once; the
 // Last Battle counts as one Location.
-import { test, run, assert, blank, put, give, act, endPhase } from './helpers.js';
+import { test, run, assert, blank, put, give, act, endPhase, passTurn } from './helpers.js';
 import { defineCards, cardAtRound, cardDef } from '../src/engine/cards.js';
 import { CARDS } from '../src/data/cards.js';
 import { hasKeyword, hasGuard } from '../src/engine/game.js';
@@ -46,7 +46,7 @@ test('at 8, the Quest completes: +2 Renown and Aldric the Unbroken arrives (Leve
   assert.equal(q.complete, true);
   // (Stage U: Aldric joins the hand; Dusk and the next Dawn go on, and p1 summons him for free.)
   assert.equal(s.phase, 'battle', 'Dusk and the next Dawn went on');
-  if (s.turn !== 'p1') s = act(s, { type: 'pass', who: s.turn });
+  if (s.turn !== 'p1') s = passTurn(s);
   s = act(s, { type: 'summon', who: 'p1', uid: s.players.p1.hand.find((c) => c.reward).uid, space: 3 });
   const aldric = s.players.p1.row[3];
   assert.equal(aldric.name, 'Aldric the Unbroken');

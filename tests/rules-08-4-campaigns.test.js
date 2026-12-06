@@ -1,5 +1,5 @@
 // Rulebook section 8.4: Campaign cards, Quests and Campaign Creatures.
-import { test, run, assert, blank, put, give, act, has, types, endPhase } from './helpers.js';
+import { test, run, assert, blank, put, give, act, has, types, endPhase, passTurn } from './helpers.js';
 import { cardAtRound } from '../src/engine/cards.js';
 import { legalActions } from '../src/engine/game.js';
 
@@ -102,7 +102,7 @@ test('rule 6 (Elliott, stage U2): it can be played for free on the same Round it
   assert.ok(legalActions(s, 'p1', 'summon').some((a) => a.uid === lc.uid), 'the same Round, on the next turn');
   s = act(s, { type: 'pass', who: s.turn });
   assert.equal(s.round, 4);
-  if (s.turn !== 'p1') s = act(s, { type: 'pass', who: s.turn });
+  if (s.turn !== 'p1') s = passTurn(s);
   const later = legalActions(s, 'p1', 'summon').filter((a) => a.uid === lc.uid);
   assert.ok(later.length, 'a Round later');
   const energy = s.players.p1.baseEnergy;

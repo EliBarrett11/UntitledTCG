@@ -134,7 +134,7 @@ function commandPanel(s, ui) {
     <div class="cmd-round"><div class="round-n" data-codex="term" data-term="round">ROUND ${s.round}</div>${lb}<div class="phases">${phases}</div></div>
     ${turnPlaque(s, ui, ui.pace)}
     <div class="cmd-pass" data-codex="term" data-term="pass">
-      <button type="button" class="btn pass${theirTurn ? ' waiting' : ''}" ${passable ? 'data-act="pass"' : 'disabled'}>PASS</button>
+      <button type="button" class="btn pass${theirTurn ? ' waiting' : ''}" ${passable ? 'data-act="pass"' : 'disabled'}${!passable && ui.passNote ? ` title="${esc(ui.passNote)}"` : ''}>PASS</button>
       <div class="pass-note">${esc(note)}</div>
     </div>
   </div>`;

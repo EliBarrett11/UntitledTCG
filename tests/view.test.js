@@ -75,7 +75,10 @@ test('a seat gets the same legal moves from its view as from the real game', () 
 
 test('events: the other player\'s draws and Retains are redacted', () => {
   let drew = 0;
+  // (A card brought back from the face-up Released pile (Scroll of Recall) is known to both players: not hidden.)
+  const recalled = new Set();
   play(8, (s) => {
+    for (const e of s.events ?? []) for (const u of e.target?.released ?? []) recalled.add(u);
     for (const seat of ['p1', 'p2']) {
       const foe = opponentOf(seat);
       for (const e of redactEvents(s.events, seat, s)) {
@@ -84,7 +87,7 @@ test('events: the other player\'s draws and Retains are redacted', () => {
         if (e.type === 'retained') assert.equal(e.uid, null);
       }
       const json = JSON.stringify(viewFor(s, seat).events);
-      for (const c of s.players[foe].hand) if (!c.reward) assert.ok(!json.includes(`"${c.uid}"`));
+      for (const c of s.players[foe].hand) if (!c.reward && !recalled.has(c.uid)) assert.ok(!json.includes(`"${c.uid}"`));
     }
   });
   assert.ok(drew > 5);

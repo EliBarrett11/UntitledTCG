@@ -1,5 +1,5 @@
 // Rulebook section 5: the Round (Dawn, the Battle Phase, Dusk).
-import { test, run, assert, blank, newMatch, put, give, act, has, endPhase, types, PLACEHOLDER_DECK } from './helpers.js';
+import { test, run, assert, blank, newMatch, put, give, act, has, endPhase, types, PLACEHOLDER_DECK, passTurn } from './helpers.js';
 import { createGame, passBlockers, unmatchedReady } from '../src/engine/game.js';
 
 test('5.1: Round 1: each player draws 7, then may mulligan once (cards back to the Discard Pile, draw as many)', () => {
@@ -64,7 +64,7 @@ test('5.2: initiative alternates each Round; players alternate one action per tu
   let s = newMatch(2);
   const first = s.initiative;
   assert.equal(s.turn, first);
-  s = act(s, { type: 'pass', who: first });
+  s = passTurn(s, first);
   assert.equal(s.turn, first === 'p1' ? 'p2' : 'p1');
   s = endPhase(newMatch(2));
   assert.equal(s.initiative, first === 'p1' ? 'p2' : 'p1');

@@ -56,6 +56,7 @@ export function blank(seed = 1, { turn = 'p1', round = 3 } = {}) {
   s.log = [];
   for (const who of ['p1', 'p2']) {
     const p = s.players[who];
+    p.acted = true;   // (a blank state is mid-Round: an opening Pass (5.2, stage PT1) is tested on its own)
     p.discard.push(...p.hand);
     p.hand = [];
     p.row = Array(RULES.lanes).fill(null);
@@ -98,10 +99,21 @@ export const act = (s, a) => applyAction(s, a);
 export const has = (s, a) => legalActions(s, a.who, a.type).some((x) => actionKey(x) === actionKey(a));
 export const types = (s, who) => [...new Set(legalActions(s, who).map((a) => a.type))];
 // Plays both players' Passes so the Battle Phase ends (Dusk, then the next Dawn).
+// Skips a player's turn with a Pass, counting it as not their opening action (no opening Pass, 5.2, stage PT1): for
+// tests about something else that only need the other player to move.
+export function passTurn(s, who = s.turn) {
+  s = structuredClone(s);
+  s.players[who].acted = true;
+  return act(s, { type: 'pass', who });
+}
+// (It skips the rest of the Battle Phase, so it counts both players as having acted: no opening Pass, 5.2, stage PT1.)
 export function endPhase(s) {
+  s = structuredClone(s);
+  for (const w of ['p1', 'p2']) s.players[w].acted = true;
+  const round = s.round;
   s = act(s, { type: 'pass', who: s.turn });
   while (s.reactWindow) s = act(s, { type: 'decline', who: s.reactWindow.reactor });
-  if (s.phase === 'battle') s = act(s, { type: 'pass', who: s.turn });
+  if (s.phase === 'battle' && s.round === round) s = act(s, { type: 'pass', who: s.turn });
   while (s.reactWindow) s = act(s, { type: 'decline', who: s.reactWindow.reactor });
   return s;
 }
