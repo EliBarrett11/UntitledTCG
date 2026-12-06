@@ -28,6 +28,7 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 58-balance-model.md, 60–69 (bp1-review-…), 70-stage-bp1b-prompt.md, 71-quest-difficulty-proposal.md, 72-stage-bp1c-prompt.md | Balance Patch 1: the value model, the approved card-by-card review, the build prompts and Quest difficulty |
 | 73-stage-fx1-prompt.md | Faster, tighter effects and a livelier board (stage FX1) |
 | 74-card-pool-review.md | Card pool review: the missing themes and effects, for the next batch |
+| 75-week-plan-and-rarity.md, 76-stage-pt1-prompt.md | Week of 7 December: rarity, the play-test fixes (stage PT1) |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
 | shots/ | The current key screens (the checks' full output stays local, out of git) |
 | balance/, mockups/ | Simulation reports and approved mockups |
