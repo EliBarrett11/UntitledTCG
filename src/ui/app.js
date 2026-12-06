@@ -861,7 +861,7 @@ export function startApp(params) {
 
   // Show an action: draw the new state, play its beats (a click skips the current one), then go on.
   // Against the AI: its minimum think time, so its moves never blur together (?pace=ms overrides it, for the checks).
-  const thinkMs = () => (params.has('pace') ? pace : ({ slow: 945, normal: 630, fast: 380 }[settings.speed] ?? 630)   /* (stage FX1: 30% quicker) */);
+  const thinkMs = () => (params.has('pace') ? pace : ({ slow: 1350, normal: 900, fast: 540 }[settings.speed] ?? 900)   /* (stage PT1: back to before FX1; slow and fast 1.5x and 0.6x) */);
   // (Stage X3: what the other player just did shows in the turn plaque, beside their side of the board, never over
   // it; it stays until you act or they act again.)
   function announce(r) {

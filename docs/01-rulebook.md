@@ -72,6 +72,7 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 - **Two Passes in a row** end the phase.
 - **Passing** gives the passer +1 Base Energy for this Round, except the Pass that ends the phase.
 - **You can't Pass** while you have a Ready Character or Monster with **unmatched Speed** (the opponent has no Active one of the same Speed) that has a legal target. Attack with it, or take another action, first. If none of them has a legal target, you may Pass, and they become Spent.
+- **No opening Pass** (Elliott, 6 December 2026): **you can't Pass as your first action of a Round**, unless you have no other action you can take. Retaining alone doesn't count as an action you can take. (Reading 125.)
 
 ### 5.3 Dusk, in this order
 1. Pending Strats resolve, in the order played. Each may open a React window for the other player. Then On Dusk triggers (12.2) and Location passives that act at Dusk resolve, in the order of section 12.3.
@@ -604,6 +605,8 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 122. **Snikkit:** the AI already kept his Veil unless the blow paid (a defeat, a Triumph or the Warlord); no AI change was needed. His losses look like his 3/2 body being defeated once he has struck, a card question for the design chat, not the AI's.
 123. **The AI holds no card that draws or Foresees on summon for its Prime** (Posy): its cards help more now than its Prime's +1 Renown a Round later. Other cards still wait for their Prime when it's next Round.
 124. **The AI's Foresee keeps on top** what it could play next Round: a creature costing more than the next Round's Base Energy + 1 goes to the bottom (unless its Prime is next Round), and an Event counts like an Action.
+125. **"Your first action of a Round"** is your first turn's action in that Round's Battle Phase. A React in the other player's turn, a Foresee or mulligan choice, or a Strat resolving isn't one. "Any other action" is anything else `legalActions` offers for that turn (an attack, a summon, a card played, an Item bought or used, a Location placed, a Campaign Order); if Retain is the only one, you may Pass. It applies to both players every Round, the Last Battle included.
+126. **Pace (stage PT1, part 3):** Normal is back to its times before stage FX1 (the effects at full length, the AI's pause 0.9 s); slow is 1.5× and fast 0.6× of Normal. The Round's phase banners, each draw, each summon and each Location placed are never grouped and last at least 0.6 s at Normal; cards drawn together fly into the hand one after another, 0.16 s apart, so each is seen landing.
 
 ### Open questions
 

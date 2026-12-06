@@ -59,10 +59,14 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   const myHand = { cx: 803, cy: 930 };
 
   // --- One beat: animations and waits that a click finishes at once --------------------------------------
-  // (Stage FX1, part 2: about 30% quicker. Normal is 0.7 of stage X3's times; slow and fast stay 1.5x and 0.6x of it.
-  // The big moments (a cinematic, a Legendary's arrival, the Last Battle) are cut by 15% at most: SPEED_BIG.)
-  const SPEED = { slow: 1.05, normal: 0.7, fast: 0.42 };
-  const SPEED_BIG = { slow: 1.36, normal: 0.85, fast: 0.38 };
+  // (Stage FX1, part 2 made it about 30% quicker; stage PT1, part 3 (docs/76) puts Normal back to stage X3's times, with
+  // slow and fast 1.5x and 0.6x of it. FX1's grouping and tighter defeats stay. SPEED_BIG: the big moments, the same.)
+  const SPEED = { slow: 1.5, normal: 1, fast: 0.6 };
+  const SPEED_BIG = { slow: 1.5, normal: 1, fast: 0.6 };
+  // (Stage PT1, part 3: what must always be seen: the Round's phase banners, cards drawn reaching the hand, a summon
+  // landing and a Location placed. Never grouped, and each beat at least 0.6 s at Normal.)
+  const MUST_SEE = (b) => ['dawn', 'battle', 'dusk', 'draw', 'summon'].includes(b.kind) || (b.kind === 'location' && b.ev?.type !== 'locationTick');
+  const MIN_SEEN = 600;
   function beatCtx(big = false) {
     const ctx = { skipping: false, anims: [], timers: [], wakers: [] };
     const factor = () => ((big ? SPEED_BIG : SPEED)[settings().speed] ?? (big ? 0.85 : 0.7)) * (settings().lowMotion ? 0.6 : 1);
@@ -428,7 +432,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         const ox = from.cx - b.cx; const oy = from.cy - b.cy;
         if (low) { runs.push(ctx.anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: i * 60, fill: 'none' })); return; }
         const fr = flightFrames(-ox, -oy, { weight: 'light', scale0: 0.32, scale1: 1, tilt: -6 }).map((f) => ({ ...f, transform: `${fan} translate(${ox}px, ${oy}px) ${f.transform}` }));
-        runs.push(ctx.anim(el, fr, { duration: flightMs(Math.hypot(ox, oy), 'light'), delay: i * 90, fill: 'backwards', easing: 'linear' }));
+        runs.push(ctx.anim(el, fr, { duration: flightMs(Math.hypot(ox, oy), 'light'), delay: i * 160, fill: 'backwards', easing: 'linear' }));   // (PT1: each card's landing seen)
       });
     } else {
       const hand = q('[data-region="enemy-hand"]');
@@ -1781,7 +1785,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   const RIPPLE = 70;
   function groupKey(b) {
     const e = b.ev;
-    if (!e || b.cine || b.gold) return null;
+    if (!e || b.cine || b.gold || MUST_SEE(b)) return null;
     if (b.kind === 'defeat') return 'defeat';
     if (b.kind === 'dominance') return 'dominance';
     if (b.kind === 'effect' && e.kind === 'passive') return 'passive';
@@ -2096,6 +2100,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
       onBeat?.({ kind: b.kind, caption: b.caption, started, done, cine: vfx?.on ? b.cine ?? null : null });
       const t0 = performance.now();
       try { await (vfx?.on && b.gl ? b.gl(ctx) : b.run(ctx)); } catch (err) { console.warn('beat failed', b.kind, err); }
+      if (MUST_SEE(b) && !ctx.skipping) { const left = ctx.ms(MIN_SEEN) - (performance.now() - t0); if (left > 0) await new Promise((res) => { const t = setTimeout(res, left); ctx.timers.push(t); ctx.wakers.push(res); }); }
       beatLog.push({ kind: b.kind, caption: b.caption, group: b.group ?? 1, ms: Math.round(performance.now() - t0) });
       if (beatLog.length > 200) beatLog.shift();
       done += 1;
