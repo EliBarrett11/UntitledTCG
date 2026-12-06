@@ -29,6 +29,7 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 73-stage-fx1-prompt.md | Faster, tighter effects and a livelier board (stage FX1) |
 | 74-card-pool-review.md | Card pool review: the missing themes and effects, for the next batch |
 | 75-week-plan-and-rarity.md, 76-stage-pt1-prompt.md | Week of 7 December: rarity, the play-test fixes (stage PT1) |
+| 77-batch3-set1.md, 78-art-prompts-batch3-set1.md | New Cards Batch 3, set 1: cards and art prompts |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
 | shots/ | The current key screens (the checks' full output stays local, out of git) |
 | balance/, mockups/ | Simulation reports and approved mockups |
