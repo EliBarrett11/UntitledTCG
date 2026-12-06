@@ -1,4 +1,4 @@
-# Quest difficulty: proposal for Elliott's approval (1 December 2026)
+# Quest difficulty (approved by Elliott, 6 December 2026)
 
 After Balance Patch 1, each Campaign Creature's reward is sized by its Campaign's length: 12 VP for a Side-Quest, 16 for Mid-length and 20 for Long (docs/65). How often each Quest is completed doesn't follow that order. In the stage BP1b statistics (1,000 AI matches, `docs/balance/bp1-stats-compare.md`), Side-Quests are near-certain while some Long ones almost never complete, and the easiest Quests give the biggest win edges.
 

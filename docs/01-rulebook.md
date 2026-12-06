@@ -574,7 +574,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
     - "Stuck in hand" counts each card held at a Dusk. It is *unplayable* if no legal action played it that Round (Retaining doesn't count), and *held* if it could have been played but the AI didn't.
     - A Campaign Creature's plays count for its Campaign.
 
-### Readings from stage BP1b (Balance Patch 1): need Elliott's approval
+### Readings from stage BP1b (Balance Patch 1): approved by Elliott, 6 December 2026 (120 settled by the stat fixes in stage BP1c, docs/72)
 
 *Where docs/60–69 or docs/70 left a choice to the build.*
 

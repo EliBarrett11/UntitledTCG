@@ -1,4 +1,4 @@
-# Week plan and rarity (proposal for Elliott's approval, 6 December 2026)
+# Week plan and rarity (approved by Elliott, 6 December 2026)
 
 ## 1. Elliott's decisions today
 - **Rarity:**

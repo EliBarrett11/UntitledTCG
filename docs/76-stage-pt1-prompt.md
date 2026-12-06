@@ -26,7 +26,7 @@ Use the existing effects kit. A short "interrupt" effect may be built from exist
 ## Part 2: readable attack kinds and guards
 **The problem:** players couldn't tell a creature's attack kind (Martial or Arcane) or its guard (Shield or Ward). The symbols are too small and too plain, and they **disappear on Monsters on the board**.
 
-1. **Replace the symbols with the four new icons** from `docs/75` section 4 (Martial, Arcane, Shield, Ward). Elliott sends the images; process them into `assets/icons/`. Until they arrive, use the Art Pending style.
+1. **Replace the symbols with the four new icons,** already processed in `assets/icons/` (`martial.png`, `arcane.png`, `shield.png`, `ward.png`: 256 px, round, transparent outside the rim).
 2. **Show them clearly:**
    - the attack kind beside the Attack number, and the guard beside the Health number;
    - large enough to read at 1280×720 on board tokens;
@@ -67,7 +67,7 @@ Use the existing effects kit. A short "interrupt" effect may be built from exist
 1. **Data:**
    - add `rarity` to every card in `docs/cards.json` from `docs/balance/rarity.json`;
    - Items move to the new tiers;
-   - Market Stock becomes Common 8, Rare 5, Epic 3 (a reading for Elliott's approval).
+   - Market Stock becomes Common 8, Rare 5, Epic 3 (approved by Elliott, 6 December 2026).
 2. **The deck builder and validation** use the copy limits. Show the limit on each card in the Library ("2 / 2"). The built-in first deck and the AI's random decks must stay legal; adjust them if needed.
 3. **On the card:** show a clean rarity mark on every card in every view.
    - **The mark:** a small cut gem at the bottom centre of the frame, in grey-silver (Common), blue (Rare), violet (Epic) or gold (Legendary), with a subtle glint on Epic and Legendary.
