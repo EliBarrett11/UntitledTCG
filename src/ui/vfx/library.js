@@ -71,6 +71,8 @@ export const BEAT_EFFECTS = {
   draw: 'draw', energy: 'energy',
   // (Stage U: a Campaign reward joining the hand: the seal breaking and the card's flight are drawn in the presenter.)
   reward: 'quest',
+  // (Stage PT1: the React interrupt's sharp strike on what was answered.)
+  interrupt: 'impact.hit',
 };
 // The cinematics (5.9): the effect for each, its low-motion version, and its budget.
 export const CINEMATICS = {

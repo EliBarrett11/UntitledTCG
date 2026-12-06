@@ -8,6 +8,7 @@
 // Everything here is read from the events of one action, with the same care for hidden information as the
 // announcements: a sealed Strat is never named, and only cards that are face up are shown.
 import { HUMAN, esc, artOf, foe } from './text.js';
+import { interruptOf } from './interrupt.js';
 
 // What a side is called in a line: "You" / "The enemy" (or "Your friend" online, through foe()).
 const who0 = (who) => (who === HUMAN ? 'You' : foe());
@@ -64,6 +65,11 @@ export function chronicleOf(prev, next, events = [], actor = null) {
         const c = handCard(prev, e.who, e.uid) ?? cardOf(prev, next, e.uid);
         const t = e.target && !e.target.none && !e.target.area && e.target.space != null ? rowUid(prev, e.target.who, e.target.space) : null;
         add({ side: e.who, icon: 'play', text: `${who0(e.who)} played ${e.name} as ${e.type === 'adapt' ? 'an Adapt' : 'a React'}`, card: c, marks: [ref(t)], lead: true });
+        // Stage PT1, part 1: what the React changed, expected against actual.
+        if (e.type === 'react') {
+          const ir = interruptOf(prev, events, HUMAN);
+          if (ir) add({ side: e.who, icon: 'play', text: `Interrupted: ${ir.lines.join('; ')}${ir.expected != null && ir.expected !== ir.actual ? ` (expected ${ir.expected} damage, dealt ${ir.actual})` : ''}`, card: c, marks: [ref(t)] });
+        }
         break;
       }
       case 'stratSealed': {

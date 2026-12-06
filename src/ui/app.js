@@ -767,10 +767,10 @@ export function startApp(params) {
       b3Hand(creatureAtLevel(cardDef('deepdelver-sapper'), 5, 'b3-hand-nessa'));
       b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-nessa' && x.space === 7));
     },
-    'b3-sanctuary': () => {
+    'b3-sanctuary': (rid = 'sanctuary') => {
       B2_SCENES['b2-board']();
       const me = s.players[HUMAN]; const them = s.players[AI];
-      me.hand = [cardAtRound('sanctuary', s.round, 'b3-hand-sanctuary'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
+      me.hand = [cardAtRound(rid, s.round, 'b3-hand-sanctuary'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
       me.baseEnergy = Math.max(me.baseEnergy, 4);
       for (const x of [...me.row, ...them.row]) if (x) x.spent = true;
       them.row[3].spent = false; them.row[3].attack = 5;
@@ -791,6 +791,8 @@ export function startApp(params) {
     },
   };
   Object.assign(R_SCENES, B3_SCENES);
+  // Stage PT1, part 1: the React interrupt: b3-sanctuary's attack answered with ?card= (Parry by default; ?go=1 plays it).
+  R_SCENES['pt1-react'] = () => B3_SCENES['b3-sanctuary'](params.get('card') || 'parry');
   // Stage BP1b: The Hollow Hills, now 4 lanes wide, over lanes 1–4 (the tile's crop at its new width).
   const BP1_SCENES = {
     'bp1-hills': () => {

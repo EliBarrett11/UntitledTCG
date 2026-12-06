@@ -13,6 +13,7 @@ import { hasGuard, mightOf, opponentOf } from '../engine/game.js';
 import { runEffect, fadeRecent } from './vfx/runner.js';
 import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
+import { interruptOf } from './interrupt.js';
 import { gameParams } from './devparams.js';
 import { BEAT_EFFECTS, attackEffectFor, attackVars, effectFor, healFlags, heldEffectFor, cardByName, eventFlags, reactFlags, cinematicFor, CINEMATICS, arrivalEffectFor, placedEffectFor, signatureFor, MOMENT_OF_KIND } from './vfx/library.js';
 import { EFFECTS } from './vfx/library.js';
@@ -1266,6 +1267,14 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             await fxRun(ctx, 'react', { anchors: anchors({ blow: blow ?? centre }), tint: c ? accentOf(c) : '#c7a15a', flags: blow ? reactFlags(e.name) : {},
               hooks: { slide: () => (c ? slide(ctx, renderCard(c, { size: 'mini' }), handPos(e.who, e.uid), centre, { hold: 450 }) : null) } });
           });
+          // Stage PT1, part 1: the interrupt. The action stops where the React lands: the React card large, a sharp
+          // "interrupted" flash on what it answered, and expected → actual beside the target. Never grouped; held at
+          // least 1.5 s at Normal whoever reacted.
+          const ir = interruptOf(prev, events, HUMAN);
+          if (ir) {
+            const run = (ctx) => interruptBeat(ctx, ir, c);
+            B('interrupt', `${e.who === HUMAN ? 'You React' : 'Your opponent Reacts'}: ${e.name}`, run, run, { interrupt: ir });
+          }
           break;
         }
         case 'event': {
@@ -1835,6 +1844,48 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     }
     return out;
   }
+  // Stage PT1, part 1: the interrupt beat (see the 'react' case).
+  async function interruptBeat(ctx, ir, card) {
+    const lord = (who) => boxOf(warlordEl(who));
+    const where = (who, space) => { const el = cell(who, space); return el ? box(el) : centre; };
+    const tgt = ir.at ? (ir.at.warlord ? lord(ir.at.who) : where(ir.at.who, ir.at.space)) : null;
+    const src = ir.attacker ? where(ir.attacker.who, ir.attacker.space) : null;
+    const hit = tgt ?? src ?? centre;
+    // The React card, large, with its name and mode.
+    // (Out of the way of the exchange: on the far side from the attacker and its target.)
+    const mid = src && tgt ? (src.cx + tgt.cx) / 2 : hit.cx;
+    const big = add(`<div class="ir-label">REACT · ${esc(ir.name)}</div>${card ? renderCard(card, { size: 'full' }) : ''}`, mid < 790 ? 1180 : 60, 150, 'ghost ir-card');
+    const flyIn = ctx.anim(big, [{ opacity: 0, transform: 'translateY(40px) scale(0.6) rotate(-6deg)' }, { opacity: 1, transform: 'translateY(-6px) scale(1.04) rotate(1deg)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 380 });
+    // The sharp flash on what was answered: the attacker (or the target of a card) gets a white-red strike and a tag.
+    const flashAt = src ?? tgt;
+    const flashes = [];
+    if (flashAt) fxRun(ctx, 'impact.hit', { anchors: anchors({ dst: flashAt, src: flashAt }), tint: '#ff4a3a' });
+    if (flashAt && flashAt.w) {
+      const fl = add('', flashAt.x, flashAt.y, 'ir-flash');
+      fl.style.width = `${Math.round(flashAt.w)}px`; fl.style.height = `${Math.round(flashAt.h)}px`;
+      flashes.push(fl);
+      ctx.anim(fl, [{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 0.35, offset: 0.4 }, { opacity: 0.8, offset: 0.55 }, { opacity: 0 }], { duration: 700, fill: 'none' });
+      const t = add('INTERRUPTED', flashAt.cx, flashAt.y + Math.min(40, flashAt.h / 3), 'ir-tag');
+      flashes.push(t);
+      ctx.anim(t, [{ opacity: 0, transform: 'translate(-50%,0) scale(1.6)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1)', offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 1500 });
+    }
+    // The banner beside the target: expected → actual.
+    const right = hit.cx < 1100;
+    const bx = right ? hit.x + (hit.w || 0) + 14 : hit.x - 14;
+    const bn = add(ir.lines.map((l, i) => `<div class="${i ? 'ir-sub' : 'ir-main'}">${esc(l)}</div>`).join(''), bx, Math.max(20, hit.cy - 30), `ir-banner${right ? '' : ' ir-left'}`);
+    const base = right ? '' : 'translateX(-100%) ';
+    ctx.anim(bn, [{ opacity: 0, transform: `${base}translateX(${right ? -12 : 12}px)` }, { opacity: 1, transform: base || 'none', offset: 0.1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 3200 });
+    await flyIn;
+    // (1.5 s real at Normal, whatever Normal's factor is; slow and fast scale it.)
+    await ctx.wait(Math.ceil(1500 / SPEED.normal));
+    await ctx.anim(big, [{ opacity: 1 }, { opacity: 0, transform: 'scale(0.9)' }], { duration: 220 });
+    big.remove();
+    for (const f of flashes) f.remove();
+    // The banner stays a little longer beside the target, while the outcome plays.
+    const ms = ctx.skipping ? 0 : ctx.ms(1400);
+    setTimeout(() => bn.remove(), ms);
+  }
+
   function tag(ctx, text, at) {
     const el = add(esc(text), at.cx, at.y + 18, 'trigger-tag');
     return ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%, 6px)' }, { opacity: 1, transform: 'translate(-50%, 0)', offset: 0.25 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 800 });
