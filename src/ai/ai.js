@@ -5,6 +5,7 @@
 import { applyAction, legalActions, resolveStrats, drainTriggers, opponentOf, creaturesOf, isReady, dominantOf, lastBattleDominant, boosted, actionKey, locationKey, emptySpaces, guardsOf, keywordAmount, occupantAt, primeNextRound, isVeiled, besideOf, locationAt } from '../engine/game.js';
 import { isCreature } from '../engine/cards.js';
 import { RULES, dominanceRenown } from '../engine/rules.js';
+import { baseEnergyFor } from '../engine/energy.js';
 import { makeRng } from '../engine/random.js';
 import { viewFor } from '../engine/view.js';
 
@@ -52,7 +53,8 @@ function evaluateNow(s, who) {
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
     for (const { card } of creaturesOf(s, w)) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
-      v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + (card.trigger?.on === 'defeat' ? 0.5 : 0);
+      // (Stage BP1c: an On Defeat in any of its triggers, Mott's draw too, which is his second.)
+      v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + ((card.triggers ?? [card.trigger]).some((t) => t?.on === 'defeat') ? 0.5 : 0);
       v += newAbilitiesValue(card);
       v += batch2Value(s, w, card);
       // Stage N2: a Frozen creature misses next Round: it can't attack, and being Spent, it can't hit back. The
@@ -116,7 +118,14 @@ export function batch2Value(s, w, card) {
   if (hasKw(card, 'cleave')) v += 0.5;
   if (keywordAmount(card, 'inspire') > 0) v += 0.15 * keywordAmount(card, 'inspire');
   const trig = (on) => (card.triggers ?? []).some((t) => t.on === on && !(t.prime && !card.primeSummon));
-  if (trig('wounded')) v += 0.3;
+  // (Stage BP1c: On Wounded (Vix) hits the enemy across from it: worth more standing across from one, so it's placed
+  // to be attacked.)
+  if (trig('wounded')) {
+    const space = s.players[w].row.indexOf(card);
+    const across = space >= 0 && !!occupantAt(s, opponentOf(w), space);
+    const dmg = (card.triggers ?? []).filter((t) => t.on === 'wounded').flatMap((t) => t.ops ?? []).reduce((n, o) => n + (o.op === 'damage' ? o.amount ?? 1 : 0), 0);
+    v += 0.3 + (across ? 0.45 * dmg : 0);
+  }
   // Stage B2: Shroud keeps the other player's spells off it; Overrun turns a kill into Warlord damage, more so the harder
   // it hits; Siege is extra damage whenever the Warlord is open to it. (The look-ahead already sees what an attack with
   // them does: these are what they're worth standing on the board.)
@@ -136,13 +145,25 @@ export function batch2Value(s, w, card) {
 
 // Stage P: a creature whose Prime is next Round (the Round it would be summoned at its Prime if kept), and what
 // Retaining it for that is worth: about the Prime summon's +1 Renown and its +1/+1, less the delay.
-export const primeNext = (s, c) => primeNextRound(s, c);
+// (Stage BP1c: a card that draws or Foresees on summon (Posy) is worth more played now, while its cards can still
+// help, than held a Round for its Prime: it isn't held for the Prime.)
+const drawsOnSummon = (c) => (c?.triggers ?? [c?.trigger]).some((t) => t?.on === 'summon' && (t.ops ?? []).some((o) => o.op === 'draw' || o.op === 'foresee'));
+export const primeNext = (s, c) => primeNextRound(s, c) && !drawsOnSummon(c);
 export const PRIME_HOLD = 1.6;
 
 // Stage B3: a card's worth on top of the Draw Pile, for Foresee: as in hand, and more for a creature that will be at its
 // Prime when it's drawn next Round.
 export const FORESEE_KEEP = 1.5;
-const foreseeWorth = (s, c) => worth(c) + (isCreature(c) && primeNext(s, c) ? 1.5 : 0);
+// (Stage BP1c: a card is worth keeping on top if it can be played next Round: a creature that will cost more than the
+// next Round's Base Energy + 1 goes to the bottom unless its Prime is next Round; an Event is judged like an Action.)
+const foreseeWorth = (s, c) => {
+  if (isCreature(c)) {
+    if (primeNext(s, c)) return worth(c) + 1.5;
+    const next = Math.min(RULES.baseEnergyCap ?? 10, baseEnergyFor(s.round + 1)) + 1;
+    return (c.cost ?? 0) > next ? 1 : worth(c);
+  }
+  return c.cardType === 'Event' ? 2 : worth(c);
+};
 // A card's worth in hand, for choosing what to Release or mulligan.
 const worth = (c) => (isCreature(c) ? 1 + c.level : c.cardType === 'Event' ? 0.5 : 2);
 
@@ -205,6 +226,17 @@ export function candidates(s, who) {
 }
 const meets = (c, cond) => (!cond.cardType || c.cardType === cond.cardType) && (!cond.class || c.traits?.class === cond.class) && (!cond.race || c.traits?.race === cond.race) && (!cond.kind || c.traits?.kind === cond.kind) && (!cond.realm || c.traits?.realm === cond.realm);
 
+// Its Foresee choice: best cards back on top, best first; the rest to the bottom.
+export function foreseeChoice(s, who) {
+  const ch = s.choices?.[0];
+  if (!ch || ch.type !== 'foresee' || ch.who !== who) return null;
+  const sorted = [...ch.cards].sort((a, b) => foreseeWorth(s, b) - foreseeWorth(s, a));
+  const top = sorted.filter((c) => foreseeWorth(s, c) >= FORESEE_KEEP).map((c) => c.uid);
+  const bottom = sorted.filter((c) => foreseeWorth(s, c) < FORESEE_KEEP).map((c) => c.uid);
+  const want = actionKey({ type: 'foresee', who, top, bottom });
+  return legalActions(s, who, 'foresee').find((a) => actionKey(a) === want) ?? null;
+}
+
 // The action the AI plays now. rng: a seeded generator (default: one seeded from the state).
 export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
   if (real.phase === 'mulligan') {
@@ -215,19 +247,20 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
   // Stage B3 (Foresee): its best cards back on top, best first; weak ones (a card worth less than a Level 1 creature) to
   // the bottom. When the Foresee comes before a draw, the look-ahead below sees what that draw brings.
   const ch = real.choices?.[0];
-  if (ch?.type === 'foresee' && ch.who === who && !ch.rest?.length) {
-    const sorted = [...ch.cards].sort((a, b) => foreseeWorth(real, b) - foreseeWorth(real, a));
-    const top = sorted.filter((c) => foreseeWorth(real, c) >= FORESEE_KEEP).map((c) => c.uid);
-    const bottom = sorted.filter((c) => foreseeWorth(real, c) < FORESEE_KEEP).map((c) => c.uid);
-    const want = actionKey({ type: 'foresee', who, top, bottom });
-    return legalActions(real, who, 'foresee').find((a) => actionKey(a) === want) ?? legalActions(real, who)[0];
-  }
+  if (ch?.type === 'foresee' && ch.who === who && !ch.rest?.length) return foreseeChoice(real, who) ?? legalActions(real, who)[0];
   const s = hiddenView(real, who);
   const options = candidates(s, who);
   let best = null;
   let bestScore = -Infinity;
   for (const m of options) {
     let next = applyAction(s, m);
+    // (Stage BP1c: Foresee resolves at once, so a move that Foresees (Posy) leaves the choice waiting, with the rest of
+    // its effect, "then draw", after it: answer it as the AI would, so the look-ahead sees the whole move.)
+    for (let k = 0; k < 3 && next.choices?.[0]?.who === who && next.choices[0].type === 'foresee'; k++) {
+      const a = foreseeChoice(next, who);
+      if (!a) break;
+      next = applyAction(next, a);
+    }
     // If the other player could React, judge the move as if they let it happen.
     if (next.reactWindow && next.reactWindow.reactor !== who) next = applyAction(next, { type: 'decline', who: next.reactWindow.reactor });
     const score = evaluate(next, who) + rng() * 0.05;
