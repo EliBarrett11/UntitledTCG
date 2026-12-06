@@ -178,7 +178,7 @@ test('Hoarfrost Wand: +3 Attack, +2 Health and Chill (BP1), and while held its h
 test('The Realms United: creatures from 5 different Realms, each Realm once; a Campaign Creature counts; Aelinor joins the hand', () => {
   let s = blank(1, { round: 5 });
   const c = cardAtRound('the-realms-united', 5, 'ru');
-  s.players.p1.quests.push({ uid: 'quest-ru', cardUid: 'ru', id: 'the-realms-united', name: c.name, quest: c.quest, progress: 0, complete: false });
+  s.players.p1.quests.push({ uid: 'quest-ru', cardUid: 'ru', id: 'the-realms-united', name: c.name, quest: { ...c.quest, need: 5 }, progress: 0, complete: false });   // (the rules, with a Quest of 5 Realms: the card's own number is 8 since stage BP1c)
   const q = () => s.players.p1.quests.find((x) => x.uid === 'quest-ru');
   const go = (id, space) => { s.turn = 'p1'; s.players.p1.baseEnergy = 10; const uid = give(s, 'p1', id); s = act(s, legalActions(s, 'p1', 'summon').find((a) => a.uid === uid && a.space === space)); while (s.choices?.length) s = act(s, legalActions(s, s.choices[0].who)[0]); };   // (BP1: Ilyra's Warden Foresees)
   go('oathsworn-recruit', 0);   // the Crownlands

@@ -14,8 +14,8 @@ function withCommission(s, progress = 0) {
   return s;
 }
 
-test('the Quest is "dominate 8 times"', () => {
-  assert.deepEqual({ kind: cardDef('lady-corwens-commission').quest.kind, need: cardDef('lady-corwens-commission').quest.need }, { kind: 'dominate', need: 8 });
+test('the Quest is "dominate 7 times" (stage BP1c)', () => {
+  assert.deepEqual({ kind: cardDef('lady-corwens-commission').quest.kind, need: cardDef('lady-corwens-commission').quest.need }, { kind: 'dominate', need: 7 });
 });
 
 test('each Location dominated at a Dusk counts once', () => {

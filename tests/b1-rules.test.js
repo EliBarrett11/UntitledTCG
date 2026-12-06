@@ -51,7 +51,7 @@ test('the 15 cards and Halden: valid, worded from their data, with docs/45\'s st
   assert.deepEqual(['gutterknife-cutthroat', 'saltwhisper-tidecaller', 'cairnbound-hexer', 'rimeguard-huscarl', 'hearthbell-chaplain', 'frosthewn-giant', 'cairnlight-shade', 'gloamtide-maw'].map((id) => cardDef(id).prime), [3, 7, 6, 7, 4, 6, 4, 5]);
   const halden = campaignCreatureOf(cardDef('the-barrow-vigil'), 'h');
   assert.deepEqual([halden.name, halden.level, halden.stage, halden.attack, halden.health, halden.speed, halden.guard, halden.traits.realm], ['Halden, the Barrow Warden', 4, 'prime', 4, 5, 'Slow', 'Ward', 'The Barrowmoor']);   // (BP1: 4/5, docs/65)
-  assert.equal(cardDef('the-barrow-vigil').quest.text, 'Summon 3 creatures at their Prime.');
+  assert.equal(cardDef('the-barrow-vigil').quest.text, 'Summon 4 creatures at their Prime.');
   assert.equal(cardDef('saltwhisper-tidecaller').forms[2].name, 'Neris, the Deepmother');
   // The Items at their rarities; the Market's pool now holds all 10 Items (reading 61).
   assert.deepEqual(['wraithbone-charm', 'tidebrew-tonic'].map((id) => [cardDef(id).rarity, cardDef(id).price, cardDef(id).kind]), [['Uncommon', 2, 'Held'], ['Common', 1, 'Consumed']]);
@@ -493,7 +493,7 @@ test('Cairnlight Shade: its On Attack hits another enemy in its target\'s Locati
 test('The Barrow Vigil: summoning 3 creatures at their Prime completes it; Halden joins the hand; a Campaign Creature counts', () => {
   let s = blank(1, { round: 3 });
   const camp = cardAtRound('the-barrow-vigil', 3, 'bv');
-  s.players.p1.quests.push({ uid: 'quest-bv', cardUid: 'bv', id: 'the-barrow-vigil', name: camp.name, quest: camp.quest, progress: 0, complete: false });
+  s.players.p1.quests.push({ uid: 'quest-bv', cardUid: 'bv', id: 'the-barrow-vigil', name: camp.name, quest: { ...camp.quest, need: 3 }, progress: 0, complete: false });   // (the rules, with a Quest of 3: the card's own number is 4 since stage BP1c)
   s = summon(s, 'p1', 'gutterknife-cutthroat', 0);   // Round 3: Snikkit's Prime
   assert.equal(s.players.p1.quests.find((q) => q.id === 'the-barrow-vigil').progress, 1);
   s.turn = 'p1';

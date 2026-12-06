@@ -1974,8 +1974,8 @@ export const CARDS = [
     "cardX": 760,
     "quest": {
       "kind": "dominate",
-      "need": 8,
-      "text": "Dominate at Dusk 8 times."
+      "need": 7,
+      "text": "Dominate at Dusk 7 times."
     },
     "order": {
       "cost": 2,
@@ -2609,8 +2609,8 @@ export const CARDS = [
     "length": "Side-Quest",
     "quest": {
       "kind": "defeat",
-      "need": 3,
-      "text": "Defeat 3 enemy creatures."
+      "need": 7,
+      "text": "Defeat 7 enemy creatures."
     },
     "order": {
       "cost": 1,
@@ -3324,8 +3324,8 @@ export const CARDS = [
     "length": "Side-Quest",
     "quest": {
       "kind": "itemsBought",
-      "need": 2,
-      "text": "Buy 2 Items from the Market."
+      "need": 8,
+      "text": "Buy 8 Items from the Market."
     },
     "order": {
       "cost": 1,
@@ -3389,8 +3389,8 @@ export const CARDS = [
     "length": "Mid-length",
     "quest": {
       "kind": "warlordDamage",
-      "need": 6,
-      "text": "Deal 6 damage to the enemy Warlord."
+      "need": 22,
+      "text": "Deal 22 damage to the enemy Warlord."
     },
     "order": {
       "cost": 1,
@@ -3464,8 +3464,8 @@ export const CARDS = [
     "length": "Mid-length",
     "quest": {
       "kind": "dominate",
-      "need": 3,
-      "text": "Dominate at Dusk 3 times."
+      "need": 5,
+      "text": "Dominate at Dusk 5 times."
     },
     "order": {
       "cost": 1,
@@ -3529,8 +3529,8 @@ export const CARDS = [
     "length": "Long",
     "quest": {
       "kind": "defeat",
-      "need": 8,
-      "text": "Defeat 8 enemy creatures."
+      "need": 9,
+      "text": "Defeat 9 enemy creatures."
     },
     "order": {
       "cost": 2,
@@ -5627,8 +5627,8 @@ export const CARDS = [
     "length": "Side-Quest",
     "quest": {
       "kind": "primeSummons",
-      "need": 3,
-      "text": "Summon 3 creatures at their Prime."
+      "need": 4,
+      "text": "Summon 4 creatures at their Prime."
     },
     "order": {
       "cost": 1,
@@ -7012,8 +7012,8 @@ export const CARDS = [
     "length": "Mid-length",
     "quest": {
       "kind": "placeLocations",
-      "need": 3,
-      "text": "Place 3 Locations."
+      "need": 2,
+      "text": "Place 2 Locations."
     },
     "order": {
       "cost": 1,
@@ -9805,8 +9805,8 @@ export const CARDS = [
     "length": "Long",
     "quest": {
       "kind": "realms",
-      "need": 5,
-      "text": "Summon creatures from 5 different Realms."
+      "need": 8,
+      "text": "Summon creatures from 8 different Realms."
     },
     "order": {
       "cost": 1,

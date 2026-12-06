@@ -63,7 +63,7 @@ test('Campaigns: each has a length, and its Campaign Creature arrives at that le
     assert.deepEqual([c.level, c.stage, c.cost], [level, 'prime', 0], id);
   }
   assert.deepEqual(Object.fromEntries(['the-bounty-board', 'the-smugglers-run', 'the-siege-of-greywater', 'the-grove-accord', 'the-ember-crown'].map((id) => [id, [cardDef(id).quest.kind, cardDef(id).quest.need]])),
-    { 'the-bounty-board': ['defeat', 3], 'the-smugglers-run': ['itemsBought', 2], 'the-siege-of-greywater': ['warlordDamage', 6], 'the-grove-accord': ['dominate', 3], 'the-ember-crown': ['defeat', 8] });
+    { 'the-bounty-board': ['defeat', 7], 'the-smugglers-run': ['itemsBought', 8], 'the-siege-of-greywater': ['warlordDamage', 22], 'the-grove-accord': ['dominate', 5], 'the-ember-crown': ['defeat', 9] });   // (stage BP1c's calibrated numbers)
 });
 
 test('Realms (stage U, approved by Elliott, 29 November 2026): every creature has one, Campaign Creatures too; no home groups', () => {
@@ -450,10 +450,10 @@ test('the Dusk order: the player with initiative first, then left to right (Grus
 // --- Campaigns ---------------------------------------------------------------------------------------------------
 const reward = (s, who = 'p1') => s.players[who].hand.find((c) => c.reward);
 const playReward = (s, space, who = 'p1') => { if (s.turn !== who) s = act(s, { type: 'pass', who: s.turn }); return act(s, { type: 'summon', who, uid: reward(s, who).uid, space }); };
-test('The Bounty Board: 3 defeats bring Rook (Level 4, Ambush) to the hand (stage U); summoned, he arrives Active', () => {
+test('The Bounty Board: its last defeat brings Rook (Level 4, Ambush) to the hand (stage U); summoned, he arrives Active', () => {
   let s = blank(1, { round: 2 });
   const camp = cardAtRound('the-bounty-board', 2, 'bb');
-  s.players.p1.quests.push({ uid: 'quest-bb', cardUid: 'bb', id: 'the-bounty-board', name: camp.name, quest: camp.quest, progress: 2, complete: false });
+  s.players.p1.quests.push({ uid: 'quest-bb', cardUid: 'bb', id: 'the-bounty-board', name: camp.name, quest: camp.quest, progress: camp.quest.need - 1, complete: false });
   put(s, 'p1', 0, 'x-swift');
   put(s, 'p2', 0, 'x-steady', { currentHealth: 1, spent: true });
   s = attack(s, 'p1', 0, at(0));
@@ -466,7 +466,7 @@ test('Quests count what the engine tracks: Items bought (The Smuggler\'s Run) an
   let s = blank(1, { round: 2 });
   for (const id of ['the-smugglers-run', 'the-siege-of-greywater']) {
     const c = cardAtRound(id, 2, id);
-    s.players.p1.quests.push({ uid: `quest-${id}`, cardUid: id, id, name: c.name, quest: c.quest, progress: 0, complete: false });
+    s.players.p1.quests.push({ uid: `quest-${id}`, cardUid: id, id, name: c.name, quest: c.quest, progress: c.quest.need - (id === 'the-smugglers-run' ? 2 : 6), complete: false });   // (two Items, 6 damage short)
   }
   s.players.p1.gold = 9;
   put(s, 'p1', 7, 'x-slow', { spent: true });
