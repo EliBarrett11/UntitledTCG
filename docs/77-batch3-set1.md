@@ -1,4 +1,4 @@
-# New Cards Batch 3, set 1 (proposal for Elliott's approval, 6 December 2026)
+# New Cards Batch 3, set 1 (approved by Elliott, 6 December 2026)
 
 Twelve new cards, which need 20 pictures. They aim at the two biggest gaps in the card pool review (`docs/74`):
 - **Position:** nothing could move;
