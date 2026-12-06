@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KEYWORDS, TRIGGERS, EFFECT_OPS, EFFECT_TARGETS, TARGET_SPECS } from '../src/engine/abilities.js';
 import { creatureLines, effectText, heldText, passiveText, questText, modeText } from '../src/engine/wording.js';
-import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, RULES } from '../src/engine/rules.js';
+import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, ITEM_RARITIES, RULES } from '../src/engine/rules.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'docs', 'cards.json');
@@ -79,8 +79,11 @@ export function validate(data) {
     if (c.cardType === 'Action') for (const [m, x] of Object.entries(c.modes)) { spec(`${c.id} ${m}`, x.target); ops(`${c.id} ${m}`, x.ops); ops(`${c.id} ${m} Exerted`, x.exerted?.ops); }
     if (c.cardType === 'Event') { spec(c.id, c.target); spec(`${c.id} Favour`, c.favour?.target); ops(c.id, c.ops); ops(`${c.id} Favour`, c.favour?.ops); }
     if (c.cardType === 'Item' && c.kind === 'Consumed') { spec(c.id, c.target); ops(c.id, c.ops); }
-    // (Stage U: every Item has a rarity, which sets its Stock: Common, Uncommon, Rare or Epic.)
-    if (c.cardType === 'Item' && !RARITIES.includes(c.rarity)) out.push(`${c.id}: an Item's rarity should be one of ${RARITIES.join(', ')}`);
+    // (Stage PT1: every card has a rarity, which sets its copy limit; an Item's also sets its Stock: Common, Rare or Epic.)
+    if (!RARITIES.includes(c.rarity)) out.push(`${c.id}: its rarity should be one of ${RARITIES.join(', ')}`);
+    if (c.cardType === 'Item' && !ITEM_RARITIES.includes(c.rarity)) out.push(`${c.id}: an Item's rarity should be one of ${ITEM_RARITIES.join(', ')}`);
+    // (A Legendary's own Location shares its Legendary's rarity.)
+    if (c.legendaryOf && c.rarity !== data.cards.find((x) => x.id === c.legendaryOf)?.rarity) out.push(`${c.id}: its rarity should be its Legendary's`);
     if (c.cardType === 'Campaign') {
       spec(c.id, c.order.target); ops(`${c.id} Order`, c.order.ops);
       // Stage N: every Campaign has a length; its Campaign Creature a Level (Side-Quest 4, mid-length 6, long 8).

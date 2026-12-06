@@ -99,7 +99,9 @@ const RAW = [
     campaignCreature: { cardType: 'Character', name: 'Test Campaign Creature K1', speed: 'Swift', attackKind: 'Martial', guard: null, attack: 8, health: 10, traits: { class: 'Fighter', race: 'Dwarf' } } },
 ];
 
-export const PLACEHOLDER_CARDS = RAW.map(series);
+// (Stage PT1: every card has a rarity, which sets its copy limit. The placeholder cards are Rare, 2 copies, as the old
+// rule had it; the Legendary is Legendary. The Items keep no rarity, so their Stock still follows their price.)
+export const PLACEHOLDER_CARDS = RAW.map((c) => series(c.cardType === 'Item' ? c : { rarity: c.series === 'Legendary' ? 'Legendary' : 'Rare', ...c }));
 
 // The 40-card placeholder deck (rulebook 4): both players use a copy.
 export const PLACEHOLDER_DECK = [

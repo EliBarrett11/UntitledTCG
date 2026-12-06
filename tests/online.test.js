@@ -133,16 +133,19 @@ test('a whole match between a host and a guest: a winner, the guest always holdi
 
   // No message to the guest held the RNG, a Draw Pile card, a card in the host's hand or a face-down Strat.
   let updates = 0;
+  // (A card brought back from the face-up Released pile, by the Scroll of Recall, is known to both players: not hidden.)
+  const recalled = new Set();
   for (const text of guestLink.received) {
     const m = JSON.parse(text);
     if (m.view) assert.equal(m.view.rng, 0, 'no random-number state');
     if (m.t !== 'update') continue;
     updates += 1;
     const real = log.snapshots[m.seq];
+    for (const e of real.events ?? []) for (const u of e.target?.released ?? []) recalled.add(u);
     // (A Campaign reward is face up for both players: rule 6 e.)
     // (Stage B3: the guest's own Foresee choice shows it the cards it is looking at.)
     const foreseen = new Set((real.choices ?? []).filter((c) => c.who === GUEST_SEAT).flatMap((c) => c.uids));
-    const secret = [...real.players[HOST_SEAT].hand.filter((c) => !c.reward), ...[...real.players.p1.drawPile, ...real.players.p2.drawPile].filter((c) => !foreseen.has(c.uid)), ...real.strats.filter((x) => x.owner === HOST_SEAT).map((x) => x.card)];
+    const secret = [...real.players[HOST_SEAT].hand.filter((c) => !c.reward && !recalled.has(c.uid)), ...[...real.players.p1.drawPile, ...real.players.p2.drawPile].filter((c) => !foreseen.has(c.uid)), ...real.strats.filter((x) => x.owner === HOST_SEAT).map((x) => x.card)];
     for (const c of secret) assert.ok(!text.includes(`"${c.uid}"`), `seq ${m.seq}: ${c.uid} was sent`);
     assert.ok(!text.includes(`"rng":${real.rng}`) || real.rng === 0);
   }

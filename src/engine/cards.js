@@ -4,7 +4,7 @@
 //
 // A Character or Monster definition: { id, cardType, series, speed, attackKind, guard, prime, traits, forms },
 // each form { id, name, art, levels: { Level: { attack, health, trigger?, text? } }, keywords, trigger, text }.
-import { levelFor, costFor, stockFor, STOCK_BY_RARITY, RULES, SERIES_RANGE } from './rules.js';
+import { levelFor, costFor, stockFor, STOCK_BY_RARITY, COPIES_BY_RARITY, RULES, SERIES_RANGE } from './rules.js';
 
 const LIBRARY = new Map();
 
@@ -117,7 +117,7 @@ export function campaignCreatureOf(campaignDef, uid) {
   const lc = campaignDef.campaignCreature;
   const level = lc.level ?? RULES.legendaryLevel;
   return {
-    uid, id: lc.id ?? `${campaignDef.id}:lc`, form: lc.id ?? null, cardType: lc.cardType, name: lc.name, art: lc.art ?? null, series: 'Campaign Creature',
+    uid, id: lc.id ?? `${campaignDef.id}:lc`, form: lc.id ?? null, cardType: lc.cardType, name: lc.name, art: lc.art ?? null, series: 'Campaign Creature', rarity: campaignDef.rarity,
     level, prime: level, primeRound: null, stage: 'prime', cost: 0, campaignCreature: true, width: lc.cardType === 'Monster' ? RULES.monsterWidth : 1, ownLocation: null, attack: lc.attack, health: lc.health, speed: lc.speed, attackKind: lc.attackKind,
     guard: lc.guard ?? null, traits: structuredClone(lc.traits ?? {}), keywords: structuredClone(lc.keywords ?? {}),
     trigger: lc.trigger ? structuredClone(lc.trigger) : null, triggers: triggersOf(lc.trigger, null), chooseBoth: false,
@@ -130,6 +130,14 @@ export function campaignCreatureOf(campaignDef, uid) {
 //   "38 of 40 cards" · "Firebolt: 3 copies, the most is 2" · "The Ashen Wyrm: 2 copies, the most is 1 (a Legendary)"
 //   "Lady Corwen's Commission: 2 copies, the most is 1 (a Campaign card)" · "4 Campaign cards, the most is 3"
 //   "The Ashfall is The Ashen Wyrm's own Location, never in a deck" · "“zz-card” isn't a card in this game"
+// 4 (stage PT1): the most copies of a card a deck may hold: by its rarity (Common 3, Rare 2, Epic 1, Legendary 1),
+// a Campaign card 1, a Legendary's own Location 0 (it only arrives in play).
+export function copyLimit(d) {
+  if (d.cardType === 'Location' && d.legendaryOf) return 0;
+  if (d.cardType === 'Campaign') return 1;
+  return COPIES_BY_RARITY[d.rarity] ?? 1;
+}
+const aOrAn = (w) => (/^[AEIOU]/.test(w) ? 'an' : 'a');
 export function deckIssues(ids) {
   const out = [];
   if (ids.length !== RULES.deckSize) out.push({ kind: 'size', text: `${ids.length} of ${RULES.deckSize} cards` });
@@ -140,8 +148,8 @@ export function deckIssues(ids) {
     if (!LIBRARY.has(id)) { out.push({ kind: 'unknown', id, text: `“${id}” isn't a card in this game` }); continue; }
     const d = cardDef(id);
     if (d.cardType === 'Location' && d.legendaryOf) { out.push({ kind: 'notInDeck', id, text: `${nameOf(d)} is ${nameOf(cardDef(d.legendaryOf))}'s own Location, never in a deck` }); continue; }
-    const why = d.series === 'Legendary' ? ' (a Legendary)' : d.cardType === 'Campaign' ? ' (a Campaign card)' : '';
-    const max = why ? 1 : RULES.maxCopies;
+    const why = d.cardType === 'Campaign' ? ' (a Campaign card)' : ` (${aOrAn(d.rarity)} ${d.rarity} card)`;
+    const max = copyLimit(d);
     if (n > max) out.push({ kind: 'copies', id, text: `${nameOf(d)}: ${n} copies, the most is ${max}${why}` });
     if (d.cardType === 'Campaign') campaigns += 1;
   }

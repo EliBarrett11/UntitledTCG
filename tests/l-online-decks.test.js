@@ -94,12 +94,12 @@ test('online: the host refuses an illegal guest deck before the match, with the 
   assert.deepEqual(seen.host.at(-1).refused, want, 'the host is told why');
   assert.deepEqual(seen.guest.at(-1).refused, want, 'and so is the guest');
   // Too many copies; then a list that can't be read.
-  guest.setDeck({ name: 'Three Bolts', cards: addCopy(removeCopy(FIRST, 'parry'), 'firebolt') });
+  guest.setDeck({ name: 'Three Raids', cards: addCopy(removeCopy(FIRST, 'parry'), 'night-raid') });
   for (let i = 0; i < 4; i += 1) await flush();
   assert.equal(seen.guest.at(-1).refused, null, 'a new deck clears the refusal');
   assert.equal(host.begin(), false);
   for (let i = 0; i < 4; i += 1) await flush();
-  assert.deepEqual(seen.guest.at(-1).refused.problems, ['Firebolt: 3 copies, the most is 2']);
+  assert.deepEqual(seen.guest.at(-1).refused.problems, ['Night Raid: 3 copies, the most is 2 (a Rare card)']);
   guest.setDeck({ name: 'Odd', cards: [{ id: 'zz-dragon', copies: 2 }, ...FIRST.slice(1)] });
   for (let i = 0; i < 4; i += 1) await flush();
   assert.equal(host.begin(), false);

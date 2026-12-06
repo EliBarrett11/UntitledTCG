@@ -15,7 +15,7 @@ import { creatureAtLevel, cardAtRound, campaignCreatureOf, cardDef, nameOf } fro
 import { SERIES_RANGE, RULES, levelFor } from '../engine/rules.js';
 import { libraryEntries, emptyFilter, filterEntries, filterOptions, LAST_ROUND, TYPE_ORDER, sortCost } from '../engine/library.js';
 import { addCopy, removeCopy, copiesOf, cardCount, listIssues, maxCopiesOf, deckSummary, encodeDeck, startingLevel, actionCost } from '../engine/decks.js';
-import { renderCard } from './cards.js';
+import { renderCard, rarityGem } from './cards.js';
 import { esc, CRYSTAL_ICON } from './text.js';
 
 const TYPE_PLURAL = { Character: 'Characters', Monster: 'Monsters', Action: 'Actions', Event: 'Events', Item: 'Items', Location: 'Locations', Campaign: 'Campaigns' };
@@ -130,7 +130,7 @@ export function createLibrary({ stage, codex, store, toast = () => {}, onBack = 
 
   // The filters: one group each; chips toggle; within a group any chip matches, across groups all must.
   function filtersHtml() {
-    const chips = (g, opts) => opts.map((o) => `<button type="button" class="lf-chip${filter.groups[g]?.has(o.value) ? ' on' : ''}" data-lib="chip" data-g="${g}" data-v="${esc(o.value)}" aria-pressed="${!!filter.groups[g]?.has(o.value)}">${esc(o.label)}</button>`).join('');
+    const chips = (g, opts) => opts.map((o) => `<button type="button" class="lf-chip${filter.groups[g]?.has(o.value) ? ' on' : ''}" data-lib="chip" data-g="${g}" data-v="${esc(o.value)}" aria-pressed="${!!filter.groups[g]?.has(o.value)}">${g === 'rarity' ? rarityGem(o.value, 'lf-gem') : ''}${esc(o.label)}</button>`).join('');
     const clear = (g) => (filter.groups[g]?.size ? `<button type="button" class="lf-clear" data-lib="clear" data-g="${g}">clear</button>` : '');
     let h = activeCount() ? `<button type="button" class="lf-clear-all" data-lib="clear-all">Clear all filters</button>` : '<div class="lf-hint">Choose any to narrow the Library.</div>';
     for (const grp of options) {
@@ -170,7 +170,10 @@ export function createLibrary({ stage, codex, store, toast = () => {}, onBack = 
   function tileHtml(e) {
     const n = deck ? copiesOf(deck.cards, e.id) : 0;
     const max = maxCopiesOf(e.id);
-    const counts = deck && e.deckable ? `<div class="lib-copies${n ? ' some' : ''}${n > max ? ' over' : n === max ? ' full' : ''}" data-copies="${n}">${n ? `IN THE DECK <b>${n}</b> of ${max}` : `<span>none in the deck · up to ${max}</span>`}</div>` : '';
+    // (Stage PT1: the copy limit by rarity on every card: "2 / 2" in the deck being built, "up to 2" otherwise.)
+    const rar = e.facts.rarity;
+    const tier = rar ? `<span class="lib-rar lib-rar-${rar.toLowerCase()}">${rarityGem(rar, 'lib-gem')}${esc(rar.toUpperCase())}</span>` : '';
+    const counts = e.deckable ? `<div class="lib-copies${n ? ' some' : ''}${n > max ? ' over' : n === max && deck ? ' full' : ''}" data-copies="${n}" data-max="${max}" title="${esc(rar ? `${rar}: up to ${max} ${max === 1 ? 'copy' : 'copies'} in a deck` : '')}">${tier}${deck ? `<b>${n}</b> / ${max}` : `<span>up to ${max}</span>`}</div>` : '';
     const only = e.deckable ? '' : `<div class="lib-only">${esc(e.why)}</div>`;
     return `<div class="lib-tile${e.deckable ? '' : ' only-play'}${n ? ' in-deck' : ''}" data-lib-card="${esc(e.key)}" title="${esc(e.name)}">
       <div class="lib-card">${cardHtml(e)}</div>${counts}${only}

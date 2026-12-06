@@ -4,7 +4,7 @@
 // An entry is one card a player can look up: every card that can go in a deck (a series is one entry), and, in a
 // separate section, the cards that only arrive in play (a Legendary's own Location, each Campaign Creature).
 import { allDefs, isCreature, nameOf, levelsOf, formAt } from './cards.js';
-import { SERIES_RANGE, RULES, levelFor, costFor, SPEED_ORDER, CAMPAIGN_LENGTHS } from './rules.js';
+import { SERIES_RANGE, RULES, levelFor, costFor, SPEED_ORDER, CAMPAIGN_LENGTHS, RARITIES } from './rules.js';
 import { KEYWORDS, TRIGGERS } from './abilities.js';
 import { affiliationsOf, rewardsOf, groupLabel, AFFILIATION_GROUPS } from './decks.js';
 
@@ -48,6 +48,8 @@ function factsOf(def, extra = {}) {
     type: def.cardType,
     creature,
     legendary: def.series === 'Legendary',
+    // (Stage PT1: the card's rarity; a Campaign Creature carries its Campaign's.)
+    rarity: def.rarity ?? extra.rarity ?? null,
     levels: creature && def.series ? levelsOf(def) : [],
     speed: creature ? def.speed ?? null : null,
     attackKind: creature ? def.attackKind ?? null : null,
@@ -91,7 +93,7 @@ export function libraryEntries(defs = allDefs()) {
     out.push({ key: d.id, id: d.id, def: d, name: nameOf(d), deckable: true, ref: isCreature(d) ? { zone: 'series', id: d.id, level: d.series === 'Legendary' ? RULES.legendaryLevel : SERIES_RANGE[d.series][0] } : { zone: 'card', id: d.id }, facts: factsOf(d) });
     if (d.cardType === 'Campaign' && d.campaignCreature) {
       const lc = { ...d.campaignCreature, cardType: d.campaignCreature.cardType ?? 'Character' };
-      out.push({ key: `lc:${d.id}`, id: lc.id, campaignId: d.id, def: lc, name: lc.name, deckable: false, why: `${nameOf(d)}'s Campaign Creature`, ref: { zone: 'lc', id: d.id }, facts: factsOf(lc) });
+      out.push({ key: `lc:${d.id}`, id: lc.id, campaignId: d.id, def: lc, name: lc.name, deckable: false, why: `${nameOf(d)}'s Campaign Creature`, ref: { zone: 'lc', id: d.id }, facts: factsOf(lc, { rarity: d.rarity }) });
     }
   }
   return out;
@@ -110,6 +112,7 @@ export function matches(entry, f) {
   }
   const any = (g, vals) => !has(f, g) || vals.some((v) => f.groups[g].has(String(v)));
   if (!any('type', [x.type])) return false;
+  if (!any('rarity', x.rarity ? [x.rarity] : [])) return false;
   if (has(f, 'cost') && f.costMode === 'round' && !any('cost', costsAtRound(entry, f.round))) return false;
   if (has(f, 'level') && f.costMode === 'level' && !any('level', x.levels)) return false;
   if (!any('speed', x.speed ? [x.speed] : [])) return false;
@@ -150,6 +153,7 @@ export function filterOptions(entries) {
   const lengths = Object.keys(CAMPAIGN_LENGTHS).filter((v) => all.some((e) => e.facts.campaignLength === v));
   const out = [
     { group: 'type', label: 'Type', options: types.map((v) => ({ value: v, label: v })) },
+    { group: 'rarity', label: 'Rarity', options: RARITIES.filter((v) => all.some((e) => e.facts.rarity === v)).map((v) => ({ value: v, label: v })) },
     { group: 'cost', label: 'Cost', options: costs.map((v) => ({ value: String(v), label: String(v) })) },
     { group: 'level', label: 'Level', options: levels.map((v) => ({ value: String(v), label: String(v) })) },
     { group: 'speed', label: 'Speed', options: speeds.map((v) => ({ value: v, label: v })) },

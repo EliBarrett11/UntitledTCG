@@ -2,7 +2,7 @@
 import { test, run, assert, blank, put, give, act, has, types, endPhase } from './helpers.js';
 import { legalActions, marketPhase, stockMarket } from '../src/engine/game.js';
 import { cardAtRound, cardDef, defineCards } from '../src/engine/cards.js';
-import { STOCK_BY_PRICE, RARITIES, STOCK_BY_RARITY, marketPhaseAt, phasePrice } from '../src/engine/rules.js';
+import { STOCK_BY_PRICE, ITEM_RARITIES, STOCK_BY_RARITY, marketPhaseAt, phasePrice } from '../src/engine/rules.js';
 import { CARDS } from '../src/data/cards.js';
 
 defineCards(CARDS);
@@ -140,13 +140,13 @@ test('10: unbought Items in hand are discarded at Dusk', () => {
 });
 
 // --- Stage U, rule 3: rarity, equal chances, the three phases and the minimum price ---------------------------
-test('10 (stage U): every Item has a rarity, and its rarity sets its Stock: Common 8, Uncommon 6, Rare 4, Epic 3', () => {
+test('10 (stage U; PT1 tiers): every Item has a rarity, and its rarity sets its Stock: Common 8, Rare 5, Epic 3', () => {
   const items = CARDS.filter((d) => d.cardType === 'Item');
-  assert.ok(items.length && items.every((d) => RARITIES.includes(d.rarity)), 'every Item has a rarity');
+  assert.ok(items.length && items.every((d) => ITEM_RARITIES.includes(d.rarity)), 'every Item has a rarity');
   for (const d of items) assert.equal(cardAtRound(d.id, 1, 'x').stock, STOCK_BY_RARITY[d.rarity]);
-  // (Stage BP1b, docs/68: prices changed and rarity stayed, so rarity no longer follows price: the Cinderfeather Amulet
-  // and the Scroll of Recall are 2-Gold Rares.)
-  assert.deepEqual(['cinderfeather-amulet', 'scroll-of-recall'].map((id) => [cardDef(id).rarity, cardDef(id).price]), [['Rare', 2], ['Rare', 2]]);
+  assert.deepEqual({ ...STOCK_BY_RARITY }, { Common: 8, Rare: 5, Epic: 3 });
+  // (Rarity doesn't follow price: the Cinderfeather Amulet and the Scroll of Recall are 2-Gold Epics, stage PT1.)
+  assert.deepEqual(['cinderfeather-amulet', 'scroll-of-recall'].map((id) => [cardDef(id).rarity, cardDef(id).price]), [['Epic', 2], ['Epic', 2]]);
 });
 test('10 (stage U): the phases: Fresh Stock the first 2 turns, Clearance the last 2; Short Stock (3 or 4) has 1 each', () => {
   const seq = (full) => Array.from({ length: full }, (_, i) => marketPhaseAt(full, full - i).phase[0]).join('');
@@ -165,9 +165,9 @@ test('10 (stage U): prices: +50% and −50% rounded down, never below 1: 1→1/1
 test('10 (stage U): buying from the Market pays its phase\'s price; from your hand, the Item\'s own price', () => {
   let s = blank();
   put(s, 'p1', 0, 'x-slow', { spent: true, currentHealth: 1 });
-  const item = cardAtRound('flask-of-wildfire', 1, 'm-test');   // 2 Gold, Uncommon: Stock 6
+  const item = cardAtRound('flask-of-wildfire', 1, 'm-test');   // 2 Gold, Rare: Stock 5
   put(s, 'p2', 3, 'x-slow', { spent: true });
-  s.market.onSale = item; s.market.stock = 6; s.market.full = 6; s.market.soldOut = null;
+  s.market.onSale = item; s.market.stock = 5; s.market.full = 5; s.market.soldOut = null;
   assert.equal(marketPhase(s).name, 'Fresh Stock');
   assert.equal(marketPhase(s).price, 3);
   s.players.p1.gold = 2;

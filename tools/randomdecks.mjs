@@ -1,17 +1,17 @@
 // Stage N: AI-vs-AI matches with random legal decks from the whole card pool, to catch crashes and stuck states.
 // Usage: node tools/randomdecks.mjs [matches=300] [firstSeed=1]
-// Each match deals both players a different random legal deck (40 cards, at most 2 copies, 1 of a Legendary, up to 3
-// Campaigns), plays it to the end through applyAction (tools/simulate.mjs checks every state on the way), and fails
+// Each match deals both players a different random legal deck (40 cards, copies by rarity: Common 3, Rare 2, Epic 1,
+// Legendary 1; up to 3 Campaigns), plays it to the end through applyAction (tools/simulate.mjs checks every state on the way), and fails
 // (exit 1) on any exception, illegal state or stall. It reports no win rates: the pool isn't balanced yet (Elliott
 // play-tests it raw first). It does report how many matches saw each card played, so an untouched card shows.
 import { CARDS } from '../src/data/cards.js';
-import { deckProblems, cardDef } from '../src/engine/cards.js';
+import { deckProblems, cardDef, copyLimit } from '../src/engine/cards.js';
 import { RULES } from '../src/engine/rules.js';
 import { makeRng } from '../src/engine/random.js';
 import { playMatch } from './simulate.mjs';
 
 const DECKABLE = CARDS.filter((d) => !d.legendaryOf).map((d) => d.id);
-const maxOf = (id) => (cardDef(id).series === 'Legendary' || cardDef(id).cardType === 'Campaign' ? 1 : RULES.maxCopies);
+const maxOf = (id) => copyLimit(cardDef(id));
 
 // A random legal deck: cards drawn from the pool until 40, within the copy limits and up to 3 Campaigns.
 export function randomDeck(rng) {

@@ -117,7 +117,7 @@ export const GLOSSARY = Object.freeze({
     'both players see it: it\'s face up in its owner\'s hand, marked as the Campaign reward;',
     'A defeated Campaign Creature goes to the Released Pile.', 'Legendary cards and Campaign Creatures are always Prime.'] },
   legendary: { term: 'Legendary', section: '4, 7, 7.2', names: ['Legendary'], quotes: [
-    'A Legendary card: at most 1 copy (any number of different Legendaries).', 'Legendary cards cost 5 and are Level 8 from the start.',
+    'Legendary cards cost 5 and are Level 8 from the start.',
     'Summoning: a Legendary needs 2 adjacent empty spaces on its owner\'s side, in lanes with no Location (the Wilds). Its player chooses where (with the placement preview). It takes both spaces. If no such place exists, it can\'t be summoned.',
     'it has no countdown: it\'s removed as soon as its Legendary is defeated or leaves play, and those lanes become the Wilds again;',
     'its passive is always negative, and it applies to every creature there except the Legendary;'], see: ['location'] },
@@ -140,7 +140,10 @@ export const GLOSSARY = Object.freeze({
   market: { term: 'The Market', section: '10', names: ['Market'], quotes: [
     'The Market: one shared pool, starting with one copy of every Item in the game, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and one Item on sale, always shown with its Stock'], see: ['stock'] },
   stock: { term: 'Stock', section: '10', names: ['Stock'], quotes: [
-    'Its Stock is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3.', 'Each turn taken by either player in the Battle Phase uses 1 Stock.'] },
+    'Its Stock is the number of turns it stays on sale: Common 8, Rare 5, Epic 3.', 'Each turn taken by either player in the Battle Phase uses 1 Stock.'] },
+  rarity: { term: 'Rarity', section: '4, 10', names: ['rarity', 'Rarity'], quotes: [
+    'Rarity sets the copies: every card has a rarity, Common, Rare, Epic or Legendary, shown by a gem at the bottom of its frame. A deck may hold at most 3 copies of a Common card, 2 of a Rare, 1 of an Epic and 1 of a Legendary. Locations follow the same rule.',
+    '0 to 3 Campaign cards, 1 copy each, whatever their rarity.'], see: ['stock'] },
   lastBattle: { term: 'The Last Battle', section: '11', names: ['Last Battle'], quotes: [
     'Trigger: at Dawn of Round 10, or at the first Dawn where either player has 70 or more Renown, whichever comes first.',
     'Passive: all Renown earned is increased by half, rounded up.'] },

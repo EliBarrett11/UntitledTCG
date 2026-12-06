@@ -2,7 +2,7 @@
 // trigger, passive and mode, the Campaigns, The Deepmaw and its Location, the fixed Dusk order and the three Prime
 // revisions, played through applyAction with the real cards.
 import { test, run, assert, blank, put, give, act, endPhase, legalActions } from './helpers.js';
-import { defineCards, cardDef, cardAtRound, campaignCreatureOf, isCreature, deckProblems } from '../src/engine/cards.js';
+import { defineCards, cardDef, cardAtRound, campaignCreatureOf, isCreature, deckProblems, copyLimit } from '../src/engine/cards.js';
 import { CARDS, DECKS } from '../src/data/cards.js';
 import { onBoard, syncBonuses, duskOrder, attackTargets } from '../src/engine/game.js';
 import { validate, generateText, approvedText } from '../tools/buildcards.mjs';
@@ -35,14 +35,14 @@ test('the pool: 120 deck cards (29 + Batch 1\'s 31 + Batch 2\'s 60), the three L
   assert.equal(deckable.length, 120);
   assert.deepEqual(CARDS.filter((d) => d.legendaryOf).map((d) => d.id).sort(), ['the-ashfall', 'the-drowned-reach', 'the-weeping-mere']);
   for (const d of json.cards) assert.deepEqual(generateText(d), approvedText(d), `${d.id}: its text is the generated wording`);
-  // Every deck card can be put in a deck (two copies; one of a Legendary or a Campaign) and dealt.
+  // Every deck card can be put in a deck (as many copies as its rarity allows; one of a Campaign) and dealt.
   for (const d of deckable) {
-    const max = d.series === 'Legendary' || d.cardType === 'Campaign' ? 1 : 2;
+    const max = copyLimit(d);
     const rest = DECKS.first.cards.filter((x) => x.id !== d.id && !(d.series === 'Legendary' && cardDef(x.id).series === 'Legendary') && !(d.cardType === 'Campaign' && x.id === 'lady-corwens-commission'));
     const deck = [...Array(max).fill(d.id), ...rest.flatMap(({ id, copies }) => Array(copies).fill(id))];
     while (deck.length < 40) deck.push('firebolt', 'parry', 'mending-prayer', 'healers-salve', 'tower-shield', 'runed-blade', 'call-to-arms', 'draught-of-vigour', 'flask-of-wildfire', 'ironroot-pass', 'emberfall-ruins', 'mistveil-marshes', 'thornwood-scout', 'gloomfang-wolf');
     const counts = {};
-    const fitted = deck.filter((id) => { counts[id] = (counts[id] ?? 0) + 1; return counts[id] <= (id === d.id ? max : 2); }).slice(0, 40);
+    const fitted = deck.filter((id) => { counts[id] = (counts[id] ?? 0) + 1; return counts[id] <= (id === d.id ? max : copyLimit(cardDef(id))); }).slice(0, 40);
     assert.deepEqual(deckProblems(fitted), [], d.id);
     const c = cardAtRound(d.id, 1, 'u');
     assert.ok(c.uid === 'u' && c.cardType === d.cardType, d.id);

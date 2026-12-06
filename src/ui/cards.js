@@ -66,6 +66,31 @@ export const KIND_TIPS = {
   Shield: 'Shield: guards against Martial attacks',
   Ward: 'Ward: guards against Arcane attacks',
 };
+// Stage PT1, part 5: the rarity mark, a small cut gem at the bottom centre of the frame: grey-silver (Common), blue
+// (Rare), violet (Epic) or gold (Legendary), with a slow glint on Epic and Legendary. Its tip says the copy limit.
+const GEM = {
+  Common: ['#eef2f6', '#a9b1ba', '#59616b'],
+  Rare: ['#b5d6ff', '#3f84e6', '#163c7a'],
+  Epic: ['#ecc8ff', '#9b55e3', '#45207a'],
+  Legendary: ['#fff1b8', '#e8b23a', '#87560f'],
+};
+const RARITY_TIPS = { Common: 'Common: up to 3 copies in a deck', Rare: 'Rare: up to 2 copies in a deck', Epic: 'Epic: 1 copy in a deck', Legendary: 'Legendary: 1 copy in a deck' };
+export const rarityOf = (c) => c?.rarity ?? safeDef(c?.id)?.rarity ?? null;
+export function rarityGem(r, cls, style = '') {
+  const g = GEM[r];
+  if (!g) return '';
+  const [hi, mid, lo] = g;
+  const tip = r === 'Common' || r === 'Rare' || r === 'Epic' || r === 'Legendary' ? RARITY_TIPS[r] : r;
+  const glint = r === 'Epic' || r === 'Legendary' ? '<path class="rar-glint" d="M7,1.2 L7.9,3.6 L10.3,4.5 L7.9,5.4 L7,7.8 L6.1,5.4 L3.7,4.5 L6.1,3.6Z" fill="#fff"/>' : '';
+  // A brilliant cut seen from the front: the table and crown on top, the pavilion below, each facet its own shade.
+  return `<div class="rar-gem rar-${r.toLowerCase()} ${cls}" data-z="badge" data-rarity="${r}" title="${tip}" aria-label="${tip}"${style ? ` style="${style}"` : ''}>`
+    + `<svg viewBox="0 0 24 20" aria-hidden="true">`
+    + `<path d="M6,1 H18 L23,7 L12,19 L1,7Z" fill="${lo}" stroke="#0b0806" stroke-width="1.6" stroke-linejoin="round"/>`
+    + `<path d="M6,1 H18 L16,7 H8Z" fill="${hi}"/><path d="M6,1 L8,7 H1Z" fill="${mid}"/><path d="M18,1 L23,7 H16Z" fill="${mid}"/>`
+    + `<path d="M1,7 H8 L12,19Z" fill="${mid}"/><path d="M8,7 H16 L12,19Z" fill="${hi}" opacity=".55"/><path d="M16,7 H23 L12,19Z" fill="${lo}"/>`
+    + `<path d="M6,1 H18 L23,7 L12,19 L1,7Z" fill="none" stroke="${hi}" stroke-opacity=".7" stroke-width=".6" stroke-linejoin="round"/>`
+    + glint + `</svg></div>`;
+}
 const kindIcon = (k, cls, style = '') => `<img class="kind-icon ${cls}" src="assets/icons/${k.toLowerCase()}.png" alt="${k}" title="${KIND_TIPS[k]}" data-kind-icon="${k}" data-z="badge" draggable="false"${style ? ` style="${style}"` : ''}>`;
 const guardOf = (c) => { const g = guards(c); return g.includes('Shield') ? 'Shield' : g.includes('Ward') ? 'Ward' : null; };
 const MODE_COL = { react: '#f0a050', adapt: '#7fd0c0', strat: '#b49cff' };
@@ -477,7 +502,7 @@ export function renderCard(c, opts = {}) {
     const sn = SPEEDN[c.speed] ?? 2;
     const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
     const cw = 9 * (sn - 1) + 8;
-    h += `<div class="cv-speed" data-z="badge" style="${box(W / 2 - 50, H - 44, 100, 36)}" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg>${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
+    h += `<div class="cv-speed" data-z="badge" style="${token ? box(W / 2 - 50, H - 58, 100, 30) : box(W / 2 - 50, H - 52, 100, 32)}" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg>${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
   } else {
     // The cost (or price) well, where the card type's outline seats it.
     // (Stage G: only cards that cost Energy show it, in a crystal; an Item's price is a gold coin. The Campaign's
@@ -534,6 +559,8 @@ export function renderCard(c, opts = {}) {
     h += `<div class="cv-type nowrap" data-z="text" style="top:${ny + 29 + titleH}px;color:${acc}${tt.length > 28 ? ';letter-spacing:1.6px' : ''}">${esc(tt)}</div>`;
     h += `<div class="cv-rules${rules.dense ? ' dense' : ''}" style="top:${ny + 48 + titleH}px;bottom:${creature ? 64 : 24}px">${rules.html}</div>`;
   }
+  // (Stage PT1: the rarity gem on the frame's bottom edge, below the speed and between the stat tabs; larger on a token.)
+  h += token ? rarityGem(rarityOf(c), 'cv-rarity', box(W / 2 - 16, H - 27, 32, 26)) : rarityGem(rarityOf(c), 'cv-rarity', box(W / 2 - 11, H - 19, 22, 18));
   if (c.retained && !token) h += `<div class="cv-retained nowrap" data-z="badge" style="top:${creature ? 64 : 70}px">RETAINED</div>`;
 
   const k = token ? TOKEN_W / W : mini ? 200 / W : 1;
@@ -601,6 +628,7 @@ export function renderWideToken(c, w, h, opts = {}) {
     ${kindIcon(c.attackKind ?? 'Martial', 'ki-atk wide-ki-atk')}${guardOf(c) ? kindIcon(guardOf(c), 'ki-guard wide-ki-guard') : ''}
     ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}
     ${c.held ? `<div class="wide-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}">${esc(c.held.name.toUpperCase())}</div>` : ''}
+    ${rarityGem(rarityOf(c), 'wide-rarity')}
     <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg><span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>
   </div>`;
 }

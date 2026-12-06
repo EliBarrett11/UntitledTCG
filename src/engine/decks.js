@@ -5,7 +5,7 @@
 //
 // A deck code (to back up, share or move a deck) is one line of text: see "Deck codes" below (version 2 since
 // stage N; stage L's version 1 codes still import).
-import { cardDef, hasCard, nameOf, deckIssues, expandDeck, isCreature } from './cards.js';
+import { cardDef, hasCard, nameOf, deckIssues, expandDeck, isCreature, copyLimit } from './cards.js';
 import { SERIES_RANGE, RULES } from './rules.js';
 import { CARDS } from '../data/cards.js';
 
@@ -40,9 +40,7 @@ export const isLegal = (list) => listIssues(list).length === 0;
 // The most copies a deck may hold of a card (rulebook section 4); 0 for a card that's never in a deck.
 export function maxCopiesOf(id) {
   if (!hasCard(id)) return 0;
-  const d = cardDef(id);
-  if (d.cardType === 'Location' && d.legendaryOf) return 0;
-  return d.series === 'Legendary' || d.cardType === 'Campaign' ? 1 : RULES.maxCopies;
+  return copyLimit(cardDef(id));
 }
 
 // --- The summary -----------------------------------------------------------------------------------------------

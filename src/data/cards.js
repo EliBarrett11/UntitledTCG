@@ -5,6 +5,7 @@ export const CARDS = [
   {
     "id": "oathsworn-recruit",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Garrick",
     "speed": "Steady",
@@ -118,6 +119,7 @@ export const CARDS = [
   {
     "id": "hollowfoot-cutpurse",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Fennick",
     "speed": "Swift",
@@ -229,6 +231,7 @@ export const CARDS = [
   {
     "id": "ashen-spire-apprentice",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Heavy",
     "firstName": "Corvin",
     "speed": "Slow",
@@ -351,6 +354,7 @@ export const CARDS = [
   {
     "id": "deepforge-acolyte",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Mid",
     "firstName": "Brenna",
     "speed": "Steady",
@@ -480,6 +484,7 @@ export const CARDS = [
   {
     "id": "thornwood-scout",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Ilyra",
     "speed": "Swift",
@@ -610,6 +615,7 @@ export const CARDS = [
   {
     "id": "ironhide-brawler",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Heavy",
     "firstName": "Gorran",
     "speed": "Slow",
@@ -711,6 +717,7 @@ export const CARDS = [
   {
     "id": "gloomfang-wolf",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Light",
     "speed": "Swift",
     "attackKind": "Martial",
@@ -810,6 +817,7 @@ export const CARDS = [
   {
     "id": "barrow-shade",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Mid",
     "speed": "Steady",
     "attackKind": "Arcane",
@@ -927,6 +935,7 @@ export const CARDS = [
   {
     "id": "stonehide-basilisk",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -1038,6 +1047,7 @@ export const CARDS = [
   {
     "id": "cinderwick-prodigy",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Light",
     "firstName": "Tilda",
     "speed": "Swift",
@@ -1174,6 +1184,7 @@ export const CARDS = [
   {
     "id": "duskmere-oracle",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Elowen",
     "speed": "Slow",
@@ -1328,6 +1339,7 @@ export const CARDS = [
   {
     "id": "mossback-ancient",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -1440,6 +1452,7 @@ export const CARDS = [
   {
     "id": "the-ashen-wyrm",
     "cardType": "Monster",
+    "rarity": "Legendary",
     "series": "Legendary",
     "speed": "Swift",
     "attackKind": "Arcane",
@@ -1484,6 +1497,7 @@ export const CARDS = [
   {
     "id": "the-ashfall",
     "cardType": "Location",
+    "rarity": "Legendary",
     "name": "The Ashfall",
     "art": "assets/cards/the-ashfall.jpg",
     "artFull": "assets/cards-v3/the-ashfall.jpg",
@@ -1506,6 +1520,7 @@ export const CARDS = [
   {
     "id": "firebolt",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Firebolt",
     "art": "assets/cards/firebolt.jpg",
     "artFull": "assets/cards-v3/firebolt.jpg",
@@ -1552,6 +1567,7 @@ export const CARDS = [
   {
     "id": "parry",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Parry",
     "art": "assets/cards/parry.jpg",
     "artFull": "assets/cards-v3/parry.jpg",
@@ -1592,6 +1608,7 @@ export const CARDS = [
   {
     "id": "night-raid",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Night Raid",
     "art": "assets/cards/night-raid.jpg",
     "artFull": "assets/cards-v3/night-raid.jpg",
@@ -1629,6 +1646,7 @@ export const CARDS = [
   {
     "id": "mending-prayer",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Mending Prayer",
     "art": "assets/cards/mending-prayer.jpg",
     "artFull": "assets/cards-v3/mending-prayer.jpg",
@@ -1676,6 +1694,7 @@ export const CARDS = [
   {
     "id": "call-to-arms",
     "cardType": "Event",
+    "rarity": "Common",
     "name": "Call to Arms",
     "art": "assets/cards/call-to-arms.jpg",
     "artFull": "assets/cards-v3/call-to-arms.jpg",
@@ -1714,6 +1733,7 @@ export const CARDS = [
   {
     "id": "rumour-of-treasure",
     "cardType": "Event",
+    "rarity": "Rare",
     "name": "Rumour of Treasure",
     "art": "assets/cards/rumour-of-treasure.jpg",
     "artFull": "assets/cards-v3/rumour-of-treasure.jpg",
@@ -1752,6 +1772,7 @@ export const CARDS = [
   {
     "id": "desperate-gambit",
     "cardType": "Event",
+    "rarity": "Rare",
     "name": "Desperate Gambit",
     "art": "assets/cards/desperate-gambit.jpg",
     "artFull": "assets/cards-v3/desperate-gambit.jpg",
@@ -1790,12 +1811,12 @@ export const CARDS = [
   {
     "id": "healers-salve",
     "cardType": "Item",
+    "rarity": "Common",
     "name": "Healer's Salve",
     "art": "assets/cards/healers-salve.jpg",
     "artFull": "assets/cards-v3/healers-salve.jpg",
     "cardX": 800,
     "price": 1,
-    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -1809,12 +1830,12 @@ export const CARDS = [
   {
     "id": "draught-of-vigour",
     "cardType": "Item",
+    "rarity": "Common",
     "name": "Draught of Vigour",
     "art": "assets/cards/draught-of-vigour.jpg",
     "artFull": "assets/cards-v3/draught-of-vigour.jpg",
     "cardX": 720,
     "price": 1,
-    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -1827,12 +1848,12 @@ export const CARDS = [
   {
     "id": "flask-of-wildfire",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Flask of Wildfire",
     "art": "assets/cards/flask-of-wildfire.jpg",
     "artFull": "assets/cards-v3/flask-of-wildfire.jpg",
     "cardX": 800,
     "price": 2,
-    "rarity": "Uncommon",
     "kind": "Consumed",
     "target": "enemy",
     "ops": [
@@ -1851,12 +1872,12 @@ export const CARDS = [
   {
     "id": "tower-shield",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Tower Shield",
     "art": "assets/cards/tower-shield.jpg",
     "artFull": "assets/cards-v3/tower-shield.jpg",
     "cardX": 740,
     "price": 2,
-    "rarity": "Uncommon",
     "kind": "Held",
     "ops": [
       {
@@ -1873,12 +1894,12 @@ export const CARDS = [
   {
     "id": "runed-blade",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Runed Blade",
     "art": "assets/cards/runed-blade.jpg",
     "artFull": "assets/cards-v3/runed-blade.jpg",
     "cardX": 900,
     "price": 3,
-    "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {
@@ -1896,6 +1917,7 @@ export const CARDS = [
   {
     "id": "ironroot-pass",
     "cardType": "Location",
+    "rarity": "Common",
     "name": "Ironroot Pass",
     "art": "assets/cards/ironroot-pass.jpg",
     "artFull": "assets/cards-v3/ironroot-pass.jpg",
@@ -1917,6 +1939,7 @@ export const CARDS = [
   {
     "id": "emberfall-ruins",
     "cardType": "Location",
+    "rarity": "Rare",
     "name": "Emberfall Ruins",
     "art": "assets/cards/emberfall-ruins.jpg",
     "artFull": "assets/cards-v3/emberfall-ruins.jpg",
@@ -1943,6 +1966,7 @@ export const CARDS = [
   {
     "id": "mistveil-marshes",
     "cardType": "Location",
+    "rarity": "Rare",
     "name": "Mistveil Marshes",
     "art": "assets/cards/mistveil-marshes.jpg",
     "artFull": "assets/cards-v3/mistveil-marshes.jpg",
@@ -1968,6 +1992,7 @@ export const CARDS = [
   {
     "id": "lady-corwens-commission",
     "cardType": "Campaign",
+    "rarity": "Legendary",
     "name": "Lady Corwen's Commission",
     "art": "assets/cards/lady-corwens-commission.jpg",
     "artFull": "assets/cards-v3/lady-corwens-commission.jpg",
@@ -2027,6 +2052,7 @@ export const CARDS = [
   {
     "id": "lanternhall-minstrel",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Maren",
     "speed": "Steady",
@@ -2195,6 +2221,7 @@ export const CARDS = [
   {
     "id": "stonewatch-bulwark",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Heavy",
     "firstName": "Hilde",
     "speed": "Slow",
@@ -2359,6 +2386,7 @@ export const CARDS = [
   {
     "id": "mirefang-stalker",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Light",
     "speed": "Swift",
     "attackKind": "Martial",
@@ -2458,6 +2486,7 @@ export const CARDS = [
   {
     "id": "shield-wall",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Shield Wall",
     "art": "assets/cards/shield-wall.jpg",
     "artFull": "assets/cards-v3/shield-wall.jpg",
@@ -2514,6 +2543,7 @@ export const CARDS = [
   {
     "id": "glass-veil",
     "cardType": "Action",
+    "rarity": "Epic",
     "name": "Glass Veil",
     "art": "assets/cards/glass-veil.jpg",
     "artFull": "assets/cards-v3/glass-veil.jpg",
@@ -2560,6 +2590,7 @@ export const CARDS = [
   {
     "id": "war-drums",
     "cardType": "Event",
+    "rarity": "Common",
     "name": "War Drums",
     "art": "assets/cards/war-drums.jpg",
     "artFull": "assets/cards-v3/war-drums.jpg",
@@ -2602,6 +2633,7 @@ export const CARDS = [
   {
     "id": "the-bounty-board",
     "cardType": "Campaign",
+    "rarity": "Rare",
     "name": "The Bounty Board",
     "art": "assets/cards/the-bounty-board.jpg",
     "artFull": "assets/cards-v3/the-bounty-board.jpg",
@@ -2667,6 +2699,7 @@ export const CARDS = [
   {
     "id": "nightglass-blade",
     "cardType": "Character",
+    "rarity": "Epic",
     "series": "Light",
     "firstName": "Vessa",
     "speed": "Swift",
@@ -2812,6 +2845,7 @@ export const CARDS = [
   {
     "id": "hearthmoor-keeper",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Mid",
     "firstName": "Tamsin",
     "speed": "Steady",
@@ -2953,6 +2987,7 @@ export const CARDS = [
   {
     "id": "cairn-revenant",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -3052,6 +3087,7 @@ export const CARDS = [
   {
     "id": "skyreach-wyvern",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Mid",
     "speed": "Swift",
     "attackKind": "Martial",
@@ -3165,6 +3201,7 @@ export const CARDS = [
   {
     "id": "hunters-snare",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Hunter's Snare",
     "art": "assets/cards/hunters-snare.jpg",
     "artFull": "assets/cards-v3/hunters-snare.jpg",
@@ -3221,6 +3258,7 @@ export const CARDS = [
   {
     "id": "second-wind",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Second Wind",
     "art": "assets/cards/second-wind.jpg",
     "artFull": "assets/cards-v3/second-wind.jpg",
@@ -3273,12 +3311,12 @@ export const CARDS = [
   {
     "id": "venomglass-dagger",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Venomglass Dagger",
     "art": "assets/cards/venomglass-dagger.jpg",
     "artFull": "assets/cards-v3/venomglass-dagger.jpg",
     "cardX": 960,
     "price": 2,
-    "rarity": "Uncommon",
     "kind": "Held",
     "ops": [
       {
@@ -3295,6 +3333,7 @@ export const CARDS = [
   {
     "id": "gallows-hill",
     "cardType": "Location",
+    "rarity": "Common",
     "name": "Gallows Hill",
     "art": "assets/cards/gallows-hill.jpg",
     "artFull": "assets/cards-v3/gallows-hill.jpg",
@@ -3317,6 +3356,7 @@ export const CARDS = [
   {
     "id": "the-smugglers-run",
     "cardType": "Campaign",
+    "rarity": "Rare",
     "name": "The Smuggler's Run",
     "art": "assets/cards/the-smugglers-run.jpg",
     "artFull": "assets/cards-v3/the-smugglers-run.jpg",
@@ -3382,6 +3422,7 @@ export const CARDS = [
   {
     "id": "the-siege-of-greywater",
     "cardType": "Campaign",
+    "rarity": "Epic",
     "name": "The Siege of Greywater",
     "art": "assets/cards/the-siege-of-greywater.jpg",
     "artFull": "assets/cards-v3/the-siege-of-greywater.jpg",
@@ -3457,6 +3498,7 @@ export const CARDS = [
   {
     "id": "the-grove-accord",
     "cardType": "Campaign",
+    "rarity": "Epic",
     "name": "The Grove Accord",
     "art": "assets/cards/the-grove-accord.jpg",
     "artFull": "assets/cards-v3/the-grove-accord.jpg",
@@ -3522,6 +3564,7 @@ export const CARDS = [
   {
     "id": "the-ember-crown",
     "cardType": "Campaign",
+    "rarity": "Legendary",
     "name": "The Ember Crown",
     "art": "assets/cards/the-ember-crown.jpg",
     "artFull": "assets/cards-v3/the-ember-crown.jpg",
@@ -3588,12 +3631,12 @@ export const CARDS = [
   {
     "id": "warhorn-of-the-vanguard",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Warhorn of the Vanguard",
     "art": "assets/cards/warhorn-of-the-vanguard.jpg",
     "artFull": "assets/cards-v3/warhorn-of-the-vanguard.jpg",
     "cardX": 880,
     "price": 2,
-    "rarity": "Uncommon",
     "kind": "Consumed",
     "target": "none",
     "ops": [
@@ -3608,12 +3651,12 @@ export const CARDS = [
   {
     "id": "cinderfeather-amulet",
     "cardType": "Item",
+    "rarity": "Epic",
     "name": "Cinderfeather Amulet",
     "art": "assets/cards/cinderfeather-amulet.jpg",
     "artFull": "assets/cards-v3/cinderfeather-amulet.jpg",
     "cardX": 740,
     "price": 2,
-    "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {
@@ -3630,6 +3673,7 @@ export const CARDS = [
   {
     "id": "the-sunlit-shrine",
     "cardType": "Location",
+    "rarity": "Common",
     "name": "The Sunlit Shrine",
     "art": "assets/cards/the-sunlit-shrine.jpg",
     "artFull": "assets/cards-v3/the-sunlit-shrine.jpg",
@@ -3651,6 +3695,7 @@ export const CARDS = [
   {
     "id": "stormbreak-crags",
     "cardType": "Location",
+    "rarity": "Epic",
     "name": "Stormbreak Crags",
     "art": "assets/cards/stormbreak-crags.jpg",
     "artFull": "assets/cards-v3/stormbreak-crags.jpg",
@@ -3676,6 +3721,7 @@ export const CARDS = [
   {
     "id": "redmaw-shaman",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Grusha",
     "speed": "Steady",
@@ -3836,6 +3882,7 @@ export const CARDS = [
   {
     "id": "cogwright-inventor",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Pell",
     "speed": "Steady",
@@ -3971,6 +4018,7 @@ export const CARDS = [
   {
     "id": "rime-elemental",
     "cardType": "Monster",
+    "rarity": "Epic",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Arcane",
@@ -4083,6 +4131,7 @@ export const CARDS = [
   {
     "id": "ironclaw-bear",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Mid",
     "speed": "Steady",
     "attackKind": "Martial",
@@ -4190,6 +4239,7 @@ export const CARDS = [
   {
     "id": "chain-lightning",
     "cardType": "Action",
+    "rarity": "Epic",
     "name": "Chain Lightning",
     "art": "assets/cards/chain-lightning.jpg",
     "artFull": "assets/cards-v3/chain-lightning.jpg",
@@ -4251,6 +4301,7 @@ export const CARDS = [
   {
     "id": "market-day",
     "cardType": "Event",
+    "rarity": "Common",
     "name": "Market Day",
     "art": "assets/cards/market-day.jpg",
     "artFull": "assets/cards-v3/market-day.jpg",
@@ -4281,6 +4332,7 @@ export const CARDS = [
   {
     "id": "knives-in-the-dark",
     "cardType": "Event",
+    "rarity": "Common",
     "name": "Knives in the Dark",
     "art": "assets/cards/knives-in-the-dark.jpg",
     "artFull": "assets/cards-v3/knives-in-the-dark.jpg",
@@ -4317,6 +4369,7 @@ export const CARDS = [
   {
     "id": "the-deepmaw",
     "cardType": "Monster",
+    "rarity": "Legendary",
     "series": "Legendary",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -4360,6 +4413,7 @@ export const CARDS = [
   {
     "id": "the-drowned-reach",
     "cardType": "Location",
+    "rarity": "Legendary",
     "name": "The Drowned Reach",
     "art": "assets/cards/the-drowned-reach.jpg",
     "artFull": "assets/cards-v3/the-drowned-reach.jpg",
@@ -4382,6 +4436,7 @@ export const CARDS = [
   {
     "id": "gutterknife-cutthroat",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Snikkit",
     "speed": "Swift",
@@ -4520,6 +4575,7 @@ export const CARDS = [
   {
     "id": "saltwhisper-tidecaller",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Mid",
     "firstName": "Neris",
     "speed": "Steady",
@@ -4662,6 +4718,7 @@ export const CARDS = [
   {
     "id": "cairnbound-hexer",
     "cardType": "Character",
+    "rarity": "Epic",
     "series": "Mid",
     "firstName": "Hester",
     "speed": "Swift",
@@ -4793,6 +4850,7 @@ export const CARDS = [
   {
     "id": "rimeguard-huscarl",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Heavy",
     "firstName": "Brakka",
     "speed": "Steady",
@@ -4904,6 +4962,7 @@ export const CARDS = [
   {
     "id": "hearthbell-chaplain",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Tobin",
     "speed": "Slow",
@@ -5048,6 +5107,7 @@ export const CARDS = [
   {
     "id": "frosthewn-giant",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -5168,6 +5228,7 @@ export const CARDS = [
   {
     "id": "cairnlight-shade",
     "cardType": "Monster",
+    "rarity": "Epic",
     "series": "Light",
     "speed": "Swift",
     "attackKind": "Arcane",
@@ -5283,6 +5344,7 @@ export const CARDS = [
   {
     "id": "gloamtide-maw",
     "cardType": "Monster",
+    "rarity": "Epic",
     "series": "Mid",
     "speed": "Steady",
     "attackKind": "Martial",
@@ -5396,6 +5458,7 @@ export const CARDS = [
   {
     "id": "blood-pact",
     "cardType": "Action",
+    "rarity": "Epic",
     "name": "Blood Pact",
     "art": "assets/cards/blood-pact.jpg",
     "artFull": "assets/cards-v3/blood-pact.jpg",
@@ -5459,6 +5522,7 @@ export const CARDS = [
   {
     "id": "wild-growth",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Wild Growth",
     "art": "assets/cards/wild-growth.jpg",
     "artFull": "assets/cards-v3/wild-growth.jpg",
@@ -5516,6 +5580,7 @@ export const CARDS = [
   {
     "id": "the-long-winter",
     "cardType": "Event",
+    "rarity": "Rare",
     "name": "The Long Winter",
     "art": "assets/cards/the-long-winter.jpg",
     "artFull": "assets/cards-v3/the-long-winter.jpg",
@@ -5548,12 +5613,12 @@ export const CARDS = [
   {
     "id": "wraithbone-charm",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Wraithbone Charm",
     "art": "assets/cards/wraithbone-charm.jpg",
     "artFull": "assets/cards-v3/wraithbone-charm.jpg",
     "cardX": 730,
     "price": 2,
-    "rarity": "Uncommon",
     "kind": "Held",
     "ops": [
       {
@@ -5570,12 +5635,12 @@ export const CARDS = [
   {
     "id": "tidebrew-tonic",
     "cardType": "Item",
+    "rarity": "Common",
     "name": "Tidebrew Tonic",
     "art": "assets/cards/tidebrew-tonic.jpg",
     "artFull": "assets/cards-v3/tidebrew-tonic.jpg",
     "cardX": 750,
     "price": 1,
-    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -5594,6 +5659,7 @@ export const CARDS = [
   {
     "id": "the-rimefields",
     "cardType": "Location",
+    "rarity": "Rare",
     "name": "The Rimefields",
     "art": "assets/cards/the-rimefields.jpg",
     "artFull": "assets/cards-v3/the-rimefields.jpg",
@@ -5620,6 +5686,7 @@ export const CARDS = [
   {
     "id": "the-barrow-vigil",
     "cardType": "Campaign",
+    "rarity": "Rare",
     "name": "The Barrow Vigil",
     "art": "assets/cards/the-barrow-vigil.jpg",
     "artFull": "assets/cards-v3/the-barrow-vigil.jpg",
@@ -5682,6 +5749,7 @@ export const CARDS = [
   {
     "id": "wavecutter-harpooner",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Maelis",
     "speed": "Swift",
@@ -5819,6 +5887,7 @@ export const CARDS = [
   {
     "id": "cinderfuse-bombardier",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Grizzik",
     "speed": "Steady",
@@ -5950,6 +6019,7 @@ export const CARDS = [
   {
     "id": "thornheart-grovewarden",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Heavy",
     "firstName": "Faelan",
     "speed": "Slow",
@@ -6103,6 +6173,7 @@ export const CARDS = [
   {
     "id": "gallant-knight",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Heavy",
     "firstName": "Caddoc",
     "speed": "Swift",
@@ -6218,6 +6289,7 @@ export const CARDS = [
   {
     "id": "hammerchant-warsinger",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Durgan",
     "speed": "Steady",
@@ -6363,6 +6435,7 @@ export const CARDS = [
   {
     "id": "ashbound-pyrebinder",
     "cardType": "Character",
+    "rarity": "Epic",
     "series": "Light",
     "firstName": "Vix",
     "speed": "Steady",
@@ -6496,6 +6569,7 @@ export const CARDS = [
   {
     "id": "cogforged-golem",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -6612,6 +6686,7 @@ export const CARDS = [
   {
     "id": "cinderborn-flamewalker",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Mid",
     "speed": "Swift",
     "attackKind": "Arcane",
@@ -6737,6 +6812,7 @@ export const CARDS = [
   {
     "id": "the-mere-queen",
     "cardType": "Monster",
+    "rarity": "Legendary",
     "series": "Legendary",
     "speed": "Steady",
     "attackKind": "Arcane",
@@ -6784,6 +6860,7 @@ export const CARDS = [
   {
     "id": "the-weeping-mere",
     "cardType": "Location",
+    "rarity": "Legendary",
     "name": "The Weeping Mere",
     "art": "assets/cards/the-weeping-mere.jpg",
     "artFull": "assets/cards-v3/the-weeping-mere.jpg",
@@ -6805,6 +6882,7 @@ export const CARDS = [
   {
     "id": "siege-ladders",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Siege Ladders",
     "art": "assets/cards/siege-ladders.jpg",
     "artFull": "assets/cards-v3/siege-ladders.jpg",
@@ -6869,6 +6947,7 @@ export const CARDS = [
   {
     "id": "smoke-and-mirrors",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Smoke and Mirrors",
     "art": "assets/cards/smoke-and-mirrors.jpg",
     "artFull": "assets/cards-v3/smoke-and-mirrors.jpg",
@@ -6926,6 +7005,7 @@ export const CARDS = [
   {
     "id": "eruption",
     "cardType": "Event",
+    "rarity": "Epic",
     "name": "Eruption",
     "art": "assets/cards/eruption.jpg",
     "artFull": "assets/cards-v3/eruption.jpg",
@@ -6957,12 +7037,12 @@ export const CARDS = [
   {
     "id": "banner-of-the-crownlands",
     "cardType": "Item",
+    "rarity": "Rare",
     "name": "Banner of the Crownlands",
     "art": "assets/cards/banner-of-the-crownlands.jpg",
     "artFull": "assets/cards-v3/banner-of-the-crownlands.jpg",
     "cardX": 760,
     "price": 3,
-    "rarity": "Rare",
     "kind": "Held",
     "ops": [
       {
@@ -6980,6 +7060,7 @@ export const CARDS = [
   {
     "id": "the-glass-dunes",
     "cardType": "Location",
+    "rarity": "Rare",
     "name": "The Glass Dunes",
     "art": "assets/cards/the-glass-dunes.jpg",
     "artFull": "assets/cards-v3/the-glass-dunes.jpg",
@@ -7005,6 +7086,7 @@ export const CARDS = [
   {
     "id": "the-drowned-fleet",
     "cardType": "Campaign",
+    "rarity": "Epic",
     "name": "The Drowned Fleet",
     "art": "assets/cards/the-drowned-fleet.jpg",
     "artFull": "assets/cards-v3/the-drowned-fleet.jpg",
@@ -7077,6 +7159,7 @@ export const CARDS = [
   {
     "id": "tealeaf-diviner",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Light",
     "firstName": "Posy",
     "speed": "Steady",
@@ -7217,6 +7300,7 @@ export const CARDS = [
   {
     "id": "hoarfrost-mage",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Kestra",
     "speed": "Swift",
@@ -7344,6 +7428,7 @@ export const CARDS = [
   {
     "id": "dustrunner-raider",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Light",
     "firstName": "Ruk",
     "speed": "Swift",
@@ -7486,6 +7571,7 @@ export const CARDS = [
   {
     "id": "reedsong-cantor",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Mid",
     "firstName": "Oriel",
     "speed": "Steady",
@@ -7662,6 +7748,7 @@ export const CARDS = [
   {
     "id": "lichlamp-mourner",
     "cardType": "Character",
+    "rarity": "Epic",
     "series": "Mid",
     "firstName": "Mott",
     "speed": "Slow",
@@ -7812,6 +7899,7 @@ export const CARDS = [
   {
     "id": "deepdelver-sapper",
     "cardType": "Character",
+    "rarity": "Epic",
     "series": "Heavy",
     "firstName": "Nessa",
     "speed": "Steady",
@@ -7943,6 +8031,7 @@ export const CARDS = [
   {
     "id": "rimebound-barrow-knight",
     "cardType": "Monster",
+    "rarity": "Epic",
     "series": "Heavy",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -8050,6 +8139,7 @@ export const CARDS = [
   {
     "id": "bramblehog",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Light",
     "speed": "Steady",
     "attackKind": "Martial",
@@ -8157,6 +8247,7 @@ export const CARDS = [
   {
     "id": "stormcrest-drake",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Mid",
     "speed": "Swift",
     "attackKind": "Arcane",
@@ -8275,6 +8366,7 @@ export const CARDS = [
   {
     "id": "foresight",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Foresight",
     "art": "assets/cards/foresight.jpg",
     "artFull": "assets/cards-v3/foresight.jpg",
@@ -8329,6 +8421,7 @@ export const CARDS = [
   {
     "id": "frost-lance",
     "cardType": "Action",
+    "rarity": "Common",
     "name": "Frost Lance",
     "art": "assets/cards/frost-lance.jpg",
     "artFull": "assets/cards-v3/frost-lance.jpg",
@@ -8381,6 +8474,7 @@ export const CARDS = [
   {
     "id": "harvest-festival",
     "cardType": "Event",
+    "rarity": "Common",
     "name": "Harvest Festival",
     "art": "assets/cards/harvest-festival.jpg",
     "artFull": "assets/cards-v3/harvest-festival.jpg",
@@ -8413,12 +8507,12 @@ export const CARDS = [
   {
     "id": "hoarfrost-wand",
     "cardType": "Item",
+    "rarity": "Epic",
     "name": "Hoarfrost Wand",
     "art": "assets/cards/hoarfrost-wand.jpg",
     "artFull": "assets/cards-v3/hoarfrost-wand.jpg",
     "cardX": 900,
     "price": 4,
-    "rarity": "Epic",
     "kind": "Held",
     "ops": [
       {
@@ -8443,12 +8537,12 @@ export const CARDS = [
   {
     "id": "scroll-of-recall",
     "cardType": "Item",
+    "rarity": "Epic",
     "name": "Scroll of Recall",
     "art": "assets/cards/scroll-of-recall.jpg",
     "artFull": "assets/cards-v3/scroll-of-recall.jpg",
     "cardX": 768,
     "price": 2,
-    "rarity": "Rare",
     "kind": "Consumed",
     "target": "ownReleasedCreature",
     "ops": [
@@ -8461,6 +8555,7 @@ export const CARDS = [
   {
     "id": "the-hollow-hills",
     "cardType": "Location",
+    "rarity": "Epic",
     "name": "The Hollow Hills",
     "art": "assets/cards/the-hollow-hills.jpg",
     "artFull": "assets/cards-v3/the-hollow-hills.jpg",
@@ -8482,6 +8577,7 @@ export const CARDS = [
   {
     "id": "thornpact-hexblade",
     "cardType": "Character",
+    "rarity": "Rare",
     "series": "Heavy",
     "firstName": "Vaelith",
     "speed": "Swift",
@@ -8634,6 +8730,7 @@ export const CARDS = [
   {
     "id": "starglass-arcanist",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Mid",
     "firstName": "Quill",
     "speed": "Steady",
@@ -8763,6 +8860,7 @@ export const CARDS = [
   {
     "id": "hedgewarden-tracker",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Light",
     "firstName": "Bramwell",
     "speed": "Swift",
@@ -8917,6 +9015,7 @@ export const CARDS = [
   {
     "id": "dawnlight-priestess",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Mid",
     "firstName": "Aveline",
     "speed": "Slow",
@@ -9056,6 +9155,7 @@ export const CARDS = [
   {
     "id": "ironhorn-engineer",
     "cardType": "Character",
+    "rarity": "Common",
     "series": "Heavy",
     "firstName": "Gorza",
     "speed": "Steady",
@@ -9171,6 +9271,7 @@ export const CARDS = [
   {
     "id": "boulderback-hurler",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Mid",
     "speed": "Slow",
     "attackKind": "Martial",
@@ -9294,6 +9395,7 @@ export const CARDS = [
   {
     "id": "fathomless-stalker",
     "cardType": "Monster",
+    "rarity": "Rare",
     "series": "Heavy",
     "speed": "Steady",
     "attackKind": "Martial",
@@ -9439,6 +9541,7 @@ export const CARDS = [
   {
     "id": "brassbound-sentinel",
     "cardType": "Monster",
+    "rarity": "Common",
     "series": "Light",
     "speed": "Steady",
     "attackKind": "Martial",
@@ -9555,6 +9658,7 @@ export const CARDS = [
   {
     "id": "volley",
     "cardType": "Action",
+    "rarity": "Rare",
     "name": "Volley",
     "art": "assets/cards/volley.jpg",
     "artFull": "assets/cards-v3/volley.jpg",
@@ -9623,6 +9727,7 @@ export const CARDS = [
   {
     "id": "sanctuary",
     "cardType": "Action",
+    "rarity": "Epic",
     "name": "Sanctuary",
     "art": "assets/cards/sanctuary.jpg",
     "artFull": "assets/cards-v3/sanctuary.jpg",
@@ -9682,6 +9787,7 @@ export const CARDS = [
   {
     "id": "spring-tide",
     "cardType": "Event",
+    "rarity": "Epic",
     "name": "Spring Tide",
     "art": "assets/cards/spring-tide.jpg",
     "artFull": "assets/cards-v3/spring-tide.jpg",
@@ -9711,6 +9817,7 @@ export const CARDS = [
   {
     "id": "stampede",
     "cardType": "Event",
+    "rarity": "Rare",
     "name": "Stampede",
     "art": "assets/cards/stampede.jpg",
     "artFull": "assets/cards-v3/stampede.jpg",
@@ -9753,12 +9860,12 @@ export const CARDS = [
   {
     "id": "whetstone",
     "cardType": "Item",
+    "rarity": "Common",
     "name": "Whetstone",
     "art": "assets/cards/whetstone.jpg",
     "artFull": "assets/cards-v3/whetstone.jpg",
     "cardX": 700,
     "price": 1,
-    "rarity": "Common",
     "kind": "Consumed",
     "target": "own",
     "ops": [
@@ -9772,6 +9879,7 @@ export const CARDS = [
   {
     "id": "the-thundering-plains",
     "cardType": "Location",
+    "rarity": "Rare",
     "name": "The Thundering Plains",
     "art": "assets/cards/the-thundering-plains.jpg",
     "artFull": "assets/cards-v3/the-thundering-plains.jpg",
@@ -9798,6 +9906,7 @@ export const CARDS = [
   {
     "id": "the-realms-united",
     "cardType": "Campaign",
+    "rarity": "Legendary",
     "name": "The Realms United",
     "art": "assets/cards/the-realms-united.jpg",
     "artFull": "assets/cards-v3/the-realms-united.jpg",

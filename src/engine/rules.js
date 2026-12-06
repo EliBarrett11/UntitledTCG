@@ -3,7 +3,6 @@
 export const RULES = Object.freeze({
   lanes: 8,                 // 3: 8 lanes, one space per player each (9 until stage R)
   deckSize: 40,             // 4
-  maxCopies: 2,             // 4
   maxCampaigns: 3,          // 4
   handDraw: 7,              // 5.1 step 8
   win: 100,                 // 1
@@ -48,9 +47,13 @@ export const costFor = (level, legendary = false) => (legendary ? RULES.legendar
 // 10: Stock (turns on sale) by price (until stage U).
 export const STOCK_BY_PRICE = Object.freeze({ 1: 8, 2: 6, 3: 4, 4: 3 });
 export const stockFor = (price) => STOCK_BY_PRICE[price] ?? 3;
-// 10 (stage U, decided by Elliott, 29 November 2026): an Item's rarity sets only how long it stays (its Stock).
-export const RARITIES = Object.freeze(['Common', 'Uncommon', 'Rare', 'Epic']);
-export const STOCK_BY_RARITY = Object.freeze({ Common: 8, Uncommon: 6, Rare: 4, Epic: 3 });
+// 4 (stage PT1, decided by Elliott, 6 December 2026): every card has a rarity, which sets how many copies a deck may
+// hold (Locations too). A Campaign card is always 1 copy, whatever its rarity.
+export const RARITIES = Object.freeze(['Common', 'Rare', 'Epic', 'Legendary']);
+export const COPIES_BY_RARITY = Object.freeze({ Common: 3, Rare: 2, Epic: 1, Legendary: 1 });
+// 10 (stage U; new tiers in stage PT1, Elliott, 6 December 2026): an Item's rarity sets how long it stays (its Stock).
+export const STOCK_BY_RARITY = Object.freeze({ Common: 8, Rare: 5, Epic: 3 });
+export const ITEM_RARITIES = Object.freeze(Object.keys(STOCK_BY_RARITY));
 // The three phases while in Stock: Fresh Stock (the first 2 turns; 1 with Short Stock, 3 or 4 turns) at +50%, Market
 // Price between, Clearance (the last 2 turns; 1 with Short Stock) at −50%. Prices round down, and never below 1.
 export const MARKET_PHASES = Object.freeze({

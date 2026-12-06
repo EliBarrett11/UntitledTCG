@@ -39,10 +39,9 @@ During the Last Battle, all Renown earned is increased by half, rounded up (1 �
 ## 4. Decks and setup
 
 - **A deck is exactly 40 cards.**
-  - At most 2 copies of a card.
-  - A Legendary card: at most 1 copy (any number of different Legendaries).
-  - 0 to 3 Campaign cards, 1 copy each.
-  - Any number of Locations.
+  - **Rarity sets the copies:** every card has a rarity, Common, Rare, Epic or Legendary, shown by a gem at the bottom of its frame. A deck may hold at most 3 copies of a Common card, 2 of a Rare, 1 of an Epic and 1 of a Legendary. Locations follow the same rule. (Decided by Elliott, 6 December 2026; it was at most 2 copies of a card, and 1 of a Legendary.)
+  - 0 to 3 Campaign cards, 1 copy each, whatever their rarity.
+  - Any number of different cards.
   - **Each player plays a deck of their own,** built to these rules (stage L: chosen on match setup, and online by each player for themselves). "The first deck" is built in, and is the default; both players may play it.
 - **Setup:**
   1. Each player shuffles their deck into their Draw Pile, Campaign cards included.
@@ -264,7 +263,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).
 - **The Market:** one shared pool, starting with **one copy of every Item in the game**, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and **one Item on sale**, always shown with its **Stock**:
   - **Every Item has an equal chance** to come up, however many copies of it the pool holds. (Decided by Elliott, 29 November 2026.)
-  - **Rarity sets only how long it stays:** each Item has a rarity, separate from its price. Its **Stock** is the number of turns it stays on sale: Common 8, Uncommon 6, Rare 4, Epic 3. To start, each Item's rarity follows its price: 1 Gold Common, 2 Uncommon, 3 Rare, 4 Epic.
+  - **Rarity sets how long it stays:** an Item's rarity (section 4) is separate from its price. Its **Stock** is the number of turns it stays on sale: Common 8, Rare 5, Epic 3. (Approved by Elliott, 6 December 2026; it was Common 8, Uncommon 6, Rare 4, Epic 3.)
   - **Three phases while in Stock:**
     - **Fresh Stock** (the first 2 turns): price +50%, rounded down.
     - **Market Price** (the middle turns): the standard price.
@@ -605,8 +604,14 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 122. **Snikkit:** the AI already kept his Veil unless the blow paid (a defeat, a Triumph or the Warlord); no AI change was needed. His losses look like his 3/2 body being defeated once he has struck, a card question for the design chat, not the AI's.
 123. **The AI holds no card that draws or Foresees on summon for its Prime** (Posy): its cards help more now than its Prime's +1 Renown a Round later. Other cards still wait for their Prime when it's next Round.
 124. **The AI's Foresee keeps on top** what it could play next Round: a creature costing more than the next Round's Base Energy + 1 goes to the bottom (unless its Prime is next Round), and an Event counts like an Action.
+
+### Readings from stage PT1: need Elliott's approval
+
 125. **"Your first action of a Round"** is your first turn's action in that Round's Battle Phase. A React in the other player's turn, a Foresee or mulligan choice, or a Strat resolving isn't one. "Any other action" is anything else `legalActions` offers for that turn (an attack, a summon, a card played, an Item bought or used, a Location placed, a Campaign Order); if Retain is the only one, you may Pass. It applies to both players every Round, the Last Battle included.
 126. **Pace (stage PT1, part 3):** Normal is back to its times before stage FX1 (the effects at full length, the AI's pause 0.9 s); slow is 1.5× and fast 0.6× of Normal. The Round's phase banners, each draw, each summon and each Location placed are never grouped and last at least 0.6 s at Normal; cards drawn together fly into the hand one after another, 0.16 s apart, so each is seen landing.
+127. **The rarity of the cards outside decks** (stage PT1, part 5): docs/balance/rarity.json lists every deck card. A Legendary's own Location, never in a deck, is given its Legendary's rarity (Legendary), and a Campaign Creature shows its Campaign's gem. Neither changes a copy limit.
+128. **The deck builder's words** for a card over its limit name its rarity: "Night Raid: 3 copies, the most is 2 (a Rare card)"; a Campaign card still says "(a Campaign card)", since its limit is 1 whatever its rarity.
+129. **The gem's place:** on the frame's bottom edge, at the centre. A creature's speed chevrons and word moved up 8 px to make room; on a creature on the board the gem is a little larger, and on a wide Monster it sits on the bottom edge between the two kind icons.
 
 ### Open questions
 

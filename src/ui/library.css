@@ -200,3 +200,10 @@ body[data-lib-drag] .screen-library, body[data-lib-drag] .screen-library * { cur
 .lobby-btns .scr-btn { width: 264px; }
 /* A friend's deck is never shown: its side has the card back, at a Full card's size. */
 .setup-card .back-full { width: 340px; height: 476px; border-radius: 14px; box-shadow: 0 0 0 1px #050302, 0 18px 40px rgba(0, 0, 0, .7); }
+
+/* Stage PT1, part 5: the rarity on each Library card, and gems in the rarity filter's chips. */
+.lib-copies .lib-rar { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font: 600 11px/1 Cinzel, serif; letter-spacing: 1.5px; font-style: normal; }
+.lib-copies .rar-gem.lib-gem, .lf-chip .rar-gem.lf-gem { position: relative; display: inline-block; width: 15px; height: 13px; vertical-align: -2px; }
+.lf-chip .rar-gem.lf-gem { margin-right: 5px; }
+.lib-rar-common { color: #d6dce3; } .lib-rar-rare { color: #9cc6ff; } .lib-rar-epic { color: #d7aefc; } .lib-rar-legendary { color: #f3cf74; }
+.lib-copies.full .lib-rar { color: #241709; }

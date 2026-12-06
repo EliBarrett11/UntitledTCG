@@ -15,15 +15,15 @@ const refusing = { getItem: () => { throw new Error('denied'); }, setItem: () =>
 test('validation in plain words: the count, copies, a Legendary, Campaigns, a Location never in a deck, an unknown card', () => {
   assert.deepEqual(deckProblems(FIRST_DECK), []);
   assert.deepEqual(deckProblems(FIRST_DECK.slice(2)), ['38 of 40 cards']);
-  assert.deepEqual(deckProblems([...FIRST_DECK, 'firebolt']), ['41 of 40 cards', 'Firebolt: 3 copies, the most is 2']);
+  assert.deepEqual(deckProblems([...FIRST_DECK, 'night-raid']), ['41 of 40 cards', 'Night Raid: 3 copies, the most is 2 (a Rare card)']);
   const twoWyrms = [...FIRST_DECK.filter((id) => id !== 'rumour-of-treasure'), 'the-ashen-wyrm'];
-  assert.deepEqual(deckProblems(twoWyrms), ['The Ashen Wyrm: 2 copies, the most is 1 (a Legendary)']);
+  assert.deepEqual(deckProblems(twoWyrms), ['The Ashen Wyrm: 2 copies, the most is 1 (a Legendary card)']);
   const twoCampaigns = [...FIRST_DECK.filter((id) => id !== 'rumour-of-treasure'), 'lady-corwens-commission'];
   assert.deepEqual(deckProblems(twoCampaigns), ["Lady Corwen's Commission: 2 copies, the most is 1 (a Campaign card)"]);
   assert.deepEqual(deckProblems([...FIRST_DECK.slice(1), 'the-ashfall']), ["The Ashfall is The Ashen Wyrm's own Location, never in a deck"]);
   assert.deepEqual(deckProblems([...FIRST_DECK.slice(1), 'zz-nothing']), ['“zz-nothing” isn\'t a card in this game']);
   // (Each problem names its card, so the deck builder can mark it.)
-  assert.equal(deckIssues([...FIRST_DECK, 'firebolt']).find((x) => x.kind === 'copies').id, 'firebolt');
+  assert.equal(deckIssues([...FIRST_DECK, 'night-raid']).find((x) => x.kind === 'copies').id, 'night-raid');
 });
 
 test('deck lists: add and remove a copy, counts, the most copies, legal or not', () => {
@@ -37,7 +37,9 @@ test('deck lists: add and remove a copy, counts, the most copies, legal or not',
   assert.equal(copiesOf(fewer, 'firebolt'), 1);
   assert.equal(copiesOf(removeCopy(fewer, 'firebolt'), 'firebolt'), 0);
   assert.ok(!removeCopy(removeCopy(fewer, 'firebolt'), 'firebolt').some((x) => x.id === 'firebolt'), 'removing past 0 does nothing');
-  assert.equal(maxCopiesOf('firebolt'), 2);
+  assert.equal(maxCopiesOf('firebolt'), 3);   // Common
+  assert.equal(maxCopiesOf('night-raid'), 2);   // Rare
+  assert.equal(maxCopiesOf('scroll-of-recall'), 1);   // Epic
   assert.equal(maxCopiesOf('the-ashen-wyrm'), 1);
   assert.equal(maxCopiesOf('lady-corwens-commission'), 1);
   assert.equal(maxCopiesOf('the-ashfall'), 0);
