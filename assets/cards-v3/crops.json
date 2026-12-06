@@ -730,5 +730,65 @@
  },
  "lichlamp-mourner": {
   "cardX": 700
+ },
+ "warbanner-champion": {
+  "cardX": 880
+ },
+ "moonreed-songweaver": {
+  "cardX": 650
+ },
+ "moonreed-lyrist": {
+  "cardX": 700
+ },
+ "moonreed-loremaster": {
+  "cardX": 760
+ },
+ "warbanner-bodyguard": {
+  "cardX": 800
+ },
+ "brushfang-huntress": {
+  "cardX": 760
+ },
+ "warbanner-sworn-shield": {
+  "cardX": 820
+ },
+ "brushfang-prowler": {
+  "cardX": 760
+ },
+ "strangleroot": {
+  "cardX": 768
+ },
+ "manoeuvre": {
+  "cardX": 600
+ },
+ "brushfang-apex": {
+  "cardX": 740
+ },
+ "strangleroot-sapling": {
+  "cardX": 800
+ },
+ "strangleroot-ancient": {
+  "cardX": 770
+ },
+ "bright-omens": {
+  "cardX": 680
+ },
+ "raise-the-banners": {
+  "cardX": 768
+ },
+ "whispered-slander": {
+  "cardX": 700
+ },
+ "shoulder-charge": {
+  "cardX": 800
+ },
+ "the-drovers-road": {
+  "cardX": 700
+ },
+ "drillmasters-whistle": {
+  "cardX": 820
+ },
+ "fleetfoot-boots": {
+  "cardX": 760
  }
 }

@@ -32,3 +32,10 @@ The standards every new card is designed against. This is built up from the card
 **Effect identity across forms** (Elliott, 1 December 2026): every Character's effect identity is **established in its first form, developed in its second and mastered in its third**. Later forms add to the identity (a bigger number, a wider reach, a second effect that combines with it), never replace it. No form is only stats. The identity can be one effect that grows (Corvin's summon damage) or several that develop together.
 
 - **Effect identity applies to Monsters too** (Elliott, 1 December 2026): established in form 1, developed in form 2, mastered in form 3. Legendaries (one form) are exempt.
+
+- **Creature categories** (Elliott, 6 December 2026; the list from 4 December). Every category needs at least 8 creatures by 350 cards and about 20 by 1,000, and a few cards that name it.
+  - **Realms:** today's 10; by 1,000 cards add The Hollowdeep and The Skyreach Isles (12).
+  - **Races:** Human, Elf, Dwarf, Orc, Halfling, Gnome, Goblin, Tideborn and **Wildkin** (beast-folk, from Batch 3); by 1,000 add Stoneborn, Emberborn and Skyborn (12).
+  - **Classes:** today's 10; by 1,000 add Warden, Duelist, Merchant and Necromancer (14).
+  - **Monster Kinds:** Beast, Dragon, Undead, Elemental, Giant, Spirit, Horror, Construct and **Verdant** (living plants; replaces Treant); by 1,000 add Swarm, Fey and Leviathan (12).
+  - No more than this: deepen categories rather than add new ones.
