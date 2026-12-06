@@ -634,7 +634,7 @@ export function startApp(params) {
       B1_SCENES['b1-board']();
       const me = s.players[HUMAN];
       const c = cardAtRound('the-barrow-vigil', s.round, 'b1-vigil-card');
-      me.quests = [{ uid: 'quest-b1-vigil', cardUid: c.uid, id: 'the-barrow-vigil', name: c.name, quest: c.quest, progress: 2, complete: false }];
+      me.quests = [{ uid: 'quest-b1-vigil', cardUid: c.uid, id: 'the-barrow-vigil', name: c.name, quest: c.quest, progress: c.quest.need - 1, complete: false }];   // (one short, whatever its number)
       me.row[6] = null; me.row[7] = null;
       const prime = creatureAtLevel(cardDef('saltwhisper-tidecaller'), 7, 'b1-hand-neris');
       me.hand = [prime, ...me.hand.filter((c2) => c2.cardType !== 'Item').slice(0, 4)];
@@ -718,7 +718,7 @@ export function startApp(params) {
       for (const x of me.row) if (x) x.spent = true;
       s.locations = s.locations.filter((l) => l.legendaryUid);
       const c = cardAtRound('the-drowned-fleet', s.round, 'b2-fleet-card');
-      me.quests = [{ uid: 'quest-b2-fleet', cardUid: c.uid, id: 'the-drowned-fleet', name: c.name, quest: c.quest, progress: 2, complete: false }];
+      me.quests = [{ uid: 'quest-b2-fleet', cardUid: c.uid, id: 'the-drowned-fleet', name: c.name, quest: c.quest, progress: c.quest.need - 1, complete: false }];   // (one short, whatever its number)
       me.hand = [cardAtRound('ironroot-pass', s.round, 'b2-hand-pass'), ...me.hand.filter((c2) => c2.cardType !== 'Item' && c2.cardType !== 'Action').slice(0, 4)];
       syncBonuses(s);
       if (params.get('go')) {
@@ -785,7 +785,7 @@ export function startApp(params) {
       B2_SCENES['b2-board']();
       const me = s.players[HUMAN];
       const c = cardAtRound('the-realms-united', s.round, 'b3-realms-card');
-      me.quests = [{ uid: 'quest-b3-realms', cardUid: c.uid, id: 'the-realms-united', name: c.name, quest: c.quest, progress: 4, realms: ['The Crownlands', 'The Hearthvales', 'The Highpeaks', 'The Sunken Coast'], complete: false }];
+      me.quests = [{ uid: 'quest-b3-realms', cardUid: c.uid, id: 'the-realms-united', name: c.name, quest: c.quest, progress: c.quest.need - 1, realms: ['The Crownlands', 'The Hearthvales', 'The Highpeaks', 'The Sunken Coast', 'The Thornwood', 'The Red Steppe', 'The Barrowmoor', 'The Mistveil', 'The Emberwastes'].slice(0, c.quest.need - 1), complete: false }];   // (one Realm short, Kestra's Frostmarch the last)
       b3Hand(creatureAtLevel(cardDef('hoarfrost-mage'), 4, 'b3-hand-kestra'));
       b3Go(() => legalActions(s, HUMAN, 'summon').find((x) => x.uid === 'b3-hand-kestra' && x.space === 7));
     },
