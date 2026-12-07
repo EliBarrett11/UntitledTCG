@@ -33,3 +33,22 @@
 @keyframes protect-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes protect-flare { 0% { filter: brightness(2.2); } 100% { filter: none; } }
 body.low-motion .protect-arc { animation: none; }
+
+/* Moves: dust behind a shove; a pull's root-tendril. */
+.fx.move-dust { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(rgba(200,170,120,.75), rgba(160,130,90,0) 70%); pointer-events: none; }
+.fx.pull-tendril { height: 14px; margin-top: -7px; transform-origin: 0 50%; pointer-events: none; }
+.fx.pull-tendril i { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #3d2a14, #6b4a22 40%, #4f7a2a 75%, #8fbf4a);
+  box-shadow: 0 0 10px rgba(120,190,70,.6), inset 0 -3px 0 rgba(0,0,0,.35); }
+
+/* Hone: the hand card flashes (gold at its Prime). */
+.hone-flash { position: absolute; inset: 0; z-index: 40; border-radius: 10px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(170,220,255,.55), rgba(120,180,255,0) 70%); box-shadow: 0 0 0 2px rgba(160,210,255,.8), 0 0 24px rgba(140,200,255,.7); }
+.hone-flash.prime { background: radial-gradient(ellipse at 50% 30%, rgba(255,230,150,.7), rgba(255,200,90,0) 70%); box-shadow: 0 0 0 2px #ffd77a, 0 0 30px rgba(255,210,110,.85); }
+
+/* Might counted double: a gold banner glow on the creature. */
+.slot-card.banner-glow { box-shadow: 0 0 0 2px #ffd77a, 0 0 26px rgba(255,200,90,.8); transition: box-shadow .25s; }
+.might-hex.doubled span { color: #ffd77a; }
+.might-hex.doubled::after { content: '×2'; position: absolute; right: -14px; top: -6px; font-size: 11px; font-weight: 700; color: #ffd77a; text-shadow: 0 0 4px #000; }
+
+/* The Renown cut: violet smoke falling out of the ribbon. */
+.fx.cut-smoke { width: 46px; height: 46px; border-radius: 50%; pointer-events: none; background: radial-gradient(rgba(150,90,210,.8), rgba(90,40,150,0) 70%); filter: blur(1px); }

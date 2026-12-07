@@ -1,7 +1,7 @@
 // The board, drawn from the game state and the UI's own state (what's selected, what's highlighted).
 // It only draws: every action goes through src/ui/app.js, legalActions and applyAction.
 import { RULES, dominanceRenown } from '../engine/rules.js';
-import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword, isVeiled, besideOf, keywordAmount, protectedLanes } from '../engine/game.js';
+import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword, isVeiled, besideOf, keywordAmount, protectedLanes, mightDoubled } from '../engine/game.js';
 import { honedCard } from '../engine/cards.js';
 import { enemyBand, youPanel, energyPanel, column, fullLog } from './hud.js';
 import { renderCard, cardBack, STAR_PATH, renderWideToken, TOKEN_W, TOKEN_H, undyingReady } from './cards.js';
@@ -149,7 +149,9 @@ function row(s, who, ui) {
       ].join('');
       // (V5: its Might, shown while the pointer is over its Location's dominance line; none in the Wilds.)
       const mloc = s.lastBattle ? 'lb' : locationAt(s, lane)?.uid;
-      const hex = mloc ? `<div class="might-hex ${who === HUMAN ? 'you' : 'them'}" data-mloc="${esc(mloc)}"><span>${mightOf(c)}</span></div>` : '';
+      // (Stage NC3-1: its Might counted double at Dusk (Ghazra, Raise the Banners) shows doubled, marked ×2.)
+      const dbl = mloc && mightDoubled(s, who, lane);
+      const hex = mloc ? `<div class="might-hex ${who === HUMAN ? 'you' : 'them'}${dbl ? ' doubled' : ''}" data-mloc="${esc(mloc)}"><span>${mightOf(c) * (dbl ? 2 : 1)}</span></div>` : '';
       const face = span > 1 ? renderWideToken(c, span * LANE_W - 12, TOKEN_H, { live: true }) : renderCard(c, { size: 'token', live: true });
       const noTag = refuse ? '<div class="tag tag-shroud">SHROUD</div>' : '';
       body = `<div class="slot-card ${cls}${span > 1 ? ' wide' : ''}" data-who="${who}" data-space="${lane}" data-uid="${esc(c.uid)}" data-hover="board"${span > 1 ? ` style="width:${(span * LANE_W - 12).toFixed(1)}px"` : ''}>${tag}${face}${marks}${noTag}${hex}</div>`;

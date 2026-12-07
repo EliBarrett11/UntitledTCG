@@ -9,7 +9,7 @@
 import { renderCard, cardBack, TOKEN_W, TOKEN_H } from './cards.js';
 import { accentOf, esc, HUMAN, AI, artOf, tintOf, foe, foes } from './text.js';
 import { handLayout, LANE_W, HAND, tileArt, mapHtml } from './view.js';
-import { hasGuard, mightOf, opponentOf } from '../engine/game.js';
+import { hasGuard, mightOf, opponentOf, mightDoubled, lanesHere } from '../engine/game.js';
 import { runEffect, fadeRecent } from './vfx/runner.js';
 import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
@@ -218,7 +218,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         const c = st.players[who].row[lane];
         const el = cell(who, lane);
         if (!c || !el) continue;
-        items.push({ who, m: mightOf(c), at: box(el) });
+        items.push({ who, m: mightOf(c) * (mightDoubled(st, who, lane) ? 2 : 1), at: box(el) });
       }
     }
     if (!items.length) return;
@@ -1176,6 +1176,48 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           B('trigger', `${e.name}: +${e.amount} damage on this attack.`, async (ctx) => { await tag(ctx, `+${e.amount} DAMAGE`, where(e.who, e.space)); });
           break;
         }
+        // --- Stage NC3-1: position and Levels -------------------------------------------------------------
+        // A creature moves: a slide with a soft trail (a move), a shove (a push), a root-tendril tug (a pull), a hop
+        // (Nimble). The creature stands where it was until its beat (prepare holds a ghost there).
+        case 'moved': {
+          const who = e.how === 'push' ? 'is pushed' : e.how === 'pull' ? 'is pulled' : 'moves';
+          const say = `${e.by ? `${e.by}: ` : ''}${POSS[e.who]} ${e.name} ${who} from lane ${e.from + 1} to lane ${e.to + 1}${e.how === 'nimble' ? ' (Nimble)' : ''}.`;
+          B('trigger', say, (ctx) => moveBeat(ctx, e), (ctx) => moveBeat(ctx, e));
+          break;
+        }
+        case 'honed': {
+          B('trigger', `${e.by ? `${e.by}: ` : ''}${NAME[e.who]} Hones a card${e.who === HUMAN ? ` (${e.name}, Level ${e.from} to ${e.to}${e.prime ? ', its Prime' : ''})` : ''}.`, (ctx) => honeBeat(ctx, e));
+          break;
+        }
+        case 'nextPrime':
+          B('trigger', `${e.name}: ${POSS[e.who].toLowerCase()} next creature this Round counts as summoned at its Prime.`, async (ctx) => { await tag(ctx, 'NEXT SUMMON: PRIME', warlordEl(e.who) ? box(warlordEl(e.who)) : centre); });
+          break;
+        case 'countsAsPrime':
+          B('trigger', `${e.name} counts as summoned at its Prime.`, async (ctx) => { await tag(ctx, '★ COUNTS AS PRIME', where(e.who, e.space)); });
+          break;
+        case 'banners': {
+          B('trigger', `${e.name}: ${POSS[e.who].toLowerCase()} creatures' Might counts double there at Dusk${e.ties ? ', and ties go to them' : ''}.`, async (ctx) => {
+            const lanes = lanesHere(next, e.space);
+            await Promise.all([tag(ctx, e.ties ? 'MIGHT ×2 · TIES' : 'MIGHT ×2', where(e.who, e.space)), glowTokens(ctx, e.who, lanes, 'banner-glow', 1200)]);
+          });
+          break;
+        }
+        case 'renownCutSet': {
+          B('trigger', `${e.name}: at the next Dusk ${NAME[e.who]} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} less Renown from dominance.`, async (ctx) => {
+            const d = dialEl(e.who);
+            await Promise.all([smoke(ctx, d ? box(d) : centre, 0.7), ink(ctx, `−${e.amount} at Dusk`, d ? box(d) : centre, 'info')]);
+          });
+          break;
+        }
+        // The cut itself, at Dusk: violet smoke drops out of the Renown ribbon.
+        case 'renownCut': {
+          B('renown', `${NAME[e.who]} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} less Renown (${e.source}).`, async (ctx) => {
+            const d = dialEl(e.who);
+            const at = focus ?? centre;
+            await Promise.all([smoke(ctx, { cx: (at.cx + (d ? box(d).cx : at.cx)) / 2, cy: (at.cy + (d ? box(d).cy : at.cy)) / 2 }, 1), ink(ctx, `−${e.amount} Renown`, d ? box(d) : at, 'info')]);
+          });
+          break;
+        }
         case 'renown': {
           if (mergedRenown.has(ei)) break;
           const before = held.renown[e.who];
@@ -1663,6 +1705,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           if (rn && vfx?.on) { mergedRenown.add(ei + 1); rBefore = held.renown[e.who]; held.renown[e.who] += rn.amount; rAfter = held.renown[e.who]; }
           B('dominance', `${NAME[e.who]} ${e.who === HUMAN ? 'dominate' : 'dominates'} ${l?.name ?? 'a Location'}.`, async (ctx) => {
             if (!l) return;
+            doubledGlow(ctx, prev, l);
             await mightCount(ctx, prev, Array.from({ length: l.width }, (_, i) => l.start + i), l.uid);
             const a = cell(e.who, l.start); const b = cell(e.who, l.start + l.width - 1);
             if (!a || !b) return;
@@ -1673,6 +1716,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             await ctx.anim(el, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 900 });
           }, async (ctx) => {
             if (!l) return;
+            doubledGlow(ctx, prev, l);
             await mightCount(ctx, prev, Array.from({ length: l.width }, (_, i) => l.start + i), l.uid);
             const a = cell(e.who, l.start); const b = cell(e.who, l.start + l.width - 1);
             if (!a || !b) return;
@@ -1895,6 +1939,115 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     return ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%, 6px)' }, { opacity: 1, transform: 'translate(-50%, 0)', offset: 0.25 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 800 });
   }
 
+
+  // --- Stage NC3-1: moves, Hone, Might doubled, the Renown cut ------------------------------------------------------
+  let moveGhosts = new Map();
+  const where = (who, space) => { const el = cell(who, space); return el ? box(el) : centre; };
+  // The creature's ghost (as it was) goes from one space to the other; on its last move the real token shows.
+  async function moveBeat(ctx, e) {
+    const m = moveGhosts.get(e.uid);
+    const a = where(e.who, e.from); const b = where(e.who, e.to);
+    const low = settings().lowMotion;
+    const done = () => { if (!m) return; m.left -= 1; if (m.left <= 0) { m.g.remove(); if (m.t) m.t.style.opacity = ''; moveGhosts.delete(e.uid); } };
+    if (!m) { await tag(ctx, e.how === 'nimble' ? 'NIMBLE' : e.how.toUpperCase(), b); return; }
+    const x0 = m.dx; const x1 = m.dx + (b.cx - a.cx);
+    m.dx = x1;
+    const tr = (x, y = 0) => `${x.toFixed(1)}px ${y}px`;
+    const g = m.g;
+    if (low) { g.style.translate = tr(x1); await ctx.wait(120); done(); return; }
+    const runs = [];
+    if (e.how === 'push') {
+      runs.push(ctx.anim(g, [{ translate: tr(x0) }, { translate: tr(x0 - (x1 - x0) * 0.06), offset: 0.18 }, { translate: tr(x1 + (x1 - x0) * 0.08), offset: 0.7 }, { translate: tr(x1) }], { duration: 420, easing: 'ease-out', fill: 'forwards' }));
+      runs.push(dust(ctx, a, x1 > x0 ? -1 : 1));
+      runs.push(tag(ctx, 'PUSHED', b));
+    } else if (e.how === 'pull') {
+      const src = where(opponentOf(e.who), e.to);
+      const t = tendril(ctx, src, a);
+      await ctx.wait(220);
+      runs.push(t, ctx.anim(g, [{ translate: tr(x0) }, { translate: tr(x0 + (x1 - x0) * 0.1), offset: 0.15 }, { translate: tr(x1) }], { duration: 520, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }));
+      runs.push(tag(ctx, 'PULLED', b));
+    } else if (e.how === 'nimble') {
+      runs.push(ctx.anim(g, [{ translate: tr(x0) }, { translate: tr((x0 + x1) / 2, -46), offset: 0.5 }, { translate: tr(x1, 4), offset: 0.85 }, { translate: tr(x1) }], { duration: 460, easing: 'ease-in-out', fill: 'forwards' }));
+      runs.push(tag(ctx, 'NIMBLE', b));
+    } else {
+      // A slide with a soft trail: two fading copies follow it.
+      for (const [k, op] of [[1, 0.35], [2, 0.18]]) {
+        const c = g.cloneNode(true);
+        c.style.opacity = String(op); c.style.pointerEvents = 'none'; c.style.filter = 'blur(2px)';
+        g.parentNode.insertBefore(c, g);
+        runs.push(ctx.anim(c, [{ translate: tr(x0) }, { translate: tr(x1) }], { duration: 520, delay: 50 * k, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).then(() => c.remove()));
+      }
+      runs.push(ctx.anim(g, [{ translate: tr(x0) }, { translate: tr(x1) }], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }));
+    }
+    await Promise.all(runs);
+    g.style.translate = tr(x1);
+    done();
+  }
+  // Dust kicked up behind a shoved creature.
+  function dust(ctx, at, dir) {
+    const runs = [];
+    for (let i = 0; i < 6; i++) {
+      const el = add('', at.cx + dir * 20, (at.y ?? at.cy) + (at.h ?? 200) - 30, 'move-dust');
+      const dx = dir * (30 + Math.random() * 60); const dy = -10 - Math.random() * 30;
+      runs.push(ctx.anim(el, [{ opacity: 0.8, transform: 'translate(-50%,-50%) scale(.5)' }, { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) scale(1.6)` }], { duration: 600, delay: i * 30 }).then(() => el.remove()));
+    }
+    return Promise.all(runs);
+  }
+  // A root-tendril from the puller's space to the pulled creature: it lashes out, holds, and drags back.
+  function tendril(ctx, from, to) {
+    const len = Math.hypot(to.cx - from.cx, to.cy - from.cy);
+    const ang = (Math.atan2(to.cy - from.cy, to.cx - from.cx) * 180) / Math.PI;
+    const el = add('<i></i>', from.cx, from.cy, 'pull-tendril');
+    el.style.width = `${len.toFixed(0)}px`;
+    el.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+    return ctx.anim(el, [{ clipPath: 'inset(0 100% 0 0)', opacity: 1 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.3 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.55 }, { clipPath: 'inset(0 0 0 100%)', opacity: 0.6 }], { duration: 900, easing: 'ease-in-out' }).then(() => el.remove());
+  }
+  // Hone: the card flashes in the hand and its Level ticks over; gold at its Prime. (The other player's hand: a glint
+  // over its backs.)
+  async function honeBeat(ctx, e) {
+    if (e.who !== HUMAN) { await ink(ctx, 'HONED', foeHand(), 'info'); return; }
+    const hc = q(`.hand-card[data-uid="${CSS.escape(e.uid)}"]`);
+    if (!hc) return;
+    const lv = hc.querySelector('.cv-level span');
+    const cls = e.prime ? 'hone-flash prime' : 'hone-flash';
+    const flash = document.createElement('div');
+    flash.className = cls;
+    hc.appendChild(flash);
+    if (lv) lv.textContent = String(e.from);
+    const low = settings().lowMotion;
+    const runs = [ctx.anim(flash, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], { duration: low ? 300 : 800 }).then(() => flash.remove())];
+    await ctx.wait(low ? 0 : 240);
+    if (lv) {
+      lv.textContent = String(e.to);
+      if (!low) runs.push(ctx.anim(lv.parentElement, [{ transform: 'scale(1)', filter: 'none' }, { transform: 'scale(1.5)', filter: `brightness(2) drop-shadow(0 0 6px ${e.prime ? '#ffd27a' : '#9fd8ff'})`, offset: 0.35 }, { transform: 'scale(1)', filter: 'none' }], { duration: 520 }));
+    }
+    await Promise.all(runs);
+  }
+  // Glow on a side's tokens in some lanes for a moment (Raise the Banners).
+  function glowTokens(ctx, who, lanes, cls, ms) {
+    const els = lanes.map((l) => token(who, l)).filter(Boolean);
+    for (const t of els) t.classList.add(cls);
+    return ctx.wait(ms).then(() => { for (const t of els) t.classList.remove(cls); });
+  }
+  // At Dusk, a Location's creatures whose Might counts double glow gold with a banner while it's counted.
+  function doubledGlow(ctx, prev, l) {
+    for (const who of [HUMAN, AI]) {
+      const lanes = Array.from({ length: l.width }, (_, i) => l.start + i).filter((i) => prev.players[who].row[i] && mightDoubled(prev, who, i));
+      if (lanes.length) glowTokens(ctx, who, lanes, 'banner-glow', 1400);
+    }
+  }
+  // Violet smoke, falling (the Renown cut).
+  function smoke(ctx, at, k = 1) {
+    const runs = [];
+    const n = Math.round(9 * k);
+    for (let i = 0; i < n; i++) {
+      const el = add('', at.cx + (Math.random() - 0.5) * 60, at.cy, 'cut-smoke');
+      const dx = (Math.random() - 0.5) * 70; const dy = 60 + Math.random() * 90;
+      runs.push(ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 0.85, offset: 0.2 }, { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) scale(1.8)` }], { duration: settings().lowMotion ? 400 : 1100, delay: i * 50, easing: 'ease-in' }).then(() => el.remove()));
+    }
+    return Promise.all(runs);
+  }
+
   // --- Stage X3: what leaves the board leaves it in one continuous moment -----------------------------------------
   // The board is drawn from the new state before the beats play, so a Location that expires (or goes with its
   // Legendary, or is swept away by the Last Battle) would vanish at once, with its label, its dominance line and its
@@ -2038,6 +2191,16 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     // through the 'defeated' event.
     prevMapEl = null;
     holdBoard(prev, next, events);
+    // (Stage NC3-1: a creature that moves in this action stands where it was, as a ghost, until its move beat.)
+    for (const m of moveGhosts.values()) m.g.remove();
+    moveGhosts = new Map();
+    for (const e of events) {
+      if (e.type !== 'moved' || moveGhosts.has(e.uid) || prev.players[e.who].row[e.from]?.uid !== e.uid) continue;
+      const g = slotGhost(prev, e.who, e.from);
+      if (!g) continue;
+      const fin = next.players[e.who].row.findIndex((c) => c?.uid === e.uid);
+      moveGhosts.set(e.uid, { g, t: fin >= 0 ? token(e.who, fin) : null, dx: 0, left: events.filter((x) => x.type === 'moved' && x.uid === e.uid).length });
+    }
     readying = [];
     if (events.some((e) => e.type === 'dawn' && e.round > 1)) {
       for (const who of [HUMAN, AI]) next.players[who].row.forEach((c, lane) => {

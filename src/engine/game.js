@@ -1131,6 +1131,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
     if (o.op === 'renownCut') {
       const foe = opponentOf(ctx.who);
       s.players[foe].renownCut = (s.players[foe].renownCut ?? 0) + n;
+      s.players[foe].renownCutBy = ctx.name;
       emit(s, 'renownCutSet', { who: foe, by: ctx.who, amount: n, name: ctx.name });
       log(s, `${ctx.name}: at the next Dusk ${NAME[foe]} gains ${n} less Renown from dominance.`);
       continue;
@@ -1890,7 +1891,7 @@ export function gainRenown(s, who, base, kind, source) {
     amount -= cut;
     p.renownCut -= cut;
     emit(s, 'renownCut', { who, amount: cut, source });
-    log(s, `${NAME[who]} gains ${cut} less Renown for ${source} (Whispered Slander).`);
+    log(s, `${NAME[who]} gains ${cut} less Renown for ${source}${p.renownCutBy ? ` (${p.renownCutBy})` : ''}.`);
     if (amount <= 0) return;
   }
   p.renown += amount;
@@ -2164,7 +2165,7 @@ function duskAfterArrivals(s) {
     delete card.tempGuard;
   }
   // (Stage NC3-1: Raise the Banners lasts this Dusk; a Renown cut not used this Dusk is lost.)
-  for (const who of PLAYERS) { delete s.players[who].banners; delete s.players[who].renownCut; }
+  for (const who of PLAYERS) { delete s.players[who].banners; delete s.players[who].renownCut; delete s.players[who].renownCutBy; }
   // 6. Each player discards their hand, except Retained cards.
   for (const who of PLAYERS) {
     const p = s.players[who];
