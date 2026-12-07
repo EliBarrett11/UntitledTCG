@@ -1,5 +1,5 @@
 --- cl1old/src/ui/cards.js	2026-12-07 07:32:49.000000000 +0000
-+++ cl1prev/src/ui/cards.js	2026-12-07 15:10:56.541108922 +0000
++++ cl1prev/src/ui/cards.js	2026-12-07 15:15:17.358512944 +0000
 @@ -238,16 +238,42 @@
  const well = (cx, cy, r, ring, br) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0806" stroke="${br}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="none" stroke="${ring}" stroke-width="1" opacity=".8"/>`;
  
@@ -10,8 +10,9 @@
    const lt = attackKind === 'Martial' ? `M${L0},${y} H${L0 + TW - 16} L${L0 + TW},${y + 16} V${H - 7}` : `M${L0},${y} H${L0 + TW - 26} A26,26 0 0 1 ${L0 + TW},${y + 26} V${H - 7}`;
    let rt;
 -  if (guard === 'Shield') rt = `M${Rx},${y} H${Rx - TW + 26} L${Rx - TW + 26},${y + 12} L${Rx - TW + 13},${y + 12} L${Rx - TW},${y + 25} V${H - 7}`;
+-  else if (guard === 'Ward') rt = `M${Rx},${y} H${Rx - TW + 26} A26,26 0 0 1 ${Rx - TW},${y + 26} V${H - 7}`;
 +  if (guard === 'Shield') rt = `M${Rx},${y} H${Rx - TW + 16} L${Rx - TW},${y + 16} V${H - 7}`;
-   else if (guard === 'Ward') rt = `M${Rx},${y} H${Rx - TW + 26} A26,26 0 0 1 ${Rx - TW},${y + 26} V${H - 7}`;
++  else if (guard === 'Ward') rt = `M${Rx},${y} H${Rx - TW + 26} A26,26 0 0 0 ${Rx - TW},${y + 26} V${H - 7}`;
    else rt = `M${Rx},${y} H${Rx - TW + 10} Q${Rx - TW},${y} ${Rx - TW},${y + 10} V${H - 7}`;
    const fillL = `${lt} H${L0 + R - 4} Q${L0},${H - 7} ${L0},${H - 7 - R + 4} Z`;
    const fillR = `${rt} H${Rx - R + 4} Q${Rx},${H - 7} ${Rx},${H - 7 - R + 4} Z`;

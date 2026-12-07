@@ -28,7 +28,7 @@ Run it after NC3-1 and NC3-2.
    - **Martial:** the cut corner, as today.
    - **Shield:** the same cut corner, flipped (it replaces today's stepped notch).
    - **Arcane:** the rounded corner, as today.
-   - **Ward:** the same rounded corner, flipped, as today.
+   - **Ward:** the same rounded corner, flipped: it bulges outward like Arcane. (Today's Ward arc curves inward; fix it.)
    - **No guard:** the small rounded corner, as today.
 
    Wide tokens use the same five shapes on their tabs.
