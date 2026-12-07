@@ -83,7 +83,7 @@ export function rarityGem(r, cls, style = '') {
   const tip = r === 'Common' || r === 'Rare' || r === 'Epic' || r === 'Legendary' ? RARITY_TIPS[r] : r;
   const glint = r === 'Epic' || r === 'Legendary' ? '<path class="rar-glint" d="M7,1.2 L7.9,3.6 L10.3,4.5 L7.9,5.4 L7,7.8 L6.1,5.4 L3.7,4.5 L6.1,3.6Z" fill="#fff"/>' : '';
   // A brilliant cut seen from the front: the table and crown on top, the pavilion below, each facet its own shade.
-  return `<div class="rar-gem rar-${r.toLowerCase()} ${cls}" data-z="badge" data-rarity="${r}" title="${tip}" aria-label="${tip}"${style ? ` style="${style}"` : ''}>`
+  return `<div class="rar-gem rar-${r.toLowerCase()} ${cls}" data-z="badge" data-socket data-rarity="${r}" title="${tip}" aria-label="${tip}"${style ? ` style="${style}"` : ''}>`
     + `<svg viewBox="0 0 24 20" aria-hidden="true">`
     + `<path d="M6,1 H18 L23,7 L12,19 L1,7Z" fill="${lo}" stroke="#0b0806" stroke-width="1.6" stroke-linejoin="round"/>`
     + `<path d="M6,1 H18 L16,7 H8Z" fill="${hi}"/><path d="M6,1 L8,7 H1Z" fill="${mid}"/><path d="M18,1 L23,7 H16Z" fill="${mid}"/>`
@@ -350,7 +350,8 @@ function fullRules(c, opts, dense = false) {
       const need = c.quest.need;
       const done = opts.quest ? Math.min(opts.quest.progress, need) : 0;
       const lc = c.campaignCreature;
-      const dots = Array.from({ length: need }, (_, i) => `<span class="cv-dot${i < done ? ' on' : ''}"></span>`).join('');
+      // (A Quest of more than 10, like Deal 22 damage, shows a bar: 22 dots don't fit the card.)
+      const dots = need > 10 ? `<span class="cv-qbar"><span style="width:${Math.round((100 * done) / need)}%"></span></span>` : Array.from({ length: need }, (_, i) => `<span class="cv-dot${i < done ? ' on' : ''}"></span>`).join('');
       const art = artOf({ ...lc, cardType: lc.cardType ?? 'Character', campaignCreature: true });
       add(`<div class="cv-dots" data-z="text" aria-label="Quest ${done} of ${need}">${dots}<span class="cv-dash"></span><span class="cv-portrait" style="${art ? `background-image:url('${esc(art)}')` : ''}"></span></div>`, 0, 30);
       const small = `${done} OF ${need} · ${lc.name.toUpperCase()}`;
@@ -502,7 +503,7 @@ export function renderCard(c, opts = {}) {
     const sn = SPEEDN[c.speed] ?? 2;
     const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
     const cw = 9 * (sn - 1) + 8;
-    h += `<div class="cv-speed" data-z="badge" style="${token ? box(W / 2 - 50, H - 58, 100, 30) : box(W / 2 - 50, H - 52, 100, 32)}" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg>${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
+    h += `<div class="cv-speed" data-z="badge" style="${token ? box(W / 2 - 40, H - 58, 80, 30) : box(W / 2 - 40, H - 52, 80, 32)}" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg>${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
   } else {
     // The cost (or price) well, where the card type's outline seats it.
     // (Stage G: only cards that cost Energy show it, in a crystal; an Item's price is a gold coin. The Campaign's
