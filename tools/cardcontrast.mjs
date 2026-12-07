@@ -5,7 +5,10 @@
 // text: 24 px, or 18.7 px bold, as it shows). Badges in their own sockets (costs, Levels, stats) are not over the
 // art, so they aren't measured.
 //
-// Usage: node tools/cardcontrast.mjs [--all]   (--all lists every label's ratio, lowest first)
+// Stage CL1 (docs/83): with --tabs it measures the stat numbers over their tabs' five materials instead (Martial,
+// Arcane, Shield, Ward, no guard), at Full, Mini and Token size in the three board states and on wide tokens.
+//
+// Usage: node tools/cardcontrast.mjs [--all] [--tabs]   (--all lists every label's ratio, lowest first)
 // Needs Playwright with Chromium (a dev tool only; never a runtime dependency).
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -27,7 +30,30 @@ await page.evaluate(() => document.fonts.ready);
 await page.addStyleTag({ content: '*, *::before, *::after { animation-play-state: paused !important; transition: none !important; } .holo { display: none !important; }' });
 
 // The text that sits over the art: names, titles, type lines, rules, a token's keywords, the speed word.
-const SEL = '.cv-name, .cv-title, .cv-type, .cv-rules, .cv-tokkw, .cv-speed span, .cv-small';
+// (Stage CL1: with --tabs, the stat numbers over their tabs instead.)
+const TABS = process.argv.includes('--tabs');
+const SEL = TABS ? '.tab' : '.cv-name, .cv-title, .cv-type, .cv-rules, .cv-tokkw, .cv-speed span, .cv-small';
+if (TABS) {
+  // For each pairing of attack kind and guard, its first four creatures keep their cards (every size and state); the
+  // rest drop out of the measured set. Then every Monster's and Legendary's wide token is added.
+  await page.evaluate(async () => {
+    const { renderWideToken } = await import('./src/ui/cards.js');
+    const { allInstances } = await import('./src/ui/sheet.js');
+    const all = allInstances().filter((c) => c.cardType === 'Character' || c.cardType === 'Monster');
+    const kinds = (c) => `${c.attackKind === 'Arcane' ? 'Arcane' : 'Martial'}/${c.guard === 'Shield' || c.guard === 'Ward' ? c.guard : 'none'}`;
+    const per = {}; const keep = [];
+    for (const c of all) { const k = kinds(c); per[k] = (per[k] ?? 0) + 1; if (per[k] <= 4) keep.push(c.name); }
+    for (const cell of document.querySelectorAll('.sheet-cell')) {
+      const label = cell.querySelector('.sheet-label')?.textContent ?? '';
+      if (keep.some((nm) => label.startsWith(nm)) && cell.querySelector('.tab')) continue;
+      for (const h of cell.querySelectorAll('[data-sheet-card]')) delete h.dataset.sheetCard;
+    }
+    const box = document.createElement('div'); box.className = 'sheet-grid';
+    box.innerHTML = all.filter((c) => (c.width ?? 1) > 1).map((c, i) => `<div class="sheet-cell"><div class="sheet-label">${c.name} · L${c.level} · wide</div><div class="sheet-card" data-sheet-card data-size="wide" data-i="w${i}" style="position:relative;width:390px;height:230px">${renderWideToken({ ...c, currentHealth: c.health }, 390, 230, { live: true })}</div></div>`).join('');
+    document.body.appendChild(box);
+    await Promise.all([...document.images].map((im) => (im.complete ? null : new Promise((r) => { im.onload = r; im.onerror = r; }))));
+  });
+}
 const n = await page.$$eval('[data-sheet-card]', (els) => els.length);
 const results = [];
 for (let i = 0; i < n; i++) {
