@@ -81,8 +81,18 @@ If one of these truly needs a new texture, say so; otherwise build it from what 
 - **Audit:** the new cards' lines.
 - **The full suite.**
 
+## Lean checks for this stage (Elliott, 7 December 2026: a trial)
+Elliott has asked to try lighter checks on this stage only, to save time. This section replaces item 3 of CLAUDE.md's "Finishing a stage" for NC3-2. CLAUDE.md itself is unchanged.
+
+- **Run in full:** the full test suite, the audit, and the cardtext and cardcontrast checks.
+- **Layout:** run only the scenes that show something this stage added or changed. That means the new cards in hand, on the full card and on the board; the Saplings and Militia on the board; the Dispel, Close Ranks and Raze moments; Ketta in the Last Battle; and The Barrow Mounds. Run them at 1366×768 only, plus 1280×720 for any scene with a lot of text.
+- **Real input:** one realinput run that plays the new cards through real clicks. Skip the other real-input suites.
+- **Effects:** only the new effects listed in section 3.
+- **Failures that already happen on main** (from earlier build logs): note them and move on. Don't re-run them on main to compare unless this stage touched that area.
+- **The report:** say how long the stage took, and list which checks were skipped, so Elliott can judge the trial.
+
 ## 5. Finishing
-Follow CLAUDE.md's "Finishing a stage", with a build-log entry. The report should cover:
+Follow CLAUDE.md's "Finishing a stage" (with checks as in "Lean checks" above), with a build-log entry. The report should cover:
 - the readings needing Elliott's approval;
 - the audit lines;
 - screenshots:

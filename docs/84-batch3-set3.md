@@ -1,4 +1,4 @@
-# New Cards Batch 3, set 3 (proposal for Elliott's approval, 7 December 2026)
+# New Cards Batch 3, set 3 (approved by Elliott, 7 December 2026)
 
 Twelve new cards, which need 20 pictures (art prompts in `docs/85`). They fill the gaps still open after sets 1 and 2 (`docs/74`):
 - **The Round's rhythm:** something that pays you for Releasing cards, and On Retain.
@@ -125,3 +125,6 @@ Each card stands alone. Costs and stats follow the value model; every Level is w
   - Patient: +1, now 4;
   - On Retain: +1, now 2;
   - Conquest: +1, now 3.
+
+## 5. Effects note
+The **Grappling Hook's** pull uses the new texture `vfx-rope-hook` (in `assets/vfx/` and the manifest, 6 December 2026): the hook flies from its holder to the target, then the rope draws the target across. Every other effect in this set uses the existing kit.
