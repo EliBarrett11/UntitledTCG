@@ -1,4 +1,4 @@
-# Stage CL1: Attack, Health and held Items on creature cards (prompt)
+# Stage CL1: Attack, Health and held Items on creature cards (prompt) (ON HOLD: Elliott, 7 December 2026, skipped for now)
 
 Stage CL1. This comes from Elliott's play-test notes (7 December 2026): creature cards carry a lot of information, and Attack, Health and held Items need to be clearer.
 
