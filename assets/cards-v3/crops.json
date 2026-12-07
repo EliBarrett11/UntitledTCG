@@ -790,5 +790,74 @@
  },
  "fleetfoot-boots": {
   "cardX": 760
+ },
+ "heirloom-blade": {
+  "cardX": 768
+ },
+ "the-barrow-mounds": {
+  "cardX": 768
+ },
+ "hushwing-elder": {
+  "cardX": 768
+ },
+ "hushwing-owlet": {
+  "cardX": 720
+ },
+ "hushwing": {
+  "cardX": 768
+ },
+ "stand-fast": {
+  "cardX": 800
+ },
+ "brewmasters-stout": {
+  "cardX": 790
+ },
+ "call-the-militia": {
+  "cardX": 768
+ },
+ "raze": {
+  "cardX": 760
+ },
+ "close-ranks": {
+  "cardX": 768
+ },
+ "dispel": {
+  "cardX": 700
+ },
+ "bramblewick-grovemother": {
+  "cardX": 770
+ },
+ "bramblewick-gardener": {
+  "cardX": 790
+ },
+ "bramblewick-druid": {
+  "cardX": 790
+ },
+ "ashpot-plaguemaster": {
+  "cardX": 700
+ },
+ "ashpot-brewer": {
+  "cardX": 740
+ },
+ "ashpot-alchemist": {
+  "cardX": 800
+ },
+ "emberforge-ragelord": {
+  "cardX": 900
+ },
+ "emberforge-hothead": {
+  "cardX": 800
+ },
+ "emberforge-berserker": {
+  "cardX": 768
+ },
+ "sapling": {
+  "cardX": 1170,
+  "art": "bramblewick-druid",
+  "focusY": 0.72
+ },
+ "militia": {
+  "cardX": 420,
+  "art": "call-the-militia"
  }
 }

@@ -1,4 +1,4 @@
-# New Cards Batch 3, set 2 (proposal for Elliott's approval, 6 December 2026)
+# New Cards Batch 3, set 2 (approved by Elliott, 7 December 2026)
 
 Twelve new cards, which need 20 pictures (art prompts in `docs/81`). They aim at the remaining gaps in `docs/74`:
 - **Tokens** (creating creatures);
