@@ -966,6 +966,7 @@ export function startApp(params) {
       me.row[3] = { ...L('emberforge-berserker', 7, 'nc3b-ketta', { spent: false }), held: blade };
       me.row[4] = L('bramblewick-druid', 5, 'nc3b-bryony');
       me.exhaust = [{ position: 1, spentRound: s.round, recoversRound: s.round + 2 }, { position: 2, spentRound: s.round, recoversRound: s.round + 3 }];
+      me.exertMax = Math.max(me.exertMax ?? 0, 3);
       them.row[2] = L('hushwing', 6, 'nc3b-elder');
       them.row[5] = L('gloomfang-wolf', 4, 'nc3b-wolf');
     }),
