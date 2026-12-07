@@ -27,6 +27,8 @@ export const KEYWORDS = Object.freeze({
   overrun: Object.freeze({ name: 'Overrun', hasAmount: false, rule: 'When its attack defeats a creature, the damage left over goes to the enemy Warlord, and earns Renown as Warlord damage does.' }),
   shroud: Object.freeze({ name: 'Shroud', hasAmount: false, rule: 'Enemy Actions, Events and Items can\'t target it. Effects that don\'t target (for example "each enemy creature in a Location") still reach it.' }),
   siege: Object.freeze({ name: 'Siege', hasAmount: true, rule: 'It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun\'s leftover damage.' }),
+  // Stage NC3-1 (New Cards Batch 3, set 1, approved by Elliott, 6 December 2026; docs/77).
+  nimble: Object.freeze({ name: 'Nimble', hasAmount: false, rule: 'After its attack resolves, if it\'s still on the battlefield, its player may move it to an empty space beside it.' }),
 });
 
 // Approved trigger types (rulebook 12.2, Elliott, 13 November 2026). `on` is the engine's trigger point.
@@ -96,6 +98,17 @@ export const EFFECT_OPS = Object.freeze({
   stripGuard: 'It loses Shield and Ward until Dusk',
   noDamage: 'Your creature being attacked takes no damage from this attack',
   tempGuard: 'It has a guard (Shield or Ward) until Dusk',
+  // Stage NC3-1 (docs/77). Moving, pushing and pulling ask the player for a space as the effect resolves, where there's a
+  // choice (reading 130); so do Hone and "one of your creatures" (to: 'pickOwn').
+  move: 'Move it to an empty space on its side: where "beside" (beside it) or "any" (any empty space)',
+  moveOwn: 'Move up to N of your creatures to empty spaces on your side (count: N)',
+  push: 'Push it 1 lane, left or right on its side into an empty space (the pusher chooses)',
+  pull: 'Pull an enemy creature (up to N: count) to an empty space across from this creature',
+  hone: 'Hone N: a card in your hand is N Levels higher or lower this Round (count: up to that many cards; hand: "in your hand")',
+  nextPrime: 'The next creature you summon this Round counts as summoned at its Prime',
+  renownCut: 'At the next Dusk, the enemy gains N less Renown from dominance',
+  mightDouble: 'This Dusk, your creatures\' Might counts double in the chosen Location (ties: and ties there go to you)',
+  tempStats: '+A Attack and +H Health until Dusk (attack, health)',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -122,6 +135,8 @@ export const EFFECT_TARGETS = Object.freeze({
   rallied: 'the creature whose summoning set off this Rally',
   eachBeside: 'each of its owner\'s creatures beside it (as Inspire defines "beside")',
   besideChosen: 'each enemy creature beside the chosen creature',
+  // Stage NC3-1: one of your creatures, chosen as the effect resolves (Shoulder Charge's Adapt).
+  pickOwn: 'one of your creatures, chosen as the effect resolves',
 });
 
 // What a card asks you to choose when you play it.
@@ -152,7 +167,9 @@ export const TARGET_SPECS = Object.freeze({
   enemyUpTo5: 'an enemy creature of Level 5 or less',
   // Stage BP1b (Glass Veil's Strat).
   enemyUpTo6: 'an enemy creature of Level 6 or less',
+  // Stage NC3-1 (Drillmaster's Whistle): it needs a card in your hand that can be Honed; nothing is chosen with the play.
+  honeable: 'no target, but a card in your hand that can be Honed',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull']);

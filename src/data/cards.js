@@ -1346,7 +1346,7 @@ export const CARDS = [
     "guard": "Shield",
     "prime": 8,
     "traits": {
-      "kind": "Treant",
+      "kind": "Verdant",
       "realm": "The Thornwood"
     },
     "forms": [
@@ -3532,7 +3532,7 @@ export const CARDS = [
       "artFull": "assets/cards-v3/oakheart-the-grove-guardian.jpg",
       "cardX": 760,
       "traits": {
-        "kind": "Treant",
+        "kind": "Verdant",
         "realm": "The Thornwood"
       },
       "speed": "Slow",
@@ -9976,6 +9976,771 @@ export const CARDS = [
         "**On Summon:** +1 Attack to each of your other creatures. +1 Health to each of your other creatures."
       ]
     }
+  },
+  {
+    "id": "brushfang-huntress",
+    "cardType": "Character",
+    "rarity": "Rare",
+    "series": "Light",
+    "firstName": "Sarrow",
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 4,
+    "traits": {
+      "class": "Ranger",
+      "race": "Wildkin",
+      "realm": "The Thornwood"
+    },
+    "forms": [
+      {
+        "id": "brushfang-prowler",
+        "name": "Sarrow, the Brushfang Prowler",
+        "art": "assets/cards/brushfang-prowler.jpg",
+        "artFull": "assets/cards-v3/brushfang-prowler.jpg",
+        "cardX": 760,
+        "levels": {
+          "1": {
+            "attack": 2,
+            "health": 1,
+            "cost": 1
+          },
+          "2": {
+            "attack": 3,
+            "health": 2,
+            "cost": 2
+          }
+        },
+        "keywords": {
+          "nimble": true
+        },
+        "trigger": null,
+        "text": [
+          "Nimble"
+        ],
+        "firstName": "Sarrow",
+        "title": "the Brushfang Prowler"
+      },
+      {
+        "id": "brushfang-huntress",
+        "name": "Sarrow, the Brushfang Huntress",
+        "art": "assets/cards/brushfang-huntress.jpg",
+        "artFull": "assets/cards-v3/brushfang-huntress.jpg",
+        "cardX": 760,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 2,
+            "cost": 2
+          },
+          "4": {
+            "attack": 5,
+            "health": 3,
+            "cost": 3
+          }
+        },
+        "keywords": {
+          "nimble": true
+        },
+        "trigger": {
+          "on": "attack",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attackBonus",
+              "amount": 2,
+              "when": "targetAlone"
+            }
+          ]
+        },
+        "text": [
+          "Nimble",
+          "**On Attack:** If its target has no creature beside it, it deals +2 damage."
+        ],
+        "firstName": "Sarrow",
+        "title": "the Brushfang Huntress"
+      },
+      {
+        "id": "brushfang-apex",
+        "name": "Sarrow, the Brushfang Apex",
+        "art": "assets/cards/brushfang-apex.jpg",
+        "artFull": "assets/cards-v3/brushfang-apex.jpg",
+        "cardX": 740,
+        "levels": {
+          "5": {
+            "attack": 2,
+            "health": 2,
+            "cost": 3
+          },
+          "6": {
+            "attack": 4,
+            "health": 2,
+            "cost": 4
+          }
+        },
+        "keywords": {
+          "nimble": true
+        },
+        "trigger": {
+          "on": "attack",
+          "target": "none",
+          "ops": [
+            {
+              "op": "attackBonus",
+              "amount": 3,
+              "when": "targetAlone"
+            }
+          ]
+        },
+        "trigger2": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "push",
+              "to": "acrossEnemy"
+            }
+          ]
+        },
+        "text": [
+          "Nimble",
+          "**On Attack:** If its target has no creature beside it, it deals +3 damage.",
+          "**On Summon:** Push the enemy across from it 1 lane."
+        ],
+        "firstName": "Sarrow",
+        "title": "the Brushfang Apex"
+      }
+    ]
+  },
+  {
+    "id": "moonreed-songweaver",
+    "cardType": "Character",
+    "rarity": "Epic",
+    "series": "Light",
+    "firstName": "Lioren",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": "Ward",
+    "prime": 5,
+    "traits": {
+      "class": "Bard",
+      "race": "Elf",
+      "realm": "The Mistveil"
+    },
+    "forms": [
+      {
+        "id": "moonreed-lyrist",
+        "name": "Lioren, the Moonreed Lyrist",
+        "art": "assets/cards/moonreed-lyrist.jpg",
+        "artFull": "assets/cards-v3/moonreed-lyrist.jpg",
+        "cardX": 700,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 1,
+            "cost": 1
+          },
+          "2": {
+            "attack": 1,
+            "health": 1,
+            "cost": 1
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "hone",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "**On Summon:** Hone 1."
+        ],
+        "firstName": "Lioren",
+        "title": "the Moonreed Lyrist"
+      },
+      {
+        "id": "moonreed-songweaver",
+        "name": "Lioren, the Moonreed Songweaver",
+        "art": "assets/cards/moonreed-songweaver.jpg",
+        "artFull": "assets/cards-v3/moonreed-songweaver.jpg",
+        "cardX": 650,
+        "levels": {
+          "3": {
+            "attack": 1,
+            "health": 1,
+            "cost": 2
+          },
+          "4": {
+            "attack": 2,
+            "health": 2,
+            "cost": 3
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "hone",
+              "amount": 1,
+              "count": 2
+            }
+          ]
+        },
+        "text": [
+          "**On Summon:** Hone 1 to up to 2 cards."
+        ],
+        "firstName": "Lioren",
+        "title": "the Moonreed Songweaver"
+      },
+      {
+        "id": "moonreed-loremaster",
+        "name": "Lioren, the Moonreed Loremaster",
+        "art": "assets/cards/moonreed-loremaster.jpg",
+        "artFull": "assets/cards-v3/moonreed-loremaster.jpg",
+        "cardX": 760,
+        "levels": {
+          "5": {
+            "attack": 2,
+            "health": 2,
+            "cost": 3
+          },
+          "6": {
+            "attack": 2,
+            "health": 2,
+            "cost": 4
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "hone",
+              "amount": 1,
+              "count": 2
+            },
+            {
+              "op": "nextPrime"
+            }
+          ]
+        },
+        "text": [
+          "**On Summon:** Hone 1 to up to 2 cards. The next creature you summon this Round counts as summoned at its Prime."
+        ],
+        "firstName": "Lioren",
+        "title": "the Moonreed Loremaster"
+      }
+    ]
+  },
+  {
+    "id": "warbanner-champion",
+    "cardType": "Character",
+    "rarity": "Epic",
+    "series": "Mid",
+    "firstName": "Ghazra",
+    "speed": "Steady",
+    "attackKind": "Martial",
+    "guard": "Shield",
+    "prime": 5,
+    "traits": {
+      "class": "Fighter",
+      "race": "Orc",
+      "realm": "The Red Steppe"
+    },
+    "forms": [
+      {
+        "id": "warbanner-bodyguard",
+        "name": "Ghazra, the Warbanner Bodyguard",
+        "art": "assets/cards/warbanner-bodyguard.jpg",
+        "artFull": "assets/cards-v3/warbanner-bodyguard.jpg",
+        "cardX": 800,
+        "levels": {
+          "2": {
+            "attack": 2,
+            "health": 1,
+            "cost": 2
+          },
+          "3": {
+            "attack": 2,
+            "health": 1,
+            "cost": 2
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "protectWarlord": 1,
+        "text": [
+          "Enemy creatures within 1 lane of it can't attack your Warlord."
+        ],
+        "firstName": "Ghazra",
+        "title": "the Warbanner Bodyguard"
+      },
+      {
+        "id": "warbanner-champion",
+        "name": "Ghazra, the Warbanner Champion",
+        "art": "assets/cards/warbanner-champion.jpg",
+        "artFull": "assets/cards-v3/warbanner-champion.jpg",
+        "cardX": 880,
+        "levels": {
+          "4": {
+            "attack": 2,
+            "health": 1,
+            "cost": 3
+          },
+          "5": {
+            "attack": 2,
+            "health": 3,
+            "cost": 3
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "protectWarlord": 1,
+        "mightDouble": true,
+        "text": [
+          "Enemy creatures within 1 lane of it can't attack your Warlord.",
+          "Its Might counts double at Dusk."
+        ],
+        "firstName": "Ghazra",
+        "title": "the Warbanner Champion"
+      },
+      {
+        "id": "warbanner-sworn-shield",
+        "name": "Ghazra, the Warbanner Sworn Shield",
+        "art": "assets/cards/warbanner-sworn-shield.jpg",
+        "artFull": "assets/cards-v3/warbanner-sworn-shield.jpg",
+        "cardX": 820,
+        "levels": {
+          "6": {
+            "attack": 2,
+            "health": 2,
+            "cost": 4
+          },
+          "7": {
+            "attack": 3,
+            "health": 3,
+            "cost": 5
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "protectWarlord": 2,
+        "mightDouble": true,
+        "text": [
+          "Enemy creatures within 2 lanes of it can't attack your Warlord.",
+          "Its Might counts double at Dusk."
+        ],
+        "firstName": "Ghazra",
+        "title": "the Warbanner Sworn Shield"
+      }
+    ]
+  },
+  {
+    "id": "strangleroot",
+    "cardType": "Monster",
+    "rarity": "Rare",
+    "series": "Heavy",
+    "speed": "Slow",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 7,
+    "traits": {
+      "kind": "Verdant",
+      "realm": "The Sunken Coast"
+    },
+    "forms": [
+      {
+        "id": "strangleroot-sapling",
+        "name": "Strangleroot Sapling",
+        "art": "assets/cards/strangleroot-sapling.jpg",
+        "artFull": "assets/cards-v3/strangleroot-sapling.jpg",
+        "cardX": 800,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 2,
+            "cost": 1
+          },
+          "4": {
+            "attack": 2,
+            "health": 4,
+            "cost": 2
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "pull"
+            }
+          ]
+        },
+        "text": [
+          "Regrow 1",
+          "**On Summon:** Pull an enemy creature to an empty space across from it."
+        ]
+      },
+      {
+        "id": "strangleroot",
+        "name": "Strangleroot",
+        "art": "assets/cards/strangleroot.jpg",
+        "artFull": "assets/cards-v3/strangleroot.jpg",
+        "cardX": 768,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 5,
+            "cost": 3
+          },
+          "6": {
+            "attack": 4,
+            "health": 6,
+            "cost": 4
+          }
+        },
+        "keywords": {
+          "regrow": 1
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "pull"
+            }
+          ]
+        },
+        "rootsAcross": true,
+        "text": [
+          "Regrow 1",
+          "**On Summon:** Pull an enemy creature to an empty space across from it.",
+          "Enemy creatures across from it can't move."
+        ]
+      },
+      {
+        "id": "strangleroot-ancient",
+        "name": "Strangleroot Ancient",
+        "art": "assets/cards/strangleroot-ancient.jpg",
+        "artFull": "assets/cards-v3/strangleroot-ancient.jpg",
+        "cardX": 770,
+        "levels": {
+          "7": {
+            "attack": 5,
+            "health": 7,
+            "cost": 5
+          },
+          "8": {
+            "attack": 5,
+            "health": 7,
+            "cost": 6
+          }
+        },
+        "keywords": {
+          "regrow": 2
+        },
+        "trigger": {
+          "on": "summon",
+          "target": "none",
+          "ops": [
+            {
+              "op": "pull",
+              "count": 2
+            }
+          ]
+        },
+        "rootsAcross": true,
+        "text": [
+          "Regrow 2",
+          "**On Summon:** Pull up to 2 enemy creatures to empty spaces across from it.",
+          "Enemy creatures across from it can't move."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manoeuvre",
+    "cardType": "Action",
+    "rarity": "Rare",
+    "name": "Manoeuvre",
+    "art": "assets/cards/manoeuvre.jpg",
+    "artFull": "assets/cards-v3/manoeuvre.jpg",
+    "cardX": 600,
+    "modes": {
+      "react": {
+        "cost": 2,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "move",
+            "where": "beside"
+          },
+          {
+            "op": "cancel"
+          }
+        ],
+        "text": "Your creature being attacked moves to an empty space beside it. The attack does nothing."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "own",
+        "ops": [
+          {
+            "op": "move",
+            "where": "any"
+          },
+          {
+            "op": "activate"
+          },
+          {
+            "op": "tempAttack",
+            "amount": 2
+          }
+        ],
+        "text": "Move one of your creatures to any empty space on your side. Make it Active. +2 Attack until Dusk to it."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "none",
+        "ops": [
+          {
+            "op": "moveOwn",
+            "count": 3
+          },
+          {
+            "op": "tempStats",
+            "attack": 1,
+            "health": 1,
+            "to": "eachOwn"
+          }
+        ],
+        "text": "Move up to 3 of your creatures to empty spaces on your side. +1 Attack and +1 Health until Dusk to each of your creatures."
+      }
+    }
+  },
+  {
+    "id": "shoulder-charge",
+    "cardType": "Action",
+    "rarity": "Common",
+    "name": "Shoulder Charge",
+    "art": "assets/cards/shoulder-charge.jpg",
+    "artFull": "assets/cards-v3/shoulder-charge.jpg",
+    "cardX": 800,
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacker",
+        "ops": [
+          {
+            "op": "push"
+          }
+        ],
+        "text": "Push the attacker 1 lane."
+      },
+      "adapt": {
+        "cost": 1,
+        "target": "enemy",
+        "ops": [
+          {
+            "op": "push"
+          },
+          {
+            "op": "tempAttack",
+            "amount": 1,
+            "to": "pickOwn"
+          }
+        ],
+        "text": "Push an enemy creature 1 lane. +1 Attack until Dusk to one of your creatures."
+      },
+      "strat": {
+        "cost": 2,
+        "target": "enemyLocation",
+        "ops": [
+          {
+            "op": "push"
+          },
+          {
+            "op": "damage",
+            "amount": 1
+          }
+        ],
+        "text": "Push each enemy creature in a Location 1 lane. 1 damage to each of them."
+      }
+    }
+  },
+  {
+    "id": "bright-omens",
+    "cardType": "Event",
+    "rarity": "Rare",
+    "name": "Bright Omens",
+    "art": "assets/cards/bright-omens.jpg",
+    "artFull": "assets/cards-v3/bright-omens.jpg",
+    "cardX": 680,
+    "release": 1,
+    "target": "none",
+    "ops": [
+      {
+        "op": "hone",
+        "amount": 1,
+        "count": 2,
+        "hand": true
+      }
+    ],
+    "text": "Hone 1 to up to 2 cards in your hand.",
+    "favour": {
+      "condition": {
+        "class": [
+          "Bard",
+          "Seer"
+        ]
+      },
+      "conditionText": "a Bard or Seer",
+      "ops": [
+        {
+          "op": "hone",
+          "amount": 1,
+          "count": 3,
+          "hand": true
+        }
+      ],
+      "text": "Hone 1 to up to 3 cards in your hand."
+    }
+  },
+  {
+    "id": "whispered-slander",
+    "cardType": "Event",
+    "rarity": "Rare",
+    "name": "Whispered Slander",
+    "art": "assets/cards/whispered-slander.jpg",
+    "artFull": "assets/cards-v3/whispered-slander.jpg",
+    "cardX": 700,
+    "release": 1,
+    "target": "none",
+    "ops": [
+      {
+        "op": "renownCut",
+        "amount": 3
+      }
+    ],
+    "text": "At the next Dusk, the enemy gains 3 less Renown from dominance.",
+    "favour": {
+      "condition": {
+        "class": "Rogue"
+      },
+      "conditionText": "a Rogue",
+      "ops": [
+        {
+          "op": "renownCut",
+          "amount": 4
+        }
+      ],
+      "text": "At the next Dusk, the enemy gains 4 less Renown from dominance."
+    }
+  },
+  {
+    "id": "raise-the-banners",
+    "cardType": "Event",
+    "rarity": "Rare",
+    "name": "Raise the Banners",
+    "art": "assets/cards/raise-the-banners.jpg",
+    "artFull": "assets/cards-v3/raise-the-banners.jpg",
+    "cardX": 768,
+    "release": 1,
+    "target": "ownLocation",
+    "ops": [
+      {
+        "op": "mightDouble"
+      }
+    ],
+    "text": "This Dusk, your creatures' Might counts double in a Location.",
+    "favour": {
+      "condition": {
+        "class": "Fighter"
+      },
+      "conditionText": "a Fighter",
+      "ops": [
+        {
+          "op": "mightDouble",
+          "ties": true
+        }
+      ],
+      "text": "This Dusk, your creatures' Might counts double in a Location, and ties there go to you."
+    }
+  },
+  {
+    "id": "drillmasters-whistle",
+    "cardType": "Item",
+    "rarity": "Common",
+    "name": "Drillmaster's Whistle",
+    "art": "assets/cards/drillmasters-whistle.jpg",
+    "artFull": "assets/cards-v3/drillmasters-whistle.jpg",
+    "cardX": 820,
+    "price": 2,
+    "kind": "Consumed",
+    "target": "honeable",
+    "ops": [
+      {
+        "op": "hone",
+        "amount": 2,
+        "hand": true
+      }
+    ],
+    "text": "Hone 2 to a card in your hand."
+  },
+  {
+    "id": "fleetfoot-boots",
+    "cardType": "Item",
+    "rarity": "Common",
+    "name": "Fleetfoot Boots",
+    "art": "assets/cards/fleetfoot-boots.jpg",
+    "artFull": "assets/cards-v3/fleetfoot-boots.jpg",
+    "cardX": 760,
+    "price": 1,
+    "kind": "Held",
+    "ops": [
+      {
+        "op": "health",
+        "amount": 1
+      },
+      {
+        "op": "keyword",
+        "keyword": "nimble"
+      }
+    ],
+    "text": "+1 Health. Nimble."
+  },
+  {
+    "id": "the-drovers-road",
+    "cardType": "Location",
+    "rarity": "Common",
+    "name": "The Drovers' Road",
+    "art": "assets/cards/the-drovers-road.jpg",
+    "artFull": "assets/cards-v3/the-drovers-road.jpg",
+    "cardX": 700,
+    "tileX": 700,
+    "tileY": 340,
+    "width": 4,
+    "rounds": 4,
+    "passive": {
+      "ops": [
+        {
+          "op": "keyword",
+          "keyword": "nimble"
+        }
+      ]
+    },
+    "text": "Creatures here have Nimble."
   }
 ];
 

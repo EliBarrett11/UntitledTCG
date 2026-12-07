@@ -112,7 +112,8 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 - **Traits:** every Character has a Class and a Race. Traits carry no rules of their own until a keyword, trigger or effect refers to them.
 - **Affiliations** (New Cards Batch 1, approved by Elliott, 23 November 2026): a card's ancestry (its Race), class, Monster kind and Realm. A card that names a group ("Rally (Fighter)", "your other Orcs", a Favour) means a creature with that affiliation.
 - **Realm replaces Home Group** (decided by Elliott, 29 November 2026): every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm. Realm is the category Characters and Monsters share. Realms never limit a new Monster's design: a Monster is designed first, on its own merits, and then given the Realm it fits best.
-  - **Monster kinds** so far: Beast, Construct, Dragon, Elemental, Giant, Horror, Spirit, Treant and Undead. **Construct** (stage B2; the Cogforged, the first): built war engines rather than living things. Like every kind, it carries no rules of its own until a card names it.
+  - **Monster kinds** so far: Beast, Construct, Dragon, Elemental, Giant, Horror, Spirit, Undead and Verdant. **Construct** (stage B2; the Cogforged, the first): built war engines rather than living things. **Verdant** (stage NC3-1, approved by Elliott, 6 December 2026): living plants; it replaces Treant (the Mossback Ancient and Oakheart are Verdant). Like every kind, it carries no rules of its own until a card names it.
+  - **Ancestries** (Races) so far: Dwarf, Elf, Gnome, Goblin, Halfling, Human, Orc, Tideborn and **Wildkin** (stage NC3-1, approved by Elliott, 6 December 2026: beast-folk).
   - **The Realms** (approved by Elliott for V1, 29 November 2026; docs/41 section 3): The Crownlands, The Hearthvales, The Thornwood, The Mistveil, The Highpeaks, The Red Steppe, The Barrowmoor, The Emberwastes, The Frostmarch and The Sunken Coast. Campaign Creatures have a Realm too.
 - **Stats:**
   - **Attack:** the damage it deals.
@@ -323,6 +324,7 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **Overrun** | When its attack defeats a creature, the damage left over goes to the enemy Warlord, and earns Renown as Warlord damage does. (Approved by Elliott, 30 November 2026.) |
 | **Shroud** | Enemy Actions, Events and Items can't target it. Effects that don't target (for example "each enemy creature in a Location") still reach it. (Approved by Elliott, 30 November 2026.) |
 | **Siege X** | It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun's leftover damage. (Approved by Elliott, 30 November 2026.) |
+| **Nimble** | After its attack resolves, if it's still on the battlefield, its player may move it to an empty space beside it. (Approved by Elliott, 6 December 2026, docs/77.) |
 
 **Drain can heal your Warlord** (Hester's Prime, approved by Elliott, 30 November 2026): "heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.
 
@@ -355,6 +357,17 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 - **Loses Shield and Ward until Dusk:** the creature has no guard until Dusk.
 - **Takes no damage from this attack** (Sanctuary's React): the attack happens, and the attacker still takes any damage it would (hitting back, Riposte), but your creature takes none.
 - **Heal fully:** heal up to the creature's full Health.
+
+**Position and Levels** (New Cards Batch 3, set 1, approved by Elliott, 6 December 2026; docs/77):
+- **Moving a creature:** it moves to an empty space **on its own side**. A Monster needs 2 adjacent empty spaces. It keeps its damage, its Active or Spent state, its Items and every effect on it; nothing triggers On Summon; it counts as being in whatever Location its new space is in.
+- **Push 1 lane:** the creature moves 1 lane left or right on its own side, into an empty space; the pushing player chooses the side. If neither space is empty, it doesn't move. Pushing doesn't stop an attack already declared.
+- **Pull to across from it:** the enemy creature moves, on its own side, to the empty space across from this creature (for a Monster, either of its 2 lanes). If there's none, nothing happens.
+- **Can't move:** no effect can move these creatures, their own player's included ("Enemy creatures across from it can't move").
+- **Hone N:** choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime.
+- **"Counts as summoned at its Prime":** it gives the Prime summon's +1 Renown and turns on its "Prime:" lines. Its stats stay those of its Level.
+- **"Its Might counts double at Dusk":** its Might is doubled for dominance only.
+- **"Enemy creatures within N lanes of it can't attack your Warlord":** enemy creatures in its own lane and up to N lanes either side, while it's on the battlefield (Active or Spent).
+- **"Gains N less Renown from dominance at the next Dusk":** that Dusk's dominance Renown is reduced, never below 0. The cut applies after the Last Battle's increase.
 
 ### 12.3 When triggers happen at the same moment (stage N)
 
@@ -612,6 +625,24 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 127. **The rarity of the cards outside decks** (stage PT1, part 5): docs/balance/rarity.json lists every deck card. A Legendary's own Location, never in a deck, is given its Legendary's rarity (Legendary), and a Campaign Creature shows its Campaign's gem. Neither changes a copy limit.
 128. **The deck builder's words** for a card over its limit name its rarity: "Night Raid: 3 copies, the most is 2 (a Rare card)"; a Campaign card still says "(a Campaign card)", since its limit is 1 whatever its rarity.
 129. **The gem's place:** on the frame's bottom edge, at the centre. A creature's speed chevrons and word moved up 8 px to make room; on a creature on the board the gem is a little larger, and on a wide Monster it sits on the bottom edge between the two kind icons.
+
+### Readings from stage NC3-1 (New Cards Batch 3, set 1): need Elliott's approval
+
+130. **The choice of space is made as the effect resolves,** by the player whose effect it is (for Nimble, the creature's player): which side a push goes, which space a pull or a move goes to, and, for a pull, which enemy creature. Where only one space is possible there's no choice. An On Summon that pulls or pushes doesn't ask for a target with the Summon action; with nothing it can move, it does nothing.
+131. **"Beside it" for a move** (Nimble, Manoeuvre's React) is the space next to it on either side, as for Inspire. A Monster moves 1 lane over, so it needs the lane beyond its end to be empty; this is also how a Monster is pushed. A move to "any empty space" or a pull places a Monster on 2 adjacent empty spaces (spaces it already stands on count as empty).
+132. **A move never splits a Monster across two Locations,** as a Location is never placed over one lane of a Monster (stage U). A space that would split it isn't offered.
+133. **Moving keeps everything** (reading 1 of docs/77): the attack or effect that chose it still follows it. An attack whose attacker was pushed resolves from its new space; if its target is now guarded or protected from there, it fizzles like any attack whose target becomes guarded.
+134. **Pull: "an enemy creature"** is any enemy creature that has an empty space across from this one to go to (a Monster pulled needs both its lanes empty, one of them across from this creature). "Up to 2" picks them one at a time, and you may stop after the first. A pulled creature that can't move ("can't move") can't be chosen.
+135. **Hone N moves the Level exactly N** up or down; a direction that would leave the series' Levels isn't offered (a Level 6 Light card can only be Honed down). Only creature cards in your hand can be Honed (not Legendary cards, which have one Level, nor Campaign rewards). "Up to 2 cards" means 2 different cards, chosen one at a time; you may stop. "Hone 1" on one card must be used if a card can take it.
+136. **A Honed card** shows its new Level, form, cost and stage in the hand until Dawn, when cards in hand take the new Round's Level again (so Retaining a Honed card doesn't keep the Hone).
+137. **"The next creature you summon this Round counts as summoned at its Prime"** applies to your next creature summoned this Round, whatever its stage; if it's already at its Prime it gains nothing more, and the effect is used up. A Campaign Creature arriving from a Quest isn't summoned from the hand and doesn't use it.
+138. **Might counted double** (the Champion's line, Raise the Banners) only changes which side dominates: Renown for dominating is the Location's usual amount. The Last Battle counts as one Location. Two doublings on one creature still double it once.
+139. **"Ties there go to you"** (Raise the Banners' Favour): a tie in Might there makes you dominant, if you have a creature there. If both players have it, a tie stays a tie.
+140. **Warlord protection counts the lanes between them:** an attacker is covered if any lane it stands in is within N lanes of a lane the protector stands in. It covers the Warlord only; the protector's own Shield works as usual. An attack refused this way shows "Protected by Ghazra" while targeting.
+141. **The Renown cut** (Whispered Slander) applies to the next Dusk's dominance Renown, the Last Battle's included, taken from the first dominance Renown that player gains that Dusk and then the next, until used up; what isn't used is lost after that Dusk. Two cuts add up.
+142. **Sarrow's "no creature beside it"** looks at the target's side as Inspire does; it never applies to an attack on the Warlord.
+143. **Raise the Banners' "a Location"** is a Location where you have a creature (in the Last Battle, the whole battlefield). It lasts until the end of this Dusk.
+144. **Shoulder Charge's Adapt** pushes the chosen enemy creature, then you choose one of your creatures for the +1 Attack as it resolves. Its Strat pushes each enemy creature in the Location left to right, then deals 1 damage to each creature it pushed or tried to push.
 
 ### Open questions
 

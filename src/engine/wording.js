@@ -63,6 +63,8 @@ const TO = {
   rallied: 'that creature',
   eachBeside: 'each creature beside it',
   besideChosen: 'each enemy creature beside it',
+  // Stage NC3-1 (Shoulder Charge's Adapt: chosen as it resolves).
+  pickOwn: 'one of your creatures',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
@@ -72,7 +74,8 @@ const who = (o, spec, ctx = {}) => {
   const to = o.to ?? 'chosen';
   if (to === 'chosen') {
     if (!CHOSEN[spec]) throw new Error(`No wording for a chosen target "${spec}"`);
-    if (ctx.named) return AREA_SPECS.has(spec) ? 'them' : 'it';
+    // (Stage NC3-1: after a push, the creatures pushed may have left the Location: "each of them".)
+    if (ctx.named) return AREA_SPECS.has(spec) ? (ctx.moved ? 'each of them' : 'them') : 'it';
     return CHOSEN[spec];
   }
   if (!TO[to]) throw new Error(`No wording for target "${to}"`);
@@ -89,6 +92,8 @@ const signed = (n) => (n < 0 ? `\u2212${-n}` : `+${n}`);
 const WHEN = {
   targetSpent: 'if its target is Spent',
   targetWarlord: 'if it attacks the enemy Warlord',
+  // Stage NC3-1 (Sarrow).
+  targetAlone: 'if its target has no creature beside it',
 };
 
 // One op as a clause (no capital, no full stop).
@@ -132,6 +137,16 @@ export function opClause(o, spec = 'none', ctx = {}) {
       if (!WHEN[o.when]) throw new Error(`No wording for an attack bonus "${o.when}"`);
       return `${WHEN[o.when]}, it deals +${n} damage`;
     }
+    // Stage NC3-1 (docs/77): moving, pushing, pulling, Hone, and the dominance effects.
+    case 'move': return o.where === 'beside' ? `${w()} moves to an empty space beside it` : `move ${w()} to any empty space on your side`;
+    case 'moveOwn': return `move up to ${o.count} of your creatures to empty spaces on your side`;
+    case 'push': return `push ${w()} 1 lane`;
+    case 'pull': return (o.count ?? 1) > 1 ? `pull up to ${o.count} enemy creatures to empty spaces across from it` : 'pull an enemy creature to an empty space across from it';
+    case 'hone': return `Hone ${n}${(o.count ?? 1) > 1 ? ` to up to ${o.count} cards` : o.hand ? ' to a card' : ''}${o.hand ? ' in your hand' : ''}`;
+    case 'nextPrime': return 'the next creature you summon this Round counts as summoned at its Prime';
+    case 'renownCut': return `at the next Dusk, the enemy gains ${n} less Renown from dominance`;
+    case 'mightDouble': return `this Dusk, your creatures' Might counts double in a Location${o.ties ? ', and ties there go to you' : ''}`;
+    case 'tempStats': return `${signed(o.attack)} Attack and ${signed(o.health)} Health until Dusk to ${w()}`;
     default: throw new Error(`No wording for op "${o.op}"`);
   }
 }
@@ -139,9 +154,11 @@ export function opClause(o, spec = 'none', ctx = {}) {
 // An effect: one sentence per op. (point: the trigger it belongs to, if any.)
 export function effectText(ops, spec = 'none', point = null) {
   let named = false;
+  let moved = false;
   return ops.map((o) => {
-    const line = sentence(opClause(o, spec, { named, point }));
-    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage'].includes(o.op)) named = true;
+    const line = sentence(opClause(o, spec, { named, point, moved }));
+    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble'].includes(o.op)) named = true;
+    if (o.op === 'push' || o.op === 'move') moved = true;
     return line;
   }).join(' ');
 }
@@ -200,6 +217,14 @@ function primeExtras(prime, trigger, standing = {}) {
   }
   return out;
 }
+// Stage NC3-1: a form's standing lines: Warlord protection, Might counted double, "can't move" across from it.
+export function standingLines(standing = {}) {
+  const out = [];
+  if (standing?.protectWarlord) out.push(`Enemy creatures within ${plural(standing.protectWarlord, 'lane')} of it can't attack your Warlord.`);
+  if (standing?.mightDouble) out.push('Its Might counts double at Dusk.');
+  if (standing?.rootsAcross) out.push("Enemy creatures across from it can't move.");
+  return out;
+}
 // A creature form's lines at a Level: its keywords, then its trigger (a Level may change the trigger), then its
 // "Prime:" abilities (stage N): Prime keywords ("**Prime:** Ambush"), a Prime trigger, and "**Prime:** Choose both".
 export function creatureLines(keywords = {}, trigger = null, prime = null, trigger2 = null, standing = {}) {
@@ -212,6 +237,8 @@ export function creatureLines(keywords = {}, trigger = null, prime = null, trigg
     ...(trigger2 ? [triggerLine(trigger2)] : []),
     ...Object.entries(prime?.keywords ?? {}).map(([k, v]) => `**${PRIME_PREFIX}:** ${keywordLine(k, v)}`),
     ...(prime?.trigger ? [triggerLine(prime.trigger, true)] : []),
+    // (Stage NC3-1: Ghazra's and the Strangleroot's standing lines, after its triggers.)
+    ...standingLines(standing),
     ...(prime?.chooseBoth ? [`**${PRIME_PREFIX}:** Choose both`] : []),
     ...primeExtras(prime, trigger, standing),
   ];

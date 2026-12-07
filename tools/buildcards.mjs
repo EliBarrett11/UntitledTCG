@@ -110,6 +110,9 @@ export function validate(data) {
 // A Level with lines of its own: its own trigger, or (stage N) "Prime:" lines at the Prime Level.
 const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime || e.inspireHealth);
 
+// A form's standing lines (stage B3's Brakka; stage NC3-1's Ghazra and Strangleroot).
+const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross });
+
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {
   switch (c.cardType) {
@@ -117,8 +120,8 @@ export function generateText(c) {
       return {
         forms: c.forms.map((f) => ({
           id: f.id,
-          text: creatureLines(f.keywords, f.trigger, f.prime, f.trigger2, { inspireHealth: f.inspireHealth }),
-          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime, e.trigger2 ?? f.trigger2, { inspireHealth: e.inspireHealth ?? f.inspireHealth })])),
+          text: creatureLines(f.keywords, f.trigger, f.prime, f.trigger2, standingOf(f)),
+          levels: Object.fromEntries(Object.entries(f.levels).filter(([, e]) => hasOwnLines(e)).map(([lv, e]) => [lv, creatureLines(f.keywords, e.trigger ?? f.trigger, e.prime ?? f.prime, e.trigger2 ?? f.trigger2, { ...standingOf(f), inspireHealth: e.inspireHealth ?? f.inspireHealth })])),
         })),
       };
     case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, modeText(x)])) };
