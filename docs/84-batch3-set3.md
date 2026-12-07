@@ -1,4 +1,4 @@
-# New Cards Batch 3, set 3 (proposal for Elliott's approval, 7 December 2026)
+# New Cards Batch 3, set 3 (approved by Elliott, 7 December 2026)
 
 Twelve new cards, which need 20 pictures (art prompts in `docs/85`). They fill the gaps still open after sets 1 and 2 (`docs/74`):
 - **The Round's rhythm:** something that pays you for Releasing cards, and On Retain.

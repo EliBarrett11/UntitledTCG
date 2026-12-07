@@ -1,863 +1,923 @@
 {
- "deepforge-priest": {
-  "cardX": 700
- },
- "oathsworn-captain": {
-  "cardX": 800
- },
- "gloomfang-wolf": {
-  "cardX": 900
- },
- "ashen-spire-apprentice": {
-  "cardX": 640
- },
- "archmagus-of-the-ashen-spire": {
-  "cardX": 740
- },
- "deepforge-high-priest": {
-  "cardX": 700
- },
- "deepforge-acolyte": {
-  "cardX": 720
- },
- "duskmere-sibyl": {
-  "cardX": 760
- },
- "duskmere-novice": {
-  "cardX": 760
- },
- "duskmere-oracle": {
-  "cardX": 700
- },
- "thornwood-scout": {
-  "cardX": 700
- },
- "hollowfoot-cutpurse": {
-  "cardX": 640
- },
- "hollowfoot-fence": {
-  "cardX": 680
- },
- "cinderwick-adept": {
-  "cardX": 720
- },
- "ironhide-champion": {
-  "cardX": 760
- },
- "lady-corwens-commission": {
-  "cardX": 760
- },
- "thornwood-warden": {
-  "cardX": 720
- },
- "ironhide-brawler": {
-  "cardX": 760
- },
- "ironhide-warchief": {
-  "cardX": 760
- },
- "oathsworn-recruit": {
-  "cardX": 720
- },
- "hollowfoot-knifemaster": {
-  "cardX": 680
- },
- "oathsworn-veteran": {
-  "cardX": 760
- },
- "spire-magus": {
-  "cardX": 720
- },
- "thornwood-pathfinder": {
-  "cardX": 720
- },
- "aldric-the-unbroken": {
-  "cardX": 760
- },
- "cinderwick-prodigy": {
-  "cardX": 720
- },
- "cinderwick-hermit": {
-  "cardX": 700
- },
- "ironroot-pass": {
-  "cardX": 700
- },
- "elder-stonehide": {
-  "cardX": 860
- },
- "mossback-ancient": {
-  "cardX": 860
- },
- "the-ashen-wyrm": {
-  "cardX": 740
- },
- "gloomfang-whelp": {
-  "cardX": 820
- },
- "barrow-wisp": {
-  "cardX": 640
- },
- "gloomfang-alpha": {
-  "cardX": 760
- },
- "mossback-treant": {
-  "cardX": 780
- },
- "mossback-sapling": {
-  "cardX": 700
- },
- "barrow-lord": {
-  "cardX": 760
- },
- "stonehide-basilisk": {
-  "cardX": 800
- },
- "barrow-shade": {
-  "cardX": 700
- },
- "mistveil-marshes": {
-  "cardX": 820
- },
- "emberfall-ruins": {
-  "cardX": 700
- },
- "tower-shield": {
-  "cardX": 740
- },
- "flask-of-wildfire": {
-  "cardX": 800
- },
- "runed-blade": {
-  "cardX": 900
- },
- "draught-of-vigour": {
-  "cardX": 720
- },
- "healers-salve": {
-  "cardX": 800
- },
- "desperate-gambit": {
-  "cardX": 740
- },
- "mending-prayer": {
-  "cardX": 720
- },
- "call-to-arms": {
-  "cardX": 820
- },
- "rumour-of-treasure": {
-  "cardX": 820
- },
- "night-raid": {
-  "cardX": 700
- },
- "parry": {
-  "cardX": 720
- },
- "firebolt": {
-  "cardX": 700
- },
- "stonehide-hatchling": {
-  "cardX": 820
- },
- "mirefang-stalker": {
-  "cardX": 760
- },
- "stonewatch-thane": {
-  "cardX": 790
- },
- "stonewatch-warden": {
-  "cardX": 820
- },
- "lanternhall-loremaster": {
-  "cardX": 760
- },
- "stonewatch-bulwark": {
-  "cardX": 880
- },
- "lanternhall-busker": {
-  "cardX": 720
- },
- "lanternhall-minstrel": {
-  "cardX": 680
- },
- "mirefang-broodmother": {
-  "cardX": 770
- },
- "shield-wall": {
-  "cardX": 720
- },
- "war-drums": {
-  "cardX": 800
- },
- "glass-veil": {
-  "cardX": 720
- },
- "the-ashfall": {
-  "cardX": 760
- },
- "the-bounty-board": {
-  "cardX": 760
- },
- "rook-the-bounty-hunter": {
-  "cardX": 770
- },
- "skyreach-stormwing": {
-  "cardX": 820
- },
- "gallows-hill": {
-  "cardX": 760
- },
- "skyreach-wyvernling": {
-  "cardX": 760
- },
- "venomglass-dagger": {
-  "cardX": 960
- },
- "hunters-snare": {
-  "cardX": 880
- },
- "skyreach-wyvern": {
-  "cardX": 820
- },
- "second-wind": {
-  "cardX": 820
- },
- "cairn-dread-lord": {
-  "cardX": 760
- },
- "hearthmoor-matriarch": {
-  "cardX": 800
- },
- "nightglass-shadowmaster": {
-  "cardX": 770
- },
- "hearthmoor-novice": {
-  "cardX": 740
- },
- "nightglass-cutthroat": {
-  "cardX": 740
- },
- "cairn-revenant": {
-  "cardX": 760
- },
- "nightglass-blade": {
-  "cardX": 740
- },
- "hearthmoor-keeper": {
-  "cardX": 740
- },
- "cairn-risen": {
-  "cardX": 780
- },
- "the-sunlit-shrine": {
-  "cardX": 780
- },
- "stormbreak-crags": {
-  "cardX": 840
- },
- "warhorn-of-the-vanguard": {
-  "cardX": 880
- },
- "ysolde-the-ember-queen": {
-  "cardX": 760
- },
- "cinderfeather-amulet": {
-  "cardX": 740
- },
- "the-ember-crown": {
-  "cardX": 770
- },
- "oakheart-the-grove-guardian": {
-  "cardX": 760
- },
- "the-grove-accord": {
-  "cardX": 760
- },
- "brannoc-the-siegebreaker": {
-  "cardX": 720
- },
- "the-siege-of-greywater": {
-  "cardX": 740
- },
- "wren-the-smuggler": {
-  "cardX": 680
- },
- "the-smugglers-run": {
-  "cardX": 690
- },
- "the-drowned-reach": {
-  "cardX": 780
- },
- "the-deepmaw": {
-  "cardX": 820
- },
- "ironclaw-warbear": {
-  "cardX": 820
- },
- "ironclaw-cub": {
-  "cardX": 820
- },
- "ironclaw-bear": {
-  "cardX": 820
- },
- "market-day": {
-  "cardX": 760
- },
- "chain-lightning": {
-  "cardX": 560
- },
- "rime-colossus": {
-  "cardX": 760
- },
- "rime-sprite": {
-  "cardX": 780
- },
- "rime-elemental": {
-  "cardX": 760
- },
- "cogwright-master-engineer": {
-  "cardX": 700
- },
- "cogwright-apprentice": {
-  "cardX": 760
- },
- "cogwright-inventor": {
-  "cardX": 760
- },
- "redmaw-stormcaller": {
-  "cardX": 760
- },
- "redmaw-bonecaster": {
-  "cardX": 780
- },
- "redmaw-shaman": {
-  "cardX": 760
- },
- "mire-spiderling": {
-  "cardX": 700
- },
- "knives-in-the-dark": {
-  "cardX": 800
- },
- "halden-the-barrow-warden": {
-  "cardX": 820
- },
- "the-barrow-vigil": {
-  "cardX": 768
- },
- "wraithbone-charm": {
-  "cardX": 730
- },
- "tidebrew-tonic": {
-  "cardX": 750
- },
- "the-rimefields": {
-  "cardX": 768
- },
- "the-long-winter": {
-  "cardX": 820
- },
- "gloamtide-horror": {
-  "cardX": 660
- },
- "cairnlight-revenant": {
-  "cardX": 768
- },
- "cairnlight-wisp": {
-  "cardX": 720
- },
- "wild-growth": {
-  "cardX": 780
- },
- "gloamtide-lurker": {
-  "cardX": 800
- },
- "cairnlight-shade": {
-  "cardX": 730
- },
- "gloamtide-maw": {
-  "cardX": 720
- },
- "blood-pact": {
-  "cardX": 800
- },
- "hearthbell-abbot": {
-  "cardX": 700
- },
- "frosthewn-jarl": {
-  "cardX": 760
- },
- "frosthewn-youngling": {
-  "cardX": 760
- },
- "rimeguard-warchief": {
-  "cardX": 760
- },
- "rimeguard-shieldbearer": {
-  "cardX": 760
- },
- "hearthbell-acolyte": {
-  "cardX": 760
- },
- "rimeguard-huscarl": {
-  "cardX": 760
- },
- "hearthbell-chaplain": {
-  "cardX": 720
- },
- "frosthewn-giant": {
-  "cardX": 768
- },
- "saltwhisper-novice": {
-  "cardX": 760
- },
- "cairnbound-witch-queen": {
-  "cardX": 768
- },
- "saltwhisper-deepmother": {
-  "cardX": 760
- },
- "gutterknife-kingpin": {
-  "cardX": 740
- },
- "cairnbound-initiate": {
-  "cardX": 780
- },
- "gutterknife-sneak": {
-  "cardX": 720
- },
- "cairnbound-hexer": {
-  "cardX": 740
- },
- "saltwhisper-tidecaller": {
-  "cardX": 720
- },
- "gutterknife-cutthroat": {
-  "cardX": 740
- },
- "ashbound-cinderlord": {
-  "cardX": 768
- },
- "cogforged-sentry": {
-  "cardX": 740
- },
- "cinderborn-flamewalker": {
-  "cardX": 700
- },
- "hammerchant-skald": {
-  "cardX": 720
- },
- "ashbound-firestarter": {
-  "cardX": 730
- },
- "cogforged-golem": {
-  "cardX": 750
- },
- "hammerchant-drummer": {
-  "cardX": 760
- },
- "gallant-champion": {
-  "cardX": 768
- },
- "ashbound-pyrebinder": {
-  "cardX": 760
- },
- "thornheart-wildshaper": {
-  "cardX": 760
- },
- "gallant-squire": {
-  "cardX": 800
- },
- "hammerchant-warsinger": {
-  "cardX": 768
- },
- "cinderfuse-mastermind": {
-  "cardX": 680
- },
- "gallant-knight": {
-  "cardX": 790
- },
- "wavecutter-stormhunter": {
-  "cardX": 700
- },
- "cinderfuse-tinkerer": {
-  "cardX": 820
- },
- "thornheart-seedkeeper": {
-  "cardX": 820
- },
- "wavecutter-spearfisher": {
-  "cardX": 700
- },
- "cinderfuse-bombardier": {
-  "cardX": 768
- },
- "thornheart-grovewarden": {
-  "cardX": 768
- },
- "wavecutter-harpooner": {
-  "cardX": 760
- },
- "saelin-captain-of-the-drowned-fleet": {
-  "cardX": 768
- },
- "the-drowned-fleet": {
-  "cardX": 790
- },
- "the-glass-dunes": {
-  "cardX": 768
- },
- "banner-of-the-crownlands": {
-  "cardX": 760
- },
- "eruption": {
-  "cardX": 768
- },
- "the-weeping-mere": {
-  "cardX": 768
- },
- "smoke-and-mirrors": {
-  "cardX": 768
- },
- "siege-ladders": {
-  "cardX": 800
- },
- "cinderborn-inferno": {
-  "cardX": 768
- },
- "cogforged-colossus": {
-  "cardX": 800
- },
- "cinderborn-spark": {
-  "cardX": 700
- },
- "the-mere-queen": {
-  "cardX": 680
- },
- "scroll-of-recall": {
-  "cardX": 768
- },
- "the-hollow-hills": {
-  "cardX": 768
- },
- "harvest-festival": {
-  "cardX": 840
- },
- "frost-lance": {
-  "cardX": 820
- },
- "hoarfrost-wand": {
-  "cardX": 900
- },
- "bramblehog-tusker": {
-  "cardX": 820
- },
- "stormcrest-dragon": {
-  "cardX": 900
- },
- "foresight": {
-  "cardX": 768
- },
- "rimebound-frost-king": {
-  "cardX": 768
- },
- "bramblehog-hoglet": {
-  "cardX": 760
- },
- "stormcrest-hatchling": {
-  "cardX": 768
- },
- "rimebound-thrall": {
-  "cardX": 700
- },
- "bramblehog": {
-  "cardX": 760
- },
- "stormcrest-drake": {
-  "cardX": 820
- },
- "lichlamp-gravelord": {
-  "cardX": 700
- },
- "deepdelver-vaultbreaker": {
-  "cardX": 700
- },
- "rimebound-barrow-knight": {
-  "cardX": 768
- },
- "reedsong-tidesinger": {
-  "cardX": 640
- },
- "deepdelver-tunneller": {
-  "cardX": 760
- },
- "lichlamp-gravedigger": {
-  "cardX": 760
- },
- "reedsong-piper": {
-  "cardX": 700
- },
- "reedsong-cantor": {
-  "cardX": 768
- },
- "dustrunner-khan": {
-  "cardX": 690
- },
- "hoarfrost-archmage": {
-  "cardX": 768
- },
- "tealeaf-oracle": {
-  "cardX": 768
- },
- "tealeaf-reader": {
-  "cardX": 760
- },
- "hoarfrost-apprentice": {
-  "cardX": 768
- },
- "dustrunner-scout": {
-  "cardX": 780
- },
- "hoarfrost-mage": {
-  "cardX": 768
- },
- "tealeaf-diviner": {
-  "cardX": 768
- },
- "the-realms-united": {
-  "cardX": 768
- },
- "whetstone": {
-  "cardX": 700
- },
- "stampede": {
-  "cardX": 768
- },
- "the-thundering-plains": {
-  "cardX": 720
- },
- "fathomless-dread": {
-  "cardX": 900
- },
- "brassbound-guardian": {
-  "cardX": 700
- },
- "spring-tide": {
-  "cardX": 700
- },
- "fathomless-spawn": {
-  "cardX": 820
- },
- "brassbound-windup": {
-  "cardX": 730
- },
- "sanctuary": {
-  "cardX": 768
- },
- "brassbound-sentinel": {
-  "cardX": 700
- },
- "fathomless-stalker": {
-  "cardX": 800
- },
- "volley": {
-  "cardX": 800
- },
- "boulderback-titan": {
-  "cardX": 820
- },
- "ironhorn-warsmith": {
-  "cardX": 768
- },
- "dawnlight-lightbearer": {
-  "cardX": 640
- },
- "boulderback-runt": {
-  "cardX": 768
- },
- "ironhorn-scrapper": {
-  "cardX": 700
- },
- "dawnlight-novice": {
-  "cardX": 640
- },
- "ironhorn-engineer": {
-  "cardX": 700
- },
- "dawnlight-priestess": {
-  "cardX": 700
- },
- "boulderback-hurler": {
-  "cardX": 720
- },
- "starglass-astromancer": {
-  "cardX": 680
- },
- "hedgewarden-marksman": {
-  "cardX": 760
- },
- "thornpact-briarlord": {
-  "cardX": 768
- },
- "hedgewarden-slinger": {
-  "cardX": 720
- },
- "starglass-student": {
-  "cardX": 820
- },
- "thornpact-oathtaker": {
-  "cardX": 720
- },
- "starglass-arcanist": {
-  "cardX": 700
- },
- "thornpact-hexblade": {
-  "cardX": 768
- },
- "hedgewarden-tracker": {
-  "cardX": 760
- },
- "deepdelver-sapper": {
-  "cardX": 640
- },
- "dustrunner-raider": {
-  "cardX": 760
- },
- "aelinor-voice-of-the-realms": {
-  "cardX": 680
- },
- "lichlamp-mourner": {
-  "cardX": 700
- },
- "warbanner-champion": {
-  "cardX": 880
- },
- "moonreed-songweaver": {
-  "cardX": 650
- },
- "moonreed-lyrist": {
-  "cardX": 700
- },
- "moonreed-loremaster": {
-  "cardX": 760
- },
- "warbanner-bodyguard": {
-  "cardX": 800
- },
- "brushfang-huntress": {
-  "cardX": 760
- },
- "warbanner-sworn-shield": {
-  "cardX": 820
- },
- "brushfang-prowler": {
-  "cardX": 760
- },
- "strangleroot": {
-  "cardX": 768
- },
- "manoeuvre": {
-  "cardX": 600
- },
- "brushfang-apex": {
-  "cardX": 740
- },
- "strangleroot-sapling": {
-  "cardX": 800
- },
- "strangleroot-ancient": {
-  "cardX": 770
- },
- "bright-omens": {
-  "cardX": 680
- },
- "raise-the-banners": {
-  "cardX": 768
- },
- "whispered-slander": {
-  "cardX": 700
- },
- "shoulder-charge": {
-  "cardX": 800
- },
- "the-drovers-road": {
-  "cardX": 700
- },
- "drillmasters-whistle": {
-  "cardX": 820
- },
- "fleetfoot-boots": {
-  "cardX": 760
- },
- "heirloom-blade": {
-  "cardX": 768
- },
- "the-barrow-mounds": {
-  "cardX": 768
- },
- "hushwing-elder": {
-  "cardX": 768
- },
- "hushwing-owlet": {
-  "cardX": 720
- },
- "hushwing": {
-  "cardX": 768
- },
- "stand-fast": {
-  "cardX": 800
- },
- "brewmasters-stout": {
-  "cardX": 790
- },
- "call-the-militia": {
-  "cardX": 768
- },
- "raze": {
-  "cardX": 760
- },
- "close-ranks": {
-  "cardX": 768
- },
- "dispel": {
-  "cardX": 700
- },
- "bramblewick-grovemother": {
-  "cardX": 770
- },
- "bramblewick-gardener": {
-  "cardX": 790
- },
- "bramblewick-druid": {
-  "cardX": 790
- },
- "ashpot-plaguemaster": {
-  "cardX": 700
- },
- "ashpot-brewer": {
-  "cardX": 740
- },
- "ashpot-alchemist": {
-  "cardX": 800
- },
- "emberforge-ragelord": {
-  "cardX": 900
- },
- "emberforge-hothead": {
-  "cardX": 800
- },
- "emberforge-berserker": {
-  "cardX": 768
- },
- "sapling": {
-  "cardX": 1170,
-  "art": "bramblewick-druid",
-  "focusY": 0.72
- },
- "militia": {
-  "cardX": 420,
-  "art": "call-the-militia"
- }
+  "deepforge-priest": {
+    "cardX": 700
+  },
+  "oathsworn-captain": {
+    "cardX": 800
+  },
+  "gloomfang-wolf": {
+    "cardX": 900
+  },
+  "ashen-spire-apprentice": {
+    "cardX": 640
+  },
+  "archmagus-of-the-ashen-spire": {
+    "cardX": 740
+  },
+  "deepforge-high-priest": {
+    "cardX": 700
+  },
+  "deepforge-acolyte": {
+    "cardX": 720
+  },
+  "duskmere-sibyl": {
+    "cardX": 760
+  },
+  "duskmere-novice": {
+    "cardX": 760
+  },
+  "duskmere-oracle": {
+    "cardX": 700
+  },
+  "thornwood-scout": {
+    "cardX": 700
+  },
+  "hollowfoot-cutpurse": {
+    "cardX": 640
+  },
+  "hollowfoot-fence": {
+    "cardX": 680
+  },
+  "cinderwick-adept": {
+    "cardX": 720
+  },
+  "ironhide-champion": {
+    "cardX": 760
+  },
+  "lady-corwens-commission": {
+    "cardX": 760
+  },
+  "thornwood-warden": {
+    "cardX": 720
+  },
+  "ironhide-brawler": {
+    "cardX": 760
+  },
+  "ironhide-warchief": {
+    "cardX": 760
+  },
+  "oathsworn-recruit": {
+    "cardX": 720
+  },
+  "hollowfoot-knifemaster": {
+    "cardX": 680
+  },
+  "oathsworn-veteran": {
+    "cardX": 760
+  },
+  "spire-magus": {
+    "cardX": 720
+  },
+  "thornwood-pathfinder": {
+    "cardX": 720
+  },
+  "aldric-the-unbroken": {
+    "cardX": 760
+  },
+  "cinderwick-prodigy": {
+    "cardX": 720
+  },
+  "cinderwick-hermit": {
+    "cardX": 700
+  },
+  "ironroot-pass": {
+    "cardX": 700
+  },
+  "elder-stonehide": {
+    "cardX": 860
+  },
+  "mossback-ancient": {
+    "cardX": 860
+  },
+  "the-ashen-wyrm": {
+    "cardX": 740
+  },
+  "gloomfang-whelp": {
+    "cardX": 820
+  },
+  "barrow-wisp": {
+    "cardX": 640
+  },
+  "gloomfang-alpha": {
+    "cardX": 760
+  },
+  "mossback-treant": {
+    "cardX": 780
+  },
+  "mossback-sapling": {
+    "cardX": 700
+  },
+  "barrow-lord": {
+    "cardX": 760
+  },
+  "stonehide-basilisk": {
+    "cardX": 800
+  },
+  "barrow-shade": {
+    "cardX": 700
+  },
+  "mistveil-marshes": {
+    "cardX": 820
+  },
+  "emberfall-ruins": {
+    "cardX": 700
+  },
+  "tower-shield": {
+    "cardX": 740
+  },
+  "flask-of-wildfire": {
+    "cardX": 800
+  },
+  "runed-blade": {
+    "cardX": 900
+  },
+  "draught-of-vigour": {
+    "cardX": 720
+  },
+  "healers-salve": {
+    "cardX": 800
+  },
+  "desperate-gambit": {
+    "cardX": 740
+  },
+  "mending-prayer": {
+    "cardX": 720
+  },
+  "call-to-arms": {
+    "cardX": 820
+  },
+  "rumour-of-treasure": {
+    "cardX": 820
+  },
+  "night-raid": {
+    "cardX": 700
+  },
+  "parry": {
+    "cardX": 720
+  },
+  "firebolt": {
+    "cardX": 700
+  },
+  "stonehide-hatchling": {
+    "cardX": 820
+  },
+  "mirefang-stalker": {
+    "cardX": 760
+  },
+  "stonewatch-thane": {
+    "cardX": 790
+  },
+  "stonewatch-warden": {
+    "cardX": 820
+  },
+  "lanternhall-loremaster": {
+    "cardX": 760
+  },
+  "stonewatch-bulwark": {
+    "cardX": 880
+  },
+  "lanternhall-busker": {
+    "cardX": 720
+  },
+  "lanternhall-minstrel": {
+    "cardX": 680
+  },
+  "mirefang-broodmother": {
+    "cardX": 770
+  },
+  "shield-wall": {
+    "cardX": 720
+  },
+  "war-drums": {
+    "cardX": 800
+  },
+  "glass-veil": {
+    "cardX": 720
+  },
+  "the-ashfall": {
+    "cardX": 760
+  },
+  "the-bounty-board": {
+    "cardX": 760
+  },
+  "rook-the-bounty-hunter": {
+    "cardX": 770
+  },
+  "skyreach-stormwing": {
+    "cardX": 820
+  },
+  "gallows-hill": {
+    "cardX": 760
+  },
+  "skyreach-wyvernling": {
+    "cardX": 760
+  },
+  "venomglass-dagger": {
+    "cardX": 960
+  },
+  "hunters-snare": {
+    "cardX": 880
+  },
+  "skyreach-wyvern": {
+    "cardX": 820
+  },
+  "second-wind": {
+    "cardX": 820
+  },
+  "cairn-dread-lord": {
+    "cardX": 760
+  },
+  "hearthmoor-matriarch": {
+    "cardX": 800
+  },
+  "nightglass-shadowmaster": {
+    "cardX": 770
+  },
+  "hearthmoor-novice": {
+    "cardX": 740
+  },
+  "nightglass-cutthroat": {
+    "cardX": 740
+  },
+  "cairn-revenant": {
+    "cardX": 760
+  },
+  "nightglass-blade": {
+    "cardX": 740
+  },
+  "hearthmoor-keeper": {
+    "cardX": 740
+  },
+  "cairn-risen": {
+    "cardX": 780
+  },
+  "the-sunlit-shrine": {
+    "cardX": 780
+  },
+  "stormbreak-crags": {
+    "cardX": 840
+  },
+  "warhorn-of-the-vanguard": {
+    "cardX": 880
+  },
+  "ysolde-the-ember-queen": {
+    "cardX": 760
+  },
+  "cinderfeather-amulet": {
+    "cardX": 740
+  },
+  "the-ember-crown": {
+    "cardX": 770
+  },
+  "oakheart-the-grove-guardian": {
+    "cardX": 760
+  },
+  "the-grove-accord": {
+    "cardX": 760
+  },
+  "brannoc-the-siegebreaker": {
+    "cardX": 720
+  },
+  "the-siege-of-greywater": {
+    "cardX": 740
+  },
+  "wren-the-smuggler": {
+    "cardX": 680
+  },
+  "the-smugglers-run": {
+    "cardX": 690
+  },
+  "the-drowned-reach": {
+    "cardX": 780
+  },
+  "the-deepmaw": {
+    "cardX": 820
+  },
+  "ironclaw-warbear": {
+    "cardX": 820
+  },
+  "ironclaw-cub": {
+    "cardX": 820
+  },
+  "ironclaw-bear": {
+    "cardX": 820
+  },
+  "market-day": {
+    "cardX": 760
+  },
+  "chain-lightning": {
+    "cardX": 560
+  },
+  "rime-colossus": {
+    "cardX": 760
+  },
+  "rime-sprite": {
+    "cardX": 780
+  },
+  "rime-elemental": {
+    "cardX": 760
+  },
+  "cogwright-master-engineer": {
+    "cardX": 700
+  },
+  "cogwright-apprentice": {
+    "cardX": 760
+  },
+  "cogwright-inventor": {
+    "cardX": 760
+  },
+  "redmaw-stormcaller": {
+    "cardX": 760
+  },
+  "redmaw-bonecaster": {
+    "cardX": 780
+  },
+  "redmaw-shaman": {
+    "cardX": 760
+  },
+  "mire-spiderling": {
+    "cardX": 700
+  },
+  "knives-in-the-dark": {
+    "cardX": 800
+  },
+  "halden-the-barrow-warden": {
+    "cardX": 820
+  },
+  "the-barrow-vigil": {
+    "cardX": 768
+  },
+  "wraithbone-charm": {
+    "cardX": 730
+  },
+  "tidebrew-tonic": {
+    "cardX": 750
+  },
+  "the-rimefields": {
+    "cardX": 768
+  },
+  "the-long-winter": {
+    "cardX": 820
+  },
+  "gloamtide-horror": {
+    "cardX": 660
+  },
+  "cairnlight-revenant": {
+    "cardX": 768
+  },
+  "cairnlight-wisp": {
+    "cardX": 720
+  },
+  "wild-growth": {
+    "cardX": 780
+  },
+  "gloamtide-lurker": {
+    "cardX": 800
+  },
+  "cairnlight-shade": {
+    "cardX": 730
+  },
+  "gloamtide-maw": {
+    "cardX": 720
+  },
+  "blood-pact": {
+    "cardX": 800
+  },
+  "hearthbell-abbot": {
+    "cardX": 700
+  },
+  "frosthewn-jarl": {
+    "cardX": 760
+  },
+  "frosthewn-youngling": {
+    "cardX": 760
+  },
+  "rimeguard-warchief": {
+    "cardX": 760
+  },
+  "rimeguard-shieldbearer": {
+    "cardX": 760
+  },
+  "hearthbell-acolyte": {
+    "cardX": 760
+  },
+  "rimeguard-huscarl": {
+    "cardX": 760
+  },
+  "hearthbell-chaplain": {
+    "cardX": 720
+  },
+  "frosthewn-giant": {
+    "cardX": 768
+  },
+  "saltwhisper-novice": {
+    "cardX": 760
+  },
+  "cairnbound-witch-queen": {
+    "cardX": 768
+  },
+  "saltwhisper-deepmother": {
+    "cardX": 760
+  },
+  "gutterknife-kingpin": {
+    "cardX": 740
+  },
+  "cairnbound-initiate": {
+    "cardX": 780
+  },
+  "gutterknife-sneak": {
+    "cardX": 720
+  },
+  "cairnbound-hexer": {
+    "cardX": 740
+  },
+  "saltwhisper-tidecaller": {
+    "cardX": 720
+  },
+  "gutterknife-cutthroat": {
+    "cardX": 740
+  },
+  "ashbound-cinderlord": {
+    "cardX": 768
+  },
+  "cogforged-sentry": {
+    "cardX": 740
+  },
+  "cinderborn-flamewalker": {
+    "cardX": 700
+  },
+  "hammerchant-skald": {
+    "cardX": 720
+  },
+  "ashbound-firestarter": {
+    "cardX": 730
+  },
+  "cogforged-golem": {
+    "cardX": 750
+  },
+  "hammerchant-drummer": {
+    "cardX": 760
+  },
+  "gallant-champion": {
+    "cardX": 768
+  },
+  "ashbound-pyrebinder": {
+    "cardX": 760
+  },
+  "thornheart-wildshaper": {
+    "cardX": 760
+  },
+  "gallant-squire": {
+    "cardX": 800
+  },
+  "hammerchant-warsinger": {
+    "cardX": 768
+  },
+  "cinderfuse-mastermind": {
+    "cardX": 680
+  },
+  "gallant-knight": {
+    "cardX": 790
+  },
+  "wavecutter-stormhunter": {
+    "cardX": 700
+  },
+  "cinderfuse-tinkerer": {
+    "cardX": 820
+  },
+  "thornheart-seedkeeper": {
+    "cardX": 820
+  },
+  "wavecutter-spearfisher": {
+    "cardX": 700
+  },
+  "cinderfuse-bombardier": {
+    "cardX": 768
+  },
+  "thornheart-grovewarden": {
+    "cardX": 768
+  },
+  "wavecutter-harpooner": {
+    "cardX": 760
+  },
+  "saelin-captain-of-the-drowned-fleet": {
+    "cardX": 768
+  },
+  "the-drowned-fleet": {
+    "cardX": 790
+  },
+  "the-glass-dunes": {
+    "cardX": 768
+  },
+  "banner-of-the-crownlands": {
+    "cardX": 760
+  },
+  "eruption": {
+    "cardX": 768
+  },
+  "the-weeping-mere": {
+    "cardX": 768
+  },
+  "smoke-and-mirrors": {
+    "cardX": 768
+  },
+  "siege-ladders": {
+    "cardX": 800
+  },
+  "cinderborn-inferno": {
+    "cardX": 768
+  },
+  "cogforged-colossus": {
+    "cardX": 800
+  },
+  "cinderborn-spark": {
+    "cardX": 700
+  },
+  "the-mere-queen": {
+    "cardX": 680
+  },
+  "scroll-of-recall": {
+    "cardX": 768
+  },
+  "the-hollow-hills": {
+    "cardX": 768
+  },
+  "harvest-festival": {
+    "cardX": 840
+  },
+  "frost-lance": {
+    "cardX": 820
+  },
+  "hoarfrost-wand": {
+    "cardX": 900
+  },
+  "bramblehog-tusker": {
+    "cardX": 820
+  },
+  "stormcrest-dragon": {
+    "cardX": 900
+  },
+  "foresight": {
+    "cardX": 768
+  },
+  "rimebound-frost-king": {
+    "cardX": 768
+  },
+  "bramblehog-hoglet": {
+    "cardX": 760
+  },
+  "stormcrest-hatchling": {
+    "cardX": 768
+  },
+  "rimebound-thrall": {
+    "cardX": 700
+  },
+  "bramblehog": {
+    "cardX": 760
+  },
+  "stormcrest-drake": {
+    "cardX": 820
+  },
+  "lichlamp-gravelord": {
+    "cardX": 700
+  },
+  "deepdelver-vaultbreaker": {
+    "cardX": 700
+  },
+  "rimebound-barrow-knight": {
+    "cardX": 768
+  },
+  "reedsong-tidesinger": {
+    "cardX": 640
+  },
+  "deepdelver-tunneller": {
+    "cardX": 760
+  },
+  "lichlamp-gravedigger": {
+    "cardX": 760
+  },
+  "reedsong-piper": {
+    "cardX": 700
+  },
+  "reedsong-cantor": {
+    "cardX": 768
+  },
+  "dustrunner-khan": {
+    "cardX": 690
+  },
+  "hoarfrost-archmage": {
+    "cardX": 768
+  },
+  "tealeaf-oracle": {
+    "cardX": 768
+  },
+  "tealeaf-reader": {
+    "cardX": 760
+  },
+  "hoarfrost-apprentice": {
+    "cardX": 768
+  },
+  "dustrunner-scout": {
+    "cardX": 780
+  },
+  "hoarfrost-mage": {
+    "cardX": 768
+  },
+  "tealeaf-diviner": {
+    "cardX": 768
+  },
+  "the-realms-united": {
+    "cardX": 768
+  },
+  "whetstone": {
+    "cardX": 700
+  },
+  "stampede": {
+    "cardX": 768
+  },
+  "the-thundering-plains": {
+    "cardX": 720
+  },
+  "fathomless-dread": {
+    "cardX": 900
+  },
+  "brassbound-guardian": {
+    "cardX": 700
+  },
+  "spring-tide": {
+    "cardX": 700
+  },
+  "fathomless-spawn": {
+    "cardX": 820
+  },
+  "brassbound-windup": {
+    "cardX": 730
+  },
+  "sanctuary": {
+    "cardX": 768
+  },
+  "brassbound-sentinel": {
+    "cardX": 700
+  },
+  "fathomless-stalker": {
+    "cardX": 800
+  },
+  "volley": {
+    "cardX": 800
+  },
+  "boulderback-titan": {
+    "cardX": 820
+  },
+  "ironhorn-warsmith": {
+    "cardX": 768
+  },
+  "dawnlight-lightbearer": {
+    "cardX": 640
+  },
+  "boulderback-runt": {
+    "cardX": 768
+  },
+  "ironhorn-scrapper": {
+    "cardX": 700
+  },
+  "dawnlight-novice": {
+    "cardX": 640
+  },
+  "ironhorn-engineer": {
+    "cardX": 700
+  },
+  "dawnlight-priestess": {
+    "cardX": 700
+  },
+  "boulderback-hurler": {
+    "cardX": 720
+  },
+  "starglass-astromancer": {
+    "cardX": 680
+  },
+  "hedgewarden-marksman": {
+    "cardX": 760
+  },
+  "thornpact-briarlord": {
+    "cardX": 768
+  },
+  "hedgewarden-slinger": {
+    "cardX": 720
+  },
+  "starglass-student": {
+    "cardX": 820
+  },
+  "thornpact-oathtaker": {
+    "cardX": 720
+  },
+  "starglass-arcanist": {
+    "cardX": 700
+  },
+  "thornpact-hexblade": {
+    "cardX": 768
+  },
+  "hedgewarden-tracker": {
+    "cardX": 760
+  },
+  "deepdelver-sapper": {
+    "cardX": 640
+  },
+  "dustrunner-raider": {
+    "cardX": 760
+  },
+  "aelinor-voice-of-the-realms": {
+    "cardX": 680
+  },
+  "lichlamp-mourner": {
+    "cardX": 700
+  },
+  "warbanner-champion": {
+    "cardX": 880
+  },
+  "moonreed-songweaver": {
+    "cardX": 650
+  },
+  "moonreed-lyrist": {
+    "cardX": 700
+  },
+  "moonreed-loremaster": {
+    "cardX": 760
+  },
+  "warbanner-bodyguard": {
+    "cardX": 800
+  },
+  "brushfang-huntress": {
+    "cardX": 760
+  },
+  "warbanner-sworn-shield": {
+    "cardX": 820
+  },
+  "brushfang-prowler": {
+    "cardX": 760
+  },
+  "strangleroot": {
+    "cardX": 768
+  },
+  "manoeuvre": {
+    "cardX": 600
+  },
+  "brushfang-apex": {
+    "cardX": 740
+  },
+  "strangleroot-sapling": {
+    "cardX": 800
+  },
+  "strangleroot-ancient": {
+    "cardX": 770
+  },
+  "bright-omens": {
+    "cardX": 680
+  },
+  "raise-the-banners": {
+    "cardX": 768
+  },
+  "whispered-slander": {
+    "cardX": 700
+  },
+  "shoulder-charge": {
+    "cardX": 800
+  },
+  "the-drovers-road": {
+    "cardX": 700
+  },
+  "drillmasters-whistle": {
+    "cardX": 820
+  },
+  "fleetfoot-boots": {
+    "cardX": 760
+  },
+  "heirloom-blade": {
+    "cardX": 768
+  },
+  "the-barrow-mounds": {
+    "cardX": 768
+  },
+  "hushwing-elder": {
+    "cardX": 768
+  },
+  "hushwing-owlet": {
+    "cardX": 720
+  },
+  "hushwing": {
+    "cardX": 768
+  },
+  "stand-fast": {
+    "cardX": 800
+  },
+  "brewmasters-stout": {
+    "cardX": 790
+  },
+  "call-the-militia": {
+    "cardX": 768
+  },
+  "raze": {
+    "cardX": 760
+  },
+  "close-ranks": {
+    "cardX": 768
+  },
+  "dispel": {
+    "cardX": 700
+  },
+  "bramblewick-grovemother": {
+    "cardX": 770
+  },
+  "bramblewick-gardener": {
+    "cardX": 790
+  },
+  "bramblewick-druid": {
+    "cardX": 790
+  },
+  "ashpot-plaguemaster": {
+    "cardX": 700
+  },
+  "ashpot-brewer": {
+    "cardX": 740
+  },
+  "ashpot-alchemist": {
+    "cardX": 800
+  },
+  "emberforge-ragelord": {
+    "cardX": 900
+  },
+  "emberforge-hothead": {
+    "cardX": 800
+  },
+  "emberforge-berserker": {
+    "cardX": 768
+  },
+  "sapling": {
+    "cardX": 1170,
+    "art": "bramblewick-druid",
+    "focusY": 0.72
+  },
+  "militia": {
+    "cardX": 420,
+    "art": "call-the-militia"
+  },
+  "grappling-hook": {
+    "cardX": 880
+  },
+  "the-watchtower": {
+    "cardX": 770
+  },
+  "cursed-crown": {
+    "cardX": 768
+  },
+  "light-fingers": {
+    "cardX": 900
+  },
+  "intercepted-letter": {
+    "cardX": 860
+  },
+  "veterans-counsel": {
+    "cardX": 820
+  },
+  "ravener-matriarch": {
+    "cardX": 1100
+  },
+  "ravener-spawn": {
+    "cardX": 850
+  },
+  "ravener": {
+    "cardX": 1010
+  },
+  "muster": {
+    "cardX": 780
+  },
+  "shatter": {
+    "cardX": 760
+  },
+  "tidemark-oracle": {
+    "cardX": 820
+  },
+  "tidemark-augur": {
+    "cardX": 720
+  },
+  "tidemark-seer": {
+    "cardX": 780
+  },
+  "rimeshot-deadeye": {
+    "cardX": 760
+  },
+  "rimeshot-scout": {
+    "cardX": 760
+  },
+  "rimeshot-ranger": {
+    "cardX": 820
+  },
+  "hillhold-warden": {
+    "cardX": 830
+  },
+  "hillhold-sentry": {
+    "cardX": 800
+  },
+  "hillhold-captain": {
+    "cardX": 830
+  }
 }

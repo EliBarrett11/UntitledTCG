@@ -31,7 +31,8 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 75-week-plan-and-rarity.md, 76-stage-pt1-prompt.md | Week of 7 December: rarity, the play-test fixes (stage PT1) |
 | 77-batch3-set1.md, 78-art-prompts-batch3-set1.md, 79-stage-nc3-1-prompt.md | New Cards Batch 3, set 1: cards, art prompts and build prompt |
 | 80-batch3-set2.md, 81-art-prompts-batch3-set2.md, 82-stage-nc3-2-prompt.md | New Cards Batch 3, set 2: cards, art prompts and build prompt |
-| 84-batch3-set3.md, 85-art-prompts-batch3-set3.md | New Cards Batch 3, set 3: cards and art prompts |
+| 84-batch3-set3.md, 85-art-prompts-batch3-set3.md | New Cards Batch 3, set 3: cards (approved) and art prompts |
+| 86-stage-nc3-3-prompt.md | Stage NC3-3 prompt: set 3 cards |
 | 83-stage-cl1-prompt.md | Creature card update: tab backgrounds, held-Item socket, Monster Level coin (stage CL1) |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
 | shots/ | The current key screens (the checks' full output stays local, out of git) |
