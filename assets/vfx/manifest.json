@@ -1798,6 +1798,12 @@
    "h": 1024,
    "blend": "light"
   },
+  "vfx-rope-hook": {
+   "file": "assets/vfx/vfx-rope-hook.webp",
+   "w": 1024,
+   "h": 692,
+   "blend": "alpha"
+  },
   "vfx-rune-glyphs": {
    "file": "assets/vfx/vfx-rune-glyphs.webp",
    "w": 1019,

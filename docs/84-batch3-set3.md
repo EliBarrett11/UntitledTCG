@@ -125,3 +125,6 @@ Each card stands alone. Costs and stats follow the value model; every Level is w
   - Patient: +1, now 4;
   - On Retain: +1, now 2;
   - Conquest: +1, now 3.
+
+## 5. Effects note
+The **Grappling Hook's** pull uses the new texture `vfx-rope-hook` (in `assets/vfx/` and the manifest, 6 December 2026): the hook flies from its holder to the target, then the rope draws the target across. Every other effect in this set uses the existing kit.
