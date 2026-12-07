@@ -99,7 +99,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     throw new Error(`a click had no effect: ${what} at (${Math.round(p.x)}, ${Math.round(p.y)}); ${why}`);
   }
   const count = (sel) => page.evaluate((s) => document.querySelectorAll(s).length, sel);
-  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]'), foresee: !!document.querySelector('[data-region="foresee"] [data-act="fs-done"]'), pick: !!document.querySelector('[data-region="pick-panel"]') }));
+  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]'), foresee: !!document.querySelector('[data-region="foresee"] [data-act="fs-done"]'), pick: !!document.querySelector('[data-region="pick-panel"], [data-region="hone"]') }));
 
   // Stage G: the hover check. Moves the pointer onto hand cards and off the hand in many ways (fast, slow,
   // diagonally, to the map, the column and the window's edges), at any moment (during animations, the AI's turn,
@@ -302,7 +302,10 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     if (await count('[data-act="pass"]')) { await click('[data-act="pass"]', 0, 'Pass'); continue; }
     if (attackers) { await click('[data-act="attacker"]', 0, 'attacker'); await finishSelection(); continue; }
     if (hand) { await click('[data-act="hand"]', 0, 'hand card'); await finishSelection(); continue; }
-    throw new Error('stall: nothing to click on the player\'s turn');
+    // (What the player saw: a screenshot and why Pass was refused, for the report.)
+    await page.screenshot({ path: join(shotDir, `realinput-stall-${w}.png`) }).catch(() => {});
+    const why = await page.evaluate(() => ({ step: document.body.dataset.step, pass: document.querySelector('[data-region="pass"], .pass-why')?.textContent?.trim().slice(0, 160) ?? '', legal: window.__match.legal().map((a) => a.type).join(',') }));
+    throw new Error(`stall: nothing to click on the player's turn (${JSON.stringify(why)})`);
   }
   const end = await page.evaluate(() => document.querySelector('[data-region="end"] .dialog-title')?.textContent);
   const beats = await page.evaluate(() => window.__match.beats());
@@ -340,7 +343,8 @@ const RUNS = [...SIZES.map((size) => ({ size, query: 'speed=normal&lowmotion=0',
   { size: SIZES[1], query: 'speed=normal&lowmotion=1', label: `${SIZES[1][0]}×${SIZES[1][1]} low motion` },
   // (Stage H: the panels from the other seat, the one a guest plays online.)
   { size: SIZES[2], query: 'speed=normal&lowmotion=0&seat=p2', label: `${SIZES[2][0]}×${SIZES[2][1]} from Player 2's seat` }];
-for (const run of NEW_CARDS ? [{ size: SIZES[1], query: 'speed=normal&lowmotion=0', label: '1366×768 with the new cards' }] : RUNS) {
+// (ONLY=label-prefix runs only the runs whose label starts with it, e.g. ONLY=1920.)
+for (const run of (NEW_CARDS ? [{ size: SIZES[1], query: 'speed=normal&lowmotion=0', label: '1366×768 with the new cards' }] : RUNS).filter((x) => !process.env.ONLY || x.label.startsWith(process.env.ONLY))) {
   try {
     await playOne(browser, `${base}?seed=${SEED}&pace=60&${run.query}`, run.size, console.log);
     console.log(`PASS  ${run.label}`);
