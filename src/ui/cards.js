@@ -191,6 +191,8 @@ const triggerHtml = (l) => {
   return m ? `<b>${esc(m[1])}</b> · ${esc(m[2])}` : esc(l);
 };
 const triggerLines = (c) => creatureLines(c).filter((l) => l.startsWith('**'));
+// (A line that is neither a keyword nor a trigger is a sentence: it ends with a full stop.)
+const standingOf = (c) => creatureLines(c).filter((l) => !l.startsWith('**') && l.endsWith('.'));
 // (Stage B1: an Action mode's "Exerted:" alternative, in bold: "Draw 2 cards. Exerted: Draw 3 cards instead.")
 const modeHtml = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, '<b class="cv-exerted">$1</b>');
 
@@ -303,6 +305,8 @@ function fullRules(c, opts, dense = false) {
     const kw = keywordsOf(c);
     if (kw.length) add(KW(kw.join(' · ')), 0, 15);
     for (const l of triggerLines(c)) add(RULE(triggerHtml(l)), linesOf(l.replace(/\*\*/g, '')));
+    // (Stage NC3-1: a standing line, a sentence of its own: Ghazra's protection, the Strangleroot's roots.)
+    for (const l of standingOf(c)) add(RULE(esc(l)), linesOf(l));
     if (c.campaignCreature) {
       const camp = LC_CAMPAIGN.get(c.id);
       const t = `Arrives when the Quest for ${camp?.name ?? 'its Campaign'} is complete.`;

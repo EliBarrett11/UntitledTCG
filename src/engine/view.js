@@ -49,7 +49,9 @@ export function viewFor(s, seat) {
   const strats = s.strats.map((x) => (x.owner === seat ? x : { ...x, card: hiddenCard(`hidden-strat-${k++}`) }));
   // (Stage B3: a Foresee waiting for the other player shows only who is choosing and how many cards: the cards, and the
   // rest of the effect, are theirs to see.)
-  const choices = s.choices?.map((c) => (c.who === seat ? c : { type: c.type, who: c.who, n: c.n, name: c.name }));
+  // (Stage NC3-1: a choice of space or card waiting for the other player shows what kind it is, not its options: a Hone's
+  // options are cards in their hand.)
+  const choices = s.choices?.map((c) => (c.who === seat ? c : { type: c.type, who: c.who, ...(c.n != null ? { n: c.n } : {}), name: c.name, ...(c.kind ? { kind: c.kind } : {}) }));
   return { ...s, rng: 0, seed: 0, players, strats, ...(choices ? { choices } : {}), events: redactEvents(s.events ?? [], seat, s), viewer: seat };
 }
 
@@ -69,6 +71,8 @@ export function redactEvents(events, seat, after = null) {
       return { ...e, uids: Array.from({ length: n }, (_, i) => handUid(foe, Math.max(0, size - n + i))) };
     }
     if (e.type === 'retained') return { ...e, uid: null };
+    // (Stage NC3-1: which card the other player Honed, and to what, isn't shown; that they Honed one is.)
+    if (e.type === 'honed') return { type: 'honed', who: e.who, uid: null, by: e.by };
     // (Stage X1: which of the other player's cards went back in their mulligan isn't shown; how many is.)
     if (e.type === 'mulliganed') return { ...e, uids: [] };
     return e;

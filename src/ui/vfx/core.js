@@ -360,7 +360,7 @@ export function coreEffects() {
     { at: 0, op: 'use', id: 'e.defeat' },
     // Stone (the Basilisk line): it cracks into a few small pieces that fall inside its frame.
     { at: 100, op: 'burst', tex: 'vfx-debris', on: 'card', area: 'card', n: 6, speed: [10, 40], spread: 360, life: [260, 380], size: [10, 18], gravity: 400, drag: 1, spin: [-200, 200], ...burn(0.55, 'vfx-noise-cells'), if: 'stone' },
-    // Leaves (Treants): a few leaves drop.
+    // Leaves (Verdant creatures): a few leaves drop.
     { at: 100, op: 'burst', tex: 'vfx-leaves', on: 'card', area: 'card', n: 6, speed: [6, 24], angle: 'up', spread: 120, life: [300, 420], size: [12, 20], gravity: 120, drag: 1.6, spin: [-200, 200], ...burn(0.6, 'vfx-noise-cells'), if: 'treant' },
     // Ice (Elementals): frost closes over it.
     { at: 60, op: 'sprite', tex: 'vfx-frost-crust', on: 'card', sizeK: 0.9, scale: [1, 0.95], curve: 'out', life: 420, alpha: 0.75, ...burn(0.5, 'vfx-noise-cells'), if: 'ice' },

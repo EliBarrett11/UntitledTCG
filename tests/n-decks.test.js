@@ -4,7 +4,7 @@
 import { test, run, assert } from './helpers.js';
 import { defineCards } from '../src/engine/cards.js';
 import { CARDS, FIRST_DECK } from '../src/data/cards.js';
-import { idsToList, listToIds, encodeDeck, encodeDeckV1, decodeDeck, CODE_IDS, CODE_VERSION, checksum as checksumOf } from '../src/engine/decks.js';
+import { idsToList, listToIds, encodeDeck, encodeDeckV1, encodeDeckV2, decodeDeck, CODE_IDS, CODE_VERSION, checksum as checksumOf } from '../src/engine/decks.js';
 import { createDeckStore, safeStorage } from '../src/ui/deckstore.js';
 import { randomDeck } from '../tools/randomdecks.mjs';
 import { makeRng } from '../src/engine/random.js';
@@ -12,9 +12,9 @@ import { makeRng } from '../src/engine/random.js';
 defineCards(CARDS);
 const FIRST = idsToList(FIRST_DECK);
 
-test('the stable card list: the 120 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
-  assert.equal(CODE_VERSION, 2);
-  assert.equal(CODE_IDS.length, 120);
+test('the stable card list: the 132 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
+  assert.equal(CODE_VERSION, 3);
+  assert.equal(CODE_IDS.length, 132);
   assert.deepEqual(CODE_IDS.slice(0, 29), ['oathsworn-recruit', 'hollowfoot-cutpurse', 'ashen-spire-apprentice', 'deepforge-acolyte', 'thornwood-scout', 'ironhide-brawler', 'gloomfang-wolf',
     'barrow-shade', 'stonehide-basilisk', 'cinderwick-prodigy', 'duskmere-oracle', 'mossback-ancient', 'the-ashen-wyrm', 'firebolt', 'parry', 'night-raid', 'mending-prayer', 'call-to-arms',
     'rumour-of-treasure', 'desperate-gambit', 'healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'ironroot-pass', 'emberfall-ruins', 'mistveil-marshes',
@@ -28,13 +28,15 @@ test('the stable card list: the 120 deck cards in the order they were added (nev
   // Stage B2 (Batch 2, set 2), on the end.
   assert.deepEqual(CODE_IDS.slice(75, 90), ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet']);
   // Stage B3 (Batch 2, sets 3 and 4), on the end.
-  assert.deepEqual(CODE_IDS.slice(90), ['tealeaf-diviner', 'hoarfrost-mage', 'dustrunner-raider', 'reedsong-cantor', 'lichlamp-mourner', 'deepdelver-sapper', 'rimebound-barrow-knight', 'bramblehog', 'stormcrest-drake', 'foresight', 'frost-lance', 'harvest-festival', 'hoarfrost-wand', 'scroll-of-recall', 'the-hollow-hills',
+  // Stage NC3-1 (Batch 3, set 1), on the end.
+  assert.deepEqual(CODE_IDS.slice(120), ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'manoeuvre', 'shoulder-charge', 'bright-omens', 'whispered-slander', 'raise-the-banners', 'drillmasters-whistle', 'fleetfoot-boots', 'the-drovers-road']);
+  assert.deepEqual(CODE_IDS.slice(90, 120), ['tealeaf-diviner', 'hoarfrost-mage', 'dustrunner-raider', 'reedsong-cantor', 'lichlamp-mourner', 'deepdelver-sapper', 'rimebound-barrow-knight', 'bramblehog', 'stormcrest-drake', 'foresight', 'frost-lance', 'harvest-festival', 'hoarfrost-wand', 'scroll-of-recall', 'the-hollow-hills',
     'thornpact-hexblade', 'starglass-arcanist', 'hedgewarden-tracker', 'dawnlight-priestess', 'ironhorn-engineer', 'boulderback-hurler', 'fathomless-stalker', 'brassbound-sentinel', 'volley', 'sanctuary', 'spring-tide', 'stampede', 'whetstone', 'the-thundering-plains', 'the-realms-united']);
 });
 
-test('version 2 codes round-trip and are short: under 100 characters for a 40-card deck with a short name', () => {
+test('version 3 codes round-trip and are short: under 100 characters for a 40-card deck with a short name', () => {
   const code = encodeDeck({ name: 'Thornwood Ambush', cards: FIRST });
-  assert.match(code, /^UTCG2\.[A-Za-z0-9_-]+$/);
+  assert.match(code, /^UTCG3\.[A-Za-z0-9_-]+$/);
   assert.ok(code.length < 100, `${code.length} characters`);
   assert.deepEqual(decodeDeck(code), { ok: true, deck: { name: 'Thornwood Ambush', cards: FIRST } });
   // Random legal decks from the whole pool, and their names with any letters.
@@ -75,19 +77,26 @@ test('stage N2: the Night Raid Event\'s old id imports as Knives in the Dark, fr
   assert.deepEqual(decks.list().find((d) => d.id === 'd1').cards, want);
 });
 
-test('version 1 codes (stage L) still import; damaged, foreign and newer codes are refused, saying why', () => {
+test('version 1 and 2 codes (stages L and N) still import; damaged, foreign and newer codes are refused, saying why', () => {
   const v1 = encodeDeckV1({ name: 'Old Friend', cards: FIRST });
   assert.deepEqual(decodeDeck(v1), { ok: true, deck: { name: 'Old Friend', cards: FIRST } });
+  const v2 = encodeDeckV2({ name: 'Old Friend', cards: FIRST });
+  assert.match(v2, /^UTCG2\./);
+  assert.deepEqual(decodeDeck(v2), { ok: true, deck: { name: 'Old Friend', cards: FIRST } });
+  // (A version 3 code with the new cards, the last on the list, at 1, 2 and 3 copies.)
+  const late = idsToList(['the-drovers-road', 'fleetfoot-boots', 'fleetfoot-boots', 'shoulder-charge', 'shoulder-charge', 'shoulder-charge', 'firebolt']);
+  assert.deepEqual(decodeDeck(encodeDeck({ name: 'New', cards: late })).deck.cards, late);
   const code = encodeDeck({ name: 'Mine', cards: FIRST });
   const i = code.length - 8;
   const flip = `${code.slice(0, i)}${code[i] === 'A' ? 'B' : 'A'}${code.slice(i + 1)}`;
   assert.match(decodeDeck(flip).error, /damaged/);
   assert.match(decodeDeck('UTCG2.!!').error, /characters a deck code never has/);
   assert.match(decodeDeck('UTCG2.AA').error, /damaged/);
+  assert.match(decodeDeck('UTCG3.AA').error, /damaged/);
   assert.match(decodeDeck('UTCG9.AAAA').error, /newer version/);
   assert.match(decodeDeck('hello').error, /isn't a deck code/);
   // A card index past the list (from a newer game): refused, saying so.
-  const bytes = [2, 1, 77, 126];   // (stage B3: index 126; with 120 cards, 100 is a real one now)
+  const bytes = [2, 1, 77, 127, 1, 44, 1];   // (stage NC3-1: index 300; with 132 cards, 126 is a real one now)
   let h = 0x811c9dc5; for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
   const sum = (h ^ (h >>> 16)) & 0xffff;
   const raw = String.fromCharCode(...bytes, sum >> 8, sum & 0xff);

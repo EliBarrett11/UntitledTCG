@@ -1110,5 +1110,46 @@ function cardSignatures() {
     { at: 0, op: 'light', on: 'dst', col: '#e0c080', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
   // The Realms United: Aelinor's seal and the light of many lands.
   campaign('the-realms-united', '#3a5a8a', 'holy', 'vfx-holy-rays');
+  // Stage NC3-1 (position and Levels): each new card's own signatures.
+  // Manoeuvre (a Fighter's footwork): speed streaks along the line; the Strat sweeps the whole army.
+  const streaks = (at, on = 'dst') => [
+    { at, op: 'burst', tex: 'vfx-speed-streaks', on, n: 10, speed: [600, 1000], angle: 0, spread: 18, life: [220, 340], size: [150, 220], h: 22, align: true, alpha: 0.85, ...burn(0.2, 'vfx-noise-wisps'), ...P('steel', 0.3) },
+    { at: at + 40, op: 'burst', tex: 'vfx-dust-burst', on, n: 3, speed: [30, 100], spread: 180, life: [600, 900], size: [140, 200], scaleEnd: 1.3, alpha: 0.5, ...burn(0.3, 'vfx-noise-wisps') }];
+  add('manoeuvre', 'react', [...streaks(0), { at: 80, op: 'dom', name: 'lift', el: 'dst', dur: 320 }, { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('manoeuvre', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...streaks(200), ...aura('fire', { at: 320, tex: 'vfx-rage-aura', dom: 'lift' })]);
+  add('manoeuvre', 'strat', [...cast('steel', { dur: 300, ring: null }), ...streaks(300, 'span'), { ...BANNER('src'), at: 300 }, ...aura('steel', { at: 420, tex: 'vfx-light-flare', dom: 'lift' })], { duration: 1500, budget: 'stratResolve' });
+  // Shoulder Charge: a heavy shoulder-blow, dust and a shove.
+  const shove = (at) => [
+    { at, op: 'sprite', tex: 'vfx-slash-crescent', ...EACH, sizeK: 1.4, rot: 90, scale: [0.7, 1.1], curve: 'out', life: 360, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.3) },
+    { at: at + 30, op: 'burst', tex: 'vfx-dust-burst', ...EACH, n: 4, speed: [60, 180], spread: 120, life: [500, 800], size: [140, 200], scaleEnd: 1.3, alpha: 0.6, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: at + 30, op: 'shake', weight: 'medium' }, { at: at + 60, op: 'call', fn: 'land' }];
+  add('shoulder-charge', 'react', shove(0), { duration: 1000 });
+  add('shoulder-charge', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...shove(200)]);
+  add('shoulder-charge', 'strat', [...cast('steel', { dur: 300, ring: null }), ...shove(300), ...shift(impact('steel', 'heavy', { each: true, hold: null }), 360)], { duration: 1500, budget: 'stratResolve' });
+  // Bright Omens: runes rise and shine gold (Favour: rays of the omen).
+  ev('bright-omens', [
+    { at: 0, op: 'burst', tex: 'vfx-rune-glyphs', on: 'card', n: 12, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: GOLD, tintK: 0.7 },
+    { at: 0, op: 'light', on: 'card', col: GOLD, radius: 320, peak: 0.45, attack: 80, hold: 200, decay: 500 }], 'holy',
+  [{ at: 160, op: 'sprite', tex: 'vfx-holy-rays', on: 'card', size: 360, h: 420, scale: [0.5, 1.05], curve: 'out', life: 900, alpha: 0.8, ...burn(0.5, 'vfx-noise-wisps'), ...P('holy', 0.6) }]);
+  // Whispered Slander: violet smoke curls out (Favour: thicker, darker).
+  ev('whispered-slander', [
+    { at: 0, op: 'burst', tex: 'vfx-smoke-puffs', on: 'card', n: 10, area: 'card', speed: [30, 110], spread: 360, life: [700, 1000], size: [90, 150], scaleEnd: 1.5, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#8a5ac8', tintK: 0.8 }], 'shadow',
+  [{ at: 160, op: 'sprite', tex: 'vfx-ghost-veil', on: 'card', size: 320, scale: [0.5, 1.05], curve: 'out', life: 800, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps'), tint: '#6a3aa8', tintK: 0.8 }]);
+  // Raise the Banners: the war banner goes up (Favour: a second banner and a flare).
+  ev('raise-the-banners', [{ ...BANNER('card', { size: 170 }), at: 0 }, { at: 0, op: 'light', on: 'card', col: GOLD, radius: 360, peak: 0.45, attack: 80, hold: 200, decay: 500 }], 'steel',
+    [{ at: 160, op: 'sprite', tex: 'vfx-light-flare', on: 'card', size: 320, scale: [0.4, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), ...P('holy', 0.5) }]);
+  // Items.
+  bought('drillmasters-whistle', 'vfx-speed-streaks', 'steel');
+  add('drillmasters-whistle', 'consumed', [
+    { at: 0, op: 'wave', on: 'src', radius: 360, strength: 10, dur: 500, width: 40 },
+    { at: 60, op: 'burst', tex: 'vfx-rune-glyphs', on: 'src', n: 8, area: 'card', speed: [20, 80], angle: 'up', spread: 60, life: [600, 900], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: GOLD, tintK: 0.7 },
+    { at: 160, op: 'call', fn: 'land' }], { duration: 1000 });
+  bought('fleetfoot-boots', 'vfx-speed-streaks', 'nature');
+  held('fleetfoot-boots', on1([...streaks(0).map((s) => ({ ...s, on: 'dst' }))]));
+  // The Drovers' Road: dust rolls along the road.
+  placed('the-drovers-road', [
+    { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'dst', n: 5, area: 'wide', speed: [30, 120], spread: 180, life: [700, 1000], size: [180, 260], scaleEnd: 1.4, alpha: 0.55, ...burn(0.3, 'vfx-noise-wisps') },
+    { at: 60, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 10, area: 'wide', speed: [40, 140], spread: 200, life: [800, 1100], size: [14, 24], gravity: 200, drag: 1.5, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 0, op: 'light', on: 'dst', col: '#e0c890', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
   return S;
 }

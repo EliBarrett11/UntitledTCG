@@ -55,7 +55,7 @@ test('defeats by kind, Undying, summons by weight, and the smaller moments', () 
   // (Stage FX1: each kind keeps its look, now inside the card's frame: a few stones, ghostlight, a few leaves, frost.)
   assert.ok(d({ stone: 1 }).includes('vfx-debris') && d({ undead: 1 }).includes('vfx-ghostlight-flames') && d({ treant: 1 }).includes('vfx-leaves') && d({ ice: 1 }).includes('vfx-frost-crust'));
   assert.ok(!d({}).includes('vfx-leaves'), 'the plain burn has no variant');
-  assert.ok(attackVars({ id: 'mossback-ancient', traits: { kind: 'Treant' } }).flags.treant && attackVars({ id: 'rime-elemental', traits: { kind: 'Elemental' } }).flags.ice);
+  assert.ok(attackVars({ id: 'mossback-ancient', traits: { kind: 'Verdant' } }).flags.treant && attackVars({ id: 'rime-elemental', traits: { kind: 'Elemental' } }).flags.ice);
   for (const [id, b] of [['summon.light', 'summonX'], ['summon', 'summonX'], ['summon.heavy', 'summonHeavy']]) {
     assert.ok(longestRun(id) <= BUDGET[b] * (1 + BUDGET_SLACK), id);
     assert.ok(flatten(id).some((s) => s.op === 'call' && s.fn === 'arcIn' && s.wait), `${id}: the card lands before the token shows`);

@@ -28,7 +28,7 @@ test('the 30 cards and Aelinor: valid, worded from their data; 120 deck cards; 1
   assert.deepEqual(validate(json), []);
   for (const id of NEW) assert.deepEqual(generateText(json.cards.find((x) => x.id === id)), approvedText(json.cards.find((x) => x.id === id)), id);
   assert.equal(CARDS.filter((d) => !d.legendaryOf).length, 120);
-  assert.equal(gameItems(['firebolt']).length, 14);
+  assert.equal(gameItems(['firebolt']).length, 16);   // (stage NC3-1: the Whistle and the Boots)
   const a = campaignCreatureOf(cardDef('the-realms-united'), 'a');
   assert.deepEqual([a.name, a.level, a.attack, a.health, a.guard, keywordAmount(a, 'inspire'), a.traits.realm], ['Aelinor, Voice of the Realms', 8, 5, 5, 'Ward', 2, 'The Crownlands']);
   assert.deepEqual([cardDef('hoarfrost-wand').rarity, cardDef('hoarfrost-wand').price, cardDef('scroll-of-recall').rarity, cardDef('whetstone').rarity], ['Epic', 4, 'Epic', 'Common']);

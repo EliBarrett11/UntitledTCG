@@ -14170,6 +14170,1032 @@
     "shield"
    ],
    "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-prowler",
+   "name": "Brushfang Prowler",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "nimble",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-prowler",
+   "name": "Brushfang Prowler",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "nimble",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-huntress",
+   "name": "Brushfang Huntress",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.25,
+   "budget": 6,
+   "diff": 0.25,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     1.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-huntress",
+   "name": "Brushfang Huntress",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 3,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     1.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-apex",
+   "name": "Brushfang Apex",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 2,
+   "health": 2,
+   "value": 8.38,
+   "budget": 8,
+   "diff": 0.38,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     1.88
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": [
+    "attack",
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brushfang-huntress",
+   "form": "brushfang-apex",
+   "name": "Brushfang Apex",
+   "firstName": "Sarrow",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 4,
+   "health": 2,
+   "value": 10.38,
+   "budget": 10,
+   "diff": 0.38,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     1.88
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "nimble"
+   ],
+   "triggers": [
+    "attack",
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-lyrist",
+   "name": "Moonreed Lyrist",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-lyrist",
+   "name": "Moonreed Lyrist",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-songweaver",
+   "name": "Moonreed Songweaver",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-songweaver",
+   "name": "Moonreed Songweaver",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 2,
+   "value": 8,
+   "budget": 8,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-loremaster",
+   "name": "Moonreed Loremaster",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 2,
+   "health": 2,
+   "value": 10,
+   "budget": 10,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "moonreed-songweaver",
+   "form": "moonreed-loremaster",
+   "name": "Moonreed Loremaster",
+   "firstName": "Lioren",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 2,
+   "value": 10,
+   "budget": 10,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-bodyguard",
+   "name": "Warbanner Bodyguard",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (1)",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-bodyguard",
+   "name": "Warbanner Bodyguard",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (1)",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-champion",
+   "name": "Warbanner Champion",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 1,
+   "value": 8,
+   "budget": 8,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (1)",
+     2
+    ],
+    [
+     "Might double",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-champion",
+   "name": "Warbanner Champion",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "value": 10,
+   "budget": 10,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (1)",
+     2
+    ],
+    [
+     "Might double",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-sworn-shield",
+   "name": "Warbanner Sworn Shield",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 2,
+   "value": 10,
+   "budget": 10,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (2)",
+     3
+    ],
+    [
+     "Might double",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "warbanner-champion",
+   "form": "warbanner-sworn-shield",
+   "name": "Warbanner Sworn Shield",
+   "firstName": "Ghazra",
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 3,
+   "health": 3,
+   "value": 12,
+   "budget": 12,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "protects Warlord (2)",
+     3
+    ],
+    [
+     "Might double",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot-sapling",
+   "name": "Strangleroot Sapling",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 3,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 2,
+   "value": 6.5,
+   "budget": 7,
+   "diff": -0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "regrow",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot-sapling",
+   "name": "Strangleroot Sapling",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 4,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 4,
+   "value": 8.5,
+   "budget": 9,
+   "diff": -0.5,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "regrow",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot",
+   "name": "Strangleroot",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 5,
+   "round": 3,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 3,
+   "health": 5,
+   "value": 11,
+   "budget": 11,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "regrow",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "can't move across",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot",
+   "name": "Strangleroot",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 6,
+   "round": 4,
+   "stage": "rising",
+   "cost": 4,
+   "attack": 4,
+   "health": 6,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     10
+    ],
+    [
+     "regrow",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "can't move across",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot-ancient",
+   "name": "Strangleroot Ancient",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 7,
+   "round": 5,
+   "stage": "prime",
+   "cost": 5,
+   "attack": 5,
+   "health": 7,
+   "value": 17.5,
+   "budget": 17,
+   "diff": 0.5,
+   "fits": 5,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     12
+    ],
+    [
+     "regrow",
+     2
+    ],
+    [
+     "On summon",
+     3
+    ],
+    [
+     "can't move across",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "strangleroot",
+   "form": "strangleroot-ancient",
+   "name": "Strangleroot Ancient",
+   "firstName": null,
+   "series": "Heavy",
+   "level": 8,
+   "round": 6,
+   "stage": "waning",
+   "cost": 6,
+   "attack": 5,
+   "health": 7,
+   "value": 17.5,
+   "budget": 17,
+   "diff": 0.5,
+   "fits": 6,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     12
+    ],
+    [
+     "regrow",
+     2
+    ],
+    [
+     "On summon",
+     3
+    ],
+    [
+     "can't move across",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "regrow"
+   ],
+   "triggers": [
+    "summon"
+   ]
   }
  ],
  "others": [
@@ -15775,6 +16801,154 @@
     "summon"
    ],
    "of": "the-realms-united"
+  },
+  {
+   "type": "Action",
+   "id": "manoeuvre",
+   "name": "Manoeuvre",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 2,
+     "value": 4,
+     "budget": 3.5,
+     "diff": 0.5,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 3.5,
+     "budget": 4,
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 1,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "shoulder-charge",
+   "name": "Shoulder Charge",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 2,
+     "budget": 2,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 2,
+     "value": 3.25,
+     "budget": 4,
+     "diff": -0.75,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0.75,
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "bright-omens",
+   "name": "Bright Omens",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3.38,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "whispered-slander",
+   "name": "Whispered Slander",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "raise-the-banners",
+   "name": "Raise the Banners",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "drillmasters-whistle",
+   "name": "Drillmaster's Whistle",
+   "kind": "Consumed",
+   "price": 2,
+   "value": 3,
+   "budget": 3,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "fleetfoot-boots",
+   "name": "Fleetfoot Boots",
+   "kind": "Held",
+   "price": 1,
+   "value": 1.6,
+   "budget": 1.5,
+   "diff": 0.1,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-drovers-road",
+   "name": "The Drovers' Road",
+   "width": 4,
+   "rounds": 4,
+   "perCreature": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
   }
  ],
  "unpriced": {}

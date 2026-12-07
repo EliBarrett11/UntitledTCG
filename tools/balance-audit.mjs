@@ -25,10 +25,12 @@ const SCOPE_OF_TO = {
   eachEnemyHere: 'location', eachOwnHere: 'location', eachEnemyThere: 'location', eachOwnThere: 'location', eachOtherEnemyThere: 'location', eachEnemyAcross: 'location',
   eachOwn: 'side', eachOwnOther: 'side', eachEnemy: 'side',
   eachBeside: 'beside', besideChosen: 'beside',
+  pickOwn: 'single',   // (stage NC3-1: one of your creatures, picked as it resolves)
 };
 const SCOPE_OF_SPEC = {
   enemy: 'single', own: 'single', attacked: 'single', attacker: 'single', enemyOrWarlord: 'single', otherEnemy: 'single', ownSpent: 'single', otherEnemyThere: 'single', acrossEnemy: 'single', attack: 'single',
   ownReleasedCreature: 'single', ownReleasedCharacter: 'single',
+  honeable: 'single',
   enemyLocation: 'location', ownLocation: 'location', ownSpentLocation: 'location', anyLocation: 'location',
 };
 export function scopeOf(op, spec) {
@@ -80,6 +82,19 @@ export function opValue(op, spec, V, { held = false } = {}) {
       const kv = keywordValue(String(op.guard).toLowerCase(), true, V);
       return kv.unpriced.length ? kv : scoped(kv.vp, `guard: ${op.guard}`);
     }
+    // Stage NC3-1 (docs/77 section 3): position and Levels.
+    case 'move': return scoped(E.move, 'effect: move');
+    case 'moveOwn': return E.move == null ? miss('effect: move') : { vp: E.move * (op.count ?? 1), unpriced: [] };
+    case 'push': return scoped(E.push, 'effect: push');
+    case 'pull': return E.pull == null ? miss('effect: pull') : { vp: E.pull * (op.count ?? 1), unpriced: [] };
+    case 'hone': return E.hone == null ? miss('effect: hone') : { vp: E.hone * (op.amount ?? 1) * (op.count ?? 1), unpriced: [] };
+    case 'nextPrime': case 'renownCut': return E[op.op] == null ? miss(`effect: ${op.op}`) : { vp: E[op.op] * n, unpriced: [] };
+    case 'mightDouble': {
+      const r = scoped(E.mightDouble, 'effect: mightDouble');
+      if (op.ties) { if (E.ties == null) r.unpriced.push('effect: ties'); else r.vp += E.ties; }
+      return r;
+    }
+    case 'tempStats': return scoped(E.tempAttack == null ? null : E.tempAttack * ((op.attack ?? 0) + (op.health ?? 0)), 'effect: tempStats');
     case 'returnHand': {
       if (spec === 'attacked' || /^own/.test(spec ?? '')) return { vp: E.returnHand?.own ?? 0, unpriced: E.returnHand?.own == null ? ['effect: returnHand (your own)'] : [] };
       const m = /^enemyUpTo(\d+)$/.exec(spec ?? '');
@@ -161,6 +176,12 @@ export function creatureLine(def, form, level, V) {
   // A standing "the creatures beside it also have +N Health": +N Health × the beside scope (2 creatures).
   const standingHealth = entry.inspireHealth ?? form.inspireHealth ?? 0;
   if (standingHealth) add('beside +Health', { vp: standingHealth * V.effects.health * V.scopes.beside, unpriced: [] });
+  // Stage NC3-1: standing lines (Warlord protection, Might counted double, "can't move" across from it).
+  const S = V.standing ?? {};
+  const prot = entry.protectWarlord ?? form.protectWarlord;
+  if (prot) add(`protects Warlord (${prot})`, S.protectWarlord?.[prot] == null ? { vp: 0, unpriced: [`standing: protectWarlord ${prot}`] } : { vp: S.protectWarlord[prot], unpriced: [] });
+  if (entry.mightDouble ?? form.mightDouble) add('Might double', S.mightDouble == null ? { vp: 0, unpriced: ['standing: mightDouble'] } : { vp: S.mightDouble, unpriced: [] });
+  if (entry.rootsAcross ?? form.rootsAcross) add("can't move across", S.rootsAcross == null ? { vp: 0, unpriced: ['standing: rootsAcross'] } : { vp: S.rootsAcross, unpriced: [] });
   // "Prime:" lines, at the Prime Level only (× 0.5).
   const prime = entry.prime ?? form.prime ?? null;
   if (stage === 'prime' && prime) {

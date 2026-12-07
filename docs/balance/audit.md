@@ -4,13 +4,15 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 **Creatures:** each form at each Level, at the cost printed for that Level (Legendaries 5) and its printed stats (no Monster stat bonus since stage BP1b). Budget = 2 + 2 × cost, +2 at the Prime Level, +3 for Monsters. **Fits** is the cost, from 0 to the Round's Base Energy + 1, whose budget is nearest the value. Round = Level for Light, Level − 1 for Mid, Level − 2 for Heavy (and Legendary).
 
-## Lines outside ±0.5 VP (0)
+## Lines outside ±0.5 VP (1)
 
-None.
+| Type | Card | Value | Budget | Diff |
+|---|---|---|---|---|
+| Action | Shoulder Charge · strat | 3.25 | 4 | -0.75 |
 
 ## The 25 most over budget and the 25 most under, by type
 
-### Creatures (339 lines)
+### Creatures (363 lines)
 
 **Most over:**
 
@@ -46,6 +48,8 @@ None.
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
+| Strangleroot Sapling (L4) | 8.5 | 9 | -0.5 | cost 2, fits 2 |
+| Strangleroot Sapling (L3) | 6.5 | 7 | -0.5 | cost 1, fits 1 |
 | Frosthewn Giant (L6, Prime) | 14.5 | 15 | -0.5 | cost 4, fits 4 |
 | Corvin, Spire Magus (L6, Prime) | 11.5 | 12 | -0.5 | cost 4, fits 4 |
 | Corvin, Spire Magus (L5) | 7.5 | 8 | -0.5 | cost 3, fits 3 |
@@ -69,10 +73,8 @@ None.
 | Oriel, Reedsong Piper (L2) | 3.75 | 4 | -0.25 | cost 1, fits 1 |
 | Kestra, Hoarfrost Mage (L4, Prime) | 7.75 | 8 | -0.25 | cost 2, fits 2 |
 | Posy, Tealeaf Diviner (L4, Prime) | 9.75 | 10 | -0.25 | cost 3, fits 3 |
-| Posy, Tealeaf Diviner (L3) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
-| Cinderborn Flamewalker (L5) | 10.75 | 11 | -0.25 | cost 3, fits 3 |
 
-### Actions (49 lines)
+### Actions (55 lines)
 
 **Most over:**
 
@@ -82,6 +84,7 @@ None.
 | Second Wind · adapt (1) | 2.5 | 2 | +0.5 |  |
 | Wild Growth · adapt (2) | 4.5 | 4 | +0.5 |  |
 | Foresight · adapt (2) | 4.5 | 4 | +0.5 |  |
+| Manoeuvre · react (2) | 4 | 3.5 | +0.5 |  |
 | Blood Pact · adapt (2) | 4.4 | 4 | +0.4 |  |
 | Firebolt · strat (3) | 6.25 | 6 | +0.25 |  |
 | Night Raid · strat (2) | 4.25 | 4 | +0.25 |  |
@@ -102,12 +105,13 @@ None.
 | Siege Ladders · adapt (1) | 2 | 2 | 0 |  |
 | Smoke and Mirrors · react (1) | 1.5 | 1.5 | 0 |  |
 | Foresight · react (1) | 1.5 | 1.5 | 0 |  |
-| Foresight · strat (3) | 6 | 6 | 0 |  |
 
 **Most under:**
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
+| Shoulder Charge · strat (2) | 3.25 | 4 | -0.75 |  |
+| Manoeuvre · adapt (2) | 3.5 | 4 | -0.5 |  |
 | Sanctuary · react (2) | 3 | 3.5 | -0.5 |  |
 | Volley · strat (3) | 5.5 | 6 | -0.5 |  |
 | Volley · adapt (2) | 3.5 | 4 | -0.5 |  |
@@ -127,14 +131,12 @@ None.
 | Mending Prayer · adapt (2) | 3.75 | 4 | -0.25 |  |
 | Firebolt · adapt (2) | 3.75 | 4 | -0.25 |  |
 | Firebolt · react (1) | 1.25 | 1.5 | -0.25 |  |
+| Shoulder Charge · adapt (1) | 2 | 2 | 0 |  |
+| Shoulder Charge · react (1) | 1.5 | 1.5 | 0 |  |
+| Manoeuvre · strat (3) | 6 | 6 | 0 |  |
 | Sanctuary · strat (3) | 6 | 6 | 0 |  |
-| Sanctuary · adapt (2) | 4 | 4 | 0 |  |
-| Frost Lance · strat (3) | 6 | 6 | 0 |  |
-| Frost Lance · adapt (2) | 4 | 4 | 0 |  |
-| Frost Lance · react (1) | 1.5 | 1.5 | 0 |  |
-| Foresight · strat (3) | 6 | 6 | 0 |  |
 
-### Events (11 lines)
+### Events (14 lines)
 
 **Most over:**
 
@@ -146,6 +148,7 @@ None.
 | Harvest Festival (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
 | Spring Tide (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
 | Stampede (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
+| Bright Omens (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
 
 **Most under:**
 
@@ -156,9 +159,10 @@ None.
 | The Long Winter (Release 1) | 2.25 | 2.5 | -0.25 | Favour 2.44 of 1.25 |
 | Rumour of Treasure (Release 1) | 2.25 | 2.5 | -0.25 | Favour 2.81 of 1.25 |
 | Knives in the Dark (Release 1) | 2.75 | 2.5 | +0.25 | Favour 3 of 1.25 |
-| Stampede (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
+| Raise the Banners (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
+| Whispered Slander (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
 
-### Items (14 lines)
+### Items (16 lines)
 
 **Most over:**
 
@@ -169,6 +173,7 @@ None.
 | Runed Blade (Held, 3 Gold) | 4.8 | 4.5 | +0.3 |  |
 | Tower Shield (Held, 2 Gold) | 3.2 | 3 | +0.2 |  |
 | Cinderfeather Amulet (Held, 2 Gold) | 3.2 | 3 | +0.2 |  |
+| Fleetfoot Boots (Held, 1 Gold) | 1.6 | 1.5 | +0.1 |  |
 | Healer's Salve (Consumed, 1 Gold) | 1.5 | 1.5 | 0 |  |
 | Draught of Vigour (Consumed, 1 Gold) | 1.5 | 1.5 | 0 |  |
 
@@ -182,9 +187,10 @@ None.
 | Hoarfrost Wand (Held, 4 Gold) | 5.6 | 6 | -0.4 |  |
 | Wraithbone Charm (Held, 2 Gold) | 2.8 | 3 | -0.2 |  |
 | Venomglass Dagger (Held, 2 Gold) | 2.8 | 3 | -0.2 |  |
+| Drillmaster's Whistle (Consumed, 2 Gold) | 3 | 3 | 0 |  |
 | Warhorn of the Vanguard (Consumed, 2 Gold) | 3 | 3 | 0 |  |
 
-### Locations (10 lines)
+### Locations (11 lines)
 
 **Most over:**
 
@@ -195,12 +201,14 @@ None.
 | The Glass Dunes (3 lanes, 3 Rounds) | 4.5 | 4 | +0.5 |  |
 | Ironroot Pass (2 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | Mistveil Marshes (4 lanes, 2 Rounds) | 4 | 4 | 0 |  |
+| Gallows Hill (2 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 
 **Most under:**
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
 | The Rimefields (2 lanes, 3 Rounds) | 3.75 | 4 | -0.25 |  |
+| The Drovers' Road (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | The Thundering Plains (4 lanes, 2 Rounds) | 4 | 4 | 0 |  |
 | The Hollow Hills (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | Stormbreak Crags (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
@@ -322,6 +330,12 @@ None.
 | Character | Garrick, Oathsworn Lord-Commander | Mid | 7 | 6 | 6 | 4/3 | armour 3, shield 1, On summon 3 | 14 | 14 | 0 | 6 |
 | Character | Garrick, Oathsworn Recruit | Mid | 2 | 1 | 1 | 1/1 | armour 1.5, shield 1 | 4.5 | 4 | +0.5 | 1 |
 | Character | Garrick, Oathsworn Recruit | Mid | 3 | 2 | 2 | 2/2 | armour 1.5, shield 1 | 6.5 | 6 | +0.5 | 2 |
+| Character | Ghazra, Warbanner Bodyguard | Mid | 2 | 1 | 2 | 2/1 | shield 1, protects Warlord (1) 2 | 6 | 6 | 0 | 2 |
+| Character | Ghazra, Warbanner Bodyguard | Mid | 3 | 2 | 2 | 2/1 | shield 1, protects Warlord (1) 2 | 6 | 6 | 0 | 2 |
+| Character | Ghazra, Warbanner Champion | Mid | 4 | 3 | 3 | 2/1 | shield 1, protects Warlord (1) 2, Might double 2 | 8 | 8 | 0 | 3 |
+| Character | Ghazra, Warbanner Champion | Mid | 5 ★ | 4 | 3 | 2/3 | shield 1, protects Warlord (1) 2, Might double 2 | 10 | 10 | 0 | 3 |
+| Character | Ghazra, Warbanner Sworn Shield | Mid | 6 | 5 | 4 | 2/2 | shield 1, protects Warlord (2) 3, Might double 2 | 10 | 10 | 0 | 4 |
+| Character | Ghazra, Warbanner Sworn Shield | Mid | 7 | 6 | 5 | 3/3 | shield 1, protects Warlord (2) 3, Might double 2 | 12 | 12 | 0 | 5 |
 | Character | Gorran, Ironhide Brawler | Heavy | 3 | 1 | 2 | 2/3 | riposte 1 | 6 | 6 | 0 | 2 |
 | Character | Gorran, Ironhide Brawler | Heavy | 4 ★ | 2 | 3 | 4/5 | riposte 1 | 10 | 10 | 0 | 3 |
 | Character | Gorran, Ironhide Champion | Heavy | 5 | 3 | 4 | 3/5 | riposte 2 | 10 | 10 | 0 | 4 |
@@ -370,6 +384,12 @@ None.
 | Character | Kestra, Hoarfrost Archmage | Mid | 7 | 6 | 5 | 5/4 | chill 1, On summon 2.25 | 12.25 | 12 | +0.25 | 5 |
 | Character | Kestra, Hoarfrost Mage | Mid | 4 ★ | 3 | 2 | 2/2 | chill 1, On summon 1.5, Prime: also damage 1.25 | 7.75 | 8 | -0.25 | 2 |
 | Character | Kestra, Hoarfrost Mage | Mid | 5 | 4 | 3 | 4/2 | chill 1, On summon 1.5 | 8.5 | 8 | +0.5 | 3 |
+| Character | Lioren, Moonreed Loremaster | Light | 5 ★ | 5 | 3 | 2/2 | ward 1, On summon 5 | 10 | 10 | 0 | 3 |
+| Character | Lioren, Moonreed Loremaster | Light | 6 | 6 | 4 | 2/2 | ward 1, On summon 5 | 10 | 10 | 0 | 4 |
+| Character | Lioren, Moonreed Lyrist | Light | 1 | 1 | 1 | 1/1 | ward 1, On summon 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Lioren, Moonreed Lyrist | Light | 2 | 2 | 1 | 1/1 | ward 1, On summon 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Lioren, Moonreed Songweaver | Light | 3 | 3 | 2 | 1/1 | ward 1, On summon 3 | 6 | 6 | 0 | 2 |
+| Character | Lioren, Moonreed Songweaver | Light | 4 | 4 | 3 | 2/2 | ward 1, On summon 3 | 8 | 8 | 0 | 3 |
 | Character | Maelis, Wavecutter Harpooner | Light | 3 | 3 | 1 | 1/1 | shroud 1, On triumph 0.75 | 3.75 | 4 | -0.25 | 1 |
 | Character | Maelis, Wavecutter Harpooner | Light | 4 | 4 | 2 | 2/2 | shroud 1, On triumph 0.75 | 5.75 | 6 | -0.25 | 2 |
 | Character | Maelis, Wavecutter Spearfisher | Light | 1 | 1 | 1 | 2/1 | shroud 1 | 4 | 4 | 0 | 1 |
@@ -430,6 +450,12 @@ None.
 | Character | Ruk, Dustrunner Raider | Light | 4 | 4 | 3 | 3/2 | ambush 1.5, On triumph 1.13 | 7.63 | 8 | -0.37 | 3 |
 | Character | Ruk, Dustrunner Scout | Light | 1 | 1 | 1 | 2/1 | ambush 1.5 | 4.5 | 4 | +0.5 | 1 |
 | Character | Ruk, Dustrunner Scout | Light | 2 | 2 | 1 | 2/1 | ambush 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Sarrow, Brushfang Apex | Light | 5 | 5 | 3 | 2/2 | nimble 1, On attack 1.88, On summon 1.5 | 8.38 | 8 | +0.38 | 3 |
+| Character | Sarrow, Brushfang Apex | Light | 6 | 6 | 4 | 4/2 | nimble 1, On attack 1.88, On summon 1.5 | 10.38 | 10 | +0.38 | 4 |
+| Character | Sarrow, Brushfang Huntress | Light | 3 | 3 | 2 | 2/2 | nimble 1, On attack 1.25 | 6.25 | 6 | +0.25 | 2 |
+| Character | Sarrow, Brushfang Huntress | Light | 4 ★ | 4 | 3 | 5/3 | nimble 1, On attack 1.25 | 10.25 | 10 | +0.25 | 3 |
+| Character | Sarrow, Brushfang Prowler | Light | 1 | 1 | 1 | 2/1 | nimble 1 | 4 | 4 | 0 | 1 |
+| Character | Sarrow, Brushfang Prowler | Light | 2 | 2 | 2 | 3/2 | nimble 1 | 6 | 6 | 0 | 2 |
 | Character | Snikkit, Gutterknife Cutthroat | Light | 3 ★ | 3 | 2 | 3/2 | veiled 1, On triumph 1.13, Prime: On triumph 0.75 | 7.88 | 8 | -0.12 | 2 |
 | Character | Snikkit, Gutterknife Cutthroat | Light | 4 | 4 | 2 | 2/2 | veiled 1, On triumph 1.13 | 6.13 | 6 | +0.13 | 2 |
 | Character | Snikkit, Gutterknife Kingpin | Light | 5 | 5 | 3 | 3/2 | veiled 1, On triumph 2.25 | 8.25 | 8 | +0.25 | 3 |
@@ -592,6 +618,12 @@ None.
 | Monster | Stormcrest Drake | Mid | 5 | 4 | 3 | 6/4 | soaring 1, siege 0.5 | 11.5 | 11 | +0.5 | 3 |
 | Monster | Stormcrest Hatchling | Mid | 2 | 1 | 1 | 4/2 | soaring 1 | 7 | 7 | 0 | 1 |
 | Monster | Stormcrest Hatchling | Mid | 3 | 2 | 2 | 5/3 | soaring 1 | 9 | 9 | 0 | 2 |
+| Monster | Strangleroot | Heavy | 5 | 3 | 3 | 3/5 | regrow 1, On summon 1.5, can't move across 0.5 | 11 | 11 | 0 | 3 |
+| Monster | Strangleroot | Heavy | 6 | 4 | 4 | 4/6 | regrow 1, On summon 1.5, can't move across 0.5 | 13 | 13 | 0 | 4 |
+| Monster | Strangleroot Ancient | Heavy | 7 ★ | 5 | 5 | 5/7 | regrow 2, On summon 3, can't move across 0.5 | 17.5 | 17 | +0.5 | 5 |
+| Monster | Strangleroot Ancient | Heavy | 8 | 6 | 6 | 5/7 | regrow 2, On summon 3, can't move across 0.5 | 17.5 | 17 | +0.5 | 6 |
+| Monster | Strangleroot Sapling | Heavy | 3 | 1 | 1 | 2/2 | regrow 1, On summon 1.5 | 6.5 | 7 | -0.5 | 1 |
+| Monster | Strangleroot Sapling | Heavy | 4 | 2 | 2 | 2/4 | regrow 1, On summon 1.5 | 8.5 | 9 | -0.5 | 2 |
 | Monster | The Ashen Wyrm | Legendary | 8 ★ | 6 | 5 | 9/6 | On summon 2 | 17 | 17 | 0 | 5 |
 | Monster | The Deepmaw | Legendary | 8 ★ | 6 | 5 | 6/9 | On summon 2.25 | 17.25 | 17 | +0.25 | 5 |
 | Monster | The Mere-Queen | Legendary | 8 ★ | 6 | 5 | 7/7 | shroud 1, ward 1, On summon 1.5 | 17.5 | 17 | +0.5 | 5 |
@@ -607,12 +639,14 @@ None.
 | Frost Lance | 1.5 / 1.5 (0) | 4 / 4 (0) | 6 / 6 (0) | 0 |
 | Glass Veil | 3 / 3.5 (-0.5) | 4 / 4 (0) | 6 / 6 (0) | 0.5 |
 | Hunter's Snare | 1.75 / 1.5 (+0.25) | 3.5 / 4 (-0.5) | 3.75 / 4 (-0.25) | 0.75 |
+| Manoeuvre | 4 / 3.5 (+0.5) | 3.5 / 4 (-0.5) | 6 / 6 (0) | 1 |
 | Mending Prayer | 2 / 1.5 (+0.5) | 3.75 / 4 (-0.25) | 6 / 6 (0) | 0.75 |
 | Night Raid | – | 1.5 / 2 (-0.5) | 4.25 / 4 (+0.25) | 0.75 |
 | Parry | 1.5 / 1.5 (0) | 2 / 2 (0) | – | 0 |
 | Sanctuary | 3 / 3.5 (-0.5) | 4 / 4 (0) | 6 / 6 (0) | 0.5 |
 | Second Wind | 1.5 / 1.5 (0) | 2.5 / 2 (+0.5) | 3.75 / 4 (-0.25) | 0.75 |
 | Shield Wall | 1.5 / 1.5 (0) | 3.75 / 4 (-0.25) | 6 / 6 (0) | 0.25 |
+| Shoulder Charge | 1.5 / 1.5 (0) | 2 / 2 (0) | 3.25 / 4 (-0.75) | 0.75 |
 | Siege Ladders | 1.5 / 1.5 (0) | 2 / 2 (0) | 3.75 / 4 (-0.25) | 0.25 |
 | Smoke and Mirrors | 1.5 / 1.5 (0) | 1.5 / 2 (-0.5) | 3.5 / 4 (-0.5) | 0.5 |
 | Volley | 3.75 / 3.5 (+0.25) | 3.5 / 4 (-0.5) | 5.5 / 6 (-0.5) | 0.75 |
@@ -622,17 +656,20 @@ None.
 
 | Event | Release | Value | Budget | Diff | Favour (× 0.75) | Favour budget (50%) |
 |---|---|---|---|---|---|---|
+| Bright Omens | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | Call to Arms | 2 | 5.5 | 5 | +0.5 | 5.63 | 2.5 |
 | Desperate Gambit | 2 | 4.5 | 5 | -0.5 | 4.88 | 2.5 |
 | Eruption | 1 | 2 | 2.5 | -0.5 | 1.5 | 1.25 |
 | Harvest Festival | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | Knives in the Dark | 1 | 2.75 | 2.5 | +0.25 | 3 | 1.25 |
 | Market Day | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
+| Raise the Banners | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
 | Rumour of Treasure | 1 | 2.25 | 2.5 | -0.25 | 2.81 | 1.25 |
 | Spring Tide | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
 | Stampede | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | The Long Winter | 1 | 2.25 | 2.5 | -0.25 | 2.44 | 1.25 |
 | War Drums | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
+| Whispered Slander | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
 
 ### Items
 
@@ -641,7 +678,9 @@ None.
 | Banner of the Crownlands | Held | 3 | 4 | 4.5 | -0.5 |
 | Cinderfeather Amulet | Held | 2 | 3.2 | 3 | +0.2 |
 | Draught of Vigour | Consumed | 1 | 1.5 | 1.5 | 0 |
+| Drillmaster's Whistle | Consumed | 2 | 3 | 3 | 0 |
 | Flask of Wildfire | Consumed | 2 | 3.5 | 3 | +0.5 |
+| Fleetfoot Boots | Held | 1 | 1.6 | 1.5 | +0.1 |
 | Healer's Salve | Consumed | 1 | 1.5 | 1.5 | 0 |
 | Hoarfrost Wand | Held | 4 | 5.6 | 6 | -0.4 |
 | Runed Blade | Held | 3 | 4.8 | 4.5 | +0.3 |
@@ -691,6 +730,7 @@ None.
 | Mistveil Marshes | 4 | 2 | 2 | 4 | 4 | 0 |
 | Stormbreak Crags | 4 | 4 | 1 | 4 | 4 | 0 |
 | The Ashfall | 2 | – | -1 | – | – | – |
+| The Drovers' Road | 4 | 4 | 1 | 4 | 4 | 0 |
 | The Drowned Reach | 2 | – | 1.5 | – | – | – |
 | The Glass Dunes | 3 | 3 | 2 | 4.5 | 4 | +0.5 |
 | The Hollow Hills | 4 | 4 | 1 | 4 | 4 | 0 |
@@ -707,43 +747,43 @@ Today's costs (count of forms at each Level):
 
 | Round | New range | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 | 46 | 10 |  |  |  |  |  |
-| 2 | 0–3 | 21 | 34 | 1 |  |  |  |  |
-| 3 | 0–4 | 3 | 29 | 23 | 1 |  |  |  |
-| 4 | 0–5 |  | 15 | 25 | 15 | 1 |  |  |
-| 5 | 0–6 |  | 2 | 15 | 25 | 13 | 1 |  |
-| 6 | 0–7 |  |  | 9 | 11 | 24 | 14 | 1 |
+| 1 | 0–2 | 49 | 11 |  |  |  |  |  |
+| 2 | 0–3 | 22 | 37 | 1 |  |  |  |  |
+| 3 | 0–4 | 3 | 31 | 25 | 1 |  |  |  |
+| 4 | 0–5 |  | 15 | 28 | 16 | 1 |  |  |
+| 5 | 0–6 |  | 2 | 17 | 26 | 14 | 1 |  |
+| 6 | 0–7 |  |  | 9 | 13 | 25 | 15 | 1 |
 
 The cost that fits each form's value:
 
 | Round | New range | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 | 46 | 10 |  |  |  |  |  |
-| 2 | 0–3 | 21 | 34 | 1 |  |  |  |  |
-| 3 | 0–4 | 3 | 29 | 23 | 1 |  |  |  |
-| 4 | 0–5 |  | 15 | 25 | 15 | 1 |  |  |
-| 5 | 0–6 |  | 2 | 15 | 25 | 13 | 1 |  |
-| 6 | 0–7 |  |  | 9 | 11 | 24 | 14 | 1 |
+| 1 | 0–2 | 49 | 11 |  |  |  |  |  |
+| 2 | 0–3 | 22 | 37 | 1 |  |  |  |  |
+| 3 | 0–4 | 3 | 31 | 25 | 1 |  |  |  |
+| 4 | 0–5 |  | 15 | 28 | 16 | 1 |  |  |
+| 5 | 0–6 |  | 2 | 17 | 26 | 14 | 1 |  |
+| 6 | 0–7 |  |  | 9 | 13 | 25 | 15 | 1 |
 
 ### Attack against Health
 
 | Lean | Forms | Swift | Steady | Slow |
 |---|---|---|---|---|
 | Health 3+ over Attack | 14 | 0 | 0 | 14 |
-| Health 1–2 over | 68 | 0 | 5 | 63 |
-| Even | 114 | 20 | 74 | 20 |
-| Attack 1–2 over | 141 | 87 | 54 | 0 |
+| Health 1–2 over | 74 | 0 | 6 | 68 |
+| Even | 125 | 22 | 82 | 21 |
+| Attack 1–2 over | 148 | 91 | 57 | 0 |
 | Attack 3+ over Health | 2 | 2 | 0 | 0 |
 
-Across all 339 creature lines: 1076 Attack and 1045 Health (1.03 Attack per Health).
+Across all 363 creature lines: 1137 Attack and 1108 Health (1.03 Attack per Health).
 
 ### Abilities per form
 
 | Abilities | Forms |
 |---|---|
-| 1 | 87 |
-| 2 | 159 |
-| 3 | 71 |
+| 1 | 89 |
+| 2 | 171 |
+| 3 | 81 |
 | 4 | 21 |
 | 5 | 1 |
 
@@ -751,15 +791,15 @@ Across all 339 creature lines: 1076 Attack and 1045 Health (1.03 Attack per Heal
 
 | Keyword or trigger | Lines |
 |---|---|
-| On summon | 119 |
-| ward | 85 |
-| shield | 54 |
+| On summon | 133 |
+| ward | 91 |
+| shield | 60 |
 | ambush | 32 |
 | tinker | 30 |
+| regrow | 26 |
 | On triumph | 24 |
 | drain | 22 |
 | armour | 20 |
-| regrow | 20 |
 | veiled | 20 |
 | siege | 20 |
 | riposte | 18 |
@@ -767,6 +807,7 @@ Across all 339 creature lines: 1076 Attack and 1045 Health (1.03 Attack per Heal
 | frenzy | 16 |
 | On rally | 16 |
 | chill | 16 |
+| On attack | 14 |
 | On defeat | 12 |
 | On dawn | 12 |
 | undying | 12 |
@@ -775,11 +816,11 @@ Across all 339 creature lines: 1076 Attack and 1045 Health (1.03 Attack per Heal
 | overrun | 12 |
 | shroud | 11 |
 | patient | 10 |
-| On attack | 10 |
 | On wounded | 10 |
 | cleave | 10 |
 | venom | 6 |
 | On dusk | 6 |
+| nimble | 6 |
 | On retain | 2 |
 
 ## Unpriced: docs/58 gives these no value yet

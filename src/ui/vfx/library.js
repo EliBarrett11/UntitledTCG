@@ -180,7 +180,7 @@ export function attackVars(card, rand = Math.random) {
   return {
     vars: { slash, slash2: slash, burst: 'vfx-arcane-orb', bolt: 'vfx-arcane-lance' },
     flags: { heavy: !!heavy, final, tier, orb: spire && tier >= 1, lightning: spire && tier >= 2, undead: kind === 'Undead', beast: kind === 'Beast', stone: st.defeat === 'stone', storm: !!st.storm,
-      treant: kind === 'Treant', ice: kind === 'Elemental',
+      treant: kind === 'Verdant', ice: kind === 'Elemental',
       gust: !!st.summonGust && card?.form === st.summonGust },
   };
 }
