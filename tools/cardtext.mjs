@@ -28,6 +28,19 @@ await page.goto(withDev(`http://127.0.0.1:${server.address().port}/?sheet=all`),
 await page.waitForSelector('body[data-done="true"]');
 await page.evaluate(() => document.fonts.ready);
 
+// Stage CL1: every creature's Full card once more, holding an Item, so its socket is checked too (it shows so in the
+// board's hover preview). They go in a hidden-from-view holder of their own, after the sheet.
+await page.evaluate(async () => {
+  const { renderCard } = await import('./src/ui/cards.js');
+  const { allInstances } = await import('./src/ui/sheet.js');
+  const held = allInstances().find((c) => c.id === 'tower-shield');
+  const box = document.createElement('div');
+  box.className = 'sheet-grid';
+  box.innerHTML = allInstances().filter((c) => c.cardType === 'Character' || c.cardType === 'Monster').map((c, i) => `<div class="sheet-cell"><div class="sheet-label">${c.name} · L${c.level} · holding</div><div class="sheet-card" data-sheet-card data-size="full" data-i="held-${i}" data-held="1">${renderCard({ ...c, held }, { size: 'full' })}</div></div>`).join('');
+  document.body.appendChild(box);
+  await Promise.all([...box.querySelectorAll('img')].map((im) => (im.complete ? null : new Promise((r) => { im.onload = im.onerror = r; }))));
+});
+
 const result = await page.evaluate(() => {
   const problems = [];
   let cards = 0;
@@ -62,6 +75,10 @@ const result = await page.evaluate(() => {
     for (const el of card.querySelectorAll('.nowrap, .cv-type, .tab, .cv-well, .cv-kw, .cv-small, .cv-chips span, .cv-held, .cv-retained, .cv-mode-name, .cv-mode-cost')) {
       if (!singleLine(el)) problems.push(`${label}: wraps where it shouldn't: "${el.textContent.trim().slice(0, 40)}"`);
     }
+    // Stage CL1: a held Item's socket covers none of the name, the type line, the cost crystal, the Level well, the
+    // rarity gem, the Speed or the stat tabs.
+    const sock = card.querySelector('.cv-socket');
+    if (sock) for (const el of card.querySelectorAll('.cv-name, .cv-title, .cv-type, .cv-tokkw, .cv-level, .cv-rarity, .cv-speed, .tab, .cv-cost, .cv-crystal')) if (overlap(r(sock), r(el))) problems.push(`${label}: the held Item's socket covers "${el.className.split(' ')[0]}"`);
     // The text block stays inside the card and clear of its top (the frame's shape and the badges).
     for (const el of texts) {
       const t = r(el);

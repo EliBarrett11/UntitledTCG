@@ -1,4 +1,5 @@
-// Stage PT1, part 2 (docs/76): the attack kind and guard icons on every creature, in every view.
+// Stage PT1, part 2 (docs/76): the attack kind and guard icons and their tips. (Stage CL1, docs/83: the icons left the
+// cards, the tabs' shapes and materials show the kinds; the image files and tips stay. tests/cl1.test.js checks the tabs.)
 import { test, run, assert } from './helpers.js';
 import { defineCards } from '../src/engine/cards.js';
 import { CARDS } from '../src/data/cards.js';
@@ -16,21 +17,11 @@ test('the four icons exist and each has a one-line tooltip', () => {
   assert.equal(KIND_TIPS.Shield, 'Shield: guards against Martial attacks');
 });
 
-test('every creature shows its attack kind, and its guard if it has one, at Full, Mini and Token size (Monsters and Legendaries on the board too)', () => {
+test('no creature card shows the icons any more, in any view (stage CL1)', () => {
   for (const c of allInstances()) {
     if (c.cardType !== 'Character' && c.cardType !== 'Monster') continue;
-    for (const size of ['full', 'mini', 'token']) {
-      const html = renderCard(c, { size, live: size === 'token' });
-      assert.ok(html.includes(`data-kind-icon="${c.attackKind ?? 'Martial'}"`), `${c.name} ${size}: attack kind`);
-      if (c.guard) assert.ok(html.includes(`data-kind-icon="${c.guard}"`), `${c.name} ${size}: ${c.guard}`);
-      else assert.ok(!/data-kind-icon="(Shield|Ward)"/.test(html), `${c.name} ${size}: no guard`);
-    }
-    // (A Monster or Legendary on the board is drawn wide, across its lanes.)
-    if ((c.width ?? 1) > 1) {
-      const html = renderWideToken(c, 320, 200, { live: true });
-      assert.ok(html.includes(`data-kind-icon="${c.attackKind ?? 'Martial'}"`), `${c.name} wide`);
-      if (c.guard) assert.ok(html.includes(`data-kind-icon="${c.guard}"`), `${c.name} wide: ${c.guard}`);
-    }
+    for (const size of ['full', 'mini', 'token']) assert.ok(!renderCard(c, { size, live: size === 'token' }).includes('data-kind-icon'), `${c.name} ${size}`);
+    if ((c.width ?? 1) > 1) assert.ok(!renderWideToken(c, 320, 200, { live: true }).includes('data-kind-icon'), `${c.name} wide`);
   }
 });
 

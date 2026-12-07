@@ -32,12 +32,12 @@ test('seven outlines, one per card type, each drawn from its own SVG path', () =
   assert.ok(FRAMES.Monster.includes('L216,17'));
 });
 
-test('the stat tabs show the attack and guard: blade or orb corner, step, ring or plain', () => {
+test('the stat tabs show the attack and guard: blade or orb corner; the Shield and Ward mirror them (stage CL1); plain', () => {
   const tabs = (id, lv) => renderCard(creatureAtLevel(cardDef(id), lv, 't'));
   assert.ok(tabs('oathsworn-recruit', 5).includes('L73,433'), 'Martial: a blade cut');
   assert.ok(tabs('barrow-shade', 6).includes('A26,26 0 0 1 73,443'), 'Arcane: an orb curve');
-  assert.ok(tabs('oathsworn-recruit', 5).includes('L293,429 L280,429'), 'Shield: a heraldic step');
-  assert.ok(tabs('ashen-spire-apprentice', 5).includes('A26,26 0 0 1 267,443'), 'Ward: a scooped ring');
+  assert.ok(tabs('oathsworn-recruit', 5).includes('H283 L267,433'), 'Shield: the blade cut, flipped');
+  assert.ok(tabs('ashen-spire-apprentice', 5).includes('A26,26 0 0 0 267,443'), 'Ward: the orb curve, flipped (bulging outward)');
   assert.ok(tabs('gloomfang-wolf', 1).includes('Q267,417 267,427'), 'no guard: plain');
 });
 
@@ -129,7 +129,7 @@ test('a Campaign Creature shows ★ for cost and Level; a board creature shows i
   const t = renderCard(wolf, { size: 'token', live: true });
   assert.ok(t.includes('5<span class="mark">▲</span>'));
   assert.ok(t.includes('1<span class="mark">▼</span>'));
-  assert.ok(/title="Attack 5 = 4 printed/.test(t));   // Gloomfang Whelp, Level 1: 4/2 printed (BP1, no Monster bonus)
+  assert.ok(/title="Martial attack: a Shield guards against it\nAttack 5 = 4 printed/.test(t));   // Gloomfang Whelp, Level 1: 4/2 printed (BP1, no Monster bonus)   (stage CL1: its kind above the sums)
 });
 
 run('cards-render');

@@ -926,6 +926,25 @@ export function startApp(params) {
       me.row[2] = L('bramblewick-druid', 4, 'nc3b-bryony');
       them.row[4] = L('gloomfang-wolf', 4, 'nc3b-wolf');
     }),
+    // Stage CL1 (docs/83): the creature card update on the board: tokens of each tab kind, held-Item sockets on 1-lane
+    // and wide tokens, a buffed and a damaged creature, Monsters' Level wells (one at Prime), a Legendary and a Campaign
+    // Creature with their stars.
+    'cl1-board': nc3b(({ me, them, L }) => {
+      const item = (id, uid) => cardAtRound(id, s.round, uid);
+      me.row[0] = L('stonewatch-bulwark', 6, 'cl1-hilde', { held: item('tower-shield', 'cl1-i1') });
+      me.row[1] = L('saltwhisper-tidecaller', 5, 'cl1-neris');
+      me.row[2] = L('thornwood-scout', 4, 'cl1-ilyra', { spent: false });
+      me.row[3] = L('mossback-ancient', 6, 'cl1-treant');
+      me.row[5] = L('ironhide-brawler', 5, 'cl1-gorran', { held: item('venomglass-dagger', 'cl1-i2') });
+      me.row[6] = L('hushwing', 5, 'cl1-hush', { primeSummon: true });
+      them.row[0] = L('the-mere-queen', 8, 'cl1-queen', { held: item('wraithbone-charm', 'cl1-i3') });
+      them.row[3] = { ...onBoard(s, campaignCreatureOf(cardDef('lady-corwens-commission'), 'cl1-aldric')), spent: true };
+      them.row[5] = L('gloomfang-wolf', 4, 'cl1-wolf');
+      them.row[7] = L('thornwood-scout', 3, 'cl1-ilyra2', { width: 1 });
+      syncBonuses(s);
+      me.row[2].attack += 1;                                       // (buffed: its Attack tab turns green)
+      me.row[5].currentHealth = 1;                                 // (damaged: its Health tab turns red)
+    }),
     'nc3b-saplings': nc3b(({ me, them, L, T, loc }) => {
       loc('the-drovers-road', HUMAN, 0, 'nc3b-road');
       me.row[2] = L('bramblewick-druid', 5, 'nc3b-bryony');
@@ -1503,10 +1522,10 @@ export function startApp(params) {
     toast(why);
     return true;
   };
-  // (Stage PT1: the guard icons on these creatures pulse, to show what is in the way.)
+  // (Stage PT1: the guards on these creatures pulse, to show what is in the way; stage CL1: their Health tabs' numbers.)
   const pulseGuards = (by) => {
     for (const g of by) {
-      const ic = stage.querySelector(`.slot-card[data-who="${g.who}"][data-space="${g.space}"] .kind-icon.ki-guard`);
+      const ic = stage.querySelector(`.slot-card[data-who="${g.who}"][data-space="${g.space}"] [data-guard]`);
       if (!ic) continue;
       ic.classList.remove('guard-pulse'); void ic.offsetWidth; ic.classList.add('guard-pulse');
     }
@@ -1616,6 +1635,7 @@ export function startApp(params) {
     afterDraw();
     fitHandTabs();
     fitQuestLines();
+    glintNewSockets();
     mountPlace();
     // (Stage U: a redraw while a card is being dragged, a toast's timer for one, keeps the dragged card and its
     // placement preview.)
@@ -1928,6 +1948,9 @@ export function startApp(params) {
     if (suppressClick) { suppressClick = false; return; }
     const pv = stage.querySelector('#preview');
     if (pv) pv.hidden = true;
+    // (Stage CL1: tapping a held Item's socket shows the Item card, unless a target is being chosen.)
+    const sock = e.target.closest('.cv-socket[data-hover="held"]');
+    if (sock && !ui.sel && !hoverBlocked()) { hover.x = e.clientX; hover.y = e.clientY; showPreviewFor(sock); return; }
     // (Stage H: a click outside the full log closes it.)
     if (ui.logOpen && !e.target.closest('.full-log, [data-act="log"]')) { ui.logOpen = false; draw(); return; }
     const el = e.target.closest('[data-pick],[data-act]');
@@ -2264,6 +2287,8 @@ export function startApp(params) {
     const uid = el.dataset.uid;
     const one = (card, opts = {}) => (card ? { card, opts } : null);
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
+    // (Stage CL1: a held Item's socket on a board creature shows the Item card in full.)
+    if (k === 'held') { const sc = el.closest('.slot-card'); const c = sc ? s.players[sc.dataset.who].row[Number(sc.dataset.space)] : null; return one(c?.held); }
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
     if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
     if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: priceOf(s, s.market.onSale, 'market', HUMAN) }, strip: true } : null;
@@ -2307,6 +2332,18 @@ export function startApp(params) {
       const near = (a, b) => { const x = a.getBoundingClientRect(); const y = b.getBoundingClientRect(); return x.right + 2 > y.left && y.right + 2 > x.left && x.bottom + 8 > y.top && y.bottom + 8 > x.top; };   // (8 px: a hovered card lifts 4 px)
       for (let guard = 0; well && guard < 6 && near(t, well); guard++) if (!shorten(t)) break;
     }
+  }
+
+  // Stage CL1: a short gold glint on a held Item's socket the first time it shows on its creature.
+  let socketsSeen = null;
+  function glintNewSockets() {
+    const now = new Set();
+    for (const el of stage.querySelectorAll('.slot-card .cv-socket')) {
+      const key = `${el.closest('.slot-card').dataset.uid}|${el.dataset.held}`;
+      now.add(key);
+      if (socketsSeen && !socketsSeen.has(key)) el.classList.add('glint');
+    }
+    socketsSeen = now;
   }
 
   // Stage U2: a completed Campaign's line in the Quest Log ("Complete · Aldric the Unbroken joined your hand") takes

@@ -37,10 +37,23 @@
 .tab .mark { font-size: 0.42em; margin-left: 1px; vertical-align: 0.6em; }
 .tab .up { color: #9ff08a; }
 .tab .down { color: #ff8a7a; }
+/* (Stage CL1: bigger numbers, a thin dark outline and a stronger shadow, so they read on every tab, the Ward's pale
+   centre included.) */
+.card .tab.cv-num { -webkit-text-stroke: 1.1px #120a04; paint-order: stroke fill; padding-top: 2px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85), 0 0 2px #000; }
 
 /* Speed: chevrons and their word */
 .cv-speed { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.cv-speed span { font-family: Cinzel, serif; font-weight: 600; font-size: 9px; letter-spacing: 2.5px; color: #bfa36a; line-height: 1; }
+.cv-speed span { font-family: Cinzel, serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #f3d48a; line-height: 1; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.8); }
+/* (Stage CL1: the chevrons larger and brighter, with a dark drop shadow.) */
+.cv-speed svg { filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.7)); }
+/* Stage CL1: a held Item's socket: its art in a gilded ring on the card's right edge; a short glint when it arrives. */
+.cv-socket { position: absolute; z-index: 5; border-radius: 50%; padding: 4px; box-sizing: border-box; pointer-events: auto; cursor: help;
+  background: conic-gradient(from 200deg, #fff1c4, #b8862f, #ffe9a8, #8a5e1e, #f2d69c, #b8862f, #fff1c4); box-shadow: 0 0 0 1.5px #1a0f08, 0 3px 8px rgba(0,0,0,.75); }
+.cv-socket img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: inset 0 0 0 1px #1a0f08; pointer-events: none; }
+.cv-socket.tok { padding: 6px; }
+.cv-socket.glint { animation: socket-glint 0.9s ease-out 1; }
+@keyframes socket-glint { 0% { transform: scale(0.6); filter: brightness(2.2) drop-shadow(0 0 14px #ffe08a); } 45% { transform: scale(1.12); filter: brightness(1.6) drop-shadow(0 0 12px #ffd060); } 100% { transform: scale(1); filter: none; } }
+body.low-motion .cv-socket.glint { animation: none; }
 
 /* The text panel */
 .cv-name { position: absolute; text-align: center; font-family: Cinzel, serif; font-weight: 700; color: #f4ead2; letter-spacing: 0.5px; text-shadow: 0 1px 3px #000; line-height: 1.35; }
@@ -82,7 +95,6 @@
 .cv-portrait { width: 30px; height: 30px; border-radius: 50%; background: #1a120b center 15% / cover; box-shadow: 0 0 0 1.5px #c2a36a; display: inline-block; }
 
 /* Tokens: the Held Item band; Mini and Full: Retained */
-.cv-held { position: absolute; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; font-size: 17px; letter-spacing: 2px; color: #22170e; background: linear-gradient(90deg, #8c5f33, #dcae80, #8c5f33); border-radius: 3px; }
 .cv-retained { position: absolute; right: 16px; font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; padding: 2px 10px; color: #f4ead2; background: #3a2a1a; border: 1px solid #c2a36a; border-radius: 4px; }
 .card-mini .cv-retained { font-size: 20px; }
 
@@ -157,11 +169,7 @@ body.sheet #viewport { position: static; }
 @media (prefers-reduced-motion: reduce) { .card.frenzied { animation: none; } }
 .low-motion .card.frenzied { animation: none; }
 /* Stage PT1, part 2: the attack kind and guard icons, beside the Attack and Health numbers. */
-.card .kind-icon { position: absolute; z-index: 4; border-radius: 50%; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.8)); pointer-events: auto; user-select: none; }
-.card-wide .wide-ki-atk, .card-wide .wide-ki-guard { bottom: 8px; width: 40px; height: 40px; }
-.card-wide .wide-ki-atk { left: 66px; }
-.card-wide .wide-ki-guard { right: 66px; }
-.card .kind-icon.guard-pulse { animation: guard-pulse 0.7s ease-in-out 3; }
+.card .tab-h[data-guard].guard-pulse { animation: guard-pulse 0.7s ease-in-out 3; }
 @keyframes guard-pulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 1px 2px #000); } 50% { transform: scale(1.35); filter: drop-shadow(0 0 10px #fff4c0) drop-shadow(0 0 22px #ffd060); } }
 
 /* Stage PT1, part 5: the rarity gem. */

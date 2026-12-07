@@ -199,7 +199,7 @@ for (const [w, h] of SIZES) {
   for (const item of ['healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'venomglass-dagger', 'warhorn-of-the-vanguard', 'cinderfeather-amulet']) {
     if (tag !== '1920x1080' && !process.env.ALL_ITEMS) break;   // (one size: the Market panel's own checks run at all three)
     const p = await open(`?seed=10&scene=u-market&phase=market&item=${item}`, '[data-act="buy-market"]');
-    const heldNow = () => p.evaluate(() => [...document.querySelectorAll('.slot-card .cv-held, .slot-card .wide-held')].map((x) => x.textContent));
+    const heldNow = () => p.evaluate(() => [...document.querySelectorAll('.slot-card .cv-socket')].map((x) => x.dataset.held));
     const heldBefore = await heldNow();
     const b = await centre(p, '[data-act="buy-market"]');
     await p.mouse.click(b.x, b.y); await p.waitForTimeout(500);
@@ -212,8 +212,8 @@ for (const [w, h] of SIZES) {
       if (d.step.startsWith('sel:') || d.step === 'menu') { const m = await centre(p, '.menu-item'); if (m) await p.mouse.click(m.x, m.y); }
     }
     await p.waitForTimeout(3000);
-    const sold = await p.evaluate((id) => ({ soldOut: /sold out/i.test(document.querySelector('[data-region="market"]')?.textContent ?? ''), stillOnSale: !!document.querySelector(`[data-region="market"] [data-card="${id}"]`), held: [...document.querySelectorAll('.slot-card .cv-held, .slot-card .wide-held')].map((x) => x.textContent) }), item);
-    const name = item.replace(/-/g, ' ').toUpperCase().replace('S SALVE', "'S SALVE");
+    const sold = await p.evaluate((id) => ({ soldOut: /sold out/i.test(document.querySelector('[data-region="market"]')?.textContent ?? ''), stillOnSale: !!document.querySelector(`[data-region="market"] [data-card="${id}"]`), held: [...document.querySelectorAll('.slot-card .cv-socket')].map((x) => x.dataset.held) }), item);
+    const name = item;   // (stage CL1: a held Item is a socket carrying its id)
     const needHeld = ['tower-shield', 'runed-blade', 'venomglass-dagger', 'cinderfeather-amulet'].includes(item);
     const count = (l) => l.filter((x) => x === name).length;
     check(sold.soldOut && !sold.stillOnSale && (!needHeld || count(sold.held) === count(heldBefore) + 1), `${tag} ${item}: bought from the Market by clicks and used${needHeld ? `, now held (${count(heldBefore)} → ${count(sold.held)} on the board)` : ''}`);

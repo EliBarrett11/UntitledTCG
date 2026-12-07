@@ -89,6 +89,9 @@ const SCENES = [
   { name: 'nc3b-dispel', query: '?seed=10&scene=nc3b-dispel&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]', only: [1366, 1280] },
   { name: 'nc3b-closeranks', query: '?seed=10&scene=nc3b-closeranks&pace=100000', need: '.loc .loc-art', only: [1366] },
   { name: 'nc3b-lastbattle', query: '?seed=10&scene=nc3b-lastbattle&pace=100000', need: '.mk-ember', only: [1366] },
+  // Stage CL1 (docs/83): the creature card update on the board (tab kinds, sockets, Level wells) and a socket's Item card.
+  { name: 'cl1-board', query: '?seed=10&scene=cl1-board&pace=100000', need: '.cv-socket' },
+  { name: 'cl1-socket-hover', query: '?seed=10&scene=cl1-board&pace=100000', need: '.cv-socket', steps: async (p) => { await p.hover('.slot-card .cv-socket'); await p.waitForTimeout(400); }, preview: true },
   { name: 'nc3b-barrow', query: '?seed=10&scene=nc3b-barrow&pace=100000', need: '.kw-lost', only: [1366] },
   { name: 'v5-turn-you', query: '?seed=10&scene=mid&pace=100000', need: '[data-region="turn-plaque"][data-whose="you"]' },
   { name: 'v5-turn-enemy', query: '?seed=10&scene=enemy&pace=100000', need: '[data-region="turn-plaque"][data-whose="them"]' },

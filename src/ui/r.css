@@ -21,16 +21,25 @@
 .card-wide.foil .wide-rim { filter: drop-shadow(0 0 6px rgba(255,190,90,.45)); }
 .card-wide .wide-pending { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 70%, transparent), #0c0805 75%); }
 .card-wide .wide-pending span { font: 700 14px/1 Cinzel, serif; letter-spacing: 3px; color: rgba(255,240,210,.8); }
-.card-wide .wide-lvl { position: absolute; right: 3px; top: 3px; z-index: 3; height: 28px; min-width: 28px; padding: 0 7px 0 5px; display: flex; gap: 2px; justify-content: center; align-items: center; border-radius: 15px;
-  font: 700 17px/1 Cinzel, serif; color: #1a0f08; background: radial-gradient(circle at 40% 35%, #fff0bf, #e7b552 55%, #9c6a1e); box-shadow: 0 0 0 2px #1a0f08, 0 0 0 3px #fff1c4, 0 0 12px rgba(255,196,80,.6); }
-.card-wide .wide-lvl svg { width: 12px; height: 12px; fill: #fff3c8; stroke: #5a3a0c; stroke-width: 1.4; }
+/* (Stage CL1: a Monster's Level is the Character's Level well: a dark well, a brass ring, the number and "LVL"; gold
+   at Prime with the star on its lower left. A Legendary or Campaign Creature keeps its star.) */
+.card-wide .wide-coin { position: absolute; right: 6px; top: 5px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: #0b0806; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 1.5px #c2a36a, inset 0 0 0 4px #0b0806, inset 0 0 0 5px rgba(194,163,106,.7), 0 2px 5px rgba(0,0,0,.7); font-family: Cinzel, serif; font-weight: 700; color: #f4ead2; line-height: 1; }
+.card-wide .wide-coin .n { font-size: 17px; text-shadow: 0 1px 2px #000; margin-top: 2px; }
+.card-wide .wide-coin .cv-lv { font-size: 7px; color: #d9c08c; }
+.card-wide .wide-coin.prime { background: radial-gradient(circle at 40% 35%, #fff0bf, #e7b552 55%, #9c6a1e); box-shadow: 0 0 0 2px #1a0f08, 0 0 0 3px #fff1c4, 0 0 10px rgba(255,196,80,.6); }
+.card-wide .wide-coin.prime .n, .card-wide .wide-coin.prime .cv-lv { color: #2a1606; text-shadow: none; }
+.card-wide .wide-coin svg { position: absolute; left: -7px; bottom: -3px; width: 16px; height: 16px; fill: #ffe08a; stroke: #5a3a0c; stroke-width: 1.4; }
 .card-wide .wide-name { position: static; max-width: 100%; text-align: center; font: 700 22px/1.1 Cinzel, serif; color: #ffe9b0; letter-spacing: 1px;
   text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.8); overflow: hidden; text-overflow: ellipsis; }
 .card-wide .wide-sub { text-transform: uppercase; position: static; max-width: 100%; white-space: normal; letter-spacing: 1.2px !important; text-align: center; font: 700 10.5px/1.2 Cinzel, serif; letter-spacing: 1.6px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95); overflow: hidden; text-overflow: ellipsis; }
-.card-wide .wide-atk, .card-wide .wide-hp { position: absolute; bottom: 8px; width: 54px; height: 40px; border-radius: 10px; background: rgba(10,7,5,.94); box-shadow: inset 0 0 0 1.3px #d9a84a; display: grid; place-items: center; }
+.card-wide .wide-atk, .card-wide .wide-hp { position: absolute; bottom: 8px; width: 54px; height: 40px; display: grid; place-items: center; }
+/* (Stage CL1: the tab's shape and material are its own SVG, under the number.) */
+.card-wide .wide-tab { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .card-wide .wide-atk { left: 10px; }
 .card-wide .wide-hp { right: 10px; }
-.card-wide .wide-atk .tab, .card-wide .wide-hp .tab { position: static; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: visible; font: 700 24px/1 Cinzel, serif; color: #f4ead2; }
+.card-wide .wide-atk .tab, .card-wide .wide-hp .tab { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: visible; font: 700 29px/1 Cinzel, serif; color: #f4ead2; position: relative;
+  -webkit-text-stroke: 1.1px #120a04; paint-order: stroke fill; padding-top: 2px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85); }
 .card-wide .tab .mark { font-size: 12px; margin-left: 2px; }
 .card-wide .tab-a { color: #f4ead2; }
 .card-wide .wide-speed { position: absolute; left: 50%; bottom: 16px; width: auto; height: auto; transform: translateX(-50%); display: flex; flex-direction: row; gap: 6px; align-items: center; font: 700 10px/1 Cinzel, serif; letter-spacing: 2px; color: #f3d48a; }
@@ -77,9 +86,8 @@
 @keyframes wide-ready { 50% { filter: drop-shadow(0 0 3px rgba(255,225,160,1)) drop-shadow(0 0 15px rgba(255,196,100,.95)); } }
 body.low-motion .slot-card.wide.ready .card-wide { animation: none; }
 .card-wide .wide-name.two { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.05; text-wrap: balance; }
-/* Stage U2: a 2-lane creature's Held Item, a band under the crown edge (a 1-lane token's .cv-held). */
-.card-wide .wide-held { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); z-index: 2; max-width: calc(100% - 120px); height: 24px; padding: 0 12px; display: flex; align-items: center;
-  border-radius: 12px; background: rgba(10,7,5,.88); box-shadow: inset 0 0 0 1.2px #d9a84a; font: 700 11px/1 Cinzel, serif; letter-spacing: 1.5px; color: #f3d48a; }
+/* Stage CL1: a 2-lane creature's held Item: the socket on its outer right edge, 41% down. */
+.card-wide .wide-socket { right: -15px; top: calc(41% - 17px); width: 34px; height: 34px; padding: 3px; }
 /* Stage U2 (docs/44 B1): a Prime tab shortened to its star in a crowded hand. */
 .prime-tab.star-only { padding: 0 7px; gap: 0; }
 /* Stage U2 (docs/44 B4): an Item's standard price beside the coin, struck through, when the Market's phase changes it. */

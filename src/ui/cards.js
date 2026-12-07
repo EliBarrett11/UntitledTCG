@@ -57,9 +57,9 @@ const CREST = { Fighter: 'swords', Wizard: 'star', Rogue: 'dagger', Cleric: 'ham
 const glyph = (k, x, y, s, col) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${col}">${G[k]}</svg>`;
 const gi = (k, s, col) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${col};flex-shrink:0" aria-hidden="true">${G[k]}</svg>`;
 const SPEEDN = { Slow: 1, Steady: 2, Swift: 3 };
-const ATK = { Martial: ['sword', '#f0a050'], Arcane: ['star', '#b49cff'] };
 const HP = { none: ['heart', '#f08a9a'], Shield: ['shield', '#c9d2dc'], Ward: ['ward', '#7fd8f0'] };
-// Stage PT1, part 2: the attack kind and guard icons (assets/icons, 256 px, round), each with a one-line tooltip.
+// Stage PT1, part 2: each attack kind's and guard's one-line tip. (Stage CL1: the icons, assets/icons, left the cards;
+// the tabs' shapes and materials show the kinds.)
 export const KIND_TIPS = {
   Martial: 'Martial attack: a Shield guards against it',
   Arcane: 'Arcane attack: a Ward guards against it',
@@ -91,7 +91,17 @@ export function rarityGem(r, cls, style = '') {
     + `<path d="M6,1 H18 L23,7 L12,19 L1,7Z" fill="none" stroke="${hi}" stroke-opacity=".7" stroke-width=".6" stroke-linejoin="round"/>`
     + glint + `</svg></div>`;
 }
-const kindIcon = (k, cls, style = '') => `<img class="kind-icon ${cls}" src="assets/icons/${k.toLowerCase()}.png" alt="${k}" title="${KIND_TIPS[k]}" data-kind-icon="${k}" data-z="badge" draggable="false"${style ? ` style="${style}"` : ''}>`;
+// Stage CL1: a tab's tip names its kind, above its sums (or its plain number).
+const kindTitle = (kind, sums) => (sums ? `${kind}\n${sums}` : kind);
+// The Speed's chevrons (docs/83: about 9 × 18 px at 11 px spacing, stroke 3.2).
+function speedSvg(speed) {
+  const sn = SPEEDN[speed] ?? 2;
+  const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 11},0 L${i * 11 + 9},9 L${i * 11},18" fill="none" stroke="#ffdc8a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  const cw = 11 * (sn - 1) + 10;
+  return `<svg width="${cw + 6}" height="22" viewBox="-3 -2 ${cw + 6} 22" aria-hidden="true">${chev}</svg>`;
+}
+// Stage CL1: a held Item's socket: its art cut to a circle in a gilded ring. Hovering or tapping it shows the Item card.
+const heldSocket = (held, cls, style) => `<div class="cv-socket ${cls}" data-z="badge" data-socket data-hover="held" data-held="${esc(held.id)}" title="Holds ${esc(held.name)}"${style ? ` style="${style}"` : ''}><img src="assets/cards-v3/${esc(held.id)}.jpg" alt="${esc(held.name)}" draggable="false"></div>`;
 const guardOf = (c) => { const g = guards(c); return g.includes('Shield') ? 'Shield' : g.includes('Ward') ? 'Ward' : null; };
 const MODE_COL = { react: '#f0a050', adapt: '#7fd0c0', strat: '#b49cff' };
 const UP = '#9ff08a';
@@ -240,16 +250,48 @@ const coin = (cx, cy, r, id) => `<radialGradient id="${id}" cx=".38" cy=".32" r=
 const well = (cx, cy, r, ring, br) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0806" stroke="${br}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="none" stroke="${ring}" stroke-width="1" opacity=".8"/>`;
 
 // The stat tabs flush in the bottom corners; each tab's inner corner shows its type.
-function tabsSvg(attackKind, guard, br) {
+// (Stage CL1, docs/83: each attack shape and its guard mirror each other: Martial's cut corner and the Shield's, flipped;
+// Arcane's rounded corner and the Ward's, flipped, bulging outward too; no guard keeps the small rounded corner. Each
+// tab is filled with its kind's material, with its kind's edge over a dark outer stroke.)
+function tabsSvg(attackKind, guard, n) {
   const y = H - 7 - TH; const L0 = 7; const Rx = W - 7;
-  const lt = attackKind === 'Martial' ? `M${L0},${y} H${L0 + TW - 16} L${L0 + TW},${y + 16} V${H - 7}` : `M${L0},${y} H${L0 + TW - 26} A26,26 0 0 1 ${L0 + TW},${y + 26} V${H - 7}`;
+  const lt = attackKind === 'Arcane' ? `M${L0},${y} H${L0 + TW - 26} A26,26 0 0 1 ${L0 + TW},${y + 26} V${H - 7}` : `M${L0},${y} H${L0 + TW - 16} L${L0 + TW},${y + 16} V${H - 7}`;
   let rt;
-  if (guard === 'Shield') rt = `M${Rx},${y} H${Rx - TW + 26} L${Rx - TW + 26},${y + 12} L${Rx - TW + 13},${y + 12} L${Rx - TW},${y + 25} V${H - 7}`;
-  else if (guard === 'Ward') rt = `M${Rx},${y} H${Rx - TW + 26} A26,26 0 0 1 ${Rx - TW},${y + 26} V${H - 7}`;
+  if (guard === 'Shield') rt = `M${Rx},${y} H${Rx - TW + 16} L${Rx - TW},${y + 16} V${H - 7}`;
+  else if (guard === 'Ward') rt = `M${Rx},${y} H${Rx - TW + 26} A26,26 0 0 0 ${Rx - TW},${y + 26} V${H - 7}`;
   else rt = `M${Rx},${y} H${Rx - TW + 10} Q${Rx - TW},${y} ${Rx - TW},${y + 10} V${H - 7}`;
   const fillL = `${lt} H${L0 + R - 4} Q${L0},${H - 7} ${L0},${H - 7 - R + 4} Z`;
   const fillR = `${rt} H${Rx - R + 4} Q${Rx},${H - 7} ${Rx},${H - 7 - R + 4} Z`;
-  return `<path d="${fillL}" fill="rgba(10,7,5,.94)"/><path d="${fillR}" fill="rgba(10,7,5,.94)"/><path d="${lt}" fill="none" stroke="${br}" stroke-width="1.3"/><path d="${rt}" fill="none" stroke="${br}" stroke-width="1.3"/>`;
+  const lk = attackKind === 'Arcane' ? 'Arcane' : 'Martial'; const rk = guard ?? 'none';
+  const edge = (d, k) => `<path d="${d}" fill="none" stroke="#050302" stroke-width="3"/><path d="${d}" fill="none" stroke="${TAB_EDGE[k]}" stroke-width="1.6"/>`;
+  return `<defs>${tabDefs(lk, `tl${n}`)}${tabDefs(rk, `tr${n}`)}</defs>`
+    + `<path d="${fillL}" fill="url(#tl${n})"/>${tabTex(lk, L0, y, `tl${n}`, fillL)}`
+    + `<path d="${fillR}" fill="url(#tr${n})"/>${tabTex(rk, Rx - TW, y, `tr${n}`, fillR)}`
+    + edge(lt, lk) + edge(rt, rk);
+}
+const TAB_EDGE = { Martial: '#d2a45a', Arcane: '#e1b8ff', Shield: '#d2a45a', Ward: '#bfe8ff', none: '#b8664a' };
+const NO_GUARD_TIP = 'No guard: any attack can strike it';
+// Each kind's fill (a gradient) and, where it has one, its texture's pattern.
+function tabDefs(k, id) {
+  const st = (a) => a.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+  if (k === 'Martial') return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${st([[0, '#8a9099'], [0.45, '#3b4048'], [1, '#16181c']])}</linearGradient><pattern id="${id}p" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><rect width="1" height="5" fill="rgba(255,255,255,.10)"/></pattern>`;
+  if (k === 'Arcane') return `<radialGradient id="${id}" cx=".45" cy=".4" r=".75">${st([[0, '#d48bff'], [0.45, '#6a24b0'], [1, '#1c0833']])}</radialGradient>`;
+  if (k === 'Shield') return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st([[0, '#9a8466'], [0.5, '#5a4a36'], [1, '#2a2118']])}</linearGradient><pattern id="${id}p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="rgba(255,255,255,.05)"/></pattern>`;
+  if (k === 'Ward') return `<radialGradient id="${id}" cx=".5" cy=".45" r=".7">${st([[0, '#d6f1ff'], [0.4, '#4f9fd8'], [1, '#0d2846']])}</radialGradient>`;
+  return `<radialGradient id="${id}" cx=".4" cy=".35" r=".75">${st([[0, '#8a2a20'], [0.6, '#4a120c'], [1, '#220705']])}</radialGradient><pattern id="${id}p" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="1" height="4" fill="rgba(255,255,255,.04)"/></pattern>`;
+}
+// The texture over the fill: Martial's brushed grain, the Shield's rivets in its corners and faint plate lines,
+// Arcane's three sparks near the edges, the Ward's two sigil rings, no guard's faint grain. (Rivets and sparks keep clear
+// of the number: beside a digit they read as a decimal point.)
+function tabTex(k, x, y, id, clip) {
+  if (k === 'Martial' || k === 'none') return `<path d="${clip}" fill="url(#${id}p)"/>`;
+  if (k === 'Shield') {
+    const r = (px, py) => `<circle cx="${px}" cy="${py}" r="2.2" fill="#e8cf9a" stroke="#5a4630" stroke-width="1" opacity=".85"/>`;
+    return `<path d="${clip}" fill="url(#${id}p)"/>${r(x + TW - 6, y + 7)}${r(x + TW - 6, y + TH - 6)}${r(x + 6, y + TH - 6)}`;
+  }
+  if (k === 'Arcane') return [[0.1, 0.25], [0.1, 0.86], [0.55, 0.12]].map(([a, b]) => `<circle cx="${x + TW * a}" cy="${y + TH * b}" r="1.3" fill="rgba(255,220,255,.85)"/>`).join('');
+  const cx = x + TW / 2; const cy = y + TH / 2 + 2;
+  return `<circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="rgba(220,245,255,.5)" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="21.8" fill="none" stroke="rgba(220,245,255,.28)" stroke-width=".8"/>`;
 }
 // The current stats on the board: green ▲ raised, red ▼ lowered or damaged; their sums on hover.
 function statValues(c, live) {
@@ -273,12 +315,13 @@ function statValues(c, live) {
   };
 }
 // A stat tab's number (Attack: .tab-a; Health: .tab-h, whose first span holds the value).
-function tabNum(cls, x, y, n, trend, px, title, label) {
+// (Stage CL1: a token's bigger numbers get the tab's full height, set without the top padding.)
+function tabNum(cls, x, y, n, trend, px, title, label, kind, tall = false) {
   const two = String(n).length > 1;
   const size = two || trend ? Math.round(px * (two && trend ? 0.74 : 0.84)) : px;
   const col = trend === 'up' ? UP : trend === 'down' ? DOWN : '#f4ead2';
   const mark = trend === 'up' ? '<span class="mark">▲</span>' : trend === 'down' ? '<span class="mark">▼</span>' : '';
-  return `<div class="tab ${cls} cv-num nowrap" data-z="badge" style="${box(x, y, 54, TH - 8)};font-size:${size}px;color:${col}" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${mark}</span></div>`;
+  return `<div class="tab ${cls} cv-num nowrap"${kind ? ` data-guard="${kind}"` : ''} data-z="badge" style="${tall ? `${box(x, y - 8, 54, TH)};padding-top:0` : box(x, y, 54, TH - 8)};font-size:${size}px;color:${col}" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${mark}</span></div>`;
 }
 
 // --- The text panel -------------------------------------------------------------------------------------------
@@ -499,24 +542,18 @@ export function renderCard(c, opts = {}) {
     // The stat tabs.
     const g = guards(c);
     const hpKind = g.includes('Shield') ? 'Shield' : g.includes('Ward') ? 'Ward' : 'none';
-    s += tabsSvg(c.attackKind, hpKind === 'none' ? null : hpKind, br);
-    const [ak, ac] = ATK[c.attackKind] ?? ATK.Martial;
+    s += tabsSvg(c.attackKind, hpKind === 'none' ? null : hpKind, n);
     const [hk, hc] = HP[hpKind];
     const ty = H - 7 - TH;
-    // (Stage PT1: the attack kind beside the Attack number and the guard beside the Health number, as icons; a creature
-    // with no guard keeps the small heart in its Health tab.)
+    // (Stage CL1: the tabs' own shapes and materials show the attack kind and the guard; PT1's icons left the card. A
+    // creature with no guard keeps the small heart in its Health tab. Hovering a tab names its kind above its sums.)
     if (hpKind === 'none') s += glyph(hk, W - 7 - 20, ty + 7, 14, hc);
-    h += kindIcon(c.attackKind ?? 'Martial', 'ki-atk', box(7 + TW - 2, H - 62, 58, 58));
-    if (hpKind !== 'none') h += kindIcon(hpKind, 'ki-guard', box(W - 7 - TW - 56, H - 62, 58, 58));
     const v = statValues(c, opts.live);
-    const npx = token ? 34 : 27;
-    h += tabNum('tab-a', 14, ty + 8, v.atk, v.at, npx, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`);
-    h += tabNum('tab-h', W - 7 - TW + 4, ty + 8, v.hp, v.ht, npx, v.hTitle, `Health ${v.hp}`);
-    // Speed: chevrons and their word at the bottom centre.
-    const sn = SPEEDN[c.speed] ?? 2;
-    const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-    const cw = 9 * (sn - 1) + 8;
-    h += `<div class="cv-speed" data-z="badge" style="${token ? box(W / 2 - 40, H - 58, 80, 30) : box(W / 2 - 40, H - 52, 80, 32)}" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg>${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
+    const npx = token ? 40 : 33;
+    h += tabNum('tab-a', 14, ty + 8, v.atk, v.at, npx, kindTitle(KIND_TIPS[c.attackKind] ?? KIND_TIPS.Martial, v.aTitle), `Attack ${v.atk}, ${c.attackKind}`, undefined, token);
+    h += tabNum('tab-h', W - 7 - TW + 4, ty + 8, v.hp, v.ht, npx, kindTitle(hpKind === 'none' ? NO_GUARD_TIP : KIND_TIPS[hpKind], v.hTitle), `Health ${v.hp}`, hpKind, token);
+    // Speed: chevrons and their word at the bottom centre. (Stage CL1: larger and brighter, with a dark shadow.)
+    h += `<div class="cv-speed" data-z="badge" style="${token ? box(W / 2 - 40, H - 60, 80, 32) : box(W / 2 - 50, H - 58, 100, 38)}" aria-label="${esc(c.speed)}">${speedSvg(c.speed)}${token ? '' : `<span class="nowrap">${esc(c.speed.toUpperCase())}</span>`}</div>`;
   } else {
     // The cost (or price) well, where the card type's outline seats it.
     // (Stage G: only cards that cost Energy show it, in a crystal; an Item's price is a gold coin. The Campaign's
@@ -548,7 +585,6 @@ export function renderCard(c, opts = {}) {
     const lostLen = c.silenced ? (lostNames(c).join(' · ') || 'no abilities').length + (sub ? 3 : 0) : 0;
     const kpx2 = sub.length + lostLen > 30 ? Math.max(9, Math.floor(12 * 30 / (sub.length + lostLen))) : kpx;
     if (sub || lost) h += `<div class="cv-tokkw nowrap" data-z="text" style="left:8px;right:8px;top:${panel + 44}px;color:${acc}${kpx2 < 12 ? `;font-size:${kpx2}px;letter-spacing:1px` : ''}">${esc(c.silenced ? kw.join(' · ') : sub)}${c.silenced && kw.length ? ' · ' : ''}${lost}</div>`;
-    if (c.held) h += `<div class="cv-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}" style="${box(24, panel - 72, W - 48, 30)}">${esc(c.held.name.toUpperCase())}</div>`;
     // Stage N: a clear marker while its Undying is unused.
     if (opts.live && undyingReady(c)) h += `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="${box(W / 2 - 74, 62, 148, 30)}">UNDYING</div>`;
   } else if (mini) {
@@ -577,6 +613,8 @@ export function renderCard(c, opts = {}) {
     h += `<div class="cv-type nowrap" data-z="text" style="top:${ny + 29 + titleH}px;color:${acc}${tt.length > 28 ? ';letter-spacing:1.6px' : ''}">${esc(tt)}</div>`;
     h += `<div class="cv-rules${rules.dense ? ' dense' : ''}" style="top:${ny + 48 + titleH}px;bottom:${creature ? 64 : 24}px">${rules.html}</div>`;
   }
+  // (Stage CL1: a held Item is a socket on the card's right edge, 41% down: the Item's own art in a gilded ring.)
+  if (creature && c.held) h += heldSocket(c.held, token ? 'tok' : '', token ? box(W - 38, Math.round(H * 0.41) - 31, 62, 62) : box(W - 30, Math.round(H * 0.41) - 28, 56, 56));
   // (Stage PT1: the rarity gem on the frame's bottom edge, below the speed and between the stat tabs; larger on a token.)
   h += token ? rarityGem(rarityOf(c), 'cv-rarity', box(W / 2 - 16, H - 27, 32, 26)) : rarityGem(rarityOf(c), 'cv-rarity', box(W / 2 - 11, H - 19, 22, 18));
   if (c.retained && !token) h += `<div class="cv-retained nowrap" data-z="badge" style="top:${creature ? 64 : 70}px">RETAINED</div>`;
@@ -604,6 +642,26 @@ function fitWideName(text, room) {
   return { text, size: 18, lines: 2 };
 }
 
+// Stage CL1: a wide token's stat tab (54 × 40) in the same five shapes and materials as the corner tabs.
+const WIDE_TAB = { Martial: 'M0,0 H40 L54,14 V40 H0 Z', Arcane: 'M0,0 H34 A20,20 0 0 1 54,20 V40 H0 Z', Shield: 'M54,0 H14 L0,14 V40 H54 Z', Ward: 'M54,0 H20 A20,20 0 0 0 0,20 V40 H54 Z', none: 'M54,0 H8 Q0,0 0,8 V40 H54 Z' };
+function wideTab(k, right) {
+  const id = `wt${++defsN}`; const d = WIDE_TAB[k];
+  let tex = '';
+  if (k === 'Martial' || k === 'none' || k === 'Shield') tex = `<path d="${d}" fill="url(#${id}p)"/>`;
+  if (k === 'Shield') tex += [[48, 6], [48, 34], [6, 34]].map(([x, y]) => `<circle cx="${right ? 54 - x : x}" cy="${y}" r="1.9" fill="#e8cf9a" stroke="#5a4630" stroke-width=".9" opacity=".85"/>`).join('');
+  if (k === 'Arcane') tex = [[5, 10], [5, 34], [30, 5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="rgba(255,220,255,.85)"/>`).join('');
+  if (k === 'Ward') tex = `<circle cx="27" cy="21" r="13.5" fill="none" stroke="rgba(220,245,255,.5)" stroke-width=".9"/><circle cx="27" cy="21" r="18" fill="none" stroke="rgba(220,245,255,.28)" stroke-width=".7"/>`;
+  return `<svg class="wide-tab" width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><defs>${tabDefs(k, id)}</defs><path d="${d}" fill="url(#${id})"/>${tex}<path d="${d}" fill="none" stroke="#050302" stroke-width="3"/><path d="${d}" fill="none" stroke="${TAB_EDGE[k]}" stroke-width="1.6"/></svg>`;
+}
+// Stage CL1: a Monster's Level on its wide token is the Character's Level well (a dark well, a brass ring, the number
+// and "LVL"), gold with the star on its lower left at Prime. A Legendary or Campaign Creature keeps its star.
+function wideLevel(c, what) {
+  const lc = !!(c.legendary || c.campaignCreature);
+  const gold = !lc && primeWell(c);
+  const star = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`;
+  return `<div class="wide-coin nowrap${gold ? ' prime' : ''}${lc ? ' legend' : ''}" data-z="badge"${gold ? ' data-prime="1"' : ''} aria-label="${what === 'Legendary' ? 'Legendary, ' : ''}Level ${c.level}"><span class="n">${c.level}</span><span class="cv-lv">LVL</span>${lc || gold ? star : ''}</div>`;
+}
+
 export function renderWideToken(c, w, h, opts = {}) {
   const acc = accent(c);
   const full = fullArtOf(c);
@@ -627,10 +685,8 @@ export function renderWideToken(c, w, h, opts = {}) {
   const sub = [what, c.traits?.kind, ...kw, trig].filter(Boolean).join(' · ');
   // (Stage U2, docs/44 B2: the full name always shows: a step down in size, then a second line; never an ellipsis.)
   const nm = fitWideName(nameParts(c).first, w - 140);
-  const sn = SPEEDN[c.speed] ?? 2;
-  const chev = Array.from({ length: sn }, (_, i) => `<path d="M${i * 9},0 L${i * 9 + 7},7 L${i * 9},14" fill="none" stroke="#f3d48a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-  const cw = 9 * (sn - 1) + 8;
-  const num = (cls, n, trend, title, label) => `<div class="tab ${cls} cv-num nowrap" data-z="badge" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${trend === 'up' ? '<span class="mark">▲</span>' : trend === 'down' ? '<span class="mark">▼</span>' : ''}</span></div>`;
+  const ak = c.attackKind === 'Arcane' ? 'Arcane' : 'Martial'; const gk = guardOf(c) ?? 'none';
+  const num = (cls, n, trend, title, label) => `<div class="tab ${cls} cv-num nowrap"${cls === 'tab-h' ? ` data-guard="${gk}"` : ''} data-z="badge" ${title ? `title="${esc(title)}"` : ''} aria-label="${label}"><span class="${trend}">${n}${trend === 'up' ? '<span class="mark">▲</span>' : trend === 'down' ? '<span class="mark">▼</span>' : ''}</span></div>`;
   // (Stage U2: the Monster's own outline, made for its width: the art is cut to it and the rim follows it.)
   const o = wideOutline(w, h, 0);
   const br = special ? '#e8c47f' : '#b8914a';
@@ -638,16 +694,15 @@ export function renderWideToken(c, w, h, opts = {}) {
   return `<div class="card card-wide${special ? ' foil' : ''}${c.legendary ? ' legendary' : ''} ${opts.classes ?? ''}" style="--accent:${acc};width:${w}px;height:${h}px" data-card="${esc(c.id)}">
     <div class="wide-clip" style="clip-path:path('${o}')">${art}<div class="wide-shade"></div><div class="holo"></div></div>
     ${rim}
-    <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'Legendary' ? 'Legendary, ' : ''}Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
+    ${wideLevel(c, what)}
     <div class="wide-title"><div class="wide-name${nm.lines > 1 ? ' two' : ' nowrap'}" data-z="text" style="font-size:${nm.size}px">${esc(nm.text)}</div>
     <div class="wide-sub" data-z="text" style="color:${acc}">${esc(c.silenced ? [what, c.traits?.kind, ...kw].filter(Boolean).join(' · ') : sub)}${c.silenced ? ` · ${lostSpan(c)}` : ''}</div></div>
-    <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
-    <div class="wide-hp">${num('tab-h', v.hp, v.ht, v.hTitle, `Health ${v.hp}`)}</div>
-    ${kindIcon(c.attackKind ?? 'Martial', 'ki-atk wide-ki-atk')}${guardOf(c) ? kindIcon(guardOf(c), 'ki-guard wide-ki-guard') : ''}
+    <div class="wide-atk k-${ak}">${wideTab(ak, false)}${num('tab-a', v.atk, v.at, kindTitle(KIND_TIPS[ak], v.aTitle), `Attack ${v.atk}, ${c.attackKind}`)}</div>
+    <div class="wide-hp k-${gk}">${wideTab(gk, true)}${num('tab-h', v.hp, v.ht, kindTitle(gk === 'none' ? NO_GUARD_TIP : KIND_TIPS[gk], v.hTitle), `Health ${v.hp}`)}</div>
     ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}
-    ${c.held ? `<div class="wide-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}">${esc(c.held.name.toUpperCase())}</div>` : ''}
+    ${c.held ? heldSocket(c.held, 'wide-socket', '') : ''}
     ${rarityGem(rarityOf(c), 'wide-rarity')}
-    <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}"><svg width="${cw + 4}" height="16" viewBox="-2 -1 ${cw + 4} 16" aria-hidden="true">${chev}</svg><span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>
+    <div class="cv-speed wide-speed" data-z="badge" aria-label="${esc(c.speed)}">${speedSvg(c.speed)}<span class="nowrap">${esc(c.speed.toUpperCase())}</span></div>
   </div>`;
 }
 
