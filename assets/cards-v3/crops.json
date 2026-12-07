@@ -919,5 +919,75 @@
   },
   "hillhold-captain": {
     "cardX": 830
+  },
+  "tor-giant-youngling": {
+    "cardX": 830
+  },
+  "hex-of-forgetting": {
+    "cardX": 760
+  },
+  "updraft": {
+    "cardX": 690
+  },
+  "grave-pact": {
+    "cardX": 800
+  },
+  "tor-giant": {
+    "cardX": 800
+  },
+  "gravebind-deathcaller": {
+    "cardX": 800
+  },
+  "gravebind-acolyte": {
+    "cardX": 780
+  },
+  "gravebind-necromancer": {
+    "cardX": 900
+  },
+  "cinderwasp-hive": {
+    "cardX": 770
+  },
+  "cinderwasp-brood": {
+    "cardX": 760
+  },
+  "cinderwasp-swarm": {
+    "cardX": 880
+  },
+  "brinepact-hexlord": {
+    "cardX": 760
+  },
+  "brinepact-initiate": {
+    "cardX": 760
+  },
+  "brinepact-warlock": {
+    "cardX": 780
+  },
+  "last-rites": {
+    "cardX": 900
+  },
+  "tor-giant-elder": {
+    "cardX": 900
+  },
+  "victors-feast": {
+    "cardX": 768
+  },
+  "heartwood-seed": {
+    "cardX": 760
+  },
+  "the-riven-spire": {
+    "cardX": 860
+  },
+  "vipers-kiss": {
+    "cardX": 960
+  },
+  "thrall": {
+    "cardX": 260,
+    "art": "gravebind-necromancer",
+    "focusY": 0.5
+  },
+  "cinderwasp": {
+    "cardX": 1180,
+    "art": "cinderwasp-brood",
+    "focusY": 0.6
   }
 }
