@@ -440,7 +440,8 @@ export function renderCard(c, opts = {}) {
     // (The rules start 70 px below the panel line: the name and the type line come first; a title line adds TITLE_H.)
     const want = H - bottom - 70 - titleH - rules.h - 10;
     // (Stage BP1b: a dense Action with three long modes, like Chain Lightning, may raise its panel line 20 px more.)
-    const top = creature ? 250 : rules.dense && c.cardType === 'Action' ? 216 : 236;
+    // (Stage NC3-1: and Manoeuvre's three long modes, 20 px more again.)
+    const top = creature ? 250 : rules.dense && c.cardType === 'Action' ? 196 : 236;
     panel = Math.round(Math.max(top - titleH, Math.min(creature ? 318 : 300, want)));
   }
 
