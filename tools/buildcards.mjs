@@ -125,7 +125,7 @@ const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime || e.inspireHea
 
 // A form's standing lines (stage B3's Brakka; stage NC3-1's Ghazra and Strangleroot).
 // (Stage NC3-2: Grimble's discount, Ketta's Exhaust Attack and Last Battle line, the Hushwing's protection.)
-const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross, itemDiscount: f.itemDiscount, exhaustAttack: f.exhaustAttack, hushBeside: f.hushBeside, lastBattle: f.lastBattle });
+const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross, itemDiscount: f.itemDiscount, exhaustAttack: f.exhaustAttack, hushBeside: f.hushBeside, lastBattle: f.lastBattle, releaseAttack: f.releaseAttack, releaseDraw: f.releaseDraw, feedOnDefeat: f.feedOnDefeat });
 
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {
@@ -141,7 +141,7 @@ export function generateText(c) {
     case 'Action': return { modes: Object.fromEntries(Object.entries(c.modes).map(([m, x]) => [m, modeText(x)])) };
     // (Stage B3: a Favour may name its own target, Spring Tide's Level 5 or less.)
     case 'Event': return { text: effectText(c.ops, c.target), favour: effectText(c.favour.ops, c.favour.target ?? c.target) };
-    case 'Item': return { text: c.kind === 'Held' ? heldText(c.ops) : effectText(c.ops, c.target) };
+    case 'Item': return { text: c.kind === 'Held' ? heldText(c.ops, { enemy: !!c.giveToEnemy }) : effectText(c.ops, c.target) };
     case 'Location': return { text: passiveText(c.passive.ops) };
     case 'Campaign': return { quest: questText(c.quest), order: effectText(c.order.ops, c.order.target), campaignCreature: creatureLines(c.campaignCreature.keywords, c.campaignCreature.trigger, null, c.campaignCreature.trigger2) };
     default: throw new Error(`Unknown card type ${c.cardType}`);

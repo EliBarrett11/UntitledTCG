@@ -11398,6 +11398,746 @@
         ]
       },
       "text": "Creatures here have Undying."
+    },
+    {
+      "id": "tidemark-seer",
+      "cardType": "Character",
+      "rarity": "Epic",
+      "series": "Light",
+      "firstName": "Ysra",
+      "speed": "Steady",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 5,
+      "traits": {
+        "class": "Seer",
+        "race": "Tideborn",
+        "realm": "The Sunken Coast"
+      },
+      "forms": [
+        {
+          "id": "tidemark-augur",
+          "name": "Tidemark Augur",
+          "art": "assets/cards/tidemark-augur.jpg",
+          "artFull": "assets/cards-v3/tidemark-augur.jpg",
+          "cardX": 720,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {
+            "patient": true
+          },
+          "trigger": {
+            "on": "retain",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          },
+          "text": [
+            "Patient",
+            "**On Retain:** Foresee 2."
+          ]
+        },
+        {
+          "id": "tidemark-seer",
+          "name": "Tidemark Seer",
+          "art": "assets/cards/tidemark-seer.jpg",
+          "artFull": "assets/cards-v3/tidemark-seer.jpg",
+          "cardX": 780,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 1,
+              "cost": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 3,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "patient": true
+          },
+          "trigger": {
+            "on": "retain",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          },
+          "releaseAttack": 1,
+          "text": [
+            "Patient",
+            "**On Retain:** Foresee 2.",
+            "Each time you Release a card, it gets +1 Attack for good."
+          ]
+        },
+        {
+          "id": "tidemark-oracle",
+          "name": "Tidemark Oracle",
+          "art": "assets/cards/tidemark-oracle.jpg",
+          "artFull": "assets/cards-v3/tidemark-oracle.jpg",
+          "cardX": 820,
+          "levels": {
+            "5": {
+              "attack": 3,
+              "health": 3,
+              "cost": 4
+            },
+            "6": {
+              "attack": 2,
+              "health": 2,
+              "cost": 4
+            }
+          },
+          "keywords": {
+            "patient": true
+          },
+          "trigger": {
+            "on": "retain",
+            "target": "none",
+            "ops": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          },
+          "releaseAttack": 1,
+          "releaseDraw": 1,
+          "text": [
+            "Patient",
+            "**On Retain:** Foresee 2.",
+            "Each time you Release a card, it gets +1 Attack for good; the first time each Round, you also draw 1 card."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hillhold-captain",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Tamber",
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": "Shield",
+      "prime": 4,
+      "traits": {
+        "class": "Fighter",
+        "race": "Gnome",
+        "realm": "The Crownlands"
+      },
+      "forms": [
+        {
+          "id": "hillhold-sentry",
+          "name": "Hillhold Sentry",
+          "art": "assets/cards/hillhold-sentry.jpg",
+          "artFull": "assets/cards-v3/hillhold-sentry.jpg",
+          "cardX": 800,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 2,
+              "health": 2,
+              "cost": 2
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "conquest",
+            "target": "none",
+            "ops": [
+              {
+                "op": "health",
+                "amount": 1,
+                "to": "self",
+                "forGood": true
+              }
+            ]
+          },
+          "text": [
+            "**Conquest:** +1 Health to it for good."
+          ]
+        },
+        {
+          "id": "hillhold-captain",
+          "name": "Hillhold Captain",
+          "art": "assets/cards/hillhold-captain.jpg",
+          "artFull": "assets/cards-v3/hillhold-captain.jpg",
+          "cardX": 830,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2,
+              "cost": 2
+            },
+            "4": {
+              "attack": 3,
+              "health": 5,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "conquest",
+            "target": "none",
+            "ops": [
+              {
+                "op": "stats",
+                "attack": 1,
+                "health": 1,
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "**Conquest:** +1 Attack and +1 Health to it for good."
+          ]
+        },
+        {
+          "id": "hillhold-warden",
+          "name": "Hillhold Warden",
+          "art": "assets/cards/hillhold-warden.jpg",
+          "artFull": "assets/cards-v3/hillhold-warden.jpg",
+          "cardX": 830,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3,
+              "cost": 3
+            },
+            "6": {
+              "attack": 3,
+              "health": 4,
+              "cost": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "conquest",
+            "target": "none",
+            "ops": [
+              {
+                "op": "stats",
+                "attack": 1,
+                "health": 1,
+                "to": "eachOwnHere"
+              }
+            ]
+          },
+          "text": [
+            "**Conquest:** +1 Attack and +1 Health for good to each of your creatures in its Location."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rimeshot-ranger",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Thalen",
+      "speed": "Swift",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "class": "Ranger",
+        "race": "Elf",
+        "realm": "The Frostmarch"
+      },
+      "forms": [
+        {
+          "id": "rimeshot-scout",
+          "name": "Rimeshot Scout",
+          "art": "assets/cards/rimeshot-scout.jpg",
+          "artFull": "assets/cards-v3/rimeshot-scout.jpg",
+          "cardX": 760,
+          "levels": {
+            "1": {
+              "attack": 2,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 2,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {
+            "chill": true
+          },
+          "trigger": null,
+          "text": [
+            "Chill"
+          ]
+        },
+        {
+          "id": "rimeshot-ranger",
+          "name": "Rimeshot Ranger",
+          "art": "assets/cards/rimeshot-ranger.jpg",
+          "artFull": "assets/cards-v3/rimeshot-ranger.jpg",
+          "cardX": 820,
+          "levels": {
+            "3": {
+              "attack": 2,
+              "health": 2,
+              "cost": 2
+            },
+            "4": {
+              "attack": 5,
+              "health": 3,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "chill": true,
+            "cleave": true
+          },
+          "trigger": null,
+          "text": [
+            "Chill",
+            "Cleave"
+          ]
+        },
+        {
+          "id": "rimeshot-deadeye",
+          "name": "Rimeshot Deadeye",
+          "art": "assets/cards/rimeshot-deadeye.jpg",
+          "artFull": "assets/cards-v3/rimeshot-deadeye.jpg",
+          "cardX": 760,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 2,
+              "cost": 3
+            },
+            "6": {
+              "attack": 4,
+              "health": 2,
+              "cost": 4
+            }
+          },
+          "keywords": {
+            "chill": true,
+            "cleave": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attackBonus",
+                "amount": 3,
+                "when": "targetFrozen"
+              }
+            ]
+          },
+          "text": [
+            "Chill",
+            "Cleave",
+            "**On Attack:** If its target is Frozen, it deals +3 damage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ravener",
+      "cardType": "Monster",
+      "rarity": "Rare",
+      "series": "Mid",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "kind": "Horror",
+        "realm": "The Barrowmoor"
+      },
+      "forms": [
+        {
+          "id": "ravener-spawn",
+          "name": "Ravener Spawn",
+          "art": "assets/cards/ravener-spawn.jpg",
+          "artFull": "assets/cards-v3/ravener-spawn.jpg",
+          "cardX": 850,
+          "levels": {
+            "2": {
+              "attack": 3,
+              "health": 3,
+              "cost": 1
+            },
+            "3": {
+              "attack": 4,
+              "health": 4,
+              "cost": 2
+            }
+          },
+          "keywords": {},
+          "feedOnDefeat": {
+            "attack": 1
+          },
+          "trigger": null,
+          "text": [
+            "Whenever another creature in its Location is defeated, it gets +1 Attack for good."
+          ]
+        },
+        {
+          "id": "ravener",
+          "name": "Ravener",
+          "art": "assets/cards/ravener.jpg",
+          "artFull": "assets/cards-v3/ravener.jpg",
+          "cardX": 1010,
+          "levels": {
+            "4": {
+              "attack": 4,
+              "health": 4,
+              "cost": 2
+            },
+            "5": {
+              "attack": 6,
+              "health": 6,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "feedOnDefeat": {
+            "attack": 1,
+            "health": 1
+          },
+          "trigger": null,
+          "text": [
+            "Whenever another creature in its Location is defeated, it gets +1 Attack and +1 Health for good."
+          ]
+        },
+        {
+          "id": "ravener-matriarch",
+          "name": "Ravener Matriarch",
+          "art": "assets/cards/ravener-matriarch.jpg",
+          "artFull": "assets/cards-v3/ravener-matriarch.jpg",
+          "cardX": 1100,
+          "levels": {
+            "6": {
+              "attack": 5,
+              "health": 5,
+              "cost": 4
+            },
+            "7": {
+              "attack": 6,
+              "health": 6,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "cleave": true
+          },
+          "feedOnDefeat": {
+            "attack": 1,
+            "health": 1
+          },
+          "trigger": null,
+          "text": [
+            "Cleave",
+            "Whenever another creature in its Location is defeated, it gets +1 Attack and +1 Health for good."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shatter",
+      "cardType": "Action",
+      "rarity": "Epic",
+      "name": "Shatter",
+      "art": "assets/cards/shatter.jpg",
+      "artFull": "assets/cards-v3/shatter.jpg",
+      "cardX": 760,
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacker",
+          "ops": [
+            {
+              "op": "freezeAfter"
+            }
+          ],
+          "text": "The attacker becomes Frozen after this attack."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "enemyFrozen",
+          "ops": [
+            {
+              "op": "destroy"
+            }
+          ],
+          "text": "Defeat an enemy creature that is Frozen."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "enemyFrozenLocation",
+          "ops": [
+            {
+              "op": "destroy"
+            },
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "otherEnemyInArea"
+            }
+          ],
+          "text": "Defeat each Frozen enemy creature in a Location. 2 damage to each other enemy creature there."
+        }
+      }
+    },
+    {
+      "id": "muster",
+      "cardType": "Action",
+      "rarity": "Rare",
+      "name": "Muster",
+      "art": "assets/cards/muster.jpg",
+      "artFull": "assets/cards-v3/muster.jpg",
+      "cardX": 780,
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attackedWithRoom",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "militia",
+              "where": "besideChosen",
+              "dusk": true,
+              "joined": true
+            }
+          ],
+          "text": "Create a 1/1 Militia beside your creature being attacked; it's removed at Dusk."
+        },
+        "adapt": {
+          "cost": 1,
+          "target": "none",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "militia",
+              "where": "own",
+              "count": 2,
+              "dusk": true,
+              "joined": true
+            }
+          ],
+          "text": "Create two 1/1 Militia in empty spaces on your side; they're removed at Dusk."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "militia",
+              "where": "own",
+              "count": 3,
+              "stay": true
+            }
+          ],
+          "text": "Create three 1/1 Militia in empty spaces on your side. They stay."
+        }
+      }
+    },
+    {
+      "id": "veterans-counsel",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Veteran's Counsel",
+      "art": "assets/cards/veterans-counsel.jpg",
+      "artFull": "assets/cards-v3/veterans-counsel.jpg",
+      "cardX": 820,
+      "release": 1,
+      "target": "honeable",
+      "ops": [
+        {
+          "op": "hone",
+          "amount": 2,
+          "hand": true
+        }
+      ],
+      "text": "Hone 2 to a card in your hand.",
+      "favour": {
+        "condition": {
+          "class": "Fighter"
+        },
+        "conditionText": "a Fighter",
+        "ops": [
+          {
+            "op": "hone",
+            "amount": 2,
+            "hand": true
+          },
+          {
+            "op": "foresee",
+            "amount": 3
+          }
+        ],
+        "text": "Hone 2 to a card in your hand. Foresee 3."
+      }
+    },
+    {
+      "id": "light-fingers",
+      "cardType": "Event",
+      "rarity": "Rare",
+      "name": "Light Fingers",
+      "art": "assets/cards/light-fingers.jpg",
+      "artFull": "assets/cards-v3/light-fingers.jpg",
+      "cardX": 900,
+      "release": 1,
+      "target": "enemyHolding",
+      "ops": [
+        {
+          "op": "takeItem"
+        }
+      ],
+      "text": "Take an Item an enemy creature holds; one of your creatures now holds it.",
+      "favour": {
+        "condition": {
+          "class": "Rogue"
+        },
+        "conditionText": "a Rogue",
+        "ops": [
+          {
+            "op": "takeItem"
+          },
+          {
+            "op": "gold",
+            "amount": 1
+          }
+        ],
+        "text": "Take an Item an enemy creature holds; one of your creatures now holds it. Gain 1 Gold."
+      }
+    },
+    {
+      "id": "intercepted-letter",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Intercepted Letter",
+      "art": "assets/cards/intercepted-letter.jpg",
+      "artFull": "assets/cards-v3/intercepted-letter.jpg",
+      "cardX": 860,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "seeHand"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Look at the enemy's hand. Draw 1 card.",
+      "favour": {
+        "condition": {
+          "class": "Seer"
+        },
+        "conditionText": "a Seer",
+        "ops": [
+          {
+            "op": "seeHand"
+          },
+          {
+            "op": "draw",
+            "amount": 1
+          },
+          {
+            "op": "foresee",
+            "amount": 3
+          }
+        ],
+        "text": "Look at the enemy's hand. Draw 1 card. Foresee 3."
+      }
+    },
+    {
+      "id": "cursed-crown",
+      "cardType": "Item",
+      "rarity": "Rare",
+      "name": "Cursed Crown",
+      "art": "assets/cards/cursed-crown.jpg",
+      "artFull": "assets/cards-v3/cursed-crown.jpg",
+      "cardX": 768,
+      "price": 2,
+      "kind": "Held",
+      "giveToEnemy": true,
+      "ops": [
+        {
+          "op": "attack",
+          "amount": -2
+        },
+        {
+          "op": "defeatRenown",
+          "amount": 2
+        }
+      ],
+      "text": "You give it to an enemy creature: −2 Attack. When that creature is defeated, you gain 2 Renown."
+    },
+    {
+      "id": "grappling-hook",
+      "cardType": "Item",
+      "rarity": "Common",
+      "name": "Grappling Hook",
+      "art": "assets/cards/grappling-hook.jpg",
+      "artFull": "assets/cards-v3/grappling-hook.jpg",
+      "cardX": 880,
+      "price": 1,
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "pullTarget"
+        }
+      ],
+      "text": "**On Attack:** Pull its target to the empty space across from it."
+    },
+    {
+      "id": "the-watchtower",
+      "cardType": "Location",
+      "rarity": "Rare",
+      "name": "The Watchtower",
+      "art": "assets/cards/the-watchtower.jpg",
+      "artFull": "assets/cards-v3/the-watchtower.jpg",
+      "cardX": 770,
+      "tileX": 770,
+      "tileY": 360,
+      "width": 2,
+      "rounds": 4,
+      "passive": {
+        "ops": [
+          {
+            "op": "dominatedDraw",
+            "amount": 1
+          }
+        ]
+      },
+      "text": "At Dawn, the player who dominated it at the last Dusk draws 1 card."
     }
   ],
   "tokens": [

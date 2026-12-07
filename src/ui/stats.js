@@ -17,6 +17,7 @@ export const RENOWN_SOURCES = [
   ['prime', 'Prime summons'],   // stage P
   ['effect', 'Card effects'],   // stage BP1b: Campaign Orders that gain Renown
   ['drain', 'Drain'],           // stage BP1b: Hester's Prime
+  ['crown', 'Crowned defeats'], // stage NC3-3: an Item given to an enemy creature (Renown to its giver)
 ];
 
 // A creature's base card id from any of its names (a series' forms, or a Campaign Creature).

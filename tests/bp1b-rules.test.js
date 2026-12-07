@@ -31,7 +31,8 @@ const choose = (s) => { while (s.choices?.length) s = act(s, legalActions(s, s.c
 // --- The data and the rules ---------------------------------------------------------------------------------------------
 test('every Character and Monster Level in docs/cards.json matches bp1-numbers.json: cost, Attack, Health and form', () => {
   // (Stage NC3-1: Batch 3's creatures came after Balance Patch 1; tools/balance-audit.mjs prices them. NC3-2: set 2's too.)
-  const LATER = ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing'];
+  const LATER = ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing',
+    'tidemark-seer', 'hillhold-captain', 'rimeshot-ranger', 'ravener'];   // (NC3-3: set 3's)
   const creatures = json.cards.filter((c) => (c.cardType === 'Character' || c.cardType === 'Monster') && !LATER.includes(c.id));
   assert.equal(creatures.length, Object.keys(BP1).length);
   for (const c of creatures) {

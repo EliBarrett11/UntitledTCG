@@ -363,11 +363,26 @@ export function specTargets(s, who, spec) {
     }
     // Stage NC3-2 (Raze, Stand Fast): a placed Location, not a Legendary's own (which has no countdown either).
     case 'placedLocation': case 'countdownLocation': return s.locations.filter((l) => !l.legendaryUid && l.roundsLeft != null).map((l) => ({ who: l.owner, space: l.start, area: true, loc: l.uid }));
+    // Stage NC3-3 (docs/84): Shatter's Adapt and Strat (a Frozen enemy creature; a Location with one in it), Muster's React
+    // (your creature being attacked, with an empty space beside it), Light Fingers (an enemy creature holding an Item, when
+    // you have a creature with no Item to take it), the Cursed Crown (an enemy creature with no Item).
+    case 'enemyFrozen': return creaturesOf(s, foe).filter(({ card }) => card.frozen).map(({ space }) => ({ who: foe, space }));
+    case 'enemyFrozenLocation': return areaTargets(s, foe, (c) => !!c.frozen);
+    case 'attackedWithRoom': {
+      const p = s.reactWindow?.pending;
+      if (!(p?.type === 'attack' && s.reactWindow.reactor === who && p.target.kind === 'creature')) return [];
+      const c = s.players[who].row[p.target.space];
+      return c?.uid === p.targetUid && besideLanes(s, who, p.target.space, c).length ? [{ who, space: p.target.space }] : [];
+    }
+    case 'enemyHolding': return creaturesOf(s, who).some(({ card }) => !card.held) ? creaturesOf(s, foe).filter(({ card }) => card.held).map(({ space }) => ({ who: foe, space })) : [];
+    case 'enemyNoHeld': return creaturesOf(s, foe).filter(({ card }) => !card.held).map(({ space }) => ({ who: foe, space }));
     // (Stage B1: these depend on where the creature arrives or what it attacks; summonOptions and attackOptions give them.)
     case 'acrossEnemy': case 'otherEnemyThere': return [];
     default: throw new Error(`Unknown target spec ${spec}`);
   }
 }
+// Stage NC3-3: the empty lanes beside a creature on its side (the next space on either side; a Monster's, beyond its ends).
+const besideLanes = (s, who, space, card) => [space - 1, space + (card?.width ?? 1)].filter((l) => laneFree(s, who, l));
 const releasedOf = (s, who) => s.players[who].released.filter((c) => isCreature(c) && !c.campaignCreature && !c.reward);
 function areaTargets(s, side, which = () => true, eitherSide = false) {
   const seen = new Set();
@@ -577,7 +592,7 @@ export const priceOf = (s, item, from, who = null) => {
   const off = itemDiscount(s, who);
   return off > 0 ? Math.max(1, base - off) : base;
 };
-export const itemTargets = (s, who, item) => spellTargets(s, who, item.kind === 'Held' ? 'ownNoHeld' : item.target ?? 'none', 'item');
+export const itemTargets = (s, who, item) => spellTargets(s, who, item.kind === 'Held' ? (item.giveToEnemy ? 'enemyNoHeld' : 'ownNoHeld') : item.target ?? 'none', 'item');
 function buyOptions(s, who, item, src) {
   const p = s.players[who];
   if (p.gold < priceOf(s, item, src.from, who)) return [];
@@ -609,7 +624,11 @@ export function applyAction(state, action) {
   s.events = [];
   s.actionsThisRound += 1;
   // (5.2, stage PT1: a player's first action of the Round; React, letting it happen and a Foresee choice don't count.)
-  if (s.phase === 'battle' && !['react', 'decline', 'foresee', 'mulligan', 'pick'].includes(action.type)) s.players[action.who].acted = true;
+  if (s.phase === 'battle' && !['react', 'decline', 'foresee', 'mulligan', 'pick'].includes(action.type)) {
+    s.players[action.who].acted = true;
+    // (Stage NC3-3, Intercepted Letter, reading 172: the look at the enemy's hand lasts until your next action.)
+    if (s.players[action.who].peek) { delete s.players[action.who].peek; emit(s, 'handUnseen', { who: action.who }); }
+  }
   ACTIONS[action.type](s, action);
   drainTriggers(s);
   syncBonuses(s);
@@ -753,6 +772,8 @@ const ACTIONS = {
     const card = removeFromHand(p, uid);
     const released = release.map((r) => removeFromHand(p, r));
     p.released.push(...released);
+    // (Stage NC3-3, rule 1 of docs/84: "each time you Release a card", once per card, as they're Released.)
+    onReleased(s, who, released);
     const favour = !!card.favour && released.some((c) => meetsCondition(c, card.favour.condition));
     const t = lockTarget(s, target);
     emit(s, 'event', { who, uid, name: card.name, released: released.map((c) => c.uid), favour });
@@ -794,7 +815,7 @@ const ACTIONS = {
   // 9: no Energy; covers the chosen lane and the lanes to its right, on both sides.
   placeLocation(s, { who, uid, start }) {
     const card = removeFromHand(s.players[who], uid);
-    s.locations.push({ uid: `loc-${uid}`, owner: who, card, name: card.name, start, width: card.width, roundsLeft: card.rounds, passive: card.passive });
+    s.locations.push({ uid: `loc-${uid}`, owner: who, card, name: card.name, start, width: card.width, roundsLeft: card.rounds, passive: card.passive, placedRound: s.round });
     emit(s, 'locationPlaced', { who, uid: `loc-${uid}`, name: card.name, start, width: card.width });
     log(s, `${NAME[who]} placed ${card.name} over lanes ${start + 1}–${start + card.width} for ${card.rounds} Rounds.`);
     syncBonuses(s);
@@ -931,6 +952,15 @@ function resolvePending(s, pending) {
   // (Stage NC3-2: the Adapt itself carries Dispel's "does nothing", on the pending action.)
   if (pending.type === 'action' && pending.cancelled) pending.card.cancelled = true;
   RESOLVE[pending.type](s, pending);
+  // (Stage NC3-3, Shatter's React, rule 5 of docs/84: the attacker becomes Frozen once the attack has resolved.)
+  if (pending.type === 'attack' && pending.freezeAfter && s.phase !== 'gameOver') {
+    const a = s.players[pending.who].row[pending.from];
+    if (a?.uid === pending.attackerUid) {
+      a.spent = true; a.frozen = true;
+      emit(s, 'frozen', { who: pending.who, space: pending.from, uid: a.uid, by: pending.freezeAfter, after: true });
+      log(s, `${pending.freezeAfter}: ${a.name} becomes Frozen.`);
+    }
+  }
   finishTurn(s, pending.who);
 }
 
@@ -945,7 +975,8 @@ const fizzle = (s, who, what, why) => {
 const RESOLVE = {
   // 8.1: the attacker deals its Attack; a Ready target hits back; the attacker is Spent.
   attack(s, pending) {
-    const { who, from, target, attackerUid, targetUid } = pending;
+    const { who, from, attackerUid, targetUid } = pending;
+    let { target } = pending;
     const foe = opponentOf(who);
     const a = s.players[who].row[from];
     if (!a || a.uid !== attackerUid) return fizzle(s, who, `${NAME[who]}'s attack`, 'the attacker is gone');
@@ -958,8 +989,11 @@ const RESOLVE = {
     onAttack(s, pending, a);
     if (s.phase === 'gameOver') return;
     if (s.players[who].row[from]?.uid !== a.uid) return fizzle(s, who, `${a.name}'s attack`, 'the attacker is gone');
+    // (Stage NC3-3: a Grappling Hook may have pulled the target; the attack follows it, and fizzles if it's guarded now.)
+    target = pending.target;
     d = target.kind === 'creature' ? s.players[foe].row[target.space] : null;
     if (target.kind === 'creature' && d?.uid !== targetUid) { a.spent = true; return fizzle(s, who, `${a.name}'s attack`, 'its target is gone'); }
+    if (pending.hooked && !attackTargets(s, who, from).some((t) => t.kind === target.kind && t.space === target.space)) { a.spent = true; return fizzle(s, who, `${a.name}'s attack`, 'its target is guarded now'); }
     // A React may make the attack deal less damage (minimum 0); an On Attack may make it deal more.
     // 12.1 Siege X (stage B2): +X damage when it attacks the enemy Warlord (a React's "deals N less" still reduces it).
     const siege = !d ? keywordAmount(a, 'siege') : 0;
@@ -1064,6 +1098,23 @@ function onAttack(s, pending, a) {
       runEffect(s, { who, name: a.name, kind: 'trigger', src: { who, space: from, uid: a.uid }, target: t, pending, point: 'attack' }, tr.ops);
     } finally { delete s.triggerDepth; }
   }
+  // Stage NC3-3 (the Grappling Hook, rule 10 of docs/84): its holder's On Attack pulls its target across from it.
+  if (target.kind === 'creature' && heldOps(a).some((o) => o.op === 'pullTarget') && s.players[who].row[from]?.uid === a.uid) hookPull(s, pending, a);
+}
+// The target moves on its side to the empty space across from the holder (reading 174: for a 2-lane holder, the nearer of
+// two, the left one if as near); already across from it, or with no such space, or if it can't move, nothing happens.
+function hookPull(s, pending, a) {
+  const foe = opponentOf(pending.who);
+  const space = pending.target.space;
+  const d = s.players[foe].row[space];
+  if (!d || d.uid !== pending.targetUid || !canMove(s, foe, space)) return;
+  const across = lanesOfCard(pending.from, a);
+  if (lanesOfCard(space, d).some((l) => across.includes(l))) return;
+  const starts = anyStarts(s, foe, space).filter((to) => lanesOfCard(to, d).some((l) => across.includes(l))).sort((x, y) => Math.abs(x - space) - Math.abs(y - space) || x - y);
+  if (!starts.length) { emit(s, 'hookMissed', { who: pending.who, from: pending.from, uid: a.uid, target: { who: foe, space } }); return; }
+  emit(s, 'hookThrown', { who: pending.who, from: pending.from, uid: a.uid, name: a.held.name, target: { who: foe, space, uid: d.uid }, to: starts[0] });
+  moveCreature(s, foe, space, starts[0], 'pull', { who: pending.who, name: a.held.name, pending });
+  pending.hooked = true;
 }
 // 12.1 Venom and Chill (stage N): after `by` deals damage (> 0) to `to`: Venom on `by` makes `to` Spent; Chill on `to`
 // makes `by` Frozen (stage N2, docs/35): Spent, and it stays Spent at the next Dawn, then thaws. (Combat damage,
@@ -1254,6 +1305,14 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
         emit(s, 'spellDispelled', { who: ctx.who, name: ctx.name, target: ctx.pending.type === 'strat' ? ctx.pending.strat.card.name : ctx.pending.card.name, strat: ctx.pending.type === 'strat' });
       }
       if (o.op === 'recoverExhaust') recoverExhaust(s, ctx.who, n, ctx.name);
+      // Stage NC3-3: Shatter's React (the attacker becomes Frozen once the attack has resolved); Intercepted Letter.
+      if (o.op === 'freezeAfter' && ctx.pending?.type === 'attack') { ctx.pending.freezeAfter = ctx.name; emit(s, 'freezeAfterSet', { who: ctx.who, name: ctx.name, attacker: { who: ctx.pending.who, space: ctx.pending.from } }); }
+      if (o.op === 'seeHand') {
+        const foe = opponentOf(ctx.who);
+        p.peek = { round: s.round, cards: structuredClone(s.players[foe].hand), by: ctx.name };
+        emit(s, 'handSeen', { who: ctx.who, of: foe, n: s.players[foe].hand.length, name: ctx.name });
+        log(s, `${ctx.name}: ${NAME[ctx.who]} looks at ${NAME[foe]}'s hand.`);
+      }
       if (o.op === 'attackBonus' && ctx.pending?.type === 'attack' && attackCondition(s, ctx.pending, o.when)) {
         ctx.pending.bonus = (ctx.pending.bonus ?? 0) + n;
         emit(s, 'attackBonus', { who: ctx.who, space: ctx.src?.space ?? null, amount: n, name: ctx.name });
@@ -1332,6 +1391,16 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
         // (Stage B2: Attack never goes below 0, the Mere-Queen's −1 Attack for good included.)
         case 'attack': c.attack += Math.max(n, -c.attack); break;
         case 'health': c.health += n; c.currentHealth += n; break;
+        // Stage NC3-3 (Tamber): "+1 Attack and +1 Health for good".
+        case 'stats': { c.attack += Math.max(o.attack ?? 0, -c.attack); const h = o.health ?? 0; c.health += h; c.currentHealth += h; break; }
+        // Stage NC3-3 (Shatter, rule 4 of docs/84): defeated as usual (Undying and On Defeat apply). The Adapt's target must
+        // still be Frozen as it resolves.
+        case 'destroy':
+          if (ctx.spec === 'enemyFrozen' && !c.frozen) { fizzle(s, ctx.who, ctx.name, 'its target is no longer Frozen'); break; }
+          emit(s, 'shattered', { who: t.who, space: t.space, uid: c.uid, name: c.name, by: ctx.name, byWho: ctx.who });
+          log(s, `${ctx.name} shatters ${c.name}.`);
+          defeat(s, t.who, t.space, ctx.who);
+          break;
         case 'tempAttack': {
           // (Attack never goes below 0; Dusk gives back only what was taken.)
           const d = Math.max(n, -c.attack);
@@ -1378,6 +1447,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
       if (s.players[t.who].row[t.space] === c) syncFrenzy(s, t.who, t.space);
     }
     // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
+    if (o.op === 'destroy') continue;
     const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
     emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.guard ? { guard: o.guard } : {}) });
   }
@@ -1390,6 +1460,11 @@ function attackCondition(s, pending, when) {
     const foe = opponentOf(pending.who);
     const d = pending.target.kind === 'creature' ? s.players[foe].row[pending.target.space] : null;
     return !!d && d.uid === pending.targetUid && besideOf(s, foe, pending.target.space, d).length === 0;
+  }
+  // (Stage NC3-3, the Deadeye: its target is Frozen.)
+  if (when === 'targetFrozen') {
+    const d = pending.target.kind === 'creature' ? s.players[opponentOf(pending.who)].row[pending.target.space] : null;
+    return !!d && d.uid === pending.targetUid && !!d.frozen;
   }
   if (when === 'targetSpent') {
     const d = pending.target.kind === 'creature' ? s.players[opponentOf(pending.who)].row[pending.target.space] : null;
@@ -1412,7 +1487,9 @@ function effectTargets(s, ctx, o) {
         list = [ctx.who, opponentOf(ctx.who)].flatMap((side) => lanesHere(s, ctx.target.space).filter((l) => s.players[side].row[l]).map((l) => ({ who: side, space: l })));
       } else if (ctx.target?.area) {
         const spentOnly = ctx.spec === 'ownSpentLocation';
-        list = lanesHere(s, ctx.target.space).filter((l) => s.players[ctx.target.who].row[l] && (!spentOnly || s.players[ctx.target.who].row[l].spent)).map((l) => ({ who: ctx.target.who, space: l }));
+        // (Stage NC3-3, Shatter's Strat: the enemy creatures Frozen there as it resolves.)
+        const frozenOnly = ctx.spec === 'enemyFrozenLocation';
+        list = lanesHere(s, ctx.target.space).filter((l) => s.players[ctx.target.who].row[l] && (!spentOnly || s.players[ctx.target.who].row[l].spent) && (!frozenOnly || s.players[ctx.target.who].row[l].frozen)).map((l) => ({ who: ctx.target.who, space: l }));
       } else if (ctx.target && !ctx.target.none && !ctx.target.warlord && !gone(s, ctx.target)) list = [{ who: ctx.target.who, space: ctx.target.space }];
       ctx.chosen = list.map((t) => ({ ...t, uid: s.players[t.who].row[t.space].uid }));
       return list;
@@ -1461,6 +1538,13 @@ function effectTargets(s, ctx, o) {
     // Stage B3: Volley's React, Quill's Prime: the creatures beside the chosen one, on its side.
     case 'besideChosen': { const t = ctx.target; if (!t || t.none || t.area || t.warlord || t.released) return []; return besideOf(s, t.who, t.space, s.players[t.who].row[t.space] ?? { width: 1 }).map((x) => ({ who: t.who, space: x.space })); }
     // Stage NC3-1: one of your creatures, chosen as the effect resolved (Shoulder Charge's Adapt).
+    // Stage NC3-3 (Shatter's Strat): the enemy creatures in the chosen Location that weren't chosen (Frozen) before.
+    case 'otherEnemyInArea': {
+      const t = ctx.target;
+      if (!t?.area) return [];
+      const skip = new Set((ctx.chosen ?? []).map((x) => x.uid));
+      return lanesHere(s, t.space).filter((l) => s.players[foe].row[l] && !skip.has(s.players[foe].row[l].uid)).map((l) => ({ who: foe, space: l }));
+    }
     case 'picked': { const t = ctx.picked; return t && s.players[t.who].row[t.space]?.uid === t.uid ? [{ who: t.who, space: t.space }] : []; }
     case 'attacker': {
       const pd = ctx.pending;
@@ -1476,7 +1560,7 @@ function effectTargets(s, ctx, o) {
 
 // --- Stage NC3-1: moving, pushing, pulling and Hone (docs/77, rulebook 12) -----------------------------------------
 
-const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat']);
+const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat', 'takeItem']);
 // Where a creature stands now (it may have moved): its space on its side, or null.
 export const spaceOfUid = (s, who, uid) => { const i = s.players[who].row.findIndex((c) => c?.uid === uid); return i < 0 ? null : i; };
 // "Enemy creatures across from it can't move" (the Strangleroot): the creature rooting this one, or null.
@@ -1565,6 +1649,15 @@ function nextStep(s, ctx, o, st) {
       const options = s.strats.filter((x) => x.owner === foe).map((x) => ({ key: `strat:${x.uid}`, uid: x.uid, target: x.target }));
       return options.length ? { who: ctx.who, kind: 'cancelStrat', optional: false, options } : null;
     }
+    // Stage NC3-3 (Light Fingers, rule 6 of docs/84): which of your creatures with no Item takes the one taken.
+    case 'takeItem': {
+      if (st.n >= 1) return null;
+      const t = ctx.target;
+      const from = t && !t.none && !t.area ? s.players[t.who].row[t.space] : null;
+      if (!from || from.uid !== t.uid || !from.held) return null;
+      const options = creaturesOf(s, ctx.who).filter(({ card }) => !card.held).map(({ card, space }) => ({ key: `hold:${space}`, who: ctx.who, uid: card.uid, space }));
+      return options.length ? { who: ctx.who, kind: 'takeItem', optional: false, options } : null;
+    }
     case 'pickOwn': {
       if (st.n >= 1) return null;
       const options = creaturesOf(s, ctx.who).map(({ card, space }) => ({ key: `${ctx.who}:${space}`, who: ctx.who, uid: card.uid, space }));
@@ -1605,6 +1698,23 @@ function applyPick(s, c, opt) {
       ctx.picked = { who: opt.who, space: spaceOfUid(s, opt.who, opt.uid), uid: opt.uid };
       st.n = 1;
       break;
+    case 'takeItem': {
+      st.n = 1;
+      const t = ctx.target;
+      const from = s.players[t.who].row[t.space];
+      const to = s.players[opt.who].row[spaceOfUid(s, opt.who, opt.uid)];
+      if (!from?.held || !to || to.held) break;
+      const item = from.held;
+      from.held = null;
+      to.held = item;
+      // (Reading 170: the holders' attack kinds follow the Item: the Hoarfrost Wand's.)
+      restoreAttackKind(from);
+      for (const x of item.ops) if (x.op === 'attackKind') to.attackKind = x.kind;
+      emit(s, 'itemTaken', { who: ctx.who, name: item.name, item: item.id, by: ctx.name, from: { who: t.who, space: t.space, uid: from.uid }, to: { who: opt.who, space: spaceOfUid(s, opt.who, opt.uid), uid: to.uid } });
+      log(s, `${ctx.name}: ${NAME[ctx.who]}'s ${to.name} now holds ${item.name}, taken from ${from.name}.`);
+      syncBonuses(s);
+      break;
+    }
     case 'createToken':
       for (const lane of opt.lanes ?? [opt.lane]) createToken(s, ctx.who, lane, o, ctx.name);
       st.n += 1;
@@ -1738,6 +1848,12 @@ function syncFrenzy(s, side, space) {
 
 // The empty spaces a token may go to: beside its creator (the next space on either side: up to 2), or any on its side.
 function tokenSpaces(s, ctx, o) {
+  // (Stage NC3-3, Muster's React: beside your creature being attacked.)
+  if (o.where === 'besideChosen') {
+    const t = ctx.target;
+    const at = t && t.uid ? spaceOfUid(s, t.who, t.uid) : null;
+    return at == null ? [] : besideLanes(s, t.who, at, s.players[t.who].row[at]);
+  }
   if (o.where !== 'beside') return emptySpaces(s, ctx.who);
   const at = ctx.src ? spaceOfUid(s, ctx.src.who, ctx.src.uid) : null;
   if (at == null) return [];
@@ -1760,14 +1876,14 @@ function createToken(s, who, lane, o, by) {
 function removeToken(s, who, space, why) {
   const c = s.players[who].row[space];
   s.players[who].row[space] = null;
-  if (c.held) s.market.pool.push(c.held);
+  if (c.held) toPool(s, c.held);
   emit(s, 'tokenRemoved', { who, space, uid: c.uid, name: c.name, why });
   log(s, `${NAME[who]}'s ${c.name} leaves the match.`);
 }
 // Rule 7 of docs/80: "loses its abilities": its keywords, triggers and passive text (a form's standing lines and "Prime:"
 // abilities), and what it had gained, until the next Dusk (kept to come back then) or for good. Its stats, Held Item and
 // guard stay; abilities it gains later work.
-const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw'];
+const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw', 'releaseAttack', 'releaseDraw', 'feedOnDefeat'];
 const EMPTY_ABILITIES = { keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false };
 function silence(c, until) {
   if (c.silenced?.until === 'ever') return;
@@ -1813,9 +1929,12 @@ function defeat(s, who, space, by) {
     log(s, `${NAME[who]}'s ${card.name} is Undying: it stands again at 1 Health.`);
     return false;
   }
+  // (Stage NC3-3: the Location it stood in, for the Ravener, before a Legendary's own Location goes with it.)
+  const where = s.lastBattle ? 'lastBattle' : locationAt(s, space)?.uid ?? null;
   s.players[who].row[space] = null;
-  if (card.held) { s.market.pool.push(card.held); log(s, `${card.held.name} goes back to the Market's pool.`); }
+  if (card.held) { toPool(s, card.held); log(s, `${card.held.name} goes back to the Market's pool.`); }
   const { held, ...plain } = card;
+  feedRaveners(s, who, space, card, where);
   // (Stage NC3-2, rule 1 of docs/80: a token leaves the match; it never goes to the Released Pile.)
   if (!card.token) s.players[who].released.push(plain);
   emit(s, 'defeated', { who, space, uid: card.uid, name: card.name, by, ...(card.token ? { token: true } : {}) });
@@ -1826,11 +1945,62 @@ function defeat(s, who, space, by) {
   const hill = locationAt(s, space);
   const dd = passiveOps(hill).filter((o) => o.op === 'defeatDraw').reduce((k, o) => k + o.amount, 0);
   if (dd) draw(s, who, dd, { name: hill.name, kind: 'passive' });
+  // (Stage NC3-3, the Cursed Crown, reading 171: its giver gains its Renown, whoever defeated the creature.)
+  const crown = (held?.ops ?? []).find((o) => o.op === 'defeatRenown');
+  if (crown && held.givenBy) {
+    emit(s, 'crownFalls', { who: held.givenBy, of: who, space, uid: card.uid, name: held.name, amount: crown.amount });
+    gainRenown(s, held.givenBy, crown.amount, 'crown', `${held.name} (${card.name} defeated)`);
+    if (s.phase === 'gameOver') return true;
+  }
   if (by === who) return true;
   gainGold(s, by, RULES.goldPerDefeat, `defeating ${card.name}`);
   gainRenown(s, by, RULES.perDefeat, 'defeat', `defeating ${card.name}`);
   progressQuests(s, by, 'defeat');
   return true;
+}
+// An Item goes back to the Market's pool as it was bought (the Cursed Crown forgets its giver).
+function toPool(s, item) {
+  const { givenBy, ...plain } = item;
+  s.market.pool.push(plain);
+}
+// A creature's attack kind without a Held Item's (the Hoarfrost Wand's), when it loses the Item.
+function restoreAttackKind(c) {
+  try { c.attackKind = c.token ? cardDef(c.id).attackKind : c.campaignCreature ? c.attackKind : cardDef(c.id).attackKind; } catch { /* a test fixture */ }
+}
+// Stage NC3-3 (the Ravener, rule 3 of docs/84, reading 166): whenever another creature in its Location is defeated, on either
+// side, tokens included, each Ravener there still standing grows for good. In the Wilds it counts nothing.
+function feedRaveners(s, who, space, card, where) {
+  if (!where) return;
+  for (const o of allCreatures(s)) {
+    const f = o.card.feedOnDefeat;
+    if (!f || o.card.uid === card.uid || o.card.currentHealth <= 0 || locationKey(s, o.space) !== where) continue;
+    const a = f.attack ?? 0;
+    const h = f.health ?? 0;
+    o.card.attack += a;
+    o.card.health += h; o.card.currentHealth += h;
+    syncFrenzy(s, o.who, o.space);
+    emit(s, 'ravenerFeeds', { who: o.who, space: o.space, uid: o.card.uid, name: o.card.name, attack: a, health: h, from: { who, space, uid: card.uid } });
+    log(s, `${o.card.name} feeds on ${card.name}'s fall: ${a ? `+${a} Attack` : ''}${a && h ? ' and ' : ''}${h ? `+${h} Health` : ''}.`);
+  }
+}
+// Stage NC3-3 (Ysra, rule 1 of docs/84, readings 163–164): each card its player Releases gives each of their creatures with
+// the line +N Attack for good; the Oracle also draws, the first time each Round.
+function onReleased(s, who, cards) {
+  if (!cards.length) return;
+  for (const { card, space } of creaturesOf(s, who)) {
+    const n = card.releaseAttack ?? 0;
+    if (!n) continue;
+    const gain = n * cards.length;
+    card.attack += gain;
+    syncFrenzy(s, who, space);
+    emit(s, 'releaseGain', { who, space, uid: card.uid, name: card.name, amount: gain, cards: cards.length });
+    log(s, `${card.name} gets +${gain} Attack for good (${cards.length} ${cards.length === 1 ? 'card' : 'cards'} Released).`);
+    if (card.releaseDraw && card.releaseDrawRound !== s.round) {
+      card.releaseDrawRound = s.round;
+      emit(s, 'releaseDraw', { who, space, uid: card.uid, name: card.name });
+      draw(s, who, card.releaseDraw, { name: card.name, kind: 'release' });
+    }
+  }
 }
 
 // Return to hand: the same card goes back to its owner's hand at this Round's Level; damage and
@@ -1841,7 +2011,7 @@ function returnToHand(s, who, space) {
   // (Stage NC3-2: an effect that would return a token to hand removes it.)
   if (c.token) return removeToken(s, who, space, 'returned');
   s.players[who].row[space] = null;
-  if (c.held) s.market.pool.push(c.held);
+  if (c.held) toPool(s, c.held);
   s.players[who].hand.push(cardAtRound(c.id, s.round, c.uid));
   emit(s, 'returned', { who, space, uid: c.uid, name: c.name });
   log(s, `${NAME[who]}'s ${c.name} returns to their hand.`);
@@ -1937,11 +2107,12 @@ function useItem(s, who, item, target) {
   const t = lockTarget(s, target);
   emit(s, 'itemUsed', { who, uid: item.uid, name: item.name, kind: item.kind, target: t });
   if (item.kind === 'Held') {
-    const c = s.players[who].row[t.space];
-    c.held = item;
+    // (Stage NC3-3, the Cursed Crown: an enemy creature holds it; its giver is remembered for its Renown.)
+    const c = s.players[t.who].row[t.space];
+    c.held = item.giveToEnemy ? { ...item, givenBy: who } : item;
     // Stage B3 (Hoarfrost Wand, rule 4 of docs/49): while held, its holder's attacks are of that kind.
     for (const o of item.ops) if (o.op === 'attackKind') c.attackKind = o.kind;
-    log(s, `${NAME[who]}'s ${c.name} now holds ${item.name}.`);
+    log(s, `${NAME[t.who]}'s ${c.name} now holds ${item.name}${item.giveToEnemy ? ` (given by ${NAME[who]})` : ''}.`);
     syncBonuses(s);
     return;
   }
@@ -2212,6 +2383,14 @@ function dawn(s, round) {
   for (const who of [s.initiative, opponentOf(s.initiative)]) for (const { card, space } of creaturesOf(s, who)) queueTrigger(s, who, space, card, 'dawn');
   drainTriggers(s);
   if (s.phase === 'gameOver') return;
+  // (Stage NC3-3, The Watchtower: the player who dominated it at the last Dusk draws.)
+  for (const l of s.locations) {
+    const n = passiveOps(l).filter((o) => o.op === 'dominatedDraw').reduce((k, o) => k + o.amount, 0);
+    if (!n || !l.dominatedBy) continue;
+    emit(s, 'watchtowerDraw', { who: l.dominatedBy, uid: l.uid, name: l.name, amount: n });
+    log(s, `${l.name}: ${NAME[l.dominatedBy]} dominated it at the last Dusk and draws ${n}.`);
+    draw(s, l.dominatedBy, n, { name: l.name, kind: 'passive' });
+  }
   for (const who of PLAYERS) {
     const p = s.players[who];
     for (const pile of ['hand', 'drawPile', 'discard']) {                  // 7
@@ -2274,6 +2453,8 @@ function duskAfterStrats(s) {
   const dominated = { p1: 0, p2: 0 };
   for (const l of [...s.locations]) {
     const d = dominantOf(s, l);
+    // (Stage NC3-3, The Watchtower, reading 173: who dominated it this Dusk, unless it was placed this Round.)
+    if (passiveOps(l).some((o) => o.op === 'dominatedDraw')) l.dominatedBy = d && l.placedRound !== s.round ? d : null;
     if (!d) continue;
     dominated[d] += 1;
     emit(s, 'dominance', { who: d, uid: l.uid });
@@ -2387,6 +2568,8 @@ function duskAfterArrivals(s) {
   // 6. Each player discards their hand, except Retained cards.
   for (const who of PLAYERS) {
     const p = s.players[who];
+    // (Stage NC3-3, reading 172: a look at the enemy's hand ends at Dusk at the latest.)
+    if (p.peek) { delete p.peek; emit(s, 'handUnseen', { who }); }
     // (Stage U, reading d: a Campaign reward stays, and never reduces the next draw.)
     const kept = p.hand.filter((c) => c.retained || c.reward);
     p.discard.push(...p.hand.filter((c) => !c.retained && !c.reward));

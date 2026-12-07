@@ -42,10 +42,15 @@ const CHOSEN = {
   ownInAttackerLocation: "one of your creatures in the attacker's Location",
   placedLocation: "a placed Location (not a Legendary's)",
   countdownLocation: 'a placed Location',
+  // Stage NC3-3 (docs/84).
+  enemyFrozen: 'an enemy creature that is Frozen',
+  enemyFrozenLocation: 'each Frozen enemy creature in a Location',
+  attackedWithRoom: 'your creature being attacked',
+  enemyHolding: 'an enemy creature holding an Item',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
-const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation']);
-const OWN_SPECS = new Set(['own', 'ownNoHeld', 'attacked', 'ownSpent', 'ownSpentLocation', 'ownLocation']);
+const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation', 'enemyFrozenLocation']);
+const OWN_SPECS = new Set(['own', 'ownNoHeld', 'attacked', 'attackedWithRoom', 'ownSpent', 'ownSpentLocation', 'ownLocation']);
 // The words for a chosen target (for a card face's "Target" line).
 export const chosenTargetWords = (spec) => CHOSEN[spec] ?? null;
 const TO = {
@@ -70,6 +75,8 @@ const TO = {
   besideChosen: 'each enemy creature beside it',
   // Stage NC3-1 (Shoulder Charge's Adapt: chosen as it resolves).
   pickOwn: 'one of your creatures',
+  // Stage NC3-3 (Shatter's Strat: the enemy creatures in the chosen Location it didn't defeat).
+  otherEnemyInArea: 'each other enemy creature there',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
@@ -102,6 +109,8 @@ const WHEN = {
   targetWarlord: 'if it attacks the enemy Warlord',
   // Stage NC3-1 (Sarrow).
   targetAlone: 'if its target has no creature beside it',
+  // Stage NC3-3 (the Deadeye).
+  targetFrozen: 'if its target is Frozen',
 };
 
 // One op as a clause (no capital, no full stop).
@@ -116,7 +125,10 @@ export function opClause(o, spec = 'none', ctx = {}) {
     case 'renown': return `gain ${n} Renown`;
     case 'energy': return `gain ${n} Energy this Round`;
     case 'attack': return `${signed(n)} Attack to ${w()}`;
-    case 'health': return `${signed(n)} Health to ${w()}`;
+    // (Stage NC3-3: "+1 Health to it for good", Tamber's Sentry, where docs/84 says so.)
+    case 'health': return `${signed(n)} Health to ${w()}${o.forGood ? ' for good' : ''}`;
+    // Stage NC3-3 (Tamber): "+1 Attack and +1 Health to it for good"; to others, "… for good to each of your creatures …".
+    case 'stats': return (o.to ?? 'chosen') === 'self' ? `${signed(o.attack)} Attack and ${signed(o.health)} Health to it for good` : `${signed(o.attack)} Attack and ${signed(o.health)} Health for good to ${w()}`;
     case 'tempAttack': return `${signed(n)} Attack until Dusk to ${w()}`;
     case 'tempHealth': return `${signed(n)} Health until Dusk to ${w()}`;
     case 'activate': return `make ${w()} Active`;
@@ -161,7 +173,10 @@ export function opClause(o, spec = 'none', ctx = {}) {
       if (!name) throw new Error(`No wording for a token "${o.token}"`);
       const count = o.count ?? 1;
       const where = o.where === 'beside' ? (o.each ? 'in each empty space beside it' : 'in an empty space beside it') : `in ${count > 1 ? 'empty spaces' : 'an empty space'} on your side`;
-      return `create ${o.each || count === 1 ? 'a' : NUMBER_WORDS[count]} 1/1 ${name} ${where}${o.dusk ? `. ${count > 1 ? "They're" : "It's"} removed at Dusk` : ''}`;
+      // (Stage NC3-3, Muster: beside your creature being attacked; "…; it's removed at Dusk" joined, or ". They stay.")
+      const at = o.where === 'besideChosen' ? `beside ${who({ to: 'chosen' }, spec, {})}` : where;
+      const gone = o.dusk ? (o.joined ? `; ${count > 1 ? "they're" : "it's"} removed at Dusk` : `. ${count > 1 ? "They're" : "It's"} removed at Dusk`) : o.stay ? `. ${count > 1 ? 'They stay' : 'It stays'}` : '';
+      return `create ${o.each || count === 1 ? 'a' : NUMBER_WORDS[count]} 1/1 ${name} ${at}${gone}`;
     }
     case 'cancelStrat': return 'an enemy Strat waiting to resolve does nothing';
     case 'cancelSpell': return `${CHOSEN.pendingSpell} does nothing`;
@@ -171,6 +186,11 @@ export function opClause(o, spec = 'none', ctx = {}) {
     case 'removeLocation': return `remove ${w()}`;
     case 'extendLocation': return `${w()} lasts ${plural(n, 'more Round')}`;
     case 'recoverExhaust': return `recover ${n} Exhausted ${n === 1 ? 'point' : 'points'}`;
+    // Stage NC3-3 (docs/84): Shatter, Light Fingers and Intercepted Letter.
+    case 'freezeAfter': return `${w()} becomes Frozen after this attack`;
+    case 'destroy': return `defeat ${w()}`;
+    case 'takeItem': return 'take an Item an enemy creature holds; one of your creatures now holds it';
+    case 'seeHand': return "look at the enemy's hand";
     default: throw new Error(`No wording for op "${o.op}"`);
   }
 }
@@ -181,7 +201,7 @@ export function effectText(ops, spec = 'none', point = null) {
   let moved = false;
   return ops.map((o) => {
     const line = sentence(opClause(o, spec, { named, point, moved }));
-    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble', 'createToken', 'cancelStrat', 'cancelSpell', 'shutWarlord', 'recoverExhaust'].includes(o.op)) named = true;
+    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble', 'createToken', 'cancelStrat', 'cancelSpell', 'shutWarlord', 'recoverExhaust', 'takeItem', 'seeHand'].includes(o.op)) named = true;
     if (o.op === 'push' || o.op === 'move') moved = true;
     return line;
   }).join(' ');
@@ -247,6 +267,12 @@ export function standingLines(standing = {}) {
   if (standing?.protectWarlord) out.push(`Enemy creatures within ${plural(standing.protectWarlord, 'lane')} of it can't attack your Warlord.`);
   if (standing?.mightDouble) out.push('Its Might counts double at Dusk.');
   if (standing?.rootsAcross) out.push("Enemy creatures across from it can't move.");
+  // Stage NC3-3 (docs/84): Ysra's Release lines and the Ravener's hunger.
+  if (standing?.releaseAttack) out.push(`Each time you Release a card, it gets ${signed(standing.releaseAttack)} Attack for good${standing.releaseDraw ? `; the first time each Round, you also draw ${plural(standing.releaseDraw, 'card')}` : ''}.`);
+  if (standing?.feedOnDefeat) {
+    const f = standing.feedOnDefeat;
+    out.push(`Whenever another creature in its Location is defeated, it gets ${[f.attack ? `${signed(f.attack)} Attack` : null, f.health ? `${signed(f.health)} Health` : null].filter(Boolean).join(' and ')} for good.`);
+  }
   return out;
 }
 // Stage NC3-2 (docs/80): the standing lines that come before a creature's triggers (Grimble's discount, Ketta's Exhaust
@@ -285,8 +311,12 @@ export function creatureLines(keywords = {}, trigger = null, prime = null, trigg
 }
 
 // A Held Item's effect, a Location's passive.
-export function heldText(ops) {
-  return ops.map((o) => {
+export function heldText(ops, { enemy = false } = {}) {
+  // (Stage NC3-3, the Cursed Crown: an Item given to an enemy creature: "You give it to an enemy creature: −2 Attack. …")
+  return (enemy ? 'You give it to an enemy creature: ' : '') + ops.map((o) => {
+    if (o.op === 'attack' && o.amount < 0) return `${signed(o.amount)} Attack.`;
+    if (o.op === 'defeatRenown') return `When that creature is defeated, you gain ${o.amount} Renown.`;
+    if (o.op === 'pullTarget') return '**On Attack:** Pull its target to the empty space across from it.';
     // (Stage NC3-2, Heirloom Blade: "In the Last Battle, +3 Attack instead.")
     if (o.op === 'attack') return `+${o.amount} Attack.${o.lastBattle ? ` In the Last Battle, +${o.lastBattle} Attack instead.` : ''}`;
     if (o.op === 'health') return `+${o.amount} Health.`;
@@ -319,6 +349,8 @@ export function passiveText(ops) {
     else if (o.op === 'noHeal') out.push("Creatures here can't be healed.");
     // Stage B3 (The Hollow Hills).
     else if (o.op === 'defeatDraw') out.push(`When a creature here is defeated, its owner draws ${plural(o.amount, 'card')}.`);
+    // Stage NC3-3 (The Watchtower).
+    else if (o.op === 'dominatedDraw') out.push(`At Dawn, the player who dominated it at the last Dusk draws ${plural(o.amount, 'card')}.`);
     else throw new Error(`No wording for a passive op "${o.op}"`);
   }
   return out.join(' ');

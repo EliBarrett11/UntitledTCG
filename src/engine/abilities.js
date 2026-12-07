@@ -119,6 +119,12 @@ export const EFFECT_OPS = Object.freeze({
   removeLocation: 'Remove the chosen placed Location: its lanes are the Wilds at once',
   extendLocation: 'The chosen placed Location lasts N more Rounds',
   recoverExhaust: 'Recover N Exhausted points (each the one at the latest Recovery Position)',
+  // Stage NC3-3 (docs/84).
+  stats: '+A Attack and +H Health for good (attack, health)',
+  freezeAfter: 'The attacker becomes Frozen once this attack has resolved (Shatter\'s React)',
+  destroy: 'Defeat it (On Defeat and Undying apply; the defeat pays as any does)',
+  takeItem: 'Take the Item the chosen enemy creature holds; one of your creatures with no Item, chosen as it resolves, now holds it',
+  seeHand: 'Look at the enemy\'s hand (shown until your next action)',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -147,6 +153,8 @@ export const EFFECT_TARGETS = Object.freeze({
   besideChosen: 'each enemy creature beside the chosen creature',
   // Stage NC3-1: one of your creatures, chosen as the effect resolves (Shoulder Charge's Adapt).
   pickOwn: 'one of your creatures, chosen as the effect resolves',
+  // Stage NC3-3 (Shatter's Strat).
+  otherEnemyInArea: 'each enemy creature in the chosen Location that this effect didn\'t defeat',
 });
 
 // What a card asks you to choose when you play it.
@@ -184,7 +192,12 @@ export const TARGET_SPECS = Object.freeze({
   ownInAttackerLocation: 'one of your creatures in the attacker\'s Location (a React to an attack on your Warlord)',
   placedLocation: 'a placed Location (not a Legendary\'s)',
   countdownLocation: 'a placed Location with a countdown',
+  // Stage NC3-3 (docs/84).
+  enemyFrozen: 'an enemy creature that is Frozen',
+  enemyFrozenLocation: 'a Location with a Frozen enemy creature in it',
+  attackedWithRoom: 'your creature being attacked, with an empty space beside it (a React to an attack)',
+  enemyHolding: 'an enemy creature holding an Item (and you have a creature with no Item)',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust', 'freezeAfter', 'takeItem', 'seeHand']);

@@ -383,7 +383,7 @@ function fullRules(c, opts, dense = false) {
     }
     case 'Item': {
       const held = c.kind === 'Held';
-      add(RULE(`${held ? '<b>The holder:</b> ' : ''}${esc(defText(c))}`), linesOf(defText(c), 36));
+      add(RULE(`${held ? '<b>The holder:</b> ' : ''}${triggerHtml(defText(c))}`), linesOf(defText(c), 36));
       const rem = held ? 'Lost if its holder is defeated.' : 'Then it goes to the Market\'s pool.';
       add(RULE(esc(rem), 'cv-reminder cv-small-rule'), 1);
       break;
@@ -436,7 +436,7 @@ function miniLine(c) {
   switch (c.cardType) {
     case 'Action': return `<div class="cv-rule nowrap" data-z="text">${Object.entries(c.modes).map(([m, x]) => `<span class="cv-mini-mode" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span> <span class="en-word">${x.cost}</span>`).join(' · ')}</div>`;
     case 'Event': return RULE(`<b>Release ${c.release}</b> · ${esc(defText(c))}`);
-    case 'Item': return RULE(`${c.kind === 'Held' ? '<b>Held</b> · ' : ''}${esc(defText(c))}`);
+    case 'Item': return RULE(`${c.kind === 'Held' ? '<b>Held</b> · ' : ''}${triggerHtml(defText(c))}`);
     case 'Location': return RULE(esc(defText(c)));
     case 'Campaign': return RULE(`<b>Quest</b> · ${esc(c.quest.text)}`);
     default: return '';

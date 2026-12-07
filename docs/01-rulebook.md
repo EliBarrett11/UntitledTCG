@@ -392,6 +392,19 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 - **Recovering an Exhausted point:** it's the point at the latest Recovery Position.
 - **Undying from a Location:** "the first time" counts per creature. A creature that already used its Undying elsewhere doesn't get it again.
 
+### 12.5 Rules from New Cards Batch 3, set 3 (stage NC3-3; rules 1–10 of docs/84, need Elliott's approval)
+
+- **"Each time you Release a card"** (Ysra) covers any card you Release, for any reason, and triggers once per card. (Today the only way to Release a card from your hand is an Event's Release: see reading 163.)
+- **"The first time each Round"** resets at Dawn.
+- **"Whenever another creature in its Location is defeated"** (the Ravener) counts creatures on both sides, tokens included, but not itself. It counts nothing while the Ravener is in the Wilds.
+- **"Defeat"** (Shatter): the creature is defeated and goes to the Released Pile as usual (a token leaves the match); On Defeat and Undying apply, and the defeat pays Renown and Gold as any defeat does (8.1).
+- **Shatter's React:** the attacker becomes Frozen once the attack has resolved, even if it survived.
+- **Light Fingers:** the Item moves with its bonuses to one of your creatures. It can't take an Item whose holder has Shroud. If you have no creature on the battlefield, it can't be played.
+- **The Cursed Crown** is an Item you buy and give to an **enemy** creature that has no Shroud and holds no Item. It's lost when that creature is defeated, and you gain its Renown then.
+- **Seeing the enemy's hand** (Intercepted Letter): it's shown to you until your next action. On screen, the cards turn face up for you briefly.
+- **The Watchtower:** "the player who dominated it" means at the last Dusk. If nobody dominated it, or it was placed this Round, nobody draws.
+- **The Grappling Hook's pull** works as a pull does (docs/77, rule 4): its target moves on its own side to the empty space across from the holder; with none, nothing happens. An attack on the Warlord pulls nothing.
+
 ## 13. Readings and open questions
 
 (S1's readings were approved by Elliott on 13 November 2026 and are now in the rules above.)
@@ -683,6 +696,22 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 160. **Dispel's React** can be played in the React window of an enemy Adapt or an enemy Strat resolving (8.2). A cancelled Action still goes to the Released Pile, with its cost paid. Dispel can't be Reacted to (a React).
 161. **Raze and Stand Fast** target "a placed Location": either player's, never a Legendary's own Location. Stand Fast's extra Rounds add to the Rounds left.
 162. **The balance audit** prices tokens, discounts, Exhaust-scaled Attack, Last Battle lines, the Hushwing's protection, the Strat cancel, abilities lost, the redirect, Warlord protection, Location removal and extension, and Exhaust recovery with docs/80's new values. Every new line is within ±0.5 of its budget except Ketta at Level 6 and Level 7 (the Ragelord form, +0.95 each) and Dispel's Adapt (−1); the cards are left as written.
+
+### Readings from stage NC3-3 (New Cards Batch 3, set 3): need Elliott's approval
+
+163. **There's no Release at Dusk.** docs/84 counts "Releasing from hand at Dusk" for Ysra, but at Dusk the hand is discarded to the Discard Pile (5.3, step 6), never Released, so the only Release from the hand today is an Event's Release. Ysra counts each card Released that way, once per card. The Event itself going to the Released Pile once it resolves isn't counted (you play it; you don't Release it). If Elliott wants a Dusk Release (for example, the cards discarded at Dusk counting), that is a new rule to add.
+164. **Ysra's Release lines** act at once, as the cards are Released, before the Event resolves; they're lines on the board (her Seer and Oracle forms), not triggers. The Oracle's draw is once a Round for each Ysra, the first Release after Dawn. On Retain is the hand's (Augur, Seer and Oracle forms alike): Retaining her resolves Foresee 2.
+165. **"For good" stat lines** (Tamber's Conquests, the Ravener) last as long as the creature stays on the battlefield, like every "+N Attack" that isn't "until Dusk". The Warden's Conquest gives each of your creatures in its Location the +1/+1, itself included.
+166. **The Ravener feeds only while it stands:** a Ravener defeated at the same moment (at 0 Health in the same attack) doesn't grow, and a Ravener in the Wilds counts nothing. "In its Location" is the placed Location its lanes are in (the whole battlefield in the Last Battle). A creature saved by Undying wasn't defeated, and a token removed at Dusk isn't defeated either.
+167. **The Deadeye's +3** checks whether its target is Frozen when the attack is made (On Attack, before damage); a creature that stayed Spent at Dawn has thawed and isn't Frozen any more.
+168. **Shatter's Adapt and Strat** need a Frozen enemy creature to be played (the Strat: a Location with a Frozen enemy creature in it). The Strat checks again as it resolves: it defeats the enemy creatures Frozen there then, and deals 2 damage to each other enemy creature there (with none Frozen, all of them take the 2). Its React can be played on any attack on your creatures or Warlord; if the attacker has gone, nothing happens.
+169. **Muster's React** needs an empty space beside your creature being attacked (the next space on either side; a Monster's, beyond either end); with two, you choose. It can't React to an attack on your Warlord. The Adapt and Strat make as many Militia as there are empty spaces, up to two or three.
+170. **Light Fingers' new holder** is one of your creatures that holds no Item, chosen as the Event resolves; with none, it can't be played. The holder's attack kind follows the Item (a Hoarfrost Wand taken makes the enemy's creature Martial again and yours Arcane).
+171. **The Cursed Crown's Renown** goes to the player who gave it, whoever defeats the creature (their own effect included), and wherever the Crown has moved since. A creature that leaves the battlefield another way (returned to hand) loses the Crown with no Renown. Like every Held Item it then goes back to the Market's pool.
+172. **Intercepted Letter** shows the enemy's hand as it is when the Event resolves; that look lasts until your next action (the Favour's Foresee choice is part of this one) or this Round's Dusk. The AI reads it only from what the state records for it.
+173. **The Watchtower:** "placed this Round" is read from the Dusk: a Watchtower dominated at the Dusk of the Round it was placed doesn't make anyone draw at the next Dawn, so its first draw can come at the second Dawn after it's placed. Ties are no dominance.
+174. **The Grappling Hook** pulls before damage (On Attack). If its holder is a Monster and two spaces are across from it, the target goes to the nearer one (the left one if both are as near). If the pull leaves the target guarded or protected from the attacker, the attack fizzles (reading 133). A creature that can't move isn't pulled.
+175. **The balance audit** prices docs/84's new lines with its new values (the Release trigger × 1.5, the Ravener's line × 0.75, defeating a Frozen creature 4, each Frozen creature in a Location 4, taking an Item 3, seeing the hand 1, the Crown's Renown at half, the Watchtower's draw 2 × 0.5 a Round).
 
 ### Open questions
 
