@@ -1,0 +1,44 @@
+--- cl1old/src/ui/r.css	2026-12-07 07:32:49.000000000 +0000
++++ cl1prev/src/ui/r.css	2026-12-07 15:10:56.542071420 +0000
+@@ -88,3 +88,41 @@
+ .card .cv-was s { text-decoration-thickness: 2px; text-decoration-color: #ff8a7a; }
+ /* Stage PT1, part 2: what a guard guards against, under the protection label. */
+ .protect-label .protect-why { display: block; margin-top: 2px; font-size: 0.85em; color: #ffe6b0; font-weight: 600; }
++
++/* Stage CL1 preview */
++.card .tab.cv-num { text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85), 0 0 2px #000; }
++.cv-socket { position: absolute; z-index: 5; border-radius: 50%; padding: 4px; box-sizing: border-box; background: conic-gradient(from 200deg, #fff1c4, #b8862f, #ffe9a8, #8a5e1e, #f2d69c, #b8862f, #fff1c4); box-shadow: 0 0 0 1.5px #1a0f08, 0 3px 8px rgba(0,0,0,.75); pointer-events: auto; cursor: help; }
++.cv-socket img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: inset 0 0 0 1px #1a0f08; }
++.cv-socket.tok { padding: 6px; }
++.card-wide .wide-socket { right: -15px; top: calc(41% - 17px); width: 34px; height: 34px; padding: 3px; }
++.card-wide .wide-coin { position: absolute; right: 6px; top: 5px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: #0b0806; box-shadow: 0 0 0 1.5px #c2a36a, inset 0 0 0 4px #0b0806, inset 0 0 0 5px rgba(194,163,106,.7), 0 2px 5px rgba(0,0,0,.7); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; color: #f4ead2; line-height: 1; }
++.card-wide .wide-coin .n { font-size: 17px; text-shadow: 0 1px 2px #000; margin-top: 2px; }
++.card-wide .wide-coin .cv-lv { font-size: 7px; letter-spacing: 1px; color: #d9c08c; margin-top: 1px; }
++.card-wide .wide-coin.prime { background: radial-gradient(circle at 40% 35%, #fff0bf, #e7b552 55%, #9c6a1e); box-shadow: 0 0 0 2px #1a0f08, 0 0 0 3px #fff1c4, 0 0 10px rgba(255,196,80,.6); }
++.card-wide .wide-coin.prime .n, .card-wide .wide-coin.prime .cv-lv { color: #2a1606; text-shadow: none; }
++.card-wide .wide-coin svg { position: absolute; left: -7px; bottom: -3px; width: 16px; height: 16px; fill: #ffe08a; stroke: #5a3a0c; stroke-width: 1.4; }
++.card-wide .wide-atk.k-Martial { background: repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,0) 1px 5px), linear-gradient(135deg,#8a9099,#3b4048 45%,#16181c); box-shadow: 0 0 0 1.5px #050302, inset 0 0 0 1.6px #d2a45a; border-radius: 4px 14px 4px 10px; }
++.card-wide .wide-atk.k-Arcane { background: radial-gradient(circle at 10% 25%,rgba(255,220,255,.9) 0 1px,rgba(0,0,0,0) 2px), radial-gradient(circle at 10% 85%,rgba(255,220,255,.8) 0 1px,rgba(0,0,0,0) 2px), radial-gradient(circle at 45% 40%,#d48bff,#6a24b0 45%,#1c0833); box-shadow: 0 0 0 1.5px #050302, inset 0 0 0 1.6px #e1b8ff; border-radius: 4px 22px 4px 10px; }
++.card-wide .wide-hp.k-Shield { background: radial-gradient(circle at 92% 16%,#e8cf9a 0 1.8px,#5a4630 2.3px,rgba(0,0,0,0) 3.2px), radial-gradient(circle at 92% 86%,#e8cf9a 0 1.8px,#5a4630 2.3px,rgba(0,0,0,0) 3.2px), radial-gradient(circle at 8% 86%,#e8cf9a 0 1.8px,#5a4630 2.3px,rgba(0,0,0,0) 3.2px), repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 6px), linear-gradient(#9a8466,#5a4a36 50%,#2a2118); box-shadow: 0 0 0 1.5px #050302, inset 0 0 0 1.6px #d2a45a; border-radius: 12px 4px 10px 4px; }
++.card-wide .wide-hp.k-Ward { background: radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 13px,rgba(220,245,255,.5) 13.5px 14.5px,rgba(0,0,0,0) 15px), radial-gradient(circle at 50% 45%,#d6f1ff,#4f9fd8 40%,#0d2846); box-shadow: 0 0 0 1.5px #050302, inset 0 0 0 1.6px #bfe8ff; border-radius: 22px 4px 10px 4px; }
++.card-wide .wide-hp.k-none { background: repeating-linear-gradient(35deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,0) 1px 4px), radial-gradient(circle at 40% 35%,#8a2a20,#4a120c 60%,#220705); box-shadow: 0 0 0 1.5px #050302, inset 0 0 0 1.6px #b8664a; border-radius: 8px 4px 10px 4px; }
++.card-wide .wide-atk .tab, .card-wide .wide-hp .tab { text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85); }
++
++.card .tab.cv-num { -webkit-text-stroke: 1.1px #120a04; paint-order: stroke fill; padding-top: 2px; }
++.cv-speed svg { filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.7)); }
++.cv-speed span { font-size: 12px !important; font-weight: 700 !important; letter-spacing: 2px !important; color: #f3d48a !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.8); }
++.card-wide .wide-speed svg { filter: drop-shadow(0 1px 2px #000); }
++
++/* CL1: wide tabs take the corner tabs' shapes */
++.card-wide .wide-atk, .card-wide .wide-hp { border-radius: 0 !important; box-shadow: none !important; overflow: visible; }
++.card-wide .wide-atk.k-Martial { clip-path: path('M0,0 H40 L54,14 V40 H0 Z'); }
++.card-wide .wide-atk.k-Martial::after { content: ''; position: absolute; left: -1px; top: -1px; width: 56px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2254%22%20height%3D%2240%22%20viewBox%3D%22-1%20-1%2056%2042%22%3E%3Cpath%20d%3D%22M0%2C0%20H40%20L54%2C14%20V40%20H0%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23050302%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M0%2C0%20H40%20L54%2C14%20V40%20H0%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d2a45a%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") no-repeat; }
++.card-wide .wide-atk.k-Arcane { clip-path: path('M0,0 H34 A20,20 0 0 1 54,20 V40 H0 Z'); }
++.card-wide .wide-atk.k-Arcane::after { content: ''; position: absolute; left: -1px; top: -1px; width: 56px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2254%22%20height%3D%2240%22%20viewBox%3D%22-1%20-1%2056%2042%22%3E%3Cpath%20d%3D%22M0%2C0%20H34%20A20%2C20%200%200%201%2054%2C20%20V40%20H0%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23050302%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M0%2C0%20H34%20A20%2C20%200%200%201%2054%2C20%20V40%20H0%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23e1b8ff%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") no-repeat; }
++.card-wide .wide-hp.k-Shield { clip-path: path('M54,0 H14 L0,14 V40 H54 Z'); }
++.card-wide .wide-hp.k-Shield::after { content: ''; position: absolute; left: -1px; top: -1px; width: 56px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2254%22%20height%3D%2240%22%20viewBox%3D%22-1%20-1%2056%2042%22%3E%3Cpath%20d%3D%22M54%2C0%20H14%20L0%2C14%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23050302%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M54%2C0%20H14%20L0%2C14%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d2a45a%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") no-repeat; }
++.card-wide .wide-hp.k-Ward { clip-path: path('M54,0 H20 A20,20 0 0 0 0,20 V40 H54 Z'); }
++.card-wide .wide-hp.k-Ward::after { content: ''; position: absolute; left: -1px; top: -1px; width: 56px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2254%22%20height%3D%2240%22%20viewBox%3D%22-1%20-1%2056%2042%22%3E%3Cpath%20d%3D%22M54%2C0%20H20%20A20%2C20%200%200%200%200%2C20%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23050302%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M54%2C0%20H20%20A20%2C20%200%200%200%200%2C20%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23bfe8ff%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") no-repeat; }
++.card-wide .wide-hp.k-none { clip-path: path('M54,0 H8 Q0,0 0,8 V40 H54 Z'); }
++.card-wide .wide-hp.k-none::after { content: ''; position: absolute; left: -1px; top: -1px; width: 56px; height: 42px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2254%22%20height%3D%2240%22%20viewBox%3D%22-1%20-1%2056%2042%22%3E%3Cpath%20d%3D%22M54%2C0%20H8%20Q0%2C0%200%2C8%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23050302%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M54%2C0%20H8%20Q0%2C0%200%2C8%20V40%20H54%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23b8664a%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") no-repeat; }
++.card-wide .wide-atk .tab, .card-wide .wide-hp .tab { font-size: 29px !important; -webkit-text-stroke: 1.1px #120a04; paint-order: stroke fill; padding-top: 2px; }
