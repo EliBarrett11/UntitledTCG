@@ -1,4 +1,4 @@
-# New Cards Batch 3, set 4 (proposal for Elliott's approval, 7 December 2026)
+# New Cards Batch 3, set 4 (approved by Elliott, 7 December 2026)
 
 Twelve new cards and two tokens, which need 20 pictures (art prompts in `docs/88`). They aim at what is still thin after sets 1–3 (`docs/74`):
 - **Triggers the pool hardly uses:**
