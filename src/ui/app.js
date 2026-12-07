@@ -3,7 +3,7 @@
 // clicked, then (one field at a time) the space, the leftmost lane, the cards to Release, the target.
 import { placementFor, placeLayerHtml, showGhost, hideGhost, startAt, refusalAt, lanesWord } from './placement.js';
 import { RULES } from '../engine/rules.js';
-import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel } from '../engine/cards.js';
+import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel, honedCard } from '../engine/cards.js';
 import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
@@ -847,6 +847,64 @@ export function startApp(params) {
     },
   };
   Object.assign(R_SCENES, FX1_SCENES);
+
+  // Stage NC3-1's scenes (dev aids for the screenshots, from the mid-match position; never part of play):
+  //   nc3-push     your Ready Bran with Shoulder Charge in hand, two enemy creatures across (the checks play its Adapt);
+  //   nc3-honed    a Honed Sarrow in your hand (Level 2 Honed to 4, her Prime);
+  //   nc3-protect  enemy Ghazra, the Sworn Shield, at Level 6, and your Ready Arcane creature (click the Warlord);
+  //   nc3-road     The Drovers' Road placed, with creatures of both sides in it.
+  const NC3_SCENES = {
+    'nc3-push': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+      me.row[3] = L('ironhide-brawler', 5, 'nc3-mine', { spent: false });
+      them.row[3] = L('gloomfang-wolf', 4, 'nc3-wolf');
+      them.row[5] = L('cairn-revenant', 5, 'nc3-cairn');
+      them.hand = []; them.gold = 0;
+      me.hand = [cardAtRound('shoulder-charge', s.round, 'nc3-charge'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      s.turn = HUMAN;
+      syncBonuses(s);
+    },
+    'nc3-honed': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN];
+      const sarrow = creatureAtLevel(cardDef('brushfang-huntress'), 2, 'nc3-sarrow');
+      const honed = honedCard(sarrow, 4);
+      if (honed.honed) honed.honed.round = s.round;
+      me.hand = [honed, ...me.hand.filter((c) => c.uid !== 'nc3-sarrow').slice(0, 5)];
+    },
+    'nc3-protect': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+      them.row[4] = L('warbanner-champion', 6, 'nc3-ghazra');
+      them.row[0] = L('gloomfang-wolf', 4, 'nc3-wolf');
+      me.row[3] = L('cinderwick-prodigy', 5, 'nc3-arcane', { spent: false });
+      me.row[0] = L('oathsworn-recruit', 4, 'nc3-far', { spent: false });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+      s.turn = HUMAN;
+      syncBonuses(s);
+    },
+    'nc3-road': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = [];
+      const c = cardAtRound('the-drovers-road', s.round, 'nc3-road');
+      s.locations.push({ uid: 'loc-nc3-road', owner: HUMAN, card: c, name: c.name, start: 2, width: c.width, roundsLeft: c.rounds, passive: c.passive });
+      me.row[2] = L('brushfang-huntress', 4, 'nc3-sarrow');
+      me.row[3] = L('moonreed-songweaver', 5, 'nc3-lioren');
+      them.row[2] = L('warbanner-champion', 5, 'nc3-ghazra');
+      them.row[6] = L('strangleroot', 7, 'nc3-root');
+      me.row[6] = L('oathsworn-recruit', 5, 'nc3-recruit');
+      syncBonuses(s);
+    },
+  };
+  Object.assign(R_SCENES, NC3_SCENES);
 
   function apply(a) {
     const before = s.log.length;

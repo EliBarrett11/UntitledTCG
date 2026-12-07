@@ -53,7 +53,7 @@ const SCENES = [
   { name: 'react', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, need: '[data-region="react-moment"][data-kind="attack"]' },
   { name: 'react-hover', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, steps: async (p) => { await hoverTop(p, '.rx-plate[data-i="0"]', 0); }, need: '.rx.previewing' },
   { name: 'react-adapt', query: '?seed=4&scene=react-adapt&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="adapt"]' },
-  { name: 'react-strat', query: '?seed=5&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
+  { name: 'react-strat', query: '?seed=6&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
   { name: 'lastbattle', query: `?seed=${SEED}&scene=lastbattle&pace=100000`, need: '.map.last-battle' },
   { name: 'end', query: `?seed=${SEED}&scene=end&pace=100000`, need: '[data-region="end"]' },
   // Stage V3's screens around a match.
@@ -86,7 +86,7 @@ const SCENES = [
   // Stage X3: the subtitle line under the board (with its cards outlined), at each size; a gold one.
   { name: 'x3-subtitle', query: '?seed=2&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelector('.subtitle:not(.out)') && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 120000, polling: 100 }); await p.waitForTimeout(300); }, need: '.subtitle' },
   { name: 'x3-chronicle', query: '?seed=10&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelectorAll('.chr-row').length >= 1 && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 180000, polling: 100 }); await hoverTop(p, '.chr-row', 0); await p.waitForTimeout(150); }, need: '.chr-row' },
-  { name: 'v5-dom-you', query: '?seed=4&scene=mid&pace=100000', need: '.dom-say.you' },
+  { name: 'v5-dom-you', query: '?seed=3&scene=mid&pace=100000', need: '.dom-say.you' },
   { name: 'v5-dom-enemy', query: '?seed=1&scene=mid&pace=100000', need: '.dom-say.them' },
   { name: 'v5-dom-tie', query: '?seed=4&scene=mid&pace=100000', need: '.dom-say.tie' },
   { name: 'v5-might-hover', query: '?seed=11&scene=mid&pace=100000', steps: async (p) => { await hoverTop(p, '.dom-line', 0); }, need: '.might-hex.on' },

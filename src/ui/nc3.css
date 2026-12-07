@@ -19,7 +19,8 @@
 .hone-opt.prime { color: #1a0f08; background: linear-gradient(#ffe39a, #d9a446); box-shadow: 0 0 10px rgba(255,210,110,.55); }
 
 /* A Honed card in hand. */
-.honed-mark { position: absolute; z-index: 31; left: 50%; bottom: 6px; transform: translateX(-50%); height: 18px; box-sizing: border-box; display: flex; align-items: center;
+/* (Near the top of the card, under its gems, at the left edge: the bottom of a hand card is off the screen and the next card covers its right side.) */
+.honed-mark { position: absolute; z-index: 31; left: 8px; top: 40px; height: 18px; box-sizing: border-box; display: flex; align-items: center;
   padding: 0 8px; border-radius: 9px; background: rgba(20,24,34,.92); box-shadow: 0 0 0 1px #9fc4ff; color: #d8e8ff; font-size: 10px; letter-spacing: 1.4px; white-space: nowrap; pointer-events: none; }
 .honed-mark.at-prime { background: linear-gradient(#3a2812, #1d130a); box-shadow: 0 0 0 1px #d9a446, 0 0 8px rgba(255,200,90,.5); color: #ffe8a6; }
 

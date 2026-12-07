@@ -83,7 +83,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     throw new Error(`a click had no effect: ${what} at (${Math.round(p.x)}, ${Math.round(p.y)}); ${why}`);
   }
   const count = (sel) => page.evaluate((s) => document.querySelectorAll(s).length, sel);
-  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]'), foresee: !!document.querySelector('[data-region="foresee"] [data-act="fs-done"]') }));
+  const state = () => page.evaluate(() => ({ ...document.body.dataset, end: !!document.querySelector('[data-region="end"]'), mull: !!document.querySelector('[data-region="mulligan"]'), react: !!document.querySelector('[data-region="react-moment"]'), foresee: !!document.querySelector('[data-region="foresee"] [data-act="fs-done"]'), pick: !!document.querySelector('[data-region="pick-panel"]') }));
 
   // Stage G: the hover check. Moves the pointer onto hand cards and off the hand in many ways (fast, slow,
   // diagonally, to the map, the column and the window's edges), at any moment (during animations, the AI's turn,
@@ -251,6 +251,19 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     // Reordering the cards is checked in the layout scene b3-foresee-done.)
     if (st.foresee) {
       await click('[data-act="fs-done"]', 0, 'Foresee: done');
+      continue;
+    }
+    // (Stage NC3-1: a move, push, pull, Nimble or Hone asks for a choice: click one of the spaces, creatures or
+    // Levels it lights up, or now and then Skip / Stay / Done.)
+    if (st.pick) {
+      const n = await count('[data-pick^="pk"]');
+      const skip = await count('[data-act="pick-skip"]');
+      if (skip && (!n || pick() < 0.2)) { await click('[data-act="pick-skip"]', 0, 'pick: skip'); counts['pick skipped'] = (counts['pick skipped'] ?? 0) + 1; continue; }
+      if (!n) throw new Error('stall: a choice with nothing to pick');
+      let ok = await click('[data-pick^="pk"]', Math.floor(pick() * n), 'pick');
+      for (let j = 0; j < n && !ok; j++) ok = await click('[data-pick^="pk"]', j, 'pick');
+      if (!ok) throw new Error('stall: no offered pick could be clicked');
+      counts.pick = (counts.pick ?? 0) + 1;
       continue;
     }
     if (st.react) {

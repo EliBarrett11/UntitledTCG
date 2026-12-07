@@ -643,6 +643,8 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 142. **Sarrow's "no creature beside it"** looks at the target's side as Inspire does; it never applies to an attack on the Warlord.
 143. **Raise the Banners' "a Location"** is a Location where you have a creature (in the Last Battle, the whole battlefield). It lasts until the end of this Dusk.
 144. **Shoulder Charge's Adapt** pushes the chosen enemy creature, then you choose one of your creatures for the +1 Attack as it resolves. Its Strat pushes each enemy creature in the Location left to right, then deals 1 damage to each creature it pushed or tried to push.
+145. **Nimble needs an attack that resolves:** an attack that fizzles (its attacker or target gone, or its target now guarded) doesn't offer the move. The move is offered after everything the attack causes (defeats, On Defeat, After Attack), and the player may stay.
+146. **The balance audit** (docs/balance) prices push, pull, move, Hone, "counts as Prime", the Renown cut, Might counted double and Warlord protection with new values in values.json. Every new line is within ±0.5 of its budget except Shoulder Charge's Strat (3.25 against 4, −0.75; docs/77 had 3.75); the card is left as written.
 
 ### Open questions
 
