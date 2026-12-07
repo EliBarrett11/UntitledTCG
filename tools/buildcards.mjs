@@ -20,7 +20,7 @@ const ART_OUT = join(ROOT, 'src', 'data', 'art.js');
 // Every art path the cards name, and which of those files exist (so the game shows Art Pending, without a
 // failed request, for the rest). Rebuild after adding art.
 export function artList(data) {
-  const paths = data.cards.flatMap((c) => (c.forms ? c.forms.map((f) => f.art) : [c.art, c.campaignCreature?.art])).filter(Boolean);
+  const paths = [...data.cards, ...(data.tokens ?? [])].flatMap((c) => (c.forms ? c.forms.map((f) => f.art) : [c.art, c.campaignCreature?.art])).filter(Boolean);
   return [...new Set(paths)].filter((p) => existsSync(join(ROOT, p))).sort();
 }
 export function buildArt(data) {
@@ -101,6 +101,19 @@ export function validate(data) {
     }
     if (c.series === 'Legendary' && c.location && !data.cards.some((x) => x.id === c.location && x.legendaryOf === c.id)) out.push(`${c.id}: its Location ${c.location} is missing`);
   }
+  // Stage NC3-2 (docs/80): a token is a 1/1 creature with no abilities, no Level, cost or rarity; its id is its own.
+  for (const t of data.tokens ?? []) {
+    if (ids.has(t.id)) out.push(`${t.id}: a token's id is also a card's`);
+    if (!t.token || t.cardType !== 'Character') out.push(`${t.id}: a token is a Character token`);
+    if (t.attack !== 1 || t.health !== 1) out.push(`${t.id}: a token here is 1/1`);
+    if (t.rarity || t.cost || t.level) out.push(`${t.id}: a token has no rarity, cost or Level`);
+  }
+  const tokenIds = new Set((data.tokens ?? []).map((t) => t.id));
+  const tokensNamed = (list) => (list ?? []).filter((o) => o.op === 'createToken').map((o) => o.token);
+  for (const c of data.cards) {
+    const named = [...(c.forms ?? []).flatMap((f) => [f.trigger, f.trigger2].filter(Boolean).flatMap((t) => tokensNamed(t.ops))), ...tokensNamed(c.ops), ...tokensNamed(c.favour?.ops)];
+    for (const id of named) if (!tokenIds.has(id)) out.push(`${c.id}: no token "${id}"`);
+  }
   const ownLocations = new Set(data.cards.filter((c) => c.legendaryOf).map((c) => c.id));
   for (const [name, d] of Object.entries(data.decks)) for (const x of d.cards) if (!ids.has(x.id)) out.push(`deck ${name}: unknown card ${x.id}`);
   for (const [name, d] of Object.entries(data.decks)) for (const x of d.cards) if (ownLocations.has(x.id)) out.push(`deck ${name}: ${x.id} is a Legendary's own Location, never in a deck`);
@@ -111,7 +124,8 @@ export function validate(data) {
 const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime || e.inspireHealth);
 
 // A form's standing lines (stage B3's Brakka; stage NC3-1's Ghazra and Strangleroot).
-const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross });
+// (Stage NC3-2: Grimble's discount, Ketta's Exhaust Attack and Last Battle line, the Hushwing's protection.)
+const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross, itemDiscount: f.itemDiscount, exhaustAttack: f.exhaustAttack, hushBeside: f.hushBeside, lastBattle: f.lastBattle });
 
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {
@@ -183,6 +197,9 @@ export const CARDS = ${JSON.stringify(cards, null, 2)};
 
 export const DECKS = ${JSON.stringify(decks, null, 2)};
 
+// Stage NC3-2: the tokens, creatures that cards create (never in a deck or a hand).
+export const TOKENS = ${JSON.stringify(data.tokens ?? [], null, 2)};
+
 // The first deck as 40 card ids (both players use a copy).
 export const FIRST_DECK = DECKS.first.cards.flatMap(({ id, copies }) => Array(copies).fill(id));
 `;
@@ -201,7 +218,7 @@ export function syncArt(data) {
   const withArt = (o, extra) => {
     const out = {};
     for (const [k, v] of Object.entries(o)) {
-      if (k === 'artFull' || k === 'cardX' || k === 'tileX' || k === 'tileY') continue;
+      if (k === 'artFull' || k === 'cardX' || k === 'tileX' || k === 'tileY' || k === 'focusY') continue;
       out[k] = v;
       if (k === 'art') Object.assign(out, extra);
     }
@@ -213,7 +230,8 @@ export function syncArt(data) {
     // (Art still to come: no scene yet, so no art data; the game shows Art Pending.)
     if (!existsSync(join(ART_SRC, `${id}.jpg`)) && !crops[id]) return withArt(o, {});
     if (!crops[id]) { problems.push(`${id}: no crop centre in assets/cards-v3/crops.json`); return o; }
-    const extra = { artFull: `assets/cards-v3/${id}.jpg`, cardX: crops[id].cardX };
+    // (Stage NC3-2: a token's crop takes another card's scene: its full art is that scene.)
+    const extra = { artFull: `assets/cards-v3/${crops[id].art ?? id}.jpg`, cardX: crops[id].cardX, ...(crops[id].focusY != null ? { focusY: crops[id].focusY } : {}) };
     if (isLocation) {
       if (!tiles[id]) problems.push(`${id}: no tile focus in assets/cards-v3/tiles.json`);
       else Object.assign(extra, { tileX: tiles[id].tileX, tileY: tiles[id].tileY });
@@ -226,6 +244,7 @@ export function syncArt(data) {
     if (x.campaignCreature) x = { ...x, campaignCreature: one(x.campaignCreature) };
     return x;
   });
+  if (data.tokens) data.tokens = data.tokens.map((t) => one(t));
   if (problems.length) throw new Error(`The art data has problems:\n  ${problems.join('\n  ')}`);
   return data;
 }

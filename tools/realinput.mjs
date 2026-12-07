@@ -20,6 +20,21 @@ const shotDir = join(root, 'tools', 'screenshots');
 const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
 const SEED = Number(process.argv[2] ?? 11);
 const MAX_CLICKS = 4000;
+// Stage NC3-2 (docs/82, a lean run): NEW_CARDS=1 gives both players a saved deck with every card of New Cards Batch 3,
+// set 2 (two copies where allowed, the rest from the first deck), chosen for the match, and runs once, at 1366×768.
+const NEW_CARDS = process.env.NEW_CARDS === '1';
+let newDeck = null;
+if (NEW_CARDS) {
+  const { defineCards } = await import('../src/engine/cards.js');
+  const { CARDS, DECKS } = await import('../src/data/cards.js');
+  defineCards(CARDS);
+  const D = await import('../src/engine/decks.js');
+  const NEW = ['bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing', 'close-ranks', 'dispel', 'raze', 'call-the-militia', 'stand-fast', 'brewmasters-stout', 'heirloom-blade', 'the-barrow-mounds'];
+  const add = NEW.flatMap((id) => Array(Math.min(2, D.maxCopiesOf(id))).fill(id));
+  const list = D.idsToList([...D.listToIds(DECKS.first.cards).slice(0, 40 - add.length), ...add]);
+  if (!D.isLegal(list)) throw new Error(`the new-cards deck isn't legal: ${D.listIssues(list).join('; ')}`);
+  newDeck = list;
+}
 // A seeded generator for the player's choices.
 function rng(seed) { let t = seed >>> 0; return () => { t = (t + 0x6d2b79f5) >>> 0; let x = Math.imul(t ^ (t >>> 15), t | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -55,6 +70,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
   // (Stage G: was the browser's own menu let through on a right-click?)
+  if (newDeck) await page.addInitScript((cards) => { try { localStorage.setItem('utcg.decks.v1', JSON.stringify([{ id: 'dnc3b', name: 'New cards', cards, updated: 1 }])); localStorage.setItem('utcg.deckChoice.v1', JSON.stringify({ you: 'dnc3b', ai: 'dnc3b' })); } catch { /* ignore */ } }, newDeck);
   await page.addInitScript(() => { window.addEventListener('contextmenu', (e) => { if (!e.defaultPrevented) window.__browserMenu = (window.__browserMenu ?? 0) + 1; }); });
   await page.goto(withDev(url), { waitUntil: 'networkidle' });
   const pick = rng(SEED * 31 + w);
@@ -292,6 +308,15 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
   const beats = await page.evaluate(() => window.__match.beats());
   if (beats.started !== beats.done) throw new Error(`beats left unfinished: ${beats.started} started, ${beats.done} done`);
   log(`  ${w}×${h}: ${beats.done} beats played; the match ended (${end}) after ${clicks} real clicks; ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
+  // (NEW_CARDS: how often each new card, and the tokens, came up in the match's log, and how often in your own lines.)
+  if (NEW_CARDS) {
+    const seen = await page.evaluate(() => {
+      const names = ['Bryony', 'Grimble', 'Ketta', 'Hushwing', 'Close Ranks', 'Dispel', 'Raze', 'Call the Militia', 'Stand Fast', "Brewmaster's Stout", 'Heirloom Blade', 'The Barrow Mounds', 'Sapling', 'Militia'];
+      const lines = window.__match.state().log.map((l) => (typeof l === 'string' ? l : l.text ?? JSON.stringify(l)));
+      return names.map((n) => `${n} ${lines.filter((l) => l.includes(n)).length} (yours ${lines.filter((l) => l.includes(n) && /^(You|Your)\b/.test(l)).length})`);
+    });
+    log(`  new cards in the log: ${seen.join(', ')}.`);
+  }
   // Play again leads to match setup, and Begin starts a new match.
   await click('[data-act="again"]', 0, 'Play again');
   await page.waitForSelector('[data-region="setup"] [data-act="begin"]', { timeout: 5000 }).catch(() => { throw new Error('Play again did not lead to match setup'); });
@@ -315,7 +340,7 @@ const RUNS = [...SIZES.map((size) => ({ size, query: 'speed=normal&lowmotion=0',
   { size: SIZES[1], query: 'speed=normal&lowmotion=1', label: `${SIZES[1][0]}×${SIZES[1][1]} low motion` },
   // (Stage H: the panels from the other seat, the one a guest plays online.)
   { size: SIZES[2], query: 'speed=normal&lowmotion=0&seat=p2', label: `${SIZES[2][0]}×${SIZES[2][1]} from Player 2's seat` }];
-for (const run of RUNS) {
+for (const run of NEW_CARDS ? [{ size: SIZES[1], query: 'speed=normal&lowmotion=0', label: '1366×768 with the new cards' }] : RUNS) {
   try {
     await playOne(browser, `${base}?seed=${SEED}&pace=60&${run.query}`, run.size, console.log);
     console.log(`PASS  ${run.label}`);

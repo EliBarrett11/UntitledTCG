@@ -1151,5 +1151,52 @@ function cardSignatures() {
     { at: 0, op: 'burst', tex: 'vfx-dust-burst', on: 'dst', n: 5, area: 'wide', speed: [30, 120], spread: 180, life: [700, 1000], size: [180, 260], scaleEnd: 1.4, alpha: 0.55, ...burn(0.3, 'vfx-noise-wisps') },
     { at: 60, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 10, area: 'wide', speed: [40, 140], spread: 200, life: [800, 1100], size: [14, 24], gravity: 200, drag: 1.5, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
     { at: 0, op: 'light', on: 'dst', col: '#e0c890', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
+  // Stage NC3-2 (docs/82): each new card's own signatures.
+  // Close Ranks: a shield wall rises along the line (the Strat raises it over the whole army).
+  const wall = (at, on = 'dst') => [
+    { at, op: 'sprite', tex: 'vfx-shield-sigil', on, size: 220, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.95, ...burn(0.4, 'vfx-noise-cells'), ...P('steel', 0.5) },
+    { at: at + 40, op: 'burst', tex: 'vfx-armour-plates', on, n: 6, speed: [40, 120], spread: 160, life: [500, 800], size: [40, 70], alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('steel', 0.3) },
+    { at: at + 40, op: 'light', on, col: '#f1dfa6', radius: 300, peak: 0.4, attack: 80, hold: 200, decay: 400 }];
+  add('close-ranks', 'react', [...wall(0), { at: 80, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('close-ranks', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...wall(200), { at: 300, op: 'call', fn: 'land' }]);
+  add('close-ranks', 'strat', [...cast('steel', { dur: 300, ring: null }), ...wall(300, 'span'), { ...BANNER('src'), at: 300 }, { at: 420, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Dispel: threads of light unravel (arcane glyph-ring breaking into shards).
+  const unravel = (at, on = 'dst') => [
+    { at, op: 'sprite', tex: 'vfx-arcane-glyphring', on, size: 240, scale: [1.1, 0.6], curve: 'in', life: 600, alpha: 0.95, ...burn(0.5, 'vfx-noise-wisps', { flow: 0.3 }), tint: '#cfe6ff', tintK: 0.7 },
+    { at: at + 200, op: 'burst', tex: 'vfx-arcane-shards', on, n: 14, speed: [120, 360], spread: 360, life: [400, 700], size: [16, 30], alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: '#cfe6ff', tintK: 0.6 },
+    { at: at + 200, op: 'light', on, col: '#cfe6ff', radius: 300, peak: 0.4, attack: 60, hold: 120, decay: 400 }];
+  add('dispel', 'react', [...unravel(0), { at: 220, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('dispel', 'adapt', [...cast('arcane', { dur: 200, ring: null }), ...unravel(200), { at: 400, op: 'call', fn: 'land' }]);
+  add('dispel', 'strat', [...cast('arcane', { dur: 300, ring: null }), ...unravel(300), { at: 500, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Raze: fire licks up (the tile itself burns from its edges in its leaving beat).
+  ev('raze', [
+    { at: 0, op: 'burst', tex: 'vfx-fire-tongues', on: 'card', n: 8, area: 'card', speed: [40, 140], angle: 'up', spread: 50, life: [600, 900], size: [60, 100], alpha: 1, ...burn(0.4, 'vfx-noise-embers', { flow: 0.3 }), ...P('fire', 0.4) },
+    { at: 0, op: 'light', on: 'card', col: '#ff8a3a', radius: 340, peak: 0.45, attack: 80, hold: 200, decay: 500 }], 'fire',
+  [{ at: 160, op: 'burst', tex: 'vfx-ash', on: 'card', n: 14, area: 'card', speed: [20, 80], angle: 'up', spread: 80, life: [800, 1100], size: [10, 18], alpha: 0.9, ...burn(0.4, 'vfx-noise-cells') }]);
+  // Call the Militia: a war horn's dust and banner.
+  ev('call-the-militia', [{ ...BANNER('card', { size: 150 }), at: 0 },
+    { at: 40, op: 'burst', tex: 'vfx-dust-burst', on: 'card', n: 4, area: 'card', speed: [30, 120], spread: 180, life: [600, 900], size: [140, 200], scaleEnd: 1.3, alpha: 0.55, ...burn(0.3, 'vfx-noise-wisps') }], 'steel',
+  [{ at: 160, op: 'sprite', tex: 'vfx-light-flare', on: 'card', size: 300, scale: [0.4, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), ...P('steel', 0.5) }]);
+  // Stand Fast: stone and earth settle (the Rounds counter's thud is the beat's own).
+  ev('stand-fast', [
+    { at: 0, op: 'burst', tex: 'vfx-earth-burst', on: 'card', n: 4, area: 'card', speed: [40, 140], spread: 140, life: [500, 800], size: [100, 160], alpha: 0.9, ...burn(0.3, 'vfx-noise-cells') },
+    { at: 0, op: 'shake', weight: 'light' }], 'earth',
+  [{ at: 160, op: 'sprite', tex: 'vfx-shield-sigil', on: 'card', size: 260, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), ...P('steel', 0.4) }]);
+  // Brewmaster's Stout: a foaming splash and Exhaust's heat eased.
+  bought('brewmasters-stout', 'vfx-potion-splash', 'nature');
+  add('brewmasters-stout', 'consumed', [
+    { at: 0, op: 'sprite', tex: 'vfx-potion-splash', on: 'src', size: 220, scale: [0.5, 1.1], curve: 'out', life: 600, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: '#d8a04a', tintK: 0.6 },
+    { at: 60, op: 'burst', tex: 'vfx-heal-bloom', on: 'src', n: 6, area: 'card', speed: [20, 80], angle: 'up', spread: 70, life: [600, 900], size: [40, 70], alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps') },
+    { at: 160, op: 'call', fn: 'land' }], { duration: 1000 });
+  // The Heirloom Blade: an old blade's edge catches light; embers in the Last Battle are drawn on the board.
+  bought('heirloom-blade', 'vfx-sparks', 'steel');
+  held('heirloom-blade', on1([
+    { at: 0, op: 'sprite', tex: 'vfx-slash-crescent', on: 'dst', sizeK: 1.5, rot: -30, scale: [0.8, 1.1], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.3) },
+    { at: 60, op: 'burst', tex: 'vfx-noise-embers', on: 'dst', n: 10, speed: [40, 140], angle: 'up', spread: 80, life: [500, 800], size: [10, 18], alpha: 0.9, tint: '#ffa050', tintK: 0.8 }]));
+  // The Barrow Mounds: barrow-mist and ghostlight at the door.
+  placed('the-barrow-mounds', [
+    { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 3, area: 'wide', speed: [10, 30], spread: 360, life: [900, 1200], size: [240, 320], scaleEnd: 1.3, alpha: 0.45, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#8aa0a8', tintK: 0.6 },
+    { at: 80, op: 'burst', tex: 'vfx-ghostlight-flames', on: 'dst', n: 6, area: 'wide', speed: [10, 50], angle: 'up', spread: 60, life: [700, 1000], size: [40, 70], alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps') },
+    { at: 0, op: 'light', on: 'dst', col: '#a8d0c8', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
   return S;
 }

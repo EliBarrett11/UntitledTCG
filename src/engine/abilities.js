@@ -109,6 +109,16 @@ export const EFFECT_OPS = Object.freeze({
   renownCut: 'At the next Dusk, the enemy gains N less Renown from dominance',
   mightDouble: 'This Dusk, your creatures\' Might counts double in the chosen Location (ties: and ties there go to you)',
   tempStats: '+A Attack and +H Health until Dusk (attack, health)',
+  // Stage NC3-2 (docs/80).
+  createToken: 'Create a token (token: its id) in an empty space: where "beside" (beside it; each: in each such space) or "own" (on your side); count: how many; dusk: removed at Dusk',
+  cancelStrat: 'An enemy Strat waiting to resolve does nothing (its player chooses one; it\'s discarded with no React window)',
+  cancelSpell: 'The Adapt or Strat being Reacted to does nothing',
+  silence: 'It loses its abilities (keywords, triggers, passive text): until: "dusk" (until the next Dusk) or "ever" (for good)',
+  redirect: 'The attack on your Warlord hits the chosen creature instead (Close Ranks\' React)',
+  shutWarlord: 'Enemy creatures can\'t attack your Warlord: in the chosen Location until Dusk (area), or anywhere until the next Dusk',
+  removeLocation: 'Remove the chosen placed Location: its lanes are the Wilds at once',
+  extendLocation: 'The chosen placed Location lasts N more Rounds',
+  recoverExhaust: 'Recover N Exhausted points (each the one at the latest Recovery Position)',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -169,7 +179,12 @@ export const TARGET_SPECS = Object.freeze({
   enemyUpTo6: 'an enemy creature of Level 6 or less',
   // Stage NC3-1 (Drillmaster's Whistle): it needs a card in your hand that can be Honed; nothing is chosen with the play.
   honeable: 'no target, but a card in your hand that can be Honed',
+  // Stage NC3-2 (docs/80).
+  pendingSpell: 'the Adapt or Strat being Reacted to',
+  ownInAttackerLocation: 'one of your creatures in the attacker\'s Location (a React to an attack on your Warlord)',
+  placedLocation: 'a placed Location (not a Legendary\'s)',
+  countdownLocation: 'a placed Location with a countdown',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust']);

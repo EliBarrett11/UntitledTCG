@@ -13,5 +13,6 @@
  "the-weeping-mere": { "tileX": 780, "tileY": 380, "landmark": "the sunken shrine weeping into the mere" },
  "the-hollow-hills": { "tileX": 780, "tileY": 440, "landmark": "the barrow door glowing in the hillside" },
  "the-thundering-plains": { "tileX": 740, "tileY": 380, "landmark": "the lightning-struck standing stone" },
- "the-drovers-road": { "tileX": 700, "tileY": 340, "landmark": "the wayside shrine and the road" }
+ "the-drovers-road": { "tileX": 700, "tileY": 340, "landmark": "the wayside shrine and the road" },
+ "the-barrow-mounds": { "tileX": 768, "tileY": 440, "landmark": "the glowing barrow door" }
 }

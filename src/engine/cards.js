@@ -5,6 +5,7 @@
 // A Character or Monster definition: { id, cardType, series, speed, attackKind, guard, prime, traits, forms },
 // each form { id, name, art, levels: { Level: { attack, health, trigger?, text? } }, keywords, trigger, text }.
 import { levelFor, costFor, stockFor, STOCK_BY_RARITY, COPIES_BY_RARITY, RULES, SERIES_RANGE } from './rules.js';
+import { TOKENS } from '../data/cards.js';
 
 const LIBRARY = new Map();
 
@@ -21,10 +22,23 @@ export function gameItems(deckIds) {
   return [...LIBRARY.values()].filter((d) => d.cardType === 'Item' && from.has(SET_OF.get(d.id))).map((d) => d.id).sort();
 }
 export const cardDef = (id) => {
-  const d = LIBRARY.get(id);
+  const d = LIBRARY.get(id) ?? TOKEN_DEFS.get(id);
   if (!d) throw new Error(`Unknown card ${id}`);
   return d;
 };
+// Stage NC3-2 (docs/80, rulebook 12.4): tokens, the creatures cards create. Never in a deck, a hand or the Library; no
+// Level, Realm, cost or rarity. A token on the battlefield, as a card instance (it arrives like a summoned creature).
+const TOKEN_DEFS = new Map(TOKENS.map((t) => [t.id, Object.freeze(structuredClone(t))]));
+export const tokenDef = (id) => TOKEN_DEFS.get(id) ?? null;
+export function tokenCard(id, uid) {
+  const t = tokenDef(id);
+  if (!t) throw new Error(`Unknown token ${id}`);
+  return {
+    uid, id: t.id, form: t.id, cardType: t.cardType, token: true, name: t.name, art: t.art ?? null, series: 'Token', level: null, prime: null, primeRound: null,
+    stage: null, cost: 0, legendary: false, width: 1, ownLocation: null, attack: t.attack, health: t.health, speed: t.speed, attackKind: t.attackKind,
+    guard: t.guard ?? null, traits: structuredClone(t.traits ?? {}), keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false,
+  };
+}
 export const hasCard = (id) => LIBRARY.has(id);
 // Every definition (the Codex finds a Campaign Creature's Campaign this way).
 export const allDefs = () => [...LIBRARY.values()];
@@ -96,7 +110,7 @@ export function creatureAtLevel(def, level, uid, { asPrime = false } = {}) {
 }
 function standingAt(form, entry) {
   const out = {};
-  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross']) if (entry[k] ?? form[k]) out[k] = entry[k] ?? form[k];
+  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
   return out;
 }
 // Stage NC3-1 (Hone N, docs/77 rule 5): a card in hand that can be Honed: a Character or Monster with more than one Level

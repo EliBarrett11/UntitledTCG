@@ -10630,6 +10630,814 @@
         ]
       },
       "text": "Creatures here have Nimble."
+    },
+    {
+      "id": "bramblewick-druid",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Bryony",
+      "speed": "Slow",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "class": "Druid",
+        "race": "Halfling",
+        "realm": "The Thornwood"
+      },
+      "forms": [
+        {
+          "id": "bramblewick-gardener",
+          "name": "Bramblewick Gardener",
+          "art": "assets/cards/bramblewick-gardener.jpg",
+          "artFull": "assets/cards-v3/bramblewick-gardener.jpg",
+          "cardX": 790,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "createToken",
+                "token": "sapling",
+                "where": "beside"
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Create a 1/1 Sapling in an empty space beside it."
+          ]
+        },
+        {
+          "id": "bramblewick-druid",
+          "name": "Bramblewick Druid",
+          "art": "assets/cards/bramblewick-druid.jpg",
+          "artFull": "assets/cards-v3/bramblewick-druid.jpg",
+          "cardX": 790,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 1,
+              "cost": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 2,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "createToken",
+                "token": "sapling",
+                "where": "beside",
+                "each": true
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Create a 1/1 Sapling in each empty space beside it."
+          ]
+        },
+        {
+          "id": "bramblewick-grovemother",
+          "name": "Bramblewick Grovemother",
+          "art": "assets/cards/bramblewick-grovemother.jpg",
+          "artFull": "assets/cards-v3/bramblewick-grovemother.jpg",
+          "cardX": 770,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 3,
+              "cost": 4
+            },
+            "6": {
+              "attack": 2,
+              "health": 3,
+              "cost": 5
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "createToken",
+                "token": "sapling",
+                "where": "beside",
+                "each": true
+              }
+            ]
+          },
+          "trigger2": {
+            "on": "dusk",
+            "target": "none",
+            "ops": [
+              {
+                "op": "createToken",
+                "token": "sapling",
+                "where": "beside"
+              }
+            ]
+          },
+          "text": [
+            "**On Summon:** Create a 1/1 Sapling in each empty space beside it.",
+            "**On Dusk:** Create a 1/1 Sapling in an empty space beside it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ashpot-alchemist",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Grimble",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "class": "Artificer",
+        "race": "Goblin",
+        "realm": "The Emberwastes"
+      },
+      "forms": [
+        {
+          "id": "ashpot-brewer",
+          "name": "Ashpot Brewer",
+          "art": "assets/cards/ashpot-brewer.jpg",
+          "artFull": "assets/cards-v3/ashpot-brewer.jpg",
+          "cardX": 740,
+          "levels": {
+            "1": {
+              "attack": 2,
+              "health": 1,
+              "cost": 2
+            },
+            "2": {
+              "attack": 2,
+              "health": 1,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "venom": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "Venom",
+            "**On Summon:** Gain 1 Gold."
+          ]
+        },
+        {
+          "id": "ashpot-alchemist",
+          "name": "Ashpot Alchemist",
+          "art": "assets/cards/ashpot-alchemist.jpg",
+          "artFull": "assets/cards-v3/ashpot-alchemist.jpg",
+          "cardX": 800,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 1,
+              "cost": 2
+            },
+            "4": {
+              "attack": 4,
+              "health": 2,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "venom": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              }
+            ]
+          },
+          "itemDiscount": 1,
+          "text": [
+            "Venom",
+            "Your Items cost 1 less Gold (never below 1).",
+            "**On Summon:** Gain 1 Gold."
+          ]
+        },
+        {
+          "id": "ashpot-plaguemaster",
+          "name": "Ashpot Plaguemaster",
+          "art": "assets/cards/ashpot-plaguemaster.jpg",
+          "artFull": "assets/cards-v3/ashpot-plaguemaster.jpg",
+          "cardX": 700,
+          "levels": {
+            "5": {
+              "attack": 1,
+              "health": 1,
+              "cost": 3
+            },
+            "6": {
+              "attack": 2,
+              "health": 2,
+              "cost": 4
+            }
+          },
+          "keywords": {
+            "venom": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 2
+              }
+            ]
+          },
+          "itemDiscount": 1,
+          "text": [
+            "Venom",
+            "Your Items cost 1 less Gold (never below 1).",
+            "**On Summon:** Gain 2 Gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emberforge-berserker",
+      "cardType": "Character",
+      "rarity": "Epic",
+      "series": "Mid",
+      "firstName": "Ketta",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 6,
+      "traits": {
+        "class": "Fighter",
+        "race": "Dwarf",
+        "realm": "The Emberwastes"
+      },
+      "forms": [
+        {
+          "id": "emberforge-hothead",
+          "name": "Emberforge Hothead",
+          "art": "assets/cards/emberforge-hothead.jpg",
+          "artFull": "assets/cards-v3/emberforge-hothead.jpg",
+          "cardX": 800,
+          "levels": {
+            "2": {
+              "attack": 2,
+              "health": 2,
+              "cost": 2
+            },
+            "3": {
+              "attack": 2,
+              "health": 2,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "frenzy": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 2,
+                "to": "self"
+              }
+            ],
+            "exerted": true
+          },
+          "text": [
+            "Frenzy",
+            "**Exerted: On Summon:** +2 Attack to it."
+          ]
+        },
+        {
+          "id": "emberforge-berserker",
+          "name": "Emberforge Berserker",
+          "art": "assets/cards/emberforge-berserker.jpg",
+          "artFull": "assets/cards-v3/emberforge-berserker.jpg",
+          "cardX": 768,
+          "levels": {
+            "4": {
+              "attack": 3,
+              "health": 2,
+              "cost": 3
+            },
+            "5": {
+              "attack": 3,
+              "health": 2,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "frenzy": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 2,
+                "to": "self"
+              }
+            ],
+            "exerted": true
+          },
+          "exhaustAttack": true,
+          "text": [
+            "Frenzy",
+            "It has +1 Attack for each of your Exhausted points.",
+            "**Exerted: On Summon:** +2 Attack to it."
+          ]
+        },
+        {
+          "id": "emberforge-ragelord",
+          "name": "Emberforge Ragelord",
+          "art": "assets/cards/emberforge-ragelord.jpg",
+          "artFull": "assets/cards-v3/emberforge-ragelord.jpg",
+          "cardX": 900,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 4,
+              "cost": 4
+            },
+            "7": {
+              "attack": 4,
+              "health": 4,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "frenzy": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "attack",
+                "amount": 2,
+                "to": "self"
+              }
+            ],
+            "exerted": true
+          },
+          "exhaustAttack": true,
+          "lastBattle": {
+            "keywords": {
+              "cleave": true
+            },
+            "attack": 2
+          },
+          "text": [
+            "Frenzy",
+            "It has +1 Attack for each of your Exhausted points.",
+            "**Exerted: On Summon:** +2 Attack to it.",
+            "In the Last Battle, it has Cleave and +2 Attack."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hushwing",
+      "cardType": "Monster",
+      "rarity": "Epic",
+      "series": "Mid",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 5,
+      "traits": {
+        "kind": "Spirit",
+        "realm": "The Barrowmoor"
+      },
+      "forms": [
+        {
+          "id": "hushwing-owlet",
+          "name": "Hushwing Owlet",
+          "art": "assets/cards/hushwing-owlet.jpg",
+          "artFull": "assets/cards-v3/hushwing-owlet.jpg",
+          "cardX": 720,
+          "levels": {
+            "2": {
+              "attack": 3,
+              "health": 2,
+              "cost": 1
+            },
+            "3": {
+              "attack": 4,
+              "health": 3,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": null,
+          "text": [
+            "Veiled"
+          ]
+        },
+        {
+          "id": "hushwing",
+          "name": "Hushwing",
+          "art": "assets/cards/hushwing.jpg",
+          "artFull": "assets/cards-v3/hushwing.jpg",
+          "cardX": 768,
+          "levels": {
+            "4": {
+              "attack": 5,
+              "health": 3,
+              "cost": 3
+            },
+            "5": {
+              "attack": 6,
+              "health": 4,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": null,
+          "hushBeside": true,
+          "text": [
+            "Veiled",
+            "Enemy Actions and Events can't target the creatures beside it."
+          ]
+        },
+        {
+          "id": "hushwing-elder",
+          "name": "Hushwing Elder",
+          "art": "assets/cards/hushwing-elder.jpg",
+          "artFull": "assets/cards-v3/hushwing-elder.jpg",
+          "cardX": 768,
+          "levels": {
+            "6": {
+              "attack": 5,
+              "health": 3,
+              "cost": 4
+            },
+            "7": {
+              "attack": 6,
+              "health": 4,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": {
+            "on": "summon",
+            "target": "none",
+            "ops": [
+              {
+                "op": "cancelStrat"
+              }
+            ]
+          },
+          "hushBeside": true,
+          "text": [
+            "Veiled",
+            "Enemy Actions and Events can't target the creatures beside it.",
+            "**On Summon:** An enemy Strat waiting to resolve does nothing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-ranks",
+      "cardType": "Action",
+      "rarity": "Rare",
+      "name": "Close Ranks",
+      "art": "assets/cards/close-ranks.jpg",
+      "artFull": "assets/cards-v3/close-ranks.jpg",
+      "cardX": 768,
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "ownInAttackerLocation",
+          "ops": [
+            {
+              "op": "redirect"
+            }
+          ],
+          "text": "The attack on your Warlord hits one of your creatures in the attacker's Location instead."
+        },
+        "adapt": {
+          "cost": 1,
+          "target": "enemyLocation",
+          "ops": [
+            {
+              "op": "shutWarlord",
+              "area": true
+            }
+          ],
+          "text": "Until Dusk, enemy creatures in a Location can't attack your Warlord."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "shutWarlord"
+            }
+          ],
+          "text": "Until the next Dusk, enemy creatures can't attack your Warlord."
+        }
+      }
+    },
+    {
+      "id": "dispel",
+      "cardType": "Action",
+      "rarity": "Epic",
+      "name": "Dispel",
+      "art": "assets/cards/dispel.jpg",
+      "artFull": "assets/cards-v3/dispel.jpg",
+      "cardX": 700,
+      "modes": {
+        "react": {
+          "cost": 2,
+          "target": "pendingSpell",
+          "ops": [
+            {
+              "op": "cancelSpell"
+            }
+          ],
+          "text": "The Adapt or Strat being played does nothing."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "enemyLocation",
+          "ops": [
+            {
+              "op": "silence",
+              "until": "dusk"
+            }
+          ],
+          "text": "Each enemy creature in a Location loses its abilities until the next Dusk."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "silence",
+              "until": "ever"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "text": "An enemy creature loses its abilities for good. Draw 1 card."
+        }
+      }
+    },
+    {
+      "id": "raze",
+      "cardType": "Event",
+      "rarity": "Rare",
+      "name": "Raze",
+      "art": "assets/cards/raze.jpg",
+      "artFull": "assets/cards-v3/raze.jpg",
+      "cardX": 760,
+      "release": 1,
+      "target": "placedLocation",
+      "ops": [
+        {
+          "op": "removeLocation"
+        }
+      ],
+      "favour": {
+        "condition": {
+          "race": "Orc"
+        },
+        "conditionText": "an Orc",
+        "ops": [
+          {
+            "op": "removeLocation"
+          },
+          {
+            "op": "renown",
+            "amount": 1
+          }
+        ],
+        "text": "Remove a placed Location (not a Legendary's). Gain 1 Renown."
+      },
+      "text": "Remove a placed Location (not a Legendary's)."
+    },
+    {
+      "id": "call-the-militia",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Call the Militia",
+      "art": "assets/cards/call-the-militia.jpg",
+      "artFull": "assets/cards-v3/call-the-militia.jpg",
+      "cardX": 768,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "createToken",
+          "token": "militia",
+          "where": "own",
+          "count": 2,
+          "dusk": true
+        }
+      ],
+      "favour": {
+        "condition": {
+          "class": "Fighter"
+        },
+        "conditionText": "a Fighter",
+        "ops": [
+          {
+            "op": "createToken",
+            "token": "militia",
+            "where": "own",
+            "count": 3,
+            "dusk": true
+          }
+        ],
+        "text": "Create three 1/1 Militia in empty spaces on your side. They're removed at Dusk."
+      },
+      "text": "Create two 1/1 Militia in empty spaces on your side. They're removed at Dusk."
+    },
+    {
+      "id": "stand-fast",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Stand Fast",
+      "art": "assets/cards/stand-fast.jpg",
+      "artFull": "assets/cards-v3/stand-fast.jpg",
+      "cardX": 800,
+      "release": 1,
+      "target": "countdownLocation",
+      "ops": [
+        {
+          "op": "extendLocation",
+          "amount": 2
+        }
+      ],
+      "favour": {
+        "condition": {
+          "race": "Dwarf"
+        },
+        "conditionText": "a Dwarf",
+        "ops": [
+          {
+            "op": "extendLocation",
+            "amount": 3
+          }
+        ],
+        "text": "A placed Location lasts 3 more Rounds."
+      },
+      "text": "A placed Location lasts 2 more Rounds."
+    },
+    {
+      "id": "brewmasters-stout",
+      "cardType": "Item",
+      "rarity": "Common",
+      "name": "Brewmaster's Stout",
+      "art": "assets/cards/brewmasters-stout.jpg",
+      "artFull": "assets/cards-v3/brewmasters-stout.jpg",
+      "cardX": 790,
+      "price": 1,
+      "kind": "Consumed",
+      "target": "own",
+      "ops": [
+        {
+          "op": "recoverExhaust",
+          "amount": 1
+        },
+        {
+          "op": "health",
+          "amount": 1
+        }
+      ],
+      "text": "Recover 1 Exhausted point. +1 Health to one of your creatures."
+    },
+    {
+      "id": "heirloom-blade",
+      "cardType": "Item",
+      "rarity": "Rare",
+      "name": "Heirloom Blade",
+      "art": "assets/cards/heirloom-blade.jpg",
+      "artFull": "assets/cards-v3/heirloom-blade.jpg",
+      "cardX": 768,
+      "price": 1,
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "attack",
+          "amount": 1,
+          "lastBattle": 3
+        }
+      ],
+      "text": "+1 Attack. In the Last Battle, +3 Attack instead."
+    },
+    {
+      "id": "the-barrow-mounds",
+      "cardType": "Location",
+      "rarity": "Epic",
+      "name": "The Barrow Mounds",
+      "art": "assets/cards/the-barrow-mounds.jpg",
+      "artFull": "assets/cards-v3/the-barrow-mounds.jpg",
+      "cardX": 768,
+      "tileX": 768,
+      "tileY": 440,
+      "width": 2,
+      "rounds": 4,
+      "passive": {
+        "ops": [
+          {
+            "op": "keyword",
+            "keyword": "undying"
+          }
+        ]
+      },
+      "text": "Creatures here have Undying."
+    }
+  ],
+  "tokens": [
+    {
+      "id": "sapling",
+      "cardType": "Character",
+      "token": true,
+      "name": "Sapling",
+      "art": "assets/cards/sapling.jpg",
+      "artFull": "assets/cards-v3/bramblewick-druid.jpg",
+      "cardX": 1170,
+      "focusY": 0.72,
+      "attack": 1,
+      "health": 1,
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": null,
+      "traits": {
+        "kind": "Verdant"
+      },
+      "text": []
+    },
+    {
+      "id": "militia",
+      "cardType": "Character",
+      "token": true,
+      "name": "Militia",
+      "art": "assets/cards/militia.jpg",
+      "artFull": "assets/cards-v3/call-the-militia.jpg",
+      "cardX": 420,
+      "attack": 1,
+      "health": 1,
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "traits": {
+        "class": "Fighter",
+        "race": "Human"
+      },
+      "text": []
     }
   ]
 }

@@ -112,7 +112,25 @@
     "renownCut": 1,
     "mightDouble": 2,
     "ties": 1,
-    "tempStats": "each point of Attack and Health at the tempAttack rate"
+    "tempStats": "each point of Attack and Health at the tempAttack rate",
+    "createToken": {
+      "perToken": 2,
+      "removedAtDusk": 0.5
+    },
+    "cancelStrat": 1.5,
+    "cancelSpell": 3,
+    "silence": {
+      "dusk": 2,
+      "ever": 4
+    },
+    "redirect": 1.5,
+    "shutWarlord": {
+      "area": 2,
+      "all": 6
+    },
+    "removeLocation": 2.5,
+    "extendLocation": 1.25,
+    "recoverExhaust": 1
   },
   "scopes": {
     "about": "How many creatures an effect reaches, as a multiplier on its per-target value. 'location' is docs/58's 'about 1.5 targets on average'. Damage to each enemy in a Location has its own rate (effects.damage.location), so it isn't multiplied again.",
@@ -140,7 +158,8 @@
     "prime": 0.5,
     "exerted": 0.6,
     "favour": 0.75,
-    "exertedAlternative": 0.6
+    "exertedAlternative": 0.6,
+    "lastBattle": 0.5
   },
   "actions": {
     "perCost": 2,
@@ -192,7 +211,11 @@
     },
     "mightDouble": 2,
     "rootsAcross": 0.5,
-    "about": "Stage NC3-1 (docs/77 section 3): a form's standing lines. Warlord protection 2 within 1 lane, 3 within 2; its Might counted double 2; enemies across from it can't move 0.5."
+    "about": "Stage NC3-1 (docs/77 section 3): a form's standing lines. Warlord protection 2 within 1 lane, 3 within 2; its Might counted double 2; enemies across from it can't move 0.5.",
+    "itemDiscount": 1.5,
+    "exhaustAttack": 1,
+    "hushBeside": 1.5
   },
-  "nc3Prices": "Stage NC3-1 (docs/77 section 3, needs Elliott's approval): Nimble 1; moving your own creature 1 (each, for 'up to N'); pushing or pulling an enemy creature 1.5 (each); Hone 1.5 per Level per card; counts as summoned at its Prime 2; Might doubled 2 per creature; ties going to you 1; Renown cut 1 per point; Sarrow's bonus against a target alone is an attackBonus (0.5 a point, x 1.25 On Attack)."
+  "nc3Prices": "Stage NC3-1 (docs/77 section 3, needs Elliott's approval): Nimble 1; moving your own creature 1 (each, for 'up to N'); pushing or pulling an enemy creature 1.5 (each); Hone 1.5 per Level per card; counts as summoned at its Prime 2; Might doubled 2 per creature; ties going to you 1; Renown cut 1 per point; Sarrow's bonus against a target alone is an attackBonus (0.5 a point, x 1.25 On Attack).",
+  "nc3Prices2": "Stage NC3-2 (docs/80 section 3, needs Elliott's approval): a 1/1 token 2 (its stats), one removed at Dusk half ('each empty space beside it' counts 2 tokens); your Items 1 less Gold 1.5; +1 Attack for each Exhausted point 1; an effect only in the Last Battle x 0.5 (conditions.lastBattle); protecting the creatures beside it from enemy spells 1.5; cancelling a pending Strat on summon 1.5; 'loses its abilities' 2 until Dusk, 4 for good (per creature, scoped); Close Ranks' React 1.5, its Adapt 2, its Strat 6; the Adapt or Strat being played does nothing 3 (as the attack's cancel); removing a Location 2.5; a Location +1 Round 1.25; recovering an Exhausted point 1."
 }

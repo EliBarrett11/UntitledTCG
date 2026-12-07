@@ -54,6 +54,7 @@ function evaluateNow(s, who) {
     v += p.gold * 0.3;
     if (s.market.soldOut?.by === w) v += 0.4;
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
+    v += shutValue(s, w);
     for (const { card } of creaturesOf(s, w)) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
       // (Stage BP1c: an On Defeat in any of its triggers, Mott's draw too, which is his second.)
@@ -171,7 +172,23 @@ export function nc3Value(s, w, card) {
     const space = s.players[w].row.indexOf(card);
     if (space >= 0 && occupantAt(s, foe, space)) v += 0.2;
   }
+  // Stage NC3-2: the Hushwing keeps enemy spells off the creatures beside it; Grimble makes Items cheaper; a token removed at
+  // Dusk (Militia) is worth only this Round's fight and Might; a creature without its abilities is judged as it stands.
+  if (card.hushBeside) {
+    const space = s.players[w].row.indexOf(card);
+    v += 0.2 + (space >= 0 ? besideOf(s, w, space, card).length * 0.25 : 0);
+  }
+  if (card.itemDiscount) v += 0.3 * card.itemDiscount;
+  if (card.duskRemove) v -= 0.5;
   return v;
+}
+// Stage NC3-2 (Close Ranks): an enemy creature shut out of the Warlord can't earn Renown off it: worth a little for each.
+export const SHUT_EACH = 0.35;
+function shutValue(s, w) {
+  const shut = s.players[w].warlordShut ?? [];
+  if (!shut.length) return 0;
+  const foe = opponentOf(w);
+  return creaturesOf(s, foe).filter(({ card, space }) => shut.some((x) => !x.lanes || s.lastBattle || Array.from({ length: card.width ?? 1 }, (_, i) => space + i).some((l) => x.lanes.includes(l)))).length * SHUT_EACH;
 }
 
 // Stage NC3-1: its choice of space or card mid-effect (a push's side, a pull's target, a move, a Hone's Level): each option
@@ -179,6 +196,18 @@ export function nc3Value(s, w, card) {
 export function pickChoice(s, who) {
   const ch = s.choices?.[0];
   if (!ch || ch.type !== 'pick' || ch.who !== who) return null;
+  // (Stage NC3-2, the Hushwing Elder: which enemy Strat does nothing. The AI can't see a sealed Strat's card, only its
+  // target: it stops the one aimed at the most of its own, or else the oldest.)
+  if (ch.kind === 'cancelStrat') {
+    const aimed = (o) => {
+      const t = o.target;
+      if (!t || t.none || t.warlord || t.released) return t?.warlord ? 2 : 0.5;
+      const lanes = t.area ? [...new Set(creaturesOf(s, who).filter(({ space }) => locationKey(s, space) === locationKey(s, t.space)).map(({ card }) => card))] : [s.players[t.who].row[t.space]].filter(Boolean);
+      return lanes.reduce((n, c) => n + (t.who === who || t.area ? Math.max(0, c.attack) + c.currentHealth : 0), 0) + (t.area ? 1 : 0);
+    };
+    const best = [...ch.options].sort((a, b) => aimed(b) - aimed(a))[0];
+    return legalActions(s, who, 'pick').find((a) => a.key === best.key) ?? null;
+  }
   let best = null;
   let bestScore = -Infinity;
   for (const a of legalActions(s, who, 'pick')) {
@@ -318,7 +347,11 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
     }
     // If the other player could React, judge the move as if they let it happen.
     if (next.reactWindow && next.reactWindow.reactor !== who) next = applyAction(next, { type: 'decline', who: next.reactWindow.reactor });
-    const score = evaluate(next, who) + rng() * 0.05;
+    // (Stage NC3-2: the AI's view leaves the other player's sealed Strats out, so a Hushwing Elder's cancel can't be seen
+    // in the look-ahead; what it can see is how many are waiting: one stopped is worth about a card.)
+    const cancels = m.type === 'summon' && (s.players[who].hand.find((c) => c.uid === m.uid)?.triggers ?? []).some((t) => t.on === 'summon' && (t.ops ?? []).some((o) => o.op === 'cancelStrat'));
+    const stopBonus = cancels && real.strats.some((x) => x.owner !== who) ? 1.5 : 0;
+    const score = evaluate(next, who) + stopBonus + rng() * 0.05;
     if (score > bestScore) { best = m; bestScore = score; }
   }
   return best;

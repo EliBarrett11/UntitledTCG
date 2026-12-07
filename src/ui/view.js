@@ -146,6 +146,11 @@ function row(s, who, ui) {
         hasKeyword(c, 'armour') ? '<div class="mk mk-armour" title="Armour"></div>' : '',
         hasKeyword(c, 'ward') ? '<div class="mk mk-ward" title="Ward"></div>' : '',
         hasKeyword(c, 'shield') ? '<div class="mk mk-shield" title="Shield"></div>' : '',
+        // (Stage NC3-2: Ketta's Attack flares hotter as Exhaust fills; in the Last Battle, she and the Heirloom Blade's
+        // bearer glow with embers. The Elder Hushwing's mist hangs about it.)
+        c.exhaustAttack && s.players[who].exhaust.length ? `<div class="mk mk-flare" style="--heat:${Math.min(3, s.players[who].exhaust.length)}" title="+${s.players[who].exhaust.length} Attack from Exhausted points"></div>` : '',
+        s.lastBattle && (c.lastBattle || (c.held?.ops ?? []).some((o) => o.lastBattle)) ? '<div class="mk mk-ember" title="Stronger in the Last Battle"></div>' : '',
+        c.hushBeside ? '<div class="mk mk-hush" title="Enemy Actions and Items that target a creature beside it are cancelled"></div>' : '',
       ].join('');
       // (V5: its Might, shown while the pointer is over its Location's dominance line; none in the Wilds.)
       const mloc = s.lastBattle ? 'lb' : locationAt(s, lane)?.uid;
@@ -246,16 +251,27 @@ const PICK_WORDS = {
   pull: () => 'choose an enemy creature, then the space across from it to pull it to',
   moveOwn: () => 'choose one of your creatures, then where it moves',
   pickOwn: () => 'choose one of your creatures',
+  // Stage NC3-2: where a token goes.
+  token: (c) => `choose an empty space for the ${c.token}`,
 };
 function choicePanel(s, ui) {
   const c = s.choices?.[0];
   if (!c || c.type !== 'pick' || c.who !== HUMAN || actor(s) !== HUMAN) return '';
   if (c.kind === 'hone') return honePanel(s, c);
+  if (c.kind === 'cancelStrat') return cancelStratPanel(s, c);
   const subj = c.subject ? s.players[c.subject.who].row[c.subject.space] : null;
-  const words = (PICK_WORDS[c.kind] ?? (() => 'choose'))({ subjectName: subj?.name?.split(',')[0] ?? 'it' });
+  const words = (PICK_WORDS[c.kind] ?? (() => 'choose'))({ subjectName: subj?.name?.split(',')[0] ?? 'it', token: TOKEN_WORD[c.op?.token] ?? 'token' });
   const progress = c.count > 1 ? ` · ${c.made + 1} of up to ${c.count}` : '';
   const skip = c.optional ? `<button type="button" class="btn small" data-act="pick-skip">${c.kind === 'nimble' ? 'Stay' : c.made ? 'Done' : 'Skip'}</button>` : '';
   return `<div class="pick-panel" data-region="pick-panel"><b>${esc((c.name ?? '').toUpperCase())}</b><span>${esc(words)}${progress}</span>${skip}</div>`;
+}
+// Stage NC3-2: the Hushwing Elder's cancel: one button for each enemy Strat waiting, by its order and its target (its card
+// is face down: you see only what it was aimed at).
+const TOKEN_WORD = { sapling: 'Sapling', militia: 'Militia' };
+function cancelStratPanel(s, c) {
+  const aimed = (t) => (!t || t.none ? 'no target' : t.warlord ? 'your Warlord' : t.area ? (s.lastBattle ? 'the Last Battle' : `lane ${t.space + 1}'s Location`) : s.players[t.who]?.row[t.space]?.name?.split(',')[0] ?? `lane ${t.space + 1}`);
+  const btns = c.options.map((o, i) => `<button type="button" class="btn small strat-opt" data-pick="pk:${esc(o.key)}" title="Sealed Strat ${i + 1}, aimed at ${esc(aimed(o.target))}">STRAT ${i + 1} · ${esc(aimed(o.target))}</button>`).join('');
+  return `<div class="pick-panel" data-region="pick-panel"><b>${esc((c.name ?? '').toUpperCase())}</b><span>choose an enemy Strat to do nothing</span>${btns}</div>`;
 }
 // Hone: each card in hand that can take it, with a button for each Level it can go to (the Level's stage named; gold
 // at its Prime). Hovering a button shows the card at that Level.

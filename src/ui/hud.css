@@ -365,3 +365,10 @@ body.low-motion .hand-card { transition: top .15s; }
 .fx.seal-break .seal-half.r { clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%, 58% 62%, 42% 38%); }
 .fx.seal-break.small { width: 19px; height: 19px; }
 .fx.seal-flash { width: 60px; height: 60px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,240,200,.95) 0 12%, rgba(255,200,110,.6) 30%, rgba(255,180,80,0) 68%); }
+/* Stage NC3-2 (docs/82): Grimble on your board: a coin-glint passes over the Market's Item, now cheaper. */
+.market-card.coin-glint { position: relative; }
+.market-card.coin-glint::after { content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none; z-index: 5;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,226,140,.55) 47%, rgba(255,250,220,.9) 50%, rgba(255,226,140,.55) 53%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: 120% 0; mix-blend-mode: screen; animation: coin-glint 3.6s ease-in-out infinite; }
+@keyframes coin-glint { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -40% 0; } }
+body.low-motion .market-card.coin-glint::after { animation: none; background-position: 50% 0; opacity: .35; }

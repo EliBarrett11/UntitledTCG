@@ -6,7 +6,7 @@
 import { chronicleHtml } from './chronicle.js';
 import { questLogHtml } from './questlog.js';
 import { RULES } from '../engine/rules.js';
-import { actor, marketPhase } from '../engine/game.js';
+import { actor, marketPhase, priceOf, itemDiscount } from '../engine/game.js';
 import { cardDef, campaignCreatureOf } from '../engine/cards.js';
 import { renderCard, cardBack, chipFor } from './cards.js';
 import { energyDisplay, turnPlaque } from './turn.js';
@@ -146,7 +146,7 @@ function marketPanel(s, ui) {
   const item = m.onSale;
   const stock = item ? `<span class="stock" data-codex="term" data-term="stock" title="The Item stays in stock for this many more turns">STOCK · <b>${m.stock}</b> TURN${m.stock === 1 ? '' : 'S'} LEFT</span>` : '';
   const body = item
-    ? `<div class="market-fit"><div class="market-card" data-hover="market" data-uid="${esc(item.uid)}">${renderCard(item, { size: 'mini', priceNow: marketPhase(s)?.price })}</div></div>${buyButton(s, ui, item)}`
+    ? `<div class="market-fit"><div class="market-card${itemDiscount(s, HUMAN) > 0 ? ' coin-glint' : ''}" data-hover="market" data-uid="${esc(item.uid)}" ${itemDiscount(s, HUMAN) > 0 ? `title="Your Items cost ${itemDiscount(s, HUMAN)} less Gold (never below 1)"` : ''}>${renderCard(item, { size: 'mini', priceNow: priceOf(s, item, 'market', HUMAN) })}</div></div>${buyButton(s, ui, item)}`
     : `<div class="market-fit"><div class="sold-out">${m.soldOut ? 'SOLD OUT' : 'NOTHING ON SALE'}<div class="sub">${m.soldOut ? `Restocks after ${m.soldOut.by === HUMAN ? 'your' : `${foe(false)}'s`} next turn` : ''}</div></div></div>`;
   return `<div class="hud market-panel" data-region="market">
     <div class="market-head"><span class="cap" data-codex="term" data-term="market">THE MARKET</span>${stock}</div>
@@ -172,7 +172,8 @@ function phaseStrip(s) {
 // Stage G's Buy button, in this panel's words: bright gold when you can afford the Item; dimmed, saying why, when not.
 function buyButton(s, ui, item) {
   const me = s.players[HUMAN];
-  const cost = marketPhase(s)?.price ?? item.price;
+  // (Stage NC3-2: Grimble's discount included.)
+  const cost = priceOf(s, item, 'market', HUMAN);
   const price = `Buy · ${cost} Gold`;
   if (ui.picks?.marketBuy) return `<button type="button" class="btn buy ok" data-act="buy-market">${price}</button>`;
   let why;

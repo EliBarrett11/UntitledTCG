@@ -23,21 +23,27 @@ OUT = ROOT / 'assets' / 'cards'
 OUT_SIZE = (1060, 1484)
 
 
-def crop_box(width, height, card_x):
-    """The 5:7 window, the full height, centred on card_x and clamped to the image."""
-    w = round(height * 5 / 7)
+def crop_box(width, height, card_x, focus_y=None):
+    """The 5:7 window, the full height, centred on card_x and clamped to the image. (Stage NC3-2: a token's crop may
+    name focusY, a closer window, 5/8 of the height, centred on that fraction of the height and clamped.)"""
+    h = height if focus_y is None else round(height * 5 / 8)
+    w = round(h * 5 / 7)
     left = round(card_x - w / 2)
     left = max(0, min(width - w, left))
-    return (left, 0, left + w, height)
+    top = 0 if focus_y is None else max(0, min(height - h, round(focus_y * height - h / 2)))
+    return (left, top, left + w, top + h)
 
 
 def main():
     crops = json.loads((SRC / 'crops.json').read_text())
     scenes = sorted(p.stem for p in SRC.glob('*.jpg'))
     problems = [f'{s}: no crop centre in crops.json' for s in scenes if s not in crops]
-    problems += [f'{k}: in crops.json but no scene' for k in crops if k not in scenes]
+    # (Stage NC3-2: a token's crop takes another card's scene, named by "art": the Sapling's is the Bramblewick Druid's.)
+    tokens = {k: v for k, v in crops.items() if 'art' in v}
+    problems += [f'{k}: in crops.json but no scene' for k in crops if k not in scenes and k not in tokens]
+    problems += [f'{k}: its scene {v["art"]} is missing' for k, v in tokens.items() if v['art'] not in scenes]
     if '--check' in sys.argv:
-        problems += [f'{s}: assets/cards/{s}.jpg is missing' for s in scenes if not (OUT / f'{s}.jpg').exists()]
+        problems += [f'{s}: assets/cards/{s}.jpg is missing' for s in [*scenes, *tokens] if not (OUT / f'{s}.jpg').exists()]
         if problems:
             print('\n'.join(problems))
             sys.exit(1)
@@ -52,7 +58,11 @@ def main():
         box = crop_box(*im.size, crops[s]['cardX'])
         card = im.crop(box).resize(OUT_SIZE, Image.LANCZOS)
         card.save(OUT / f'{s}.jpg', quality=86, optimize=True, progressive=True)
-    print(f'Wrote {len(scenes)} card crops to assets/cards/ ({OUT_SIZE[0]} x {OUT_SIZE[1]}).')
+    for k, v in tokens.items():
+        im = Image.open(SRC / f'{v["art"]}.jpg').convert('RGB')
+        card = im.crop(crop_box(*im.size, v['cardX'], v.get('focusY'))).resize(OUT_SIZE, Image.LANCZOS)
+        card.save(OUT / f'{k}.jpg', quality=86, optimize=True, progressive=True)
+    print(f'Wrote {len(scenes)} card crops and {len(tokens)} token crops to assets/cards/ ({OUT_SIZE[0]} x {OUT_SIZE[1]}).')
 
 
 if __name__ == '__main__':

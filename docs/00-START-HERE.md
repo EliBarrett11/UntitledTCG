@@ -111,6 +111,7 @@ Every renameable term is in this table, so the final names can be swapped in one
 | **Ready, Active, Spent, Retain, Release, Favour, Exert, Exhaust, Released Pile** | Game terms, defined in the rulebook |
 | **Nimble** | A keyword: after its attack, it may move to an empty space beside it (stage NC3-1) |
 | **Hone** | "Hone N": a card in your hand is N Levels higher or lower this Round (stage NC3-1) |
+| **token** | A creature a card creates (a Sapling, Militia): not summoned, never in a deck or hand, and it leaves the match when defeated or removed (stage NC3-2) |
 
 ## 4. How we work
 

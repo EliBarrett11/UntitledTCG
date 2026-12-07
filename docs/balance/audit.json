@@ -15196,6 +15196,1050 @@
    "triggers": [
     "summon"
    ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-gardener",
+   "name": "Bramblewick Gardener",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "On summon",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-gardener",
+   "name": "Bramblewick Gardener",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "On summon",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-druid",
+   "name": "Bramblewick Druid",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "On summon",
+     4
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-druid",
+   "name": "Bramblewick Druid",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 2,
+   "value": 8,
+   "budget": 8,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "On summon",
+     4
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-grovemother",
+   "name": "Bramblewick Grovemother",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 2,
+   "health": 3,
+   "value": 12,
+   "budget": 12,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "On summon",
+     4
+    ],
+    [
+     "On dusk",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon",
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "bramblewick-druid",
+   "form": "bramblewick-grovemother",
+   "name": "Bramblewick Grovemother",
+   "firstName": "Bryony",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 2,
+   "health": 3,
+   "value": 12,
+   "budget": 12,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "On summon",
+     4
+    ],
+    [
+     "On dusk",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "summon",
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-brewer",
+   "name": "Ashpot Brewer",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-brewer",
+   "name": "Ashpot Brewer",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 1,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-alchemist",
+   "name": "Ashpot Alchemist",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 1,
+   "value": 6.5,
+   "budget": 6,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "itemDiscount",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-alchemist",
+   "name": "Ashpot Alchemist",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 4,
+   "health": 2,
+   "value": 10.5,
+   "budget": 10,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "itemDiscount",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-plaguemaster",
+   "name": "Ashpot Plaguemaster",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 1,
+   "health": 1,
+   "value": 8,
+   "budget": 8,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     3
+    ],
+    [
+     "itemDiscount",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "ashpot-alchemist",
+   "form": "ashpot-plaguemaster",
+   "name": "Ashpot Plaguemaster",
+   "firstName": "Grimble",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 2,
+   "value": 10,
+   "budget": 10,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On summon",
+     3
+    ],
+    [
+     "itemDiscount",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-hothead",
+   "name": "Emberforge Hothead",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.2,
+   "budget": 6,
+   "diff": 0.2,
+   "fits": 2,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-hothead",
+   "name": "Emberforge Hothead",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.2,
+   "budget": 6,
+   "diff": 0.2,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-berserker",
+   "name": "Emberforge Berserker",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 3,
+   "health": 2,
+   "value": 8.2,
+   "budget": 8,
+   "diff": 0.2,
+   "fits": 3,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ],
+    [
+     "exhaustAttack",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-berserker",
+   "name": "Emberforge Berserker",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 3,
+   "health": 2,
+   "value": 8.2,
+   "budget": 8,
+   "diff": 0.2,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ],
+    [
+     "exhaustAttack",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-ragelord",
+   "name": "Emberforge Ragelord",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "value": 12.95,
+   "budget": 12,
+   "diff": 0.95,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ],
+    [
+     "exhaustAttack",
+     1
+    ],
+    [
+     "in the Last Battle",
+     1.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "emberforge-berserker",
+   "form": "emberforge-ragelord",
+   "name": "Emberforge Ragelord",
+   "firstName": "Ketta",
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 4,
+   "health": 4,
+   "value": 12.95,
+   "budget": 12,
+   "diff": 0.95,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On summon",
+     1.2
+    ],
+    [
+     "exhaustAttack",
+     1
+    ],
+    [
+     "in the Last Battle",
+     1.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing-owlet",
+   "name": "Hushwing Owlet",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 3,
+   "health": 2,
+   "value": 7,
+   "budget": 7,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing-owlet",
+   "name": "Hushwing Owlet",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 4,
+   "health": 3,
+   "value": 9,
+   "budget": 9,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing",
+   "name": "Hushwing",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 5,
+   "health": 3,
+   "value": 11.5,
+   "budget": 11,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "hushBeside",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing",
+   "name": "Hushwing",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 6,
+   "health": 4,
+   "value": 13.5,
+   "budget": 13,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     10
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "hushBeside",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing-elder",
+   "name": "Hushwing Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "hushBeside",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "hushwing",
+   "form": "hushwing-elder",
+   "name": "Hushwing Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 6,
+   "health": 4,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     10
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On summon",
+     1.5
+    ],
+    [
+     "hushBeside",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "ward"
+   ],
+   "triggers": [
+    "summon"
+   ]
   }
  ],
  "others": [
@@ -16944,6 +17988,154 @@
    "width": 4,
    "rounds": 4,
    "perCreature": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "close-ranks",
+   "name": "Close Ranks",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 2,
+     "budget": 2,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "dispel",
+   "name": "Dispel",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 2,
+     "value": 3,
+     "budget": 3.5,
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 3,
+     "budget": 4,
+     "diff": -1,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 1,
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "raze",
+   "name": "Raze",
+   "release": 1,
+   "value": 2.5,
+   "budget": 2.5,
+   "diff": 0,
+   "favour": 3,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "call-the-militia",
+   "name": "Call the Militia",
+   "release": 1,
+   "value": 2,
+   "budget": 2.5,
+   "diff": -0.5,
+   "favour": 2.25,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "stand-fast",
+   "name": "Stand Fast",
+   "release": 1,
+   "value": 2.5,
+   "budget": 2.5,
+   "diff": 0,
+   "favour": 2.81,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "brewmasters-stout",
+   "name": "Brewmaster's Stout",
+   "kind": "Consumed",
+   "price": 1,
+   "value": 2,
+   "budget": 1.5,
+   "diff": 0.5,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "heirloom-blade",
+   "name": "Heirloom Blade",
+   "kind": "Held",
+   "price": 1,
+   "value": 1.6,
+   "budget": 1.5,
+   "diff": 0.1,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-barrow-mounds",
+   "name": "The Barrow Mounds",
+   "width": 2,
+   "rounds": 4,
+   "perCreature": 2,
    "value": 4,
    "budget": 4,
    "diff": 0,

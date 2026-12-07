@@ -16,11 +16,11 @@ const withArt = CARDS.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreatur
 test('every card has its new art: the card crop, its full scene and its crop centre, recorded from the art', () => {
   // (54 at stage A; stage N's New Cards Batch 1 adds 60: every new form, card and Campaign Creature, The Ashfall's art,
   // and The Drowned Reach. Stage N2: Knives in the Dark (once the Night Raid Event) awaits its new art, showing Art
-  // Pending: its old picture is retired. Stage B1: Batch 2 set 1 adds 32, docs/46. Stage NC3-1: Batch 3 set 1 adds 20, docs/78.)
+  // Pending: its old picture is retired. Stage B1: Batch 2 set 1 adds 32, docs/46. Stage NC3-1: Batch 3 set 1 adds 20, docs/78. Stage NC3-2: set 2 adds 20, docs/81.)
   const PENDING = ['knives-in-the-dark'];
   const pendingOf = (x) => PENDING.includes(x.art.split('/').pop().replace('.jpg', '')) && !existsSync(x.art);
-  assert.equal(withArt.length, 264);
-  assert.equal(ART.size, 264 - withArt.filter(pendingOf).length);
+  assert.equal(withArt.length, 284);
+  assert.equal(ART.size, 284 + 2 - withArt.filter(pendingOf).length);   // (+2: the Sapling and Militia tokens' art, stage NC3-2)
   for (const x of withArt.filter((y) => !pendingOf(y))) {
     const id = x.art.split('/').pop().replace('.jpg', '');
     assert.ok(existsSync(x.art), `${x.art} exists`);
@@ -30,7 +30,7 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   }
   // (docs/cards.json carries the same, written by tools/buildcards.mjs.)
   const jsonArt = json.cards.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreature ? [d.campaignCreature] : [])]).filter((x) => x.art);
-  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 264 - withArt.filter(pendingOf).length);
+  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 284 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter(pendingOf)) assert.ok(!x.artFull && !existsSync(x.art.replace('cards/', 'cards-v3/')), `${x.art}: Art Pending, no old picture`);
 });
 
@@ -67,7 +67,9 @@ test('Characters have first names shared by all three forms, and three forms are
     'tealeaf-diviner': 'Posy', 'hoarfrost-mage': 'Kestra', 'dustrunner-raider': 'Ruk', 'reedsong-cantor': 'Oriel', 'lichlamp-mourner': 'Mott', 'deepdelver-sapper': 'Nessa',
     'thornpact-hexblade': 'Vaelith', 'starglass-arcanist': 'Quill', 'hedgewarden-tracker': 'Bramwell', 'dawnlight-priestess': 'Aveline', 'ironhorn-engineer': 'Gorza',
     // Stage NC3-1 (Batch 3, set 1).
-    'brushfang-huntress': 'Sarrow', 'moonreed-songweaver': 'Lioren', 'warbanner-champion': 'Ghazra' };
+    'brushfang-huntress': 'Sarrow', 'moonreed-songweaver': 'Lioren', 'warbanner-champion': 'Ghazra',
+    // Stage NC3-2 (Batch 3, set 2).
+    'bramblewick-druid': 'Bryony', 'ashpot-alchemist': 'Grimble', 'emberforge-berserker': 'Ketta' };
   for (const d of CARDS.filter((x) => x.cardType === 'Character')) {
     assert.equal(d.firstName, FIRST[d.id], d.id);
     for (const f of d.forms) {

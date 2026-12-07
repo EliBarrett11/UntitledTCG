@@ -236,6 +236,13 @@ export const GLOSSARY = Object.freeze({
   cantMove: { term: "Can't move", section: '12', names: ["can't move"], quotes: ['no effect can move these creatures, their own player\'s included ("Enemy creatures across from it can\'t move").'] },
   hone: { term: 'Hone N', section: '12', names: ['Hone'], quotes: [
     "choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime."], see: ['level', 'prime'] },
+  // Stage NC3-2 (rulebook 12.4).
+  token: { term: 'Token', section: '12.4', names: ['token', 'tokens', 'Sapling', 'Militia'], quotes: [
+    "It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.",
+    "It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.",
+    "When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it."], see: ['summon'] },
+  losesAbilities: { term: 'Loses its abilities', section: '12.4', names: ['loses its abilities'], quotes: [
+    "it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work."] },
   countsAsPrime: { term: 'Counts as summoned at its Prime', section: '12', names: ['counts as summoned at its Prime'], quotes: [
     'it gives the Prime summon\'s +1 Renown and turns on its "Prime:" lines. Its stats stay those of its Level.'], see: ['prime'] },
   mightDouble: { term: 'Might counts double', section: '12', names: ['Might counts double'], quotes: ['its Might is doubled for dominance only.'], see: ['might', 'dominance'] },

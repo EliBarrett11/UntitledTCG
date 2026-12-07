@@ -86,6 +86,7 @@ export function printedOf(c) {
   if (c.campaignCreature) { const d = LEGENDARY_CREATURES.get(c.id); return { attack: d.attack, health: d.health }; }
   const def = safeDef(c.id);
   if (!def) return { attack: c.attack, health: c.health };
+  if (def.token) return { attack: def.attack, health: def.health };
   const p = creatureAtLevel(def, c.level, 'x');
   return { attack: p.attack, health: p.health };
 }

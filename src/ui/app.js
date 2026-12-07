@@ -3,11 +3,11 @@
 // clicked, then (one field at a time) the space, the leftmost lane, the cards to Release, the target.
 import { placementFor, placeLayerHtml, showGhost, hideGhost, startAt, refusalAt, lanesWord } from './placement.js';
 import { RULES } from '../engine/rules.js';
-import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel, honedCard } from '../engine/cards.js';
+import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel, honedCard, tokenCard } from '../engine/cards.js';
 import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
-import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf } from '../engine/game.js';
+import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf, priceOf } from '../engine/game.js';
 import { effectText, triggerLine } from '../engine/wording.js';
 import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
@@ -905,6 +905,81 @@ export function startApp(params) {
     },
   };
   Object.assign(R_SCENES, NC3_SCENES);
+  // Stage NC3-2 (docs/82): the new cards in hand; Saplings, Militia, Grimble and the Hushwing on the board; a sealed enemy
+  // Strat with Dispel in hand; Close Ranks with your Warlord in reach; Raze with a Location to remove; Ketta and the
+  // Heirloom Blade in the Last Battle; The Barrow Mounds on the board.
+  const nc3b = (fn) => () => {
+    s = structuredClone(s);
+    const me = s.players[HUMAN]; const them = s.players[AI];
+    const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+    const T = (id, uid, over = {}) => ({ ...onBoard(s, tokenCard(id, uid)), spent: true, ...over });
+    const loc = (id, owner, start, uid) => { const c = cardAtRound(id, s.round, uid); s.locations.push({ uid: `loc-${uid}`, owner, card: c, name: c.name, start, width: c.width, roundsLeft: c.rounds, passive: c.passive }); };
+    me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+    fn({ me, them, L, T, loc });
+    s.turn = HUMAN;
+    syncBonuses(s);
+  };
+  const handOf = (...ids) => ids.map((id, i) => cardAtRound(id, s.round, `nc3b-h${i}`));
+  Object.assign(R_SCENES, {
+    'nc3b-hand': nc3b(({ me, them, L }) => {
+      me.hand = handOf('close-ranks', 'dispel', 'raze', 'call-the-militia', 'stand-fast', 'brewmasters-stout', 'heirloom-blade', 'the-barrow-mounds', 'emberforge-berserker', 'hushwing');
+      me.row[2] = L('bramblewick-druid', 4, 'nc3b-bryony');
+      them.row[4] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+    }),
+    'nc3b-saplings': nc3b(({ me, them, L, T, loc }) => {
+      loc('the-drovers-road', HUMAN, 0, 'nc3b-road');
+      me.row[2] = L('bramblewick-druid', 5, 'nc3b-bryony');
+      me.row[1] = T('sapling', 'tok-a');
+      me.row[3] = T('sapling', 'tok-b');
+      me.row[5] = T('militia', 'tok-c', { duskRemove: true });
+      me.row[6] = T('militia', 'tok-d', { duskRemove: true });
+      me.row[7] = L('ashpot-alchemist', 4, 'nc3b-grimble');
+      them.row[2] = L('hushwing', 4, 'nc3b-hush');
+      them.row[1] = L('gloomfang-wolf', 3, 'nc3b-wolf', { width: 1 });
+      them.row[6] = L('emberforge-berserker', 4, 'nc3b-ketta');
+      them.row[0] = null;
+    }),
+    // (Then you Pass, so the enemy's turn begins and its sealed Strat resolves: Dispel's React window opens for you.)
+    'nc3b-dispel': () => { R_SCENES['nc3b-dispel-setup'](); s.players[HUMAN].acted = true; const a = legalActions(s, HUMAN).find((x) => x.type === 'pass'); if (a) apply(a); },
+    'nc3b-dispel-setup': nc3b(({ me, them, L }) => {
+      me.row[3] = L('ironhide-brawler', 5, 'nc3b-mine');
+      them.row[5] = L('cairn-revenant', 5, 'nc3b-cairn');
+      me.hand = [...handOf('dispel', 'firebolt'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 3)];
+      const fb = cardAtRound('firebolt', s.round, 'nc3b-their-fb');
+      s.stratsSealed = (s.stratsSealed ?? 0) + 1;
+      s.strats.push({ uid: `strat-${s.stratsSealed}`, owner: AI, card: fb, target: { who: HUMAN, space: 3, uid: 'nc3b-mine' }, playedRound: s.round });
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3b-closeranks': nc3b(({ me, them, L, loc }) => {
+      loc('the-barrow-mounds', AI, 2, 'nc3b-mounds');
+      me.row[3] = L('ironhide-brawler', 5, 'nc3b-mine', { spent: false });
+      them.row[2] = L('emberforge-berserker', 5, 'nc3b-ketta');
+      them.row[6] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+      me.hand = [...handOf('close-ranks', 'raze', 'stand-fast'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 3)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3b-lastbattle': nc3b(({ me, them, L }) => {
+      s.lastBattle = { startedRound: s.round, reason: 'Round 9' };
+      const blade = cardAtRound('heirloom-blade', s.round, 'nc3b-blade');
+      me.row[3] = { ...L('emberforge-berserker', 7, 'nc3b-ketta', { spent: false }), held: blade };
+      me.row[4] = L('bramblewick-druid', 5, 'nc3b-bryony');
+      me.exhaust = [{ position: 1, spentRound: s.round, recoversRound: s.round + 2 }, { position: 2, spentRound: s.round, recoversRound: s.round + 3 }];
+      them.row[2] = L('hushwing', 6, 'nc3b-elder');
+      them.row[5] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+    }),
+    'nc3b-barrow': nc3b(({ me, them, L, loc }) => {
+      loc('the-barrow-mounds', HUMAN, 3, 'nc3b-mounds');
+      me.row[3] = L('ashpot-alchemist', 4, 'nc3b-grimble');
+      me.row[4] = L('emberforge-berserker', 5, 'nc3b-ketta', { undyingUsed: true });
+      them.row[3] = L('hushwing', 4, 'nc3b-hush');
+      them.row[1] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+      const dispelled = them.row[3];
+      dispelled.silenced = { until: 'dusk', backup: { keywords: dispelled.keywords, hushBeside: dispelled.hushBeside }, kwWas: dispelled.keywords };
+      dispelled.keywords = {}; delete dispelled.hushBeside;
+    }),
+  });
 
   function apply(a) {
     const before = s.log.length;
@@ -1315,6 +1390,9 @@ export function startApp(params) {
     const p = { cell: {}, creature: {}, choice: true };
     if (ch.kind === 'hone') return p;
     if (ch.kind === 'pickOwn') { for (const o of ch.options) p.creature[`${o.who}:${o.space}`] = `pk:${o.key}`; return p; }
+    // (Stage NC3-2: a token's empty space; the Hushwing Elder's Strat to stop is a panel.)
+    if (ch.kind === 'token') { for (const o of ch.options) for (const lane of o.lanes ?? [o.lane]) p.cell[`${ch.who}:${lane}`] = `pk:${o.key}`; return p; }
+    if (ch.kind === 'cancelStrat') return p;
     const uids = [...new Set(ch.options.map((o) => o.uid))];
     const subj = uids.length === 1 ? uids[0] : uids.includes(ui.pickSubject) ? ui.pickSubject : null;
     if (!subj) { for (const o of ch.options) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`; return p; }
@@ -2187,7 +2265,7 @@ export function startApp(params) {
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
     if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
-    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: marketPhase(s)?.price }, strip: true } : null;
+    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: priceOf(s, s.market.onSale, 'market', HUMAN) }, strip: true } : null;
     if (k === 'location') {
       const l = s.locations.find((x) => x.uid === el.dataset.loc);
       return l ? one(l.card, { lanes: lanesOf(l), roundsLeft: l.roundsLeft }) : null;

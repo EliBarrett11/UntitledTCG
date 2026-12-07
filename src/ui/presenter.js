@@ -1658,7 +1658,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           // map art, its label and line fading with it; then its lanes settle into the Wilds. A Legendary's own
           // Location follows straight on from its defeat.)
           const l = prevLoc.get(e.uid);
-          B('locationGone', e.own ? `${e.name} is gone with its Legendary: its lanes are the Wilds again.` : `${e.name} expires: its lanes are the Wilds again.`,
+          B('locationGone', e.razed ? `${e.by}: ${e.name} is razed: its lanes are the Wilds again.` : e.own ? `${e.name} is gone with its Legendary: its lanes are the Wilds again.` : `${e.name} expires: its lanes are the Wilds again.`,
             async (ctx) => { await (hold?.leaving.get(e.uid) ?? leave(ctx, e.uid, { gl: false })); },
             async (ctx) => {
               if (hold?.leaving.has(e.uid)) return hold.leaving.get(e.uid);
@@ -1676,7 +1676,96 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             });
           break;
         }
+        // --- Stage NC3-2 (docs/82): tokens, Dispel, the Elder's cancel, Close Ranks, Raze, Stand Fast, Exhaust -----------
+        // A Sapling sprouts with a puff of leaves; Militia march in (dust at their feet); Militia fade at Dusk.
+        case 'tokenCreated': {
+          B('trigger', `${e.by ? `${e.by}: ` : ''}a ${e.name} ${e.token === 'militia' ? 'marches in' : 'sprouts'} for ${NAME[e.who]} in lane ${e.space + 1}.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            const t = token(e.who, e.space);
+            const low = settings().lowMotion;
+            const runs = [];
+            if (t && !low) runs.push(e.token === 'militia'
+              ? ctx.anim(t, [{ opacity: 0, transform: `translateY(${e.who === HUMAN ? 40 : -40}px)` }, { opacity: 1, transform: 'translateY(-4px)', offset: 0.55 }, { transform: 'translateY(2px)', offset: 0.75 }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'ease-out' })
+              : ctx.anim(t, [{ opacity: 0, transform: 'scale(.35)', transformOrigin: '50% 100%' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' }));
+            runs.push(bits(ctx, at, e.token === 'militia' ? 'move-dust' : 'leaf-bit', e.token === 'militia' ? 6 : 10, e.token === 'militia' ? 'dust' : 'puff'));
+            runs.push(tag(ctx, e.token === 'militia' ? 'MILITIA' : 'SAPLING', at));
+            await Promise.all(runs);
+          });
+          break;
+        }
+        case 'tokenRemoved': {
+          B('trigger', e.why === 'dusk' ? `${POSS[e.who]} ${e.name} ${e.who === HUMAN ? 'go' : 'goes'} home at Dusk.` : `${POSS[e.who]} ${e.name} is a token: it leaves play.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([smoke(ctx, at, 0.4), ink(ctx, e.why === 'dusk' ? 'gone home' : 'leaves play', at, 'info')]);
+          });
+          break;
+        }
+        // Dispel: threads of light unravel at what it cancels. The Elder Hushwing's cancel: the sealed Strat shatters.
+        case 'spellDispelled': {
+          B('react', `${e.name}: ${e.target} is cancelled.`, async (ctx) => {
+            const at = focus ?? centre;
+            await Promise.all([threads(ctx, at), tag(ctx, 'DISPELLED', at)]);
+          });
+          break;
+        }
+        case 'spellCancelled': break;
+        case 'stratCancelled': {
+          const x = prev.strats?.find((y) => y.uid === e.uid);
+          B('react', `${e.by}: ${POSS[e.who]} sealed Strat${e.who === HUMAN ? ` (${e.name})` : ''} is cancelled.`, async (ctx) => {
+            const at = x && !x.target?.none ? where(x.target.who, x.target.space) : (e.who === HUMAN ? { cx: 160, cy: 840 } : { cx: 160, cy: 60 });
+            await Promise.all([bits(ctx, at, 'strat-shard', 12, 'shatter'), tag(ctx, 'STRAT SHATTERED', at)]);
+          });
+          break;
+        }
+        // A creature loses its abilities: its keyword line greys (drawn so), with a short unravelling.
+        case 'silenced': {
+          B('trigger', `${e.by}: ${POSS[e.who]} ${e.name} loses its abilities ${e.until === 'ever' ? 'for good' : 'until the next Dusk'}.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([threads(ctx, at, 0.6), tag(ctx, e.until === 'ever' ? 'NO ABILITIES' : 'NO ABILITIES TILL DUSK', at)]);
+          });
+          break;
+        }
+        // Close Ranks: a shield-wall shimmer along its player's line; the attack turns to the chosen creature.
+        case 'redirected': {
+          B('react', `${e.name}: the attack turns to ${POSS[e.who].toLowerCase()} creature in lane ${e.space + 1}.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([shieldWall(ctx, e.who, [e.space]), tag(ctx, 'CLOSE RANKS', at)]);
+          });
+          break;
+        }
+        case 'warlordShut': {
+          B('trigger', `${e.name}: ${POSS[e.who].toLowerCase()} Warlord can't be attacked${e.lanes ? ' from there' : ''} this Round.`, async (ctx) => {
+            const lanes = e.lanes ?? Array.from({ length: 8 }, (_, i) => i);
+            const w = warlordEl(e.who);
+            await Promise.all([shieldWall(ctx, e.who, lanes), tag(ctx, 'SHIELD WALL', w ? box(w) : where(e.who, lanes[0]))]);
+          });
+          break;
+        }
+        // Stand Fast: the Rounds counter ticks up with a stone-thud.
+        case 'locationExtended': {
+          B('location', `${e.by}: ${e.name} lasts ${e.amount} more Round${e.amount === 1 ? '' : 's'} (${e.roundsLeft} left).`, async (ctx) => {
+            const lbl = q(`.loc-label[data-loc="${e.uid}"]`);
+            const at = lbl ? box(lbl) : centre;
+            const runs = [ink(ctx, `+${e.amount} ROUND${e.amount === 1 ? '' : 'S'}`, at, 'info')];
+            if (lbl) {
+              runs.push(pulse(ctx, lbl, '#e8c890'));
+              if (!settings().lowMotion) runs.push(ctx.anim(lbl, [{ transform: 'translateY(-10px)' }, { transform: 'translateY(2px)', offset: 0.55 }, { transform: 'translateY(-1px)', offset: 0.75 }, { transform: 'none' }], { duration: 420, easing: 'ease-in' }));
+              runs.push(bits(ctx, { cx: at.cx, cy: at.cy + 14 }, 'move-dust', 5, 'dust'));
+            }
+            await Promise.all(runs);
+          });
+          break;
+        }
+        case 'exhaustRecovered': {
+          B('energy', `${e.by}: ${NAME[e.who]} ${e.who === HUMAN ? 'recover' : 'recovers'} an Exhausted point.`, async (ctx) => {
+            const d = q(`[data-region="energy-${e.who}"]`);
+            if (d) await pulse(ctx, d, '#ffb347');
+          });
+          break;
+        }
         case 'fizzled':
+          // (Stage NC3-2: hushed by a Hushwing: a misty arc closes over the target first.)
+          if (/Hushwing/.test(e.why ?? '')) { B('fizzle', `${e.what} fizzled: ${e.why}.`, async (ctx) => { await Promise.all([mistArc(ctx, focus), tag(ctx, 'HUSHED', focus)]); }); break; }
           B('fizzle', `${e.what} fizzled.`, async (ctx) => { await ink(ctx, 'fizzled', focus, 'info'); }, async (ctx) => { await fxRun(ctx, 'fizzle', { anchors: anchors({ dst: focus }), hooks: { wait: () => ink(ctx, 'fizzled', focus, 'info') } }); });
           break;
         case 'pass':
@@ -1939,6 +2028,53 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     return ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%, 6px)' }, { opacity: 1, transform: 'translate(-50%, 0)', offset: 0.25 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 800 });
   }
 
+
+
+  // --- Stage NC3-2: small particle runs (leaves, dust, Strat shards), unravelling threads, a shield wall -------------
+  function bits(ctx, at, cls, n, how = 'puff') {
+    const runs = [];
+    const low = settings().lowMotion;
+    const y0 = how === 'dust' ? (at.y ?? at.cy) + (at.h ?? 160) - 30 : at.cy;
+    for (let i = 0; i < (low ? Math.ceil(n / 3) : n); i++) {
+      const el = add('', at.cx + (Math.random() - 0.5) * 30, y0, cls);
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6;
+      const r = how === 'shatter' ? 70 + Math.random() * 60 : how === 'dust' ? 30 + Math.random() * 30 : 45 + Math.random() * 45;
+      const dx = Math.cos(a) * r; const dy = how === 'dust' ? -10 - Math.random() * 20 : Math.sin(a) * r + (how === 'shatter' ? 40 : -20);
+      const rot = (Math.random() - 0.5) * (how === 'shatter' ? 540 : 360);
+      runs.push(ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.5) rotate(0deg)' }, { opacity: 1, offset: 0.15 }, { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) scale(1) rotate(${rot.toFixed(0)}deg)` }], { duration: low ? 380 : how === 'shatter' ? 900 : 800, delay: i * 18, easing: 'cubic-bezier(.2,.7,.4,1)' }).then(() => el.remove()));
+    }
+    return Promise.all(runs);
+  }
+  // Threads of light drawn across a point, then unravelling (Dispel; a creature losing its abilities).
+  function threads(ctx, at, k = 1) {
+    const runs = [];
+    const n = Math.round(7 * k);
+    for (let i = 0; i < n; i++) {
+      const el = add('', at.cx, at.cy, 'dispel-thread');
+      const ang = -60 + (120 * i) / Math.max(1, n - 1) + (Math.random() - 0.5) * 12;
+      const drift = (Math.random() - 0.5) * 50;
+      runs.push(ctx.anim(el, [{ opacity: 0, transform: `translate(-50%,-50%) rotate(${ang}deg) scaleX(.1)` }, { opacity: 1, transform: `translate(-50%,-50%) rotate(${ang}deg) scaleX(1)`, offset: 0.35 }, { opacity: 0, transform: `translate(calc(-50% + ${drift.toFixed(0)}px), calc(-50% - 50px)) rotate(${ang + 25}deg) scaleX(.2)` }], { duration: settings().lowMotion ? 400 : 1000, delay: i * 40, easing: 'ease-in-out' }).then(() => el.remove()));
+    }
+    return Promise.all(runs);
+  }
+  // A misty arc that closes over a target (the Hushwing's hush).
+  function mistArc(ctx, at) {
+    const el = add('', at.cx, at.cy, 'hush-arc');
+    return ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6) rotate(-40deg)' }, { opacity: 0.9, transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', offset: 0.45 }, { opacity: 0, transform: 'translate(-50%,-60%) scale(1.25) rotate(20deg)' }], { duration: settings().lowMotion ? 450 : 1100, easing: 'ease-out' }).then(() => el.remove());
+  }
+  // A shimmering wall of shields along a side's cells in some lanes (Close Ranks).
+  function shieldWall(ctx, who, lanes) {
+    const runs = [glowTokens(ctx, who, lanes, 'shield-glow', 1100)];
+    for (const l of lanes) {
+      const c = cell(who, l);
+      if (!c) continue;
+      const b = box(c);
+      const el = add('', b.cx, who === HUMAN ? b.y + 14 : b.y + b.h - 14, 'shield-wall');
+      el.style.width = `${Math.round(b.w - 10)}px`;
+      runs.push(ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scaleX(.2)' }, { opacity: 1, transform: 'translate(-50%,-50%) scaleX(1)', offset: 0.3 }, { opacity: 0.8, offset: 0.7 }, { opacity: 0, transform: 'translate(-50%,-50%) scaleX(1.05)' }], { duration: settings().lowMotion ? 500 : 1200, delay: Math.abs(l - lanes[0]) * 40 }).then(() => el.remove()));
+    }
+    return Promise.all(runs);
+  }
 
   // --- Stage NC3-1: moves, Hone, Might doubled, the Renown cut ------------------------------------------------------
   let moveGhosts = new Map();

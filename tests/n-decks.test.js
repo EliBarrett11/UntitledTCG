@@ -12,9 +12,9 @@ import { makeRng } from '../src/engine/random.js';
 defineCards(CARDS);
 const FIRST = idsToList(FIRST_DECK);
 
-test('the stable card list: the 132 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
+test('the stable card list: the 144 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
   assert.equal(CODE_VERSION, 3);
-  assert.equal(CODE_IDS.length, 132);
+  assert.equal(CODE_IDS.length, 144);
   assert.deepEqual(CODE_IDS.slice(0, 29), ['oathsworn-recruit', 'hollowfoot-cutpurse', 'ashen-spire-apprentice', 'deepforge-acolyte', 'thornwood-scout', 'ironhide-brawler', 'gloomfang-wolf',
     'barrow-shade', 'stonehide-basilisk', 'cinderwick-prodigy', 'duskmere-oracle', 'mossback-ancient', 'the-ashen-wyrm', 'firebolt', 'parry', 'night-raid', 'mending-prayer', 'call-to-arms',
     'rumour-of-treasure', 'desperate-gambit', 'healers-salve', 'draught-of-vigour', 'flask-of-wildfire', 'tower-shield', 'runed-blade', 'ironroot-pass', 'emberfall-ruins', 'mistveil-marshes',
@@ -29,7 +29,9 @@ test('the stable card list: the 132 deck cards in the order they were added (nev
   assert.deepEqual(CODE_IDS.slice(75, 90), ['wavecutter-harpooner', 'cinderfuse-bombardier', 'thornheart-grovewarden', 'gallant-knight', 'hammerchant-warsinger', 'ashbound-pyrebinder', 'cogforged-golem', 'cinderborn-flamewalker', 'the-mere-queen', 'siege-ladders', 'smoke-and-mirrors', 'eruption', 'banner-of-the-crownlands', 'the-glass-dunes', 'the-drowned-fleet']);
   // Stage B3 (Batch 2, sets 3 and 4), on the end.
   // Stage NC3-1 (Batch 3, set 1), on the end.
-  assert.deepEqual(CODE_IDS.slice(120), ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'manoeuvre', 'shoulder-charge', 'bright-omens', 'whispered-slander', 'raise-the-banners', 'drillmasters-whistle', 'fleetfoot-boots', 'the-drovers-road']);
+  // Stage NC3-2 (Batch 3, set 2), on the end.
+  assert.deepEqual(CODE_IDS.slice(132), ['bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing', 'close-ranks', 'dispel', 'raze', 'call-the-militia', 'stand-fast', 'brewmasters-stout', 'heirloom-blade', 'the-barrow-mounds']);
+  assert.deepEqual(CODE_IDS.slice(120, 132), ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'manoeuvre', 'shoulder-charge', 'bright-omens', 'whispered-slander', 'raise-the-banners', 'drillmasters-whistle', 'fleetfoot-boots', 'the-drovers-road']);
   assert.deepEqual(CODE_IDS.slice(90, 120), ['tealeaf-diviner', 'hoarfrost-mage', 'dustrunner-raider', 'reedsong-cantor', 'lichlamp-mourner', 'deepdelver-sapper', 'rimebound-barrow-knight', 'bramblehog', 'stormcrest-drake', 'foresight', 'frost-lance', 'harvest-festival', 'hoarfrost-wand', 'scroll-of-recall', 'the-hollow-hills',
     'thornpact-hexblade', 'starglass-arcanist', 'hedgewarden-tracker', 'dawnlight-priestess', 'ironhorn-engineer', 'boulderback-hurler', 'fathomless-stalker', 'brassbound-sentinel', 'volley', 'sanctuary', 'spring-tide', 'stampede', 'whetstone', 'the-thundering-plains', 'the-realms-united']);
 });

@@ -373,6 +373,25 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 
 Where two triggers or passives happen at the same moment (for example Grusha's On Dusk and The Drowned Reach), they resolve in a fixed order: the player with initiative first, then the other player; each player's in lane order, left to right. A creature counts by the lane it stands in, a Location by its first lane, and a Location's passive is its owner's. Each resolves fully, with what it causes, before the next.
 
+### 12.4 Tokens and other rules from New Cards Batch 3, set 2 (stage NC3-2; rules 1–11 of docs/80, need Elliott's approval)
+
+- **Tokens.** "Create a 1/1 Sapling" (or Militia) puts a **token** creature into an empty space on its creator's side. Tokens are listed in `docs/cards.json` under `tokens`: the **Sapling** (1/1, Slow, Martial, Verdant) and the **Militia** (1/1, Steady, Martial, Human Fighter).
+  - It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.
+  - It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.
+  - It fights, scores Might and can be targeted like any creature.
+  - When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it.
+  - "Each empty space beside it" means up to 2 spaces: the next space on either side.
+- **"Your Items cost 1 less Gold"** applies to every Item you buy, from the Market or from your hand, never below 1 Gold. Two such effects add up, still never below 1.
+- **"+1 Attack for each of your Exhausted points"** counts your points in Exhaust right now, so it changes as they recover.
+- **"In the Last Battle"** applies while the Last Battle is on.
+- **"Enemy Actions and Events can't target the creatures beside it"** (the Hushwing) works like Shroud for those creatures, against enemy Actions and Events only. Items still can.
+- **"An enemy Strat waiting to resolve does nothing"** (the Hushwing Elder's On Summon): its player chooses one of the enemy's sealed Strats. It's discarded unresolved, with no React window.
+- **"Loses its abilities":** it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work.
+- **Close Ranks' React:** the attack goes to the chosen creature as if it had been attacked, and guards and Reacts apply as normal. With no creature of yours in the attacker's Location, it can't be played.
+- **Removing a Location** (Raze): its lanes become the Wilds at once. Creatures stay where they are.
+- **Recovering an Exhausted point:** it's the point at the latest Recovery Position.
+- **Undying from a Location:** "the first time" counts per creature. A creature that already used its Undying elsewhere doesn't get it again.
+
 ## 13. Readings and open questions
 
 (S1's readings were approved by Elliott on 13 November 2026 and are now in the rules above.)
@@ -645,6 +664,25 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 144. **Shoulder Charge's Adapt** pushes the chosen enemy creature, then you choose one of your creatures for the +1 Attack as it resolves. Its Strat pushes each enemy creature in the Location left to right, then deals 1 damage to each creature it pushed or tried to push.
 145. **Nimble needs an attack that resolves:** an attack that fizzles (its attacker or target gone, or its target now guarded) doesn't offer the move. The move is offered after everything the attack causes (defeats, On Defeat, After Attack), and the player may stay.
 146. **The balance audit** (docs/balance) prices push, pull, move, Hone, "counts as Prime", the Renown cut, Might counted double and Warlord protection with new values in values.json. Every new line is within ±0.5 of its budget except Shoulder Charge's Strat (3.25 against 4, −0.75; docs/77 had 3.75); the card is left as written.
+
+### Readings from stage NC3-2 (New Cards Batch 3, set 2): need Elliott's approval
+
+147. **A token arrives Spent.** docs/80 says "It arrives Ready, like a summoned creature", but a summoned creature arrives Spent (section 7), so the engine follows "like a summoned creature": a token can't attack the turn it's made (Ambush would let it, as for any creature). If Elliott meant Ready (able to attack at once), it's a one-line change.
+148. **The tokens' details** not given in docs/80: both are Martial; the Sapling is Slow and a Verdant, the Militia Steady and a Human Fighter. Neither has a guard or keywords.
+149. **A token has no Level,** so it can be chosen by "a creature of Level N or less" and is never a Prime. It is never Honed or counted for "summoned at its Prime".
+150. **Defeating a token** gives the usual Renown and Gold for a defeat, like any creature. A Held Item on a token that leaves the match goes back to the Market's pool, as when its bearer is defeated.
+151. **"Removed at Dusk"** (Militia) happens at the end of Dusk, after dominance is scored, so they count for Might that Dusk. Close Ranks' Strat ends at the same step.
+152. **"Each empty space beside it"** (Bryony's On Summon) and "in empty spaces on your side" (Call the Militia): the player picks each space; with fewer empty spaces than tokens, it makes as many as fit. A Monster creator's "beside" is the space at either end of its 2 lanes.
+153. **Grimble's discount** also applies to Items bought by the AI the same way, and the Market's shown price includes it. It stacks with the Market phase: the phase sets the price, then the discount comes off, never below 1.
+154. **Ketta's bonus and the Heirloom Blade's Last Battle bonus** are counted like any standing bonus: they show on the Attack tab and change as Exhaust recovers or the Last Battle begins.
+155. **The Hushwing's protection** covers the creatures in the spaces next to it on its own side (for a 2-lane Monster, the space at either end). It isn't targeting itself. A spell already targeting a creature that becomes protected before it resolves (a Strat) fizzles.
+156. **The Elder's cancel** is a choice of one of the enemy's sealed Strats (the player sees only their targets, never the hidden cards). With none sealed it does nothing.
+157. **"Loses its abilities until the next Dusk"** comes back at that Dusk, after dominance. Lost "for good" never comes back, but keywords given by a Location (it standing in The Barrow Mounds) or by a Held Item still work, as they belong to the Location or the Item, not the creature.
+158. **Close Ranks' redirect fizzles** if the chosen creature is guarded against the attack or Veiled, like any attack whose target becomes guarded. "In the attacker's Location" in the Wilds means the attacker's lane only.
+159. **Close Ranks' Adapt** ("until Dusk") ends at this Round's Dusk (8.2); its Strat ("until the next Dusk") at the Dusk after it resolves.
+160. **Dispel's React** can be played in the React window of an enemy Adapt or an enemy Strat resolving (8.2). A cancelled Action still goes to the Released Pile, with its cost paid. Dispel can't be Reacted to (a React).
+161. **Raze and Stand Fast** target "a placed Location": either player's, never a Legendary's own Location. Stand Fast's extra Rounds add to the Rounds left.
+162. **The balance audit** prices tokens, discounts, Exhaust-scaled Attack, Last Battle lines, the Hushwing's protection, the Strat cancel, abilities lost, the redirect, Warlord protection, Location removal and extension, and Exhaust recovery with docs/80's new values. Every new line is within ±0.5 of its budget except Ketta at Level 6 and Level 7 (the Ragelord form, +0.95 each) and Dispel's Adapt (−1); the cards are left as written.
 
 ### Open questions
 
