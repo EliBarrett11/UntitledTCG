@@ -12,7 +12,7 @@ import { effectText, triggerLine } from '../engine/wording.js';
 import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
 import { makeRng } from '../engine/random.js';
-import { render, fitLabels, primeNextTab, ROW_Y } from './view.js';
+import { render, fitLabels, primeNextTab, ROW_Y, protectArcHtml } from './view.js';
 import { fitMarket } from './hud.js';
 import { renderCard, seriesLine, TOKEN_H, KIND_TIPS } from './cards.js';
 import { HAND as HAND_MOTION, fly } from './motion.js';
@@ -1155,7 +1155,7 @@ export function startApp(params) {
       if (sel.cands[0].type === 'attack') {
         const prot = protections(s, HUMAN, sel.cands[0].from);
         for (const pr of prot) if (pr.target.kind === 'creature' && !p.creature[`${AI}:${pr.target.space}`]) p.refuse[`${AI}:${pr.target.space}`] = guardWhy(pr.by);
-        if (prot.length) why = ` · ${KIND_TIPS[prot[0].by[0].guard]}`;
+        if (prot.length) why = ` · ${whyOf(prot[0].by[0])}`;
       }
       ui.prompt = `${sel.label}: choose a target${why} · Esc to cancel`;
     } else if (field === 'aux') {
@@ -1206,6 +1206,10 @@ export function startApp(params) {
     return s.players[HUMAN].hand.filter((c) => c.uid !== ev.uid && (!cond.cardType || c.cardType === cond.cardType) && (!cond.class || c.traits?.class === cond.class)).map((c) => c.uid);
   }
   function pick(key) {
+    // Stage NC3-1: a choice mid-effect: "pks:<uid>" picks the creature to move (when several could), "pk:<key>" the
+    // option itself (a space, a creature, a Level).
+    if (key.startsWith('pk:')) { ui.pickSubject = null; return act({ type: 'pick', who: HUMAN, key: key.slice(3) }); }
+    if (key.startsWith('pks:')) { ui.pickSubject = key.slice(4); return draw(); }
     const sel = ui.sel;
     if (!sel) return;
     const [kind, ...rest] = key.split(':');
@@ -1229,6 +1233,8 @@ export function startApp(params) {
   function basePicks() {
     const p = {};
     const acts = ui.locked ? [] : mine();
+    const ch = s.choices?.[0];
+    if (ch?.type === 'pick' && ch.who === HUMAN && !ui.locked && actor(s) === HUMAN) return choicePicks(ch);
     if (s.reactWindow) return p;
     p.hand = {};
     for (const a of acts) if (a.uid && ['summon', 'action', 'event', 'placeLocation', 'campaignOrder', 'retain'].includes(a.type)) p.hand[a.uid] = true;
@@ -1242,6 +1248,24 @@ export function startApp(params) {
         // (5.2, stage PT1: no opening Pass while there's anything else to do.)
         : s.players[HUMAN].acted === false ? 'You can\'t Pass as your first action of a Round while you can do something else. Retaining alone doesn\'t count.' : null)
       : null;
+    return p;
+  }
+
+  // Stage NC3-1: what's clickable during a choice of space or creature: the creatures that could move (when there are
+  // several), then the spaces the chosen one can go to (a Monster's 2); the creature to pick; a Hone is a panel.
+  function choicePicks(ch) {
+    const p = { cell: {}, creature: {}, choice: true };
+    if (ch.kind === 'hone') return p;
+    if (ch.kind === 'pickOwn') { for (const o of ch.options) p.creature[`${o.who}:${o.space}`] = `pk:${o.key}`; return p; }
+    const uids = [...new Set(ch.options.map((o) => o.uid))];
+    const subj = uids.length === 1 ? uids[0] : uids.includes(ui.pickSubject) ? ui.pickSubject : null;
+    if (!subj) { for (const o of ch.options) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`; return p; }
+    for (const o of ch.options.filter((x) => x.uid === subj)) {
+      const w = s.players[o.who].row[o.from]?.width ?? 1;
+      for (let k = 0; k < w; k++) if (!s.players[o.who].row[o.to + k]) p.cell[`${o.who}:${o.to + k}`] ??= `pk:${o.key}`;
+    }
+    if (uids.length > 1) for (const o of ch.options) if (o.uid !== subj) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`;
+    p.moving = { who: ch.options.find((o) => o.uid === subj).who, space: ch.options.find((o) => o.uid === subj).from };
     return p;
   }
 
@@ -1327,7 +1351,21 @@ export function startApp(params) {
   }
 
   // Stage B2: why a Shroud creature can't be chosen (rulebook 12.1).
-  const guardWhy = (by) => `${protectionText(by)}. ${KIND_TIPS[by[0].guard]}.`;
+  const guardWhy = (by) => `${protectionText(by)}. ${whyOf(by[0])}.`;
+  // (Stage NC3-1: Ghazra's protection: what it does, in place of a guard's tip.)
+  const whyOf = (g) => (g.protect ? `Enemy creatures within ${g.protect} lane${g.protect === 1 ? '' : 's'} of ${g.name} can't attack the Warlord` : KIND_TIPS[g.guard]);
+  // Stage NC3-1: the enemy Warlord clicked (or dropped on) as an attack's target while a protector shuts it out: refused,
+  // "Protected by Ghazra", her guard icon pulses (PT1's guard-pulse) and the shield arc flares.
+  const refuseWarlord = (from) => {
+    const pr = protections(s, HUMAN, from).find((x) => x.target.kind === 'warlord');
+    if (!pr) return false;
+    pulseGuards(pr.by);
+    for (const arc of stage.querySelectorAll('.protect-arc')) { arc.classList.remove('flare'); void arc.offsetWidth; arc.classList.add('flare'); }
+    const why = `${protectionText(pr.by)}. ${whyOf(pr.by[0])}.`;
+    document.body.dataset.refused = why;
+    toast(why);
+    return true;
+  };
   // (Stage PT1: the guard icons on these creatures pulse, to show what is in the way.)
   const pulseGuards = (by) => {
     for (const g of by) {
@@ -1456,6 +1494,8 @@ export function startApp(params) {
   // of this attacker's reach, what protects it; the guard to hit instead glows. Gone when targeting ends.
   function showProtect(from) {
     clearProtect();
+    // (Stage NC3-1: Ghazra's shield arc over the lanes she covers.)
+    stage.querySelector('[data-region="map"]')?.insertAdjacentHTML('beforeend', protectArcHtml(s, AI));
     for (const p of protections(s, HUMAN, from)) {
       const text = protectionText(p.by);
       if (p.target.kind === 'creature') {
@@ -1464,7 +1504,7 @@ export function startApp(params) {
         const lab = document.createElement('div');
         lab.className = 'protect-label';
         lab.dataset.region = 'protect';
-        lab.innerHTML = `${esc(text)}<span class="protect-why">${esc(KIND_TIPS[p.by[0].guard])}</span>`;
+        lab.innerHTML = `${esc(text)}<span class="protect-why">${esc(whyOf(p.by[0]))}</span>`;
         el.appendChild(lab);
       } else {
         const w = stage.querySelector(`[data-region="warlord-${AI}"]`);
@@ -1754,6 +1794,7 @@ export function startApp(params) {
     // (Stage H: a click outside the full log closes it.)
     if (ui.logOpen && !e.target.closest('.full-log, [data-act="log"]')) { ui.logOpen = false; draw(); return; }
     const el = e.target.closest('[data-pick],[data-act]');
+    if (!el && ui.sel?.cands?.[0]?.type === 'attack' && e.target.closest(`[data-region="warlord-${AI}"]`) && refuseWarlord(ui.sel.cands[0].from)) return;
     if (!el) { if (ui.sel || ui.menu) cancel(); return; }
     if (el.dataset.pick) {
       const k = el.dataset.pick;
@@ -1776,6 +1817,8 @@ export function startApp(params) {
         return choose(list, `Buy and use: ${item.name}`);
       }
       case 'decline': return act({ type: 'decline', who: HUMAN });
+      // Stage NC3-1: "Skip" / "Stay" / "Done" on a choice that may stop.
+      case 'pick-skip': ui.pickSubject = null; return act({ type: 'pick', who: HUMAN, key: 'skip' });
       // Stage B3 (Foresee): send a card to the bottom (or back), move it along, then Done.
       case 'fs-bottom': { const f = ui.foresee; const u = el.dataset.uid; if (f.bottom.has(u)) f.bottom.delete(u); else f.bottom.add(u); return draw(); }
       case 'fs-left': case 'fs-right': {
@@ -2329,6 +2372,7 @@ export function startApp(params) {
     const k = keyAt(e.clientX, e.clientY);
     const list = d.cands.filter((a) => { const ks = dropKeys(a); return ks.includes(k) || (ks.includes('map') && (k === 'map' || k?.startsWith('cell:'))); });
     // (Stage X1: refused, the card flies home; dropped where it can go, it lands there and the play's own moment follows.)
+    if (!list.length && d.kind === 'attacker' && k === 'warlord' && refuseWarlord(d.lane)) return;
     if (!list.length) { ghostHome(d); if (d.kind === 'hand') refuseCard(d.uid); return toast('It can\'t be played there.'); }
     d.ghost?.remove();
     if (d.kind === 'attacker') { ui.attacker = d.lane; return choose(list, `Attack with ${s.players[HUMAN].row[d.lane].name}`); }

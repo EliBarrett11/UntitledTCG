@@ -1,0 +1,35 @@
+/* Stage NC3-1 (docs/79): position and Levels. */
+
+/* A choice mid-effect: the plate under the board, and the creature that's moving. */
+.pick-panel { position: absolute; z-index: 60; left: 50%; top: 668px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: 1100px;
+  padding: 8px 18px; border-radius: 8px; background: linear-gradient(#2a1d10, #140d07); box-shadow: 0 0 0 1px #c99a4a, 0 6px 18px rgba(0,0,0,.6);
+  color: #f4e6c4; font-size: 16px; white-space: nowrap; }
+.pick-panel b { letter-spacing: 2px; color: #ffd98a; font-size: 14px; }
+.pick-panel span { overflow: hidden; text-overflow: ellipsis; }
+.slot-card.moving { outline: 2px solid #9fd8ff; outline-offset: 3px; box-shadow: 0 0 18px rgba(140,210,255,.6); }
+
+/* Hone: the chooser. */
+.dialog.hone { max-width: 1500px; }
+.hone-cards { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 12px; max-height: 620px; overflow: auto; }
+.hone-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hone-face { width: 150px; height: 210px; position: relative; }
+.hone-face > .card { transform: scale(.75); transform-origin: top left; }
+.hone-opts { display: flex; flex-direction: column; gap: 4px; }
+.hone-opt { min-width: 140px; }
+.hone-opt.prime { color: #1a0f08; background: linear-gradient(#ffe39a, #d9a446); box-shadow: 0 0 10px rgba(255,210,110,.55); }
+
+/* A Honed card in hand. */
+.honed-mark { position: absolute; z-index: 31; left: 50%; bottom: 6px; transform: translateX(-50%); height: 18px; box-sizing: border-box; display: flex; align-items: center;
+  padding: 0 8px; border-radius: 9px; background: rgba(20,24,34,.92); box-shadow: 0 0 0 1px #9fc4ff; color: #d8e8ff; font-size: 10px; letter-spacing: 1.4px; white-space: nowrap; pointer-events: none; }
+.honed-mark.at-prime { background: linear-gradient(#3a2812, #1d130a); box-shadow: 0 0 0 1px #d9a446, 0 0 8px rgba(255,200,90,.5); color: #ffe8a6; }
+
+/* Ghazra's protection: a faint red shield arc over the lanes she covers, while you choose an attack's target. */
+.protect-arc { position: absolute; z-index: 4; height: 628px; pointer-events: none; border-radius: 50% 50% 14px 14px / 70px 70px 14px 14px;
+  background: linear-gradient(rgba(255,70,50,.16), rgba(255,70,50,.05) 60%, rgba(255,70,50,0)); box-shadow: inset 0 3px 0 rgba(255,110,90,.55), inset 0 0 26px rgba(255,80,60,.25);
+  animation: protect-in .35s ease-out both; }
+.protect-arc i { position: absolute; left: 50%; top: 8px; width: 22px; height: 26px; transform: translateX(-50%); opacity: .75;
+  background: rgba(255,120,100,.8); clip-path: path('M11 0 L22 4 V12 C22 19 17 23 11 26 C5 23 0 19 0 12 V4 Z'); }
+.protect-arc.flare { animation: protect-flare .6s ease-out; }
+@keyframes protect-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes protect-flare { 0% { filter: brightness(2.2); } 100% { filter: none; } }
+body.low-motion .protect-arc { animation: none; }

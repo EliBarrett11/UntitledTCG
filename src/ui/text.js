@@ -209,7 +209,8 @@ export function chipCardFor(line) {
 // Held Item gives is named by its source: "Protected: Tower Shield"; several are listed).
 export function protectionText(by) {
   const first = (name) => name.split(',')[0];
-  const parts = [...new Set(by.map((g) => (g.item ? g.item : `${first(g.name)} (${g.guard})`)))];
+  // (Stage NC3-1: Ghazra's protection names her alone: "Protected by Ghazra".)
+  const parts = [...new Set(by.map((g) => (g.item ? g.item : g.protect ? first(g.name) : `${first(g.name)} (${g.guard})`)))];
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
   return by.every((g) => g.item) ? `Protected: ${list}` : `Protected by ${list}`;
 }
