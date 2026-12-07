@@ -25,10 +25,13 @@ const SCOPE_OF_TO = {
   eachEnemyHere: 'location', eachOwnHere: 'location', eachEnemyThere: 'location', eachOwnThere: 'location', eachOtherEnemyThere: 'location', eachEnemyAcross: 'location',
   eachOwn: 'side', eachOwnOther: 'side', eachEnemy: 'side',
   eachBeside: 'beside', besideChosen: 'beside',
+  pickOwn: 'single',   // (stage NC3-1: one of your creatures, picked as it resolves)
 };
 const SCOPE_OF_SPEC = {
   enemy: 'single', own: 'single', attacked: 'single', attacker: 'single', enemyOrWarlord: 'single', otherEnemy: 'single', ownSpent: 'single', otherEnemyThere: 'single', acrossEnemy: 'single', attack: 'single',
   ownReleasedCreature: 'single', ownReleasedCharacter: 'single',
+  honeable: 'single',
+  pendingSpell: 'single', ownInAttackerLocation: 'single', placedLocation: 'single', countdownLocation: 'single',
   enemyLocation: 'location', ownLocation: 'location', ownSpentLocation: 'location', anyLocation: 'location',
 };
 export function scopeOf(op, spec) {
@@ -68,7 +71,10 @@ export function opValue(op, spec, V, { held = false } = {}) {
       if (scope === 'side' && E.damage.side != null) return { vp: E.damage.side * n, unpriced: [] };
       return miss(`scope: ${scope} damage${op.to ? ` (${op.to})` : ''}`);
     }
-    case 'heal': case 'attack': case 'health': case 'tempAttack': case 'tempHealth':
+    // (Stage NC3-2, Heirloom Blade: "+1 Attack. In the Last Battle, +3 Attack instead": the extra counts x 0.5.)
+    case 'attack': if (op.lastBattle != null) return scoped(E.attack * (n + (op.lastBattle - n) * (V.conditions.lastBattle ?? 0)), 'effect: attack');
+    // falls through
+    case 'heal': case 'health': case 'tempAttack': case 'tempHealth':
       return scoped(E[op.op] == null ? null : E[op.op] * n, `effect: ${op.op}`);
     case 'freeze': case 'activate': case 'stripGuard':
       return scoped(E[op.op], `effect: ${op.op}`);
@@ -80,6 +86,30 @@ export function opValue(op, spec, V, { held = false } = {}) {
       const kv = keywordValue(String(op.guard).toLowerCase(), true, V);
       return kv.unpriced.length ? kv : scoped(kv.vp, `guard: ${op.guard}`);
     }
+    // Stage NC3-1 (docs/77 section 3): position and Levels.
+    case 'move': return scoped(E.move, 'effect: move');
+    case 'moveOwn': return E.move == null ? miss('effect: move') : { vp: E.move * (op.count ?? 1), unpriced: [] };
+    case 'push': return scoped(E.push, 'effect: push');
+    case 'pull': return E.pull == null ? miss('effect: pull') : { vp: E.pull * (op.count ?? 1), unpriced: [] };
+    case 'hone': return E.hone == null ? miss('effect: hone') : { vp: E.hone * (op.amount ?? 1) * (op.count ?? 1), unpriced: [] };
+    case 'nextPrime': case 'renownCut': return E[op.op] == null ? miss(`effect: ${op.op}`) : { vp: E[op.op] * n, unpriced: [] };
+    case 'mightDouble': {
+      const r = scoped(E.mightDouble, 'effect: mightDouble');
+      if (op.ties) { if (E.ties == null) r.unpriced.push('effect: ties'); else r.vp += E.ties; }
+      return r;
+    }
+    case 'tempStats': return scoped(E.tempAttack == null ? null : E.tempAttack * ((op.attack ?? 0) + (op.health ?? 0)), 'effect: tempStats');
+    // Stage NC3-2 (docs/80 section 3): tokens, answers to spells, Close Ranks, Locations, Exhaust.
+    case 'createToken': {
+      const T = E.createToken;
+      if (T?.perToken == null) return miss('effect: createToken');
+      const count = op.each ? 2 : op.count ?? 1;   // ("each empty space beside it": up to 2)
+      return { vp: T.perToken * count * (op.dusk ? T.removedAtDusk : 1), unpriced: [] };
+    }
+    case 'silence': return scoped(E.silence?.[op.until], `effect: silence (${op.until})`);
+    case 'shutWarlord': { const v = E.shutWarlord?.[op.area ? 'area' : 'all']; return v == null ? miss('effect: shutWarlord') : { vp: v, unpriced: [] }; }
+    case 'cancelStrat': case 'cancelSpell': case 'redirect': case 'removeLocation': case 'extendLocation': case 'recoverExhaust':
+      return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'extendLocation' || op.op === 'recoverExhaust' ? n : 1), unpriced: [] };
     case 'returnHand': {
       if (spec === 'attacked' || /^own/.test(spec ?? '')) return { vp: E.returnHand?.own ?? 0, unpriced: E.returnHand?.own == null ? ['effect: returnHand (your own)'] : [] };
       const m = /^enemyUpTo(\d+)$/.exec(spec ?? '');
@@ -161,6 +191,20 @@ export function creatureLine(def, form, level, V) {
   // A standing "the creatures beside it also have +N Health": +N Health × the beside scope (2 creatures).
   const standingHealth = entry.inspireHealth ?? form.inspireHealth ?? 0;
   if (standingHealth) add('beside +Health', { vp: standingHealth * V.effects.health * V.scopes.beside, unpriced: [] });
+  // Stage NC3-1: standing lines (Warlord protection, Might counted double, "can't move" across from it).
+  const S = V.standing ?? {};
+  const prot = entry.protectWarlord ?? form.protectWarlord;
+  if (prot) add(`protects Warlord (${prot})`, S.protectWarlord?.[prot] == null ? { vp: 0, unpriced: [`standing: protectWarlord ${prot}`] } : { vp: S.protectWarlord[prot], unpriced: [] });
+  if (entry.mightDouble ?? form.mightDouble) add('Might double', S.mightDouble == null ? { vp: 0, unpriced: ['standing: mightDouble'] } : { vp: S.mightDouble, unpriced: [] });
+  if (entry.rootsAcross ?? form.rootsAcross) add("can't move across", S.rootsAcross == null ? { vp: 0, unpriced: ['standing: rootsAcross'] } : { vp: S.rootsAcross, unpriced: [] });
+  // Stage NC3-2: Grimble's discount, Ketta's Exhaust Attack, the Hushwing's protection; Ketta's Last Battle line (x 0.5).
+  for (const k of ['itemDiscount', 'exhaustAttack', 'hushBeside']) if (entry[k] ?? form[k]) add(k, S[k] == null ? { vp: 0, unpriced: [`standing: ${k}`] } : { vp: S[k], unpriced: [] });
+  const lb = entry.lastBattle ?? form.lastBattle;
+  if (lb) {
+    const kv = Object.entries(lb.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
+    const vp = (kv.reduce((n, x) => n + x.vp, 0) + (lb.attack ?? 0) * V.effects.attack) * (V.conditions.lastBattle ?? 0);
+    add('in the Last Battle', { vp, unpriced: [...kv.flatMap((x) => x.unpriced), ...(V.conditions.lastBattle == null ? ['condition: lastBattle'] : [])] });
+  }
   // "Prime:" lines, at the Prime Level only (× 0.5).
   const prime = entry.prime ?? form.prime ?? null;
   if (stage === 'prime' && prime) {

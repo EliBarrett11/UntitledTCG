@@ -225,6 +225,32 @@ export const GLOSSARY = Object.freeze({
   healFully: { term: 'Heal fully', section: '12', names: ['Fully heal', 'fully heal'], quotes: ["Heal fully: heal up to the creature's full Health."] },
   realmsQuest: { term: 'Realms (a Quest)', section: '8.4', names: ['different Realms'], quotes: [
     '"Summon creatures from N different Realms": each Realm counts once, whichever creature brought it. Campaign Creatures count.'], see: ['realm', 'quest'] },
+  // Stage NC3-1 (docs/77, approved by Elliott, 6 December 2026): position and Levels.
+  nimble: { term: 'Nimble', section: '12.1', names: ['Nimble'], quotes: ["After its attack resolves, if it's still on the battlefield, its player may move it to an empty space beside it."] },
+  move: { term: 'Moving a creature', section: '12', names: ['Move', 'move'], quotes: [
+    "it moves to an empty space on its own side. A Monster needs 2 adjacent empty spaces. It keeps its damage, its Active or Spent state, its Items and every effect on it; nothing triggers On Summon; it counts as being in whatever Location its new space is in."] },
+  push: { term: 'Push 1 lane', section: '12', names: ['Push', 'push'], quotes: [
+    "the creature moves 1 lane left or right on its own side, into an empty space; the pushing player chooses the side. If neither space is empty, it doesn't move. Pushing doesn't stop an attack already declared."], see: ['move'] },
+  pull: { term: 'Pull', section: '12', names: ['Pull', 'pull'], quotes: [
+    "the enemy creature moves, on its own side, to the empty space across from this creature (for a Monster, either of its 2 lanes). If there's none, nothing happens."], see: ['move'] },
+  cantMove: { term: "Can't move", section: '12', names: ["can't move"], quotes: ['no effect can move these creatures, their own player\'s included ("Enemy creatures across from it can\'t move").'] },
+  hone: { term: 'Hone N', section: '12', names: ['Hone'], quotes: [
+    "choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime."], see: ['level', 'prime'] },
+  // Stage NC3-2 (rulebook 12.4).
+  token: { term: 'Token', section: '12.4', names: ['token', 'tokens', 'Sapling', 'Militia'], quotes: [
+    "It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.",
+    "It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.",
+    "When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it."], see: ['summon'] },
+  losesAbilities: { term: 'Loses its abilities', section: '12.4', names: ['loses its abilities'], quotes: [
+    "it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work."] },
+  countsAsPrime: { term: 'Counts as summoned at its Prime', section: '12', names: ['counts as summoned at its Prime'], quotes: [
+    'it gives the Prime summon\'s +1 Renown and turns on its "Prime:" lines. Its stats stay those of its Level.'], see: ['prime'] },
+  mightDouble: { term: 'Might counts double', section: '12', names: ['Might counts double'], quotes: ['its Might is doubled for dominance only.'], see: ['might', 'dominance'] },
+  protectWarlord: { term: "Can't attack your Warlord", section: '12', names: ["can't attack your Warlord"], quotes: [
+    "enemy creatures in its own lane and up to N lanes either side, while it's on the battlefield (Active or Spent)."], see: ['warlord'] },
+  renownCut: { term: 'Less Renown from dominance', section: '12', names: ['less Renown from dominance'], quotes: [
+    "that Dusk's dominance Renown is reduced, never below 0. The cut applies after the Last Battle's increase."], see: ['dominance'] },
+  verdant: { term: 'Verdant', section: '7', names: ['Verdant'], quotes: ['living plants; it replaces Treant (the Mossback Ancient and Oakheart are Verdant).'], see: ['affiliation'] },
   gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 

@@ -175,3 +175,7 @@ body.sheet #viewport { position: static; }
 body.low-motion .rar-glint { animation: none; opacity: .7; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rar-glint { animation: none; opacity: .7; transform: none; } }
 .card-wide .wide-rarity { left: 50%; bottom: -2px; width: 18px; height: 15px; transform: translateX(-50%); }
+/* Stage NC3-2: a creature that has lost its abilities: its keyword line greyed and struck through. */
+.cv-kw.cv-kw-lost { color: #8d8a84; text-decoration: line-through; text-decoration-color: rgba(200,190,170,.7); filter: grayscale(1); opacity: .8; }
+.cv-token .cv-lv { letter-spacing: .5px; }
+s.kw-lost { color: #9a958c; text-decoration: line-through; text-decoration-color: rgba(210,200,180,.75); filter: grayscale(1); }

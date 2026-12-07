@@ -53,7 +53,7 @@ const SCENES = [
   { name: 'react', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, need: '[data-region="react-moment"][data-kind="attack"]' },
   { name: 'react-hover', query: `?seed=${SEED}&scene=react-attack&pace=100000&timer=off`, steps: async (p) => { await hoverTop(p, '.rx-plate[data-i="0"]', 0); }, need: '.rx.previewing' },
   { name: 'react-adapt', query: '?seed=4&scene=react-adapt&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="adapt"]' },
-  { name: 'react-strat', query: '?seed=5&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
+  { name: 'react-strat', query: '?seed=2&scene=react-strat&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]' },
   { name: 'lastbattle', query: `?seed=${SEED}&scene=lastbattle&pace=100000`, need: '.map.last-battle' },
   { name: 'end', query: `?seed=${SEED}&scene=end&pace=100000`, need: '[data-region="end"]' },
   // Stage V3's screens around a match.
@@ -80,13 +80,23 @@ const SCENES = [
   // and the Energy display with ready and exhausted Exert and a cost preview.
   { name: 'v5-tip', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { await hoverText(p, 'On Summon', '.hand-card'); }, need: '.kw-tip' },
   { name: 'v5-tip-token', query: '?seed=4&scene=mid&pace=100000', steps: async (p) => { await hoverText(p, 'Ward', '.slot-card'); }, need: '.kw-tip', only: [1920] },
+  // Stage NC3-2 (docs/82, lean checks): only the scenes that show new things, at 1366×768; the text-heavy ones (the
+  // hand, a new card's preview, the React window) at 1280×720 too.
+  { name: 'nc3b-hand', query: '?seed=10&scene=nc3b-hand&pace=100000', need: '.hand-card', only: [1366, 1280] },
+  { name: 'nc3b-hand-hover', query: '?seed=10&scene=nc3b-hand&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', 0); }, preview: true, only: [1366, 1280] },
+  { name: 'nc3b-saplings', query: '?seed=10&scene=nc3b-saplings&pace=100000', need: '.slot-card[data-uid^="tok-"]', only: [1366] },
+  { name: 'nc3b-token-hover', query: '?seed=10&scene=nc3b-saplings&pace=100000', steps: async (p) => { await hoverTop(p, '.slot-card[data-uid="tok-a"]', 0); }, preview: true, only: [1366] },
+  { name: 'nc3b-dispel', query: '?seed=10&scene=nc3b-dispel&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]', only: [1366, 1280] },
+  { name: 'nc3b-closeranks', query: '?seed=10&scene=nc3b-closeranks&pace=100000', need: '.loc .loc-art', only: [1366] },
+  { name: 'nc3b-lastbattle', query: '?seed=10&scene=nc3b-lastbattle&pace=100000', need: '.mk-ember', only: [1366] },
+  { name: 'nc3b-barrow', query: '?seed=10&scene=nc3b-barrow&pace=100000', need: '.kw-lost', only: [1366] },
   { name: 'v5-turn-you', query: '?seed=10&scene=mid&pace=100000', need: '[data-region="turn-plaque"][data-whose="you"]' },
   { name: 'v5-turn-enemy', query: '?seed=10&scene=enemy&pace=100000', need: '[data-region="turn-plaque"][data-whose="them"]' },
   { name: 'v5-announce', query: '?seed=10&scene=mid&autoplay=1&pace=600&speed=slow&lowmotion=1', steps: async (p) => { await p.waitForSelector('[data-region="announce"]:not(.out)', { timeout: 90000 }); await p.waitForTimeout(150); }, need: '[data-region="announce"]' },
   // Stage X3: the subtitle line under the board (with its cards outlined), at each size; a gold one.
   { name: 'x3-subtitle', query: '?seed=2&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelector('.subtitle:not(.out)') && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 120000, polling: 100 }); await p.waitForTimeout(300); }, need: '.subtitle' },
   { name: 'x3-chronicle', query: '?seed=10&scene=enemy&pace=1200&speed=fast', steps: async (p) => { await p.waitForFunction(() => document.querySelectorAll('.chr-row').length >= 1 && window.__match.beats().started > 0 && !window.__match.presenting(), null, { timeout: 180000, polling: 100 }); await hoverTop(p, '.chr-row', 0); await p.waitForTimeout(150); }, need: '.chr-row' },
-  { name: 'v5-dom-you', query: '?seed=4&scene=mid&pace=100000', need: '.dom-say.you' },
+  { name: 'v5-dom-you', query: '?seed=3&scene=mid&pace=100000', need: '.dom-say.you' },
   { name: 'v5-dom-enemy', query: '?seed=1&scene=mid&pace=100000', need: '.dom-say.them' },
   { name: 'v5-dom-tie', query: '?seed=4&scene=mid&pace=100000', need: '.dom-say.tie' },
   { name: 'v5-might-hover', query: '?seed=11&scene=mid&pace=100000', steps: async (p) => { await hoverTop(p, '.dom-line', 0); }, need: '.might-hex.on' },

@@ -37,6 +37,11 @@ const CHOSEN = {
   enemyUpTo5: 'an enemy creature of Level 5 or less',
   // Stage BP1b (Glass Veil's Strat).
   enemyUpTo6: 'an enemy creature of Level 6 or less',
+  // Stage NC3-2 (docs/80).
+  pendingSpell: 'the Adapt or Strat being played',
+  ownInAttackerLocation: "one of your creatures in the attacker's Location",
+  placedLocation: "a placed Location (not a Legendary's)",
+  countdownLocation: 'a placed Location',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
 const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation']);
@@ -63,6 +68,8 @@ const TO = {
   rallied: 'that creature',
   eachBeside: 'each creature beside it',
   besideChosen: 'each enemy creature beside it',
+  // Stage NC3-1 (Shoulder Charge's Adapt: chosen as it resolves).
+  pickOwn: 'one of your creatures',
 };
 // A group's name in the plural ("Fighters", "Orcs"), for "each of your other Fighters".
 const groupName = (filter) => Object.values(filter ?? {})[0] ?? null;
@@ -72,7 +79,8 @@ const who = (o, spec, ctx = {}) => {
   const to = o.to ?? 'chosen';
   if (to === 'chosen') {
     if (!CHOSEN[spec]) throw new Error(`No wording for a chosen target "${spec}"`);
-    if (ctx.named) return AREA_SPECS.has(spec) ? 'them' : 'it';
+    // (Stage NC3-1: after a push, the creatures pushed may have left the Location: "each of them".)
+    if (ctx.named) return AREA_SPECS.has(spec) ? (ctx.moved ? 'each of them' : 'them') : 'it';
     return CHOSEN[spec];
   }
   if (!TO[to]) throw new Error(`No wording for target "${to}"`);
@@ -82,6 +90,9 @@ const who = (o, spec, ctx = {}) => {
   if (to === 'eachOtherEnemyThere' && ctx.point === 'attack') return "each other enemy creature in its target's Location";
   return TO[to];
 };
+// Stage NC3-2: the tokens' names (docs/80), and counts in words ("Create two 1/1 Militia").
+const TOKEN_NAMES = { sapling: 'Sapling', militia: 'Militia' };
+const NUMBER_WORDS = { 2: 'two', 3: 'three', 4: 'four' };
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const sentence = (s) => `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
 // A signed amount ("+2", "−2"), with a true minus sign.
@@ -89,6 +100,8 @@ const signed = (n) => (n < 0 ? `\u2212${-n}` : `+${n}`);
 const WHEN = {
   targetSpent: 'if its target is Spent',
   targetWarlord: 'if it attacks the enemy Warlord',
+  // Stage NC3-1 (Sarrow).
+  targetAlone: 'if its target has no creature beside it',
 };
 
 // One op as a clause (no capital, no full stop).
@@ -132,6 +145,32 @@ export function opClause(o, spec = 'none', ctx = {}) {
       if (!WHEN[o.when]) throw new Error(`No wording for an attack bonus "${o.when}"`);
       return `${WHEN[o.when]}, it deals +${n} damage`;
     }
+    // Stage NC3-1 (docs/77): moving, pushing, pulling, Hone, and the dominance effects.
+    case 'move': return o.where === 'beside' ? `${w()} moves to an empty space beside it` : `move ${w()} to any empty space on your side`;
+    case 'moveOwn': return `move up to ${o.count} of your creatures to empty spaces on your side`;
+    case 'push': return `push ${w()} 1 lane`;
+    case 'pull': return (o.count ?? 1) > 1 ? `pull up to ${o.count} enemy creatures to empty spaces across from it` : 'pull an enemy creature to an empty space across from it';
+    case 'hone': return `Hone ${n}${(o.count ?? 1) > 1 ? ` to up to ${o.count} cards` : o.hand ? ' to a card' : ''}${o.hand ? ' in your hand' : ''}`;
+    case 'nextPrime': return 'the next creature you summon this Round counts as summoned at its Prime';
+    case 'renownCut': return `at the next Dusk, the enemy gains ${n} less Renown from dominance`;
+    case 'mightDouble': return `this Dusk, your creatures' Might counts double in a Location${o.ties ? ', and ties there go to you' : ''}`;
+    case 'tempStats': return `${signed(o.attack)} Attack and ${signed(o.health)} Health until Dusk to ${w()}`;
+    // Stage NC3-2 (docs/80): tokens, answers to spells, Close Ranks, Locations changed and removed, Exhaust recovered.
+    case 'createToken': {
+      const name = TOKEN_NAMES[o.token];
+      if (!name) throw new Error(`No wording for a token "${o.token}"`);
+      const count = o.count ?? 1;
+      const where = o.where === 'beside' ? (o.each ? 'in each empty space beside it' : 'in an empty space beside it') : `in ${count > 1 ? 'empty spaces' : 'an empty space'} on your side`;
+      return `create ${o.each || count === 1 ? 'a' : NUMBER_WORDS[count]} 1/1 ${name} ${where}${o.dusk ? `. ${count > 1 ? "They're" : "It's"} removed at Dusk` : ''}`;
+    }
+    case 'cancelStrat': return 'an enemy Strat waiting to resolve does nothing';
+    case 'cancelSpell': return `${CHOSEN.pendingSpell} does nothing`;
+    case 'silence': return `${w()} loses its abilities ${o.until === 'ever' ? 'for good' : 'until the next Dusk'}`;
+    case 'redirect': return `the attack on your Warlord hits ${w()} instead`;
+    case 'shutWarlord': return o.area ? "until Dusk, enemy creatures in a Location can't attack your Warlord" : "until the next Dusk, enemy creatures can't attack your Warlord";
+    case 'removeLocation': return `remove ${w()}`;
+    case 'extendLocation': return `${w()} lasts ${plural(n, 'more Round')}`;
+    case 'recoverExhaust': return `recover ${n} Exhausted ${n === 1 ? 'point' : 'points'}`;
     default: throw new Error(`No wording for op "${o.op}"`);
   }
 }
@@ -139,9 +178,11 @@ export function opClause(o, spec = 'none', ctx = {}) {
 // An effect: one sentence per op. (point: the trigger it belongs to, if any.)
 export function effectText(ops, spec = 'none', point = null) {
   let named = false;
+  let moved = false;
   return ops.map((o) => {
-    const line = sentence(opClause(o, spec, { named, point }));
-    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage'].includes(o.op)) named = true;
+    const line = sentence(opClause(o, spec, { named, point, moved }));
+    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble', 'createToken', 'cancelStrat', 'cancelSpell', 'shutWarlord', 'recoverExhaust'].includes(o.op)) named = true;
+    if (o.op === 'push' || o.op === 'move') moved = true;
     return line;
   }).join(' ');
 }
@@ -200,6 +241,28 @@ function primeExtras(prime, trigger, standing = {}) {
   }
   return out;
 }
+// Stage NC3-1: a form's standing lines: Warlord protection, Might counted double, "can't move" across from it.
+export function standingLines(standing = {}) {
+  const out = [];
+  if (standing?.protectWarlord) out.push(`Enemy creatures within ${plural(standing.protectWarlord, 'lane')} of it can't attack your Warlord.`);
+  if (standing?.mightDouble) out.push('Its Might counts double at Dusk.');
+  if (standing?.rootsAcross) out.push("Enemy creatures across from it can't move.");
+  return out;
+}
+// Stage NC3-2 (docs/80): the standing lines that come before a creature's triggers (Grimble's discount, Ketta's Exhaust
+// Attack, the Hushwing's protection), and the Last Battle line after them (Ketta's Ragelord).
+export function leadingLines(standing = {}) {
+  const out = [];
+  if (standing?.itemDiscount) out.push(`Your Items cost ${standing.itemDiscount} less Gold (never below 1).`);
+  if (standing?.exhaustAttack) out.push('It has +1 Attack for each of your Exhausted points.');
+  if (standing?.hushBeside) out.push("Enemy Actions and Events can't target the creatures beside it.");
+  return out;
+}
+export function lastBattleLine(lb) {
+  if (!lb) return [];
+  const parts = [...Object.entries(lb.keywords ?? {}).map(([k, v]) => keywordLine(k, v)), ...(lb.attack ? [`${signed(lb.attack)} Attack`] : [])];
+  return [`In the Last Battle, it has ${parts.join(' and ')}.`];
+}
 // A creature form's lines at a Level: its keywords, then its trigger (a Level may change the trigger), then its
 // "Prime:" abilities (stage N): Prime keywords ("**Prime:** Ambush"), a Prime trigger, and "**Prime:** Choose both".
 export function creatureLines(keywords = {}, trigger = null, prime = null, trigger2 = null, standing = {}) {
@@ -207,11 +270,15 @@ export function creatureLines(keywords = {}, trigger = null, prime = null, trigg
     ...Object.entries(keywords).map(([k, v]) => keywordLine(k, v)),
     // (Stage BP1b, Brakka: a standing bonus to the creatures beside it.)
     ...(standing?.inspireHealth ? [`The creatures beside it also have ${signed(standing.inspireHealth)} Health.`] : []),
+    ...leadingLines(standing),
     ...(trigger ? [triggerLine(trigger)] : []),
     // (Stage B3: a second trigger of its own: Bramwell's On Summon and Triumph.)
     ...(trigger2 ? [triggerLine(trigger2)] : []),
     ...Object.entries(prime?.keywords ?? {}).map(([k, v]) => `**${PRIME_PREFIX}:** ${keywordLine(k, v)}`),
     ...(prime?.trigger ? [triggerLine(prime.trigger, true)] : []),
+    // (Stage NC3-1: Ghazra's and the Strangleroot's standing lines, after its triggers.)
+    ...standingLines(standing),
+    ...lastBattleLine(standing?.lastBattle),
     ...(prime?.chooseBoth ? [`**${PRIME_PREFIX}:** Choose both`] : []),
     ...primeExtras(prime, trigger, standing),
   ];
@@ -220,7 +287,8 @@ export function creatureLines(keywords = {}, trigger = null, prime = null, trigg
 // A Held Item's effect, a Location's passive.
 export function heldText(ops) {
   return ops.map((o) => {
-    if (o.op === 'attack') return `+${o.amount} Attack.`;
+    // (Stage NC3-2, Heirloom Blade: "In the Last Battle, +3 Attack instead.")
+    if (o.op === 'attack') return `+${o.amount} Attack.${o.lastBattle ? ` In the Last Battle, +${o.lastBattle} Attack instead.` : ''}`;
     if (o.op === 'health') return `+${o.amount} Health.`;
     if (o.op === 'guard') return `Its holder has a ${o.guard}.`;
     if (o.op === 'keyword') return `${keywordLine(o.keyword, o.amount)}.`;

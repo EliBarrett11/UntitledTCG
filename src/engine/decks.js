@@ -9,7 +9,7 @@ import { cardDef, hasCard, nameOf, deckIssues, expandDeck, isCreature, copyLimit
 import { SERIES_RANGE, RULES } from './rules.js';
 import { CARDS } from '../data/cards.js';
 
-export const CODE_VERSION = 2;
+export const CODE_VERSION = 3;
 const PREFIX = `UTCG${CODE_VERSION}`;
 
 // Cards renamed since a deck could be saved or shared: an old id reads as the card it became (stage N2: the Night
@@ -107,8 +107,15 @@ export function rewardsOf(d) {
 }
 
 // --- Deck codes ---------------------------------------------------------------------------------------------------
-// Stage N: codes are compact (version 2); version 1 codes (stage L) still import.
+// Stage N: codes are compact; versions 1 (stage L) and 2 (stage N) still import.
 //
+// Version 3 (stage NC3-1, once the list passed 127 cards): UTCG3.<payload>, the bytes:
+//   - 1 byte: the version (3); 1 byte: the name's length in UTF-8 bytes (at most 120), then the name;
+//   - 1 byte: the bitmap's length; the bitmap: bit i (the top bit of a byte first) set if card i of CODE_IDS is in it;
+//   - each present card's copies, in that order, 2 bits each, four to a byte: 1, 2, 3, or "more" (an unfinished deck),
+//     whose number follows, one byte per such card, after the bits;
+//   - 2 bytes: the checksum, as version 2's.
+//   A 40-card deck with a short name is about 50 characters.
 // Version 2:  UTCG2.<payload>, the payload URL-safe base64 of these bytes:
 //   - 1 byte: the version (2);
 //   - 1 byte: the name's length in UTF-8 bytes (at most 120), then the name;
@@ -151,9 +158,26 @@ function nameBytes(name) {
   return bytes;
 }
 
+// Version 3 (stage NC3-1: more than 127 cards, and mostly single copies since stage PT1's rarity): a bitmap of the
+// cards present, then each present card's copies in 2 bits.
 export function encodeDeck({ name, cards }) {
   const nb = nameBytes(name);
-  const out = [CODE_VERSION, nb.length, ...nb];
+  const list = idsToList(listToIds(cards)).filter((x) => CODE_INDEX.has(x.id)).sort((a, b) => CODE_INDEX.get(a.id) - CODE_INDEX.get(b.id));
+  const top = list.length ? CODE_INDEX.get(list[list.length - 1].id) : -1;
+  const map = Array((top >> 3) + 1).fill(0);
+  for (const x of list) { const i = CODE_INDEX.get(x.id); map[i >> 3] |= 0x80 >> (i & 7); }
+  const packed = Array(Math.ceil(list.length / 4)).fill(0);
+  list.forEach((x, k) => { packed[k >> 2] |= (Math.min(x.copies, 4) - 1) << (6 - 2 * (k & 3)); });
+  const more = list.filter((x) => x.copies > 3).map((x) => Math.min(x.copies, 255));
+  const out = [CODE_VERSION, nb.length, ...nb, map.length, ...map, ...packed, ...more];
+  const sum = checksum16(out);
+  out.push(sum >> 8, sum & 0xff);
+  return `${PREFIX}.${b64urlBytes(out)}`;
+}
+// Version 2 (stage N), kept so its codes can still be read (and made, for the tests).
+export function encodeDeckV2({ name, cards }) {
+  const nb = nameBytes(name);
+  const out = [2, nb.length, ...nb];
   const list = idsToList(listToIds(cards)).filter((x) => CODE_INDEX.has(x.id)).sort((a, b) => CODE_INDEX.get(a.id) - CODE_INDEX.get(b.id));
   for (const { id, copies } of list) {
     const i = CODE_INDEX.get(id);
@@ -162,7 +186,7 @@ export function encodeDeck({ name, cards }) {
   }
   const sum = checksum16(out);
   out.push(sum >> 8, sum & 0xff);
-  return `${PREFIX}.${b64urlBytes(out)}`;
+  return `UTCG2.${b64urlBytes(out)}`;
 }
 // Stage L's format, kept so its codes can still be read (and made, for the tests).
 export function encodeDeckV1({ name, cards }) {
@@ -180,8 +204,8 @@ export function decodeDeck(code) {
   const version = Number(v[1]);
   if (version > CODE_VERSION) return { ok: false, error: `This deck code is from a newer version of the game (version ${v[1]}).` };
   if (version === 1) return decodeV1(text);
-  if (version !== 2) return { ok: false, error: `This deck code is from an unknown version of the game (version ${v[1]}).` };
-  const m = text.match(/^UTCG2\.([A-Za-z0-9_-]+)$/);
+  if (version !== 2 && version !== 3) return { ok: false, error: `This deck code is from an unknown version of the game (version ${v[1]}).` };
+  const m = text.match(/^UTCG[23]\.([A-Za-z0-9_-]+)$/);
   if (!m) return { ok: false, error: 'That isn\'t a deck code: it has characters a deck code never has.' };
   let bytes;
   try { bytes = unb64urlBytes(m[1]); } catch { return { ok: false, error: 'This deck code is damaged: it can\'t be read. Copy the whole code again.' }; }
@@ -191,14 +215,36 @@ export function decodeDeck(code) {
   if (bytes.length < 4) return damaged;
   const body = bytes.slice(0, -2);
   if (checksum16(body) !== ((bytes[bytes.length - 2] << 8) | bytes[bytes.length - 1])) return damaged;
-  if (body[0] !== 2) return { ok: false, error: 'This deck code is damaged: its version doesn\'t match.' };
+  if (body[0] !== version) return { ok: false, error: 'This deck code is damaged: its version doesn\'t match.' };
   const nl = body[1];
   if (2 + nl > body.length) return { ok: false, error: 'This deck code is damaged: its name can\'t be read.' };
   let name;
   try { name = new TextDecoder('utf-8', { fatal: true }).decode(body.slice(2, 2 + nl)); } catch { return { ok: false, error: 'This deck code is damaged: its name can\'t be read.' }; }
   const cards = [];
   let unknown = 0;
-  for (let k = 2 + nl; k < body.length;) {
+  const bad = { ok: false, error: 'This deck code is damaged: a card entry can\'t be read.' };
+  const add = (i, copies) => { const id = CODE_IDS[i]; if (!id || !hasCard(id)) unknown += 1; else cards.push({ id, copies }); };
+  if (version === 3) {
+    let k = 2 + nl;
+    if (k >= body.length) return bad;
+    const ml = body[k++];
+    if (k + ml > body.length) return bad;
+    const present = [];
+    for (let b = 0; b < ml; b += 1) for (let j = 0; j < 8; j += 1) if (body[k + b] & (0x80 >> j)) present.push(b * 8 + j);
+    k += ml;
+    const pk = Math.ceil(present.length / 4);
+    if (k + pk > body.length) return bad;
+    const codes = present.map((_, n) => (body[k + (n >> 2)] >> (6 - 2 * (n & 3))) & 3);
+    k += pk;
+    for (let n = 0; n < present.length; n += 1) {
+      let copies = codes[n] + 1;
+      if (copies === 4) { if (k >= body.length) return bad; copies = body[k++]; }
+      if (!(copies >= 1 && copies <= RULES.deckSize)) return { ok: false, error: 'This deck code is damaged: a card has an impossible number of copies.' };
+      add(present[n], copies);
+    }
+    if (k !== body.length) return bad;
+  }
+  for (let k = 2 + nl; version === 2 && k < body.length;) {
     let i; let copies;
     if (body[k] === 127) {
       if (k + 3 >= body.length) return { ok: false, error: 'This deck code is damaged: a card entry can\'t be read.' };

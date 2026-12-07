@@ -165,7 +165,7 @@ test('the first deck: 40 cards, 18 creatures, the three new series once each', (
   // (Stage N: every Character has its home group; stage U: its Realm instead.)
   assert.deepEqual(cardDef('cinderwick-prodigy').traits, { class: 'Wizard', race: 'Gnome', realm: 'The Hearthvales' });
   assert.deepEqual(cardDef('duskmere-oracle').traits, { class: 'Seer', race: 'Elf', realm: 'The Mistveil' });
-  assert.deepEqual(cardDef('mossback-ancient').traits, { kind: 'Treant', realm: 'The Thornwood' });
+  assert.deepEqual(cardDef('mossback-ancient').traits, { kind: 'Verdant', realm: 'The Thornwood' });
 });
 
 // --- The curve ---

@@ -3,16 +3,16 @@
 // clicked, then (one field at a time) the space, the leftmost lane, the cards to Release, the target.
 import { placementFor, placeLayerHtml, showGhost, hideGhost, startAt, refusalAt, lanesWord } from './placement.js';
 import { RULES } from '../engine/rules.js';
-import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel } from '../engine/cards.js';
+import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel, honedCard, tokenCard } from '../engine/cards.js';
 import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
-import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf } from '../engine/game.js';
+import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf, priceOf } from '../engine/game.js';
 import { effectText, triggerLine } from '../engine/wording.js';
 import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
 import { makeRng } from '../engine/random.js';
-import { render, fitLabels, primeNextTab, ROW_Y } from './view.js';
+import { render, fitLabels, primeNextTab, ROW_Y, protectArcHtml } from './view.js';
 import { fitMarket } from './hud.js';
 import { renderCard, seriesLine, TOKEN_H, KIND_TIPS } from './cards.js';
 import { HAND as HAND_MOTION, fly } from './motion.js';
@@ -848,6 +848,140 @@ export function startApp(params) {
   };
   Object.assign(R_SCENES, FX1_SCENES);
 
+  // Stage NC3-1's scenes (dev aids for the screenshots, from the mid-match position; never part of play):
+  //   nc3-push     your Ready Bran with Shoulder Charge in hand, two enemy creatures across (the checks play its Adapt);
+  //   nc3-honed    a Honed Sarrow in your hand (Level 2 Honed to 4, her Prime);
+  //   nc3-protect  enemy Ghazra, the Sworn Shield, at Level 6, and your Ready Arcane creature (click the Warlord);
+  //   nc3-road     The Drovers' Road placed, with creatures of both sides in it.
+  const NC3_SCENES = {
+    'nc3-push': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+      me.row[3] = L('ironhide-brawler', 5, 'nc3-mine', { spent: false });
+      them.row[3] = L('gloomfang-wolf', 4, 'nc3-wolf');
+      them.row[5] = L('cairn-revenant', 5, 'nc3-cairn');
+      them.hand = []; them.gold = 0;
+      me.hand = [cardAtRound('shoulder-charge', s.round, 'nc3-charge'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 4)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      s.turn = HUMAN;
+      syncBonuses(s);
+    },
+    'nc3-honed': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN];
+      const sarrow = creatureAtLevel(cardDef('brushfang-huntress'), 2, 'nc3-sarrow');
+      const honed = honedCard(sarrow, 4);
+      if (honed.honed) honed.honed.round = s.round;
+      me.hand = [honed, ...me.hand.filter((c) => c.uid !== 'nc3-sarrow').slice(0, 5)];
+    },
+    'nc3-protect': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+      them.row[4] = L('warbanner-champion', 6, 'nc3-ghazra');
+      them.row[0] = L('gloomfang-wolf', 4, 'nc3-wolf');
+      me.row[3] = L('cinderwick-prodigy', 5, 'nc3-arcane', { spent: false });
+      me.row[0] = L('oathsworn-recruit', 4, 'nc3-far', { spent: false });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+      s.turn = HUMAN;
+      syncBonuses(s);
+    },
+    'nc3-road': () => {
+      s = structuredClone(s);
+      const me = s.players[HUMAN]; const them = s.players[AI];
+      const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+      me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = [];
+      const c = cardAtRound('the-drovers-road', s.round, 'nc3-road');
+      s.locations.push({ uid: 'loc-nc3-road', owner: HUMAN, card: c, name: c.name, start: 2, width: c.width, roundsLeft: c.rounds, passive: c.passive });
+      me.row[2] = L('brushfang-huntress', 4, 'nc3-sarrow');
+      me.row[3] = L('moonreed-songweaver', 5, 'nc3-lioren');
+      them.row[2] = L('warbanner-champion', 5, 'nc3-ghazra');
+      them.row[6] = L('strangleroot', 7, 'nc3-root');
+      me.row[6] = L('oathsworn-recruit', 5, 'nc3-recruit');
+      syncBonuses(s);
+    },
+  };
+  Object.assign(R_SCENES, NC3_SCENES);
+  // Stage NC3-2 (docs/82): the new cards in hand; Saplings, Militia, Grimble and the Hushwing on the board; a sealed enemy
+  // Strat with Dispel in hand; Close Ranks with your Warlord in reach; Raze with a Location to remove; Ketta and the
+  // Heirloom Blade in the Last Battle; The Barrow Mounds on the board.
+  const nc3b = (fn) => () => {
+    s = structuredClone(s);
+    const me = s.players[HUMAN]; const them = s.players[AI];
+    const L = (id, level, uid, over = {}) => ({ ...onBoard(s, creatureAtLevel(cardDef(id), level, uid)), spent: true, ...over });
+    const T = (id, uid, over = {}) => ({ ...onBoard(s, tokenCard(id, uid)), spent: true, ...over });
+    const loc = (id, owner, start, uid) => { const c = cardAtRound(id, s.round, uid); s.locations.push({ uid: `loc-${uid}`, owner, card: c, name: c.name, start, width: c.width, roundsLeft: c.rounds, passive: c.passive }); };
+    me.row = me.row.map(() => null); them.row = them.row.map(() => null); s.locations = []; s.strats = [];
+    fn({ me, them, L, T, loc });
+    s.turn = HUMAN;
+    syncBonuses(s);
+  };
+  const handOf = (...ids) => ids.map((id, i) => cardAtRound(id, s.round, `nc3b-h${i}`));
+  Object.assign(R_SCENES, {
+    'nc3b-hand': nc3b(({ me, them, L }) => {
+      me.hand = handOf('close-ranks', 'dispel', 'raze', 'call-the-militia', 'stand-fast', 'brewmasters-stout', 'heirloom-blade', 'the-barrow-mounds', 'emberforge-berserker', 'hushwing');
+      me.row[2] = L('bramblewick-druid', 4, 'nc3b-bryony');
+      them.row[4] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+    }),
+    'nc3b-saplings': nc3b(({ me, them, L, T, loc }) => {
+      loc('the-drovers-road', HUMAN, 0, 'nc3b-road');
+      me.row[2] = L('bramblewick-druid', 5, 'nc3b-bryony');
+      me.row[1] = T('sapling', 'tok-a');
+      me.row[3] = T('sapling', 'tok-b');
+      me.row[5] = T('militia', 'tok-c', { duskRemove: true });
+      me.row[6] = T('militia', 'tok-d', { duskRemove: true });
+      me.row[7] = L('ashpot-alchemist', 4, 'nc3b-grimble');
+      them.row[2] = L('hushwing', 4, 'nc3b-hush');
+      them.row[1] = L('gloomfang-wolf', 3, 'nc3b-wolf', { width: 1 });
+      them.row[6] = L('emberforge-berserker', 4, 'nc3b-ketta');
+      them.row[0] = null;
+    }),
+    // (Then you Pass, so the enemy's turn begins and its sealed Strat resolves: Dispel's React window opens for you.)
+    'nc3b-dispel': () => { R_SCENES['nc3b-dispel-setup'](); s.players[HUMAN].acted = true; const a = legalActions(s, HUMAN).find((x) => x.type === 'pass'); if (a) apply(a); },
+    'nc3b-dispel-setup': nc3b(({ me, them, L }) => {
+      me.row[3] = L('ironhide-brawler', 5, 'nc3b-mine');
+      them.row[5] = L('cairn-revenant', 5, 'nc3b-cairn');
+      me.hand = [...handOf('dispel', 'firebolt'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 3)];
+      const fb = cardAtRound('firebolt', s.round, 'nc3b-their-fb');
+      s.stratsSealed = (s.stratsSealed ?? 0) + 1;
+      s.strats.push({ uid: `strat-${s.stratsSealed}`, owner: AI, card: fb, target: { who: HUMAN, space: 3, uid: 'nc3b-mine' }, playedRound: s.round });
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3b-closeranks': nc3b(({ me, them, L, loc }) => {
+      loc('the-barrow-mounds', AI, 2, 'nc3b-mounds');
+      me.row[3] = L('ironhide-brawler', 5, 'nc3b-mine', { spent: false });
+      them.row[2] = L('emberforge-berserker', 5, 'nc3b-ketta');
+      them.row[6] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+      me.hand = [...handOf('close-ranks', 'raze', 'stand-fast'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 3)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3b-lastbattle': nc3b(({ me, them, L }) => {
+      s.lastBattle = { startedRound: s.round, reason: 'Round 9' };
+      const blade = cardAtRound('heirloom-blade', s.round, 'nc3b-blade');
+      me.row[3] = { ...L('emberforge-berserker', 7, 'nc3b-ketta', { spent: false }), held: blade };
+      me.row[4] = L('bramblewick-druid', 5, 'nc3b-bryony');
+      me.exhaust = [{ position: 1, spentRound: s.round, recoversRound: s.round + 2 }, { position: 2, spentRound: s.round, recoversRound: s.round + 3 }];
+      me.exertMax = Math.max(me.exertMax ?? 0, 3);
+      them.row[2] = L('hushwing', 6, 'nc3b-elder');
+      them.row[5] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+    }),
+    'nc3b-barrow': nc3b(({ me, them, L, loc }) => {
+      loc('the-barrow-mounds', HUMAN, 3, 'nc3b-mounds');
+      me.row[3] = L('ashpot-alchemist', 4, 'nc3b-grimble');
+      me.row[4] = L('emberforge-berserker', 5, 'nc3b-ketta', { undyingUsed: true });
+      them.row[3] = L('hushwing', 4, 'nc3b-hush');
+      them.row[1] = L('gloomfang-wolf', 4, 'nc3b-wolf');
+      const dispelled = them.row[3];
+      dispelled.silenced = { until: 'dusk', backup: { keywords: dispelled.keywords, hushBeside: dispelled.hushBeside }, kwWas: dispelled.keywords };
+      dispelled.keywords = {}; delete dispelled.hushBeside;
+    }),
+  });
+
   function apply(a) {
     const before = s.log.length;
     const prev = s;
@@ -1155,7 +1289,7 @@ export function startApp(params) {
       if (sel.cands[0].type === 'attack') {
         const prot = protections(s, HUMAN, sel.cands[0].from);
         for (const pr of prot) if (pr.target.kind === 'creature' && !p.creature[`${AI}:${pr.target.space}`]) p.refuse[`${AI}:${pr.target.space}`] = guardWhy(pr.by);
-        if (prot.length) why = ` · ${KIND_TIPS[prot[0].by[0].guard]}`;
+        if (prot.length) why = ` · ${whyOf(prot[0].by[0])}`;
       }
       ui.prompt = `${sel.label}: choose a target${why} · Esc to cancel`;
     } else if (field === 'aux') {
@@ -1206,6 +1340,10 @@ export function startApp(params) {
     return s.players[HUMAN].hand.filter((c) => c.uid !== ev.uid && (!cond.cardType || c.cardType === cond.cardType) && (!cond.class || c.traits?.class === cond.class)).map((c) => c.uid);
   }
   function pick(key) {
+    // Stage NC3-1: a choice mid-effect: "pks:<uid>" picks the creature to move (when several could), "pk:<key>" the
+    // option itself (a space, a creature, a Level).
+    if (key.startsWith('pk:')) { ui.pickSubject = null; return act({ type: 'pick', who: HUMAN, key: key.slice(3) }); }
+    if (key.startsWith('pks:')) { ui.pickSubject = key.slice(4); return draw(); }
     const sel = ui.sel;
     if (!sel) return;
     const [kind, ...rest] = key.split(':');
@@ -1229,6 +1367,8 @@ export function startApp(params) {
   function basePicks() {
     const p = {};
     const acts = ui.locked ? [] : mine();
+    const ch = s.choices?.[0];
+    if (ch?.type === 'pick' && ch.who === HUMAN && !ui.locked && actor(s) === HUMAN) return choicePicks(ch);
     if (s.reactWindow) return p;
     p.hand = {};
     for (const a of acts) if (a.uid && ['summon', 'action', 'event', 'placeLocation', 'campaignOrder', 'retain'].includes(a.type)) p.hand[a.uid] = true;
@@ -1242,6 +1382,27 @@ export function startApp(params) {
         // (5.2, stage PT1: no opening Pass while there's anything else to do.)
         : s.players[HUMAN].acted === false ? 'You can\'t Pass as your first action of a Round while you can do something else. Retaining alone doesn\'t count.' : null)
       : null;
+    return p;
+  }
+
+  // Stage NC3-1: what's clickable during a choice of space or creature: the creatures that could move (when there are
+  // several), then the spaces the chosen one can go to (a Monster's 2); the creature to pick; a Hone is a panel.
+  function choicePicks(ch) {
+    const p = { cell: {}, creature: {}, choice: true };
+    if (ch.kind === 'hone') return p;
+    if (ch.kind === 'pickOwn') { for (const o of ch.options) p.creature[`${o.who}:${o.space}`] = `pk:${o.key}`; return p; }
+    // (Stage NC3-2: a token's empty space; the Hushwing Elder's Strat to stop is a panel.)
+    if (ch.kind === 'token') { for (const o of ch.options) for (const lane of o.lanes ?? [o.lane]) p.cell[`${ch.who}:${lane}`] = `pk:${o.key}`; return p; }
+    if (ch.kind === 'cancelStrat') return p;
+    const uids = [...new Set(ch.options.map((o) => o.uid))];
+    const subj = uids.length === 1 ? uids[0] : uids.includes(ui.pickSubject) ? ui.pickSubject : null;
+    if (!subj) { for (const o of ch.options) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`; return p; }
+    for (const o of ch.options.filter((x) => x.uid === subj)) {
+      const w = s.players[o.who].row[o.from]?.width ?? 1;
+      for (let k = 0; k < w; k++) if (!s.players[o.who].row[o.to + k]) p.cell[`${o.who}:${o.to + k}`] ??= `pk:${o.key}`;
+    }
+    if (uids.length > 1) for (const o of ch.options) if (o.uid !== subj) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`;
+    p.moving = { who: ch.options.find((o) => o.uid === subj).who, space: ch.options.find((o) => o.uid === subj).from };
     return p;
   }
 
@@ -1327,7 +1488,21 @@ export function startApp(params) {
   }
 
   // Stage B2: why a Shroud creature can't be chosen (rulebook 12.1).
-  const guardWhy = (by) => `${protectionText(by)}. ${KIND_TIPS[by[0].guard]}.`;
+  const guardWhy = (by) => `${protectionText(by)}. ${whyOf(by[0])}.`;
+  // (Stage NC3-1: Ghazra's protection: what it does, in place of a guard's tip.)
+  const whyOf = (g) => (g.protect ? `Enemy creatures within ${g.protect} lane${g.protect === 1 ? '' : 's'} of ${g.name} can't attack the Warlord` : KIND_TIPS[g.guard]);
+  // Stage NC3-1: the enemy Warlord clicked (or dropped on) as an attack's target while a protector shuts it out: refused,
+  // "Protected by Ghazra", her guard icon pulses (PT1's guard-pulse) and the shield arc flares.
+  const refuseWarlord = (from) => {
+    const pr = protections(s, HUMAN, from).find((x) => x.target.kind === 'warlord');
+    if (!pr) return false;
+    pulseGuards(pr.by);
+    for (const arc of stage.querySelectorAll('.protect-arc')) { arc.classList.remove('flare'); void arc.offsetWidth; arc.classList.add('flare'); }
+    const why = `${protectionText(pr.by)}. ${whyOf(pr.by[0])}.`;
+    document.body.dataset.refused = why;
+    toast(why);
+    return true;
+  };
   // (Stage PT1: the guard icons on these creatures pulse, to show what is in the way.)
   const pulseGuards = (by) => {
     for (const g of by) {
@@ -1456,6 +1631,8 @@ export function startApp(params) {
   // of this attacker's reach, what protects it; the guard to hit instead glows. Gone when targeting ends.
   function showProtect(from) {
     clearProtect();
+    // (Stage NC3-1: Ghazra's shield arc over the lanes she covers.)
+    stage.querySelector('[data-region="map"]')?.insertAdjacentHTML('beforeend', protectArcHtml(s, AI));
     for (const p of protections(s, HUMAN, from)) {
       const text = protectionText(p.by);
       if (p.target.kind === 'creature') {
@@ -1464,7 +1641,7 @@ export function startApp(params) {
         const lab = document.createElement('div');
         lab.className = 'protect-label';
         lab.dataset.region = 'protect';
-        lab.innerHTML = `${esc(text)}<span class="protect-why">${esc(KIND_TIPS[p.by[0].guard])}</span>`;
+        lab.innerHTML = `${esc(text)}<span class="protect-why">${esc(whyOf(p.by[0]))}</span>`;
         el.appendChild(lab);
       } else {
         const w = stage.querySelector(`[data-region="warlord-${AI}"]`);
@@ -1754,6 +1931,7 @@ export function startApp(params) {
     // (Stage H: a click outside the full log closes it.)
     if (ui.logOpen && !e.target.closest('.full-log, [data-act="log"]')) { ui.logOpen = false; draw(); return; }
     const el = e.target.closest('[data-pick],[data-act]');
+    if (!el && ui.sel?.cands?.[0]?.type === 'attack' && e.target.closest(`[data-region="warlord-${AI}"]`) && refuseWarlord(ui.sel.cands[0].from)) return;
     if (!el) { if (ui.sel || ui.menu) cancel(); return; }
     if (el.dataset.pick) {
       const k = el.dataset.pick;
@@ -1776,6 +1954,8 @@ export function startApp(params) {
         return choose(list, `Buy and use: ${item.name}`);
       }
       case 'decline': return act({ type: 'decline', who: HUMAN });
+      // Stage NC3-1: "Skip" / "Stay" / "Done" on a choice that may stop.
+      case 'pick-skip': ui.pickSubject = null; return act({ type: 'pick', who: HUMAN, key: 'skip' });
       // Stage B3 (Foresee): send a card to the bottom (or back), move it along, then Done.
       case 'fs-bottom': { const f = ui.foresee; const u = el.dataset.uid; if (f.bottom.has(u)) f.bottom.delete(u); else f.bottom.add(u); return draw(); }
       case 'fs-left': case 'fs-right': {
@@ -2086,7 +2266,7 @@ export function startApp(params) {
     if (k === 'board') return one(s.players[el.dataset.who].row[Number(el.dataset.space)], { live: true });
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
     if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
-    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: marketPhase(s)?.price }, strip: true } : null;
+    if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: priceOf(s, s.market.onSale, 'market', HUMAN) }, strip: true } : null;
     if (k === 'location') {
       const l = s.locations.find((x) => x.uid === el.dataset.loc);
       return l ? one(l.card, { lanes: lanesOf(l), roundsLeft: l.roundsLeft }) : null;
@@ -2329,6 +2509,7 @@ export function startApp(params) {
     const k = keyAt(e.clientX, e.clientY);
     const list = d.cands.filter((a) => { const ks = dropKeys(a); return ks.includes(k) || (ks.includes('map') && (k === 'map' || k?.startsWith('cell:'))); });
     // (Stage X1: refused, the card flies home; dropped where it can go, it lands there and the play's own moment follows.)
+    if (!list.length && d.kind === 'attacker' && k === 'warlord' && refuseWarlord(d.lane)) return;
     if (!list.length) { ghostHome(d); if (d.kind === 'hand') refuseCard(d.uid); return toast('It can\'t be played there.'); }
     d.ghost?.remove();
     if (d.kind === 'attacker') { ui.attacker = d.lane; return choose(list, `Attack with ${s.players[HUMAN].row[d.lane].name}`); }

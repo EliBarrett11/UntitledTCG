@@ -191,6 +191,8 @@ const triggerHtml = (l) => {
   return m ? `<b>${esc(m[1])}</b> · ${esc(m[2])}` : esc(l);
 };
 const triggerLines = (c) => creatureLines(c).filter((l) => l.startsWith('**'));
+// (A line that is neither a keyword nor a trigger is a sentence: it ends with a full stop.)
+const standingOf = (c) => creatureLines(c).filter((l) => !l.startsWith('**') && l.endsWith('.'));
 // (Stage B1: an Action mode's "Exerted:" alternative, in bold: "Draw 2 cards. Exerted: Draw 3 cards instead.")
 const modeHtml = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, '<b class="cv-exerted">$1</b>');
 
@@ -287,6 +289,11 @@ const linesOfAt = (s, perLine = 44) => Math.max(1, Math.ceil(String(s).replace(/
 const wrapLinesAt = (s, perLine) => { let n = 1; let cur = 0; for (const w of String(s).replace(/<[^>]+>/g, '').split(' ')) { const add = (cur ? 1 : 0) + w.length; if (cur + add > perLine && cur) { n += 1; cur = w.length; } else cur += add; } return n; };
 // (Stage B2: a long line, four keywords as on the Cogforged Colossus, closes up its letter-spacing to stay in the box.)
 const KW = (t) => `<div class="cv-kw nowrap${t.length > 30 ? ' kw-long' : ''}" data-z="text">${esc(t)}</div>`;
+// Stage NC3-2 (docs/82): a creature that has lost its abilities (Dispel, The Barrow Mounds) shows the keyword line it
+// had, greyed out and struck through, or "NO ABILITIES" when it had none.
+const lostNames = (c) => { const now = new Set(keywordsOf(c)); return keywordsOf({ keywords: c.silenced?.kwWas ?? {} }).filter((k) => !now.has(k)); };
+const lostSpan = (c) => { const was = lostNames(c); return `<s class="kw-lost" title="Lost its abilities">${esc(was.length ? was.join(' · ') : 'no abilities')}</s>`; };
+const lostKw = (c) => { const was = keywordsOf({ keywords: c.silenced?.kwWas ?? {} }); return `<div class="cv-kw cv-kw-lost nowrap" data-z="text" title="This creature has lost its abilities">${esc(was.length ? was.join(' · ') : 'No abilities')}</div>`; };
 const RULE = (html, cls = '') => `<div class="cv-rule ${cls}" data-z="text">${energyHtml(html)}</div>`;
 
 // The rules for a Full card, and roughly how tall they are (to place the panel line).
@@ -301,8 +308,11 @@ function fullRules(c, opts, dense = false) {
   const add = (html, lines, extra = 0) => { blocks.push(html); h += lines * lineH + extra * (dense ? 0.8 : 1) + (blocks.length > 1 ? (dense ? 5 : 7) : 0); };
   if (isCreature(c)) {
     const kw = keywordsOf(c);
-    if (kw.length) add(KW(kw.join(' · ')), 0, 15);
+    if (c.silenced) add(lostKw(c), 0, 15);
+    else if (kw.length) add(KW(kw.join(' · ')), 0, 15);
     for (const l of triggerLines(c)) add(RULE(triggerHtml(l)), linesOf(l.replace(/\*\*/g, '')));
+    // (Stage NC3-1: a standing line, a sentence of its own: Ghazra's protection, the Strangleroot's roots.)
+    for (const l of standingOf(c)) add(RULE(esc(l)), linesOf(l));
     if (c.campaignCreature) {
       const camp = LC_CAMPAIGN.get(c.id);
       const t = `Arrives when the Quest for ${camp?.name ?? 'its Campaign'} is complete.`;
@@ -374,6 +384,7 @@ function miniAffiliations(c) {
 // The one line on a Mini card: its trigger or keywords, its modes, or its effect.
 function miniLine(c) {
   if (isCreature(c)) {
+    if (c.silenced) return lostKw(c);
     const t = triggerLines(c)[0];
     if (t) return RULE(triggerHtml(t));
     const kw = keywordsOf(c);
@@ -436,7 +447,8 @@ export function renderCard(c, opts = {}) {
     // (The rules start 70 px below the panel line: the name and the type line come first; a title line adds TITLE_H.)
     const want = H - bottom - 70 - titleH - rules.h - 10;
     // (Stage BP1b: a dense Action with three long modes, like Chain Lightning, may raise its panel line 20 px more.)
-    const top = creature ? 250 : rules.dense && c.cardType === 'Action' ? 216 : 236;
+    // (Stage NC3-1: and Manoeuvre's three long modes, 20 px more again.)
+    const top = creature ? 250 : rules.dense && c.cardType === 'Action' ? 196 : 236;
     panel = Math.round(Math.max(top - titleH, Math.min(creature ? 318 : 300, want)));
   }
 
@@ -481,7 +493,8 @@ export function renderCard(c, opts = {}) {
       s += `<circle cx="${W - 30}" cy="30" r="26" fill="rgba(255,196,80,.35)" style="filter:blur(5px)"/><circle cx="${W - 30}" cy="30" r="22" fill="url(#cpw${n})" stroke="#1a0f08" stroke-width="3"/><circle cx="${W - 30}" cy="30" r="22.6" fill="none" stroke="#fff1c4" stroke-width="1.4"/>`;
     } else s += well(W - 30, 30, 22, '#c2a36a', br);
     const lv = isLC(c) ? '★' : c.level;
-    h += `<div class="cv-well cv-level nowrap${gold ? ' prime' : ''}${isLC(c) ? ' legend' : ''}" data-z="badge" data-socket ${gold ? 'data-prime="1"' : ''} style="${box(W - 52, 8, 44, 44)}"><span style="font-size:${isLC(c) ? 20 : 21}px">${lv}</span><span class="cv-lv">${isLC(c) ? 'LEGEND' : 'LVL'}</span></div>`;
+    if (c.token) h += `<div class="cv-well cv-level cv-token nowrap" data-z="badge" data-socket title="A token: it has no Level and leaves play when it leaves the board" style="${box(W - 52, 8, 44, 44)}"><span style="font-size:15px">◆</span><span class="cv-lv">TOKEN</span></div>`;
+    else h += `<div class="cv-well cv-level nowrap${gold ? ' prime' : ''}${isLC(c) ? ' legend' : ''}" data-z="badge" data-socket ${gold ? 'data-prime="1"' : ''} style="${box(W - 52, 8, 44, 44)}"><span style="font-size:${isLC(c) ? 20 : 21}px">${lv}</span><span class="cv-lv">${isLC(c) ? 'LEGEND' : 'LVL'}</span></div>`;
     if (gold || isLC(c)) s += `<g class="cv-star" transform="translate(${W - 58},36) scale(${20 / 24})"><path d="${STAR_PATH}" fill="#ffe08a" stroke="#5a3a0c" stroke-width="1.4"/></g>`;
     // The stat tabs.
     const g = guards(c);
@@ -530,7 +543,11 @@ export function renderCard(c, opts = {}) {
     const sub = kw.length ? kw.join(' · ') : trig ?? '';
     // (Stage N: a long keyword line, "Shield · Undying · Riposte 1 · Armour 1", is set smaller to fit.)
     const kpx = sub.length > 30 ? Math.max(9, Math.floor(12 * 30 / sub.length)) : 12;
-    if (sub) h += `<div class="cv-tokkw nowrap" data-z="text" style="left:8px;right:8px;top:${panel + 44}px;color:${acc}${kpx < 12 ? `;font-size:${kpx}px;letter-spacing:1px` : ''}">${esc(sub)}</div>`;
+    // (Stage NC3-2: a creature that lost its abilities shows what it lost, greyed and struck through, after what it keeps.)
+    const lost = c.silenced ? lostSpan(c) : '';
+    const lostLen = c.silenced ? (lostNames(c).join(' · ') || 'no abilities').length + (sub ? 3 : 0) : 0;
+    const kpx2 = sub.length + lostLen > 30 ? Math.max(9, Math.floor(12 * 30 / (sub.length + lostLen))) : kpx;
+    if (sub || lost) h += `<div class="cv-tokkw nowrap" data-z="text" style="left:8px;right:8px;top:${panel + 44}px;color:${acc}${kpx2 < 12 ? `;font-size:${kpx2}px;letter-spacing:1px` : ''}">${esc(c.silenced ? kw.join(' · ') : sub)}${c.silenced && kw.length ? ' · ' : ''}${lost}</div>`;
     if (c.held) h += `<div class="cv-held nowrap" data-z="badge" title="Holds ${esc(c.held.name)}" style="${box(24, panel - 72, W - 48, 30)}">${esc(c.held.name.toUpperCase())}</div>`;
     // Stage N: a clear marker while its Undying is unused.
     if (opts.live && undyingReady(c)) h += `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="${box(W / 2 - 74, 62, 148, 30)}">UNDYING</div>`;
@@ -623,7 +640,7 @@ export function renderWideToken(c, w, h, opts = {}) {
     ${rim}
     <div class="wide-lvl nowrap" data-z="badge" aria-label="${what === 'Legendary' ? 'Legendary, ' : ''}Level ${c.level}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>${c.level}</div>
     <div class="wide-title"><div class="wide-name${nm.lines > 1 ? ' two' : ' nowrap'}" data-z="text" style="font-size:${nm.size}px">${esc(nm.text)}</div>
-    <div class="wide-sub" data-z="text" style="color:${acc}">${esc(sub)}</div></div>
+    <div class="wide-sub" data-z="text" style="color:${acc}">${esc(c.silenced ? [what, c.traits?.kind, ...kw].filter(Boolean).join(' · ') : sub)}${c.silenced ? ` · ${lostSpan(c)}` : ''}</div></div>
     <div class="wide-atk">${num('tab-a', v.atk, v.at, v.aTitle, `Attack ${v.atk}, ${c.attackKind}`)}</div>
     <div class="wide-hp">${num('tab-h', v.hp, v.ht, v.hTitle, `Health ${v.hp}`)}</div>
     ${kindIcon(c.attackKind ?? 'Martial', 'ki-atk wide-ki-atk')}${guardOf(c) ? kindIcon(guardOf(c), 'ki-guard wide-ki-guard') : ''}

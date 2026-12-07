@@ -5,6 +5,7 @@
 // A Character or Monster definition: { id, cardType, series, speed, attackKind, guard, prime, traits, forms },
 // each form { id, name, art, levels: { Level: { attack, health, trigger?, text? } }, keywords, trigger, text }.
 import { levelFor, costFor, stockFor, STOCK_BY_RARITY, COPIES_BY_RARITY, RULES, SERIES_RANGE } from './rules.js';
+import { TOKENS } from '../data/cards.js';
 
 const LIBRARY = new Map();
 
@@ -21,10 +22,23 @@ export function gameItems(deckIds) {
   return [...LIBRARY.values()].filter((d) => d.cardType === 'Item' && from.has(SET_OF.get(d.id))).map((d) => d.id).sort();
 }
 export const cardDef = (id) => {
-  const d = LIBRARY.get(id);
+  const d = LIBRARY.get(id) ?? TOKEN_DEFS.get(id);
   if (!d) throw new Error(`Unknown card ${id}`);
   return d;
 };
+// Stage NC3-2 (docs/80, rulebook 12.4): tokens, the creatures cards create. Never in a deck, a hand or the Library; no
+// Level, Realm, cost or rarity. A token on the battlefield, as a card instance (it arrives like a summoned creature).
+const TOKEN_DEFS = new Map(TOKENS.map((t) => [t.id, Object.freeze(structuredClone(t))]));
+export const tokenDef = (id) => TOKEN_DEFS.get(id) ?? null;
+export function tokenCard(id, uid) {
+  const t = tokenDef(id);
+  if (!t) throw new Error(`Unknown token ${id}`);
+  return {
+    uid, id: t.id, form: t.id, cardType: t.cardType, token: true, name: t.name, art: t.art ?? null, series: 'Token', level: null, prime: null, primeRound: null,
+    stage: null, cost: 0, legendary: false, width: 1, ownLocation: null, attack: t.attack, health: t.health, speed: t.speed, attackKind: t.attackKind,
+    guard: t.guard ?? null, traits: structuredClone(t.traits ?? {}), keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false,
+  };
+}
 export const hasCard = (id) => LIBRARY.has(id);
 // Every definition (the Codex finds a Campaign Creature's Campaign this way).
 export const allDefs = () => [...LIBRARY.values()];
@@ -58,18 +72,22 @@ export function triggersOf(trigger, prime, trigger2 = null) {
 // Its keywords: the form's, plus its "Prime:" keywords when it's at its Prime Level (so they come with it when summoned).
 const keywordsAt = (keywords, prime, stage) => ({ ...structuredClone(keywords ?? {}), ...(stage === 'prime' ? structuredClone(prime?.keywords ?? {}) : {}) });
 
-// A Character or Monster card at a Level.
-export function creatureAtLevel(def, level, uid) {
+// A Character or Monster card at a Level. (Stage NC3-1: asPrime: it counts as at its Prime, Loremaster's "the next creature
+// you summon this Round counts as summoned at its Prime": its "Prime:" lines are on, its stats stay those of its Level.)
+export function creatureAtLevel(def, level, uid, { asPrime = false } = {}) {
   const { form, entry } = formAt(def, level);
   const trigger = entry.trigger ?? form.trigger ?? null;
-  const prime = entry.prime ?? form.prime ?? null;
-  const stage = stageAt(def, level);
+  // (Counting as Prime at another Level: the series' "Prime:" lines are the Prime Level's.)
+  const atP = asPrime && def.prime != null && level !== def.prime ? formAt(def, def.prime) : null;
+  const prime = atP ? atP.entry.prime ?? atP.form.prime ?? null : entry.prime ?? form.prime ?? null;
+  const stage = asPrime ? 'prime' : stageAt(def, level);
   // (Stage B3: a form or Level may have a second trigger of its own.)
   const trigger2 = entry.trigger2 ?? form.trigger2 ?? null;
   const triggers = triggersOf(trigger, prime, trigger2);
   return {
     uid, id: def.id, form: form.id, cardType: def.cardType, name: form.name, art: form.art ?? null, series: def.series, level,
-    prime: def.series === 'Legendary' ? level : def.prime ?? null, primeRound: primeRoundOf(def), stage: stageAt(def, level),
+    prime: def.series === 'Legendary' ? level : def.prime ?? null, primeRound: primeRoundOf(def), stage,
+    ...(asPrime && stageAt(def, level) !== 'prime' ? { countsAsPrime: true } : {}),
     // (Stage BP1b, rule 1: each Level of each form has its own cost on the card; ⌈Level ÷ 2⌉ only if a card has none.)
     cost: entry.cost ?? costFor(level, def.series === 'Legendary'), legendary: def.series === 'Legendary',
     // Stage R (7.2): a Legendary brings its own Location. Stage U (7.3): every Monster (Legendaries included) takes 2
@@ -86,7 +104,33 @@ export function creatureAtLevel(def, level, uid) {
     // (Stage BP1b, Brakka, docs/61: a standing bonus to the creatures beside it, on a form; her Prime raises it.)
     ...((entry.inspireHealth ?? form.inspireHealth) ? { inspireHealth: entry.inspireHealth ?? form.inspireHealth } : {}),
     ...primeExtrasAt(prime, stage),
+    // (Stage NC3-1: a form's standing lines: Ghazra's Warlord protection and doubled Might, the Strangleroot's roots.)
+    ...standingAt(form, entry),
   };
+}
+function standingAt(form, entry) {
+  const out = {};
+  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
+  return out;
+}
+// Stage NC3-1 (Hone N, docs/77 rule 5): a card in hand that can be Honed: a Character or Monster with more than one Level
+// (not a Legendary, a Campaign reward or a Campaign Creature). The Levels it could be Honed to by N.
+export const honeable = (c) => isCreature(c) && !c.legendary && !c.reward && !c.campaignCreature && c.series !== 'Legendary' && c.series !== 'Campaign Creature';
+export function honeLevels(c, n) {
+  if (!honeable(c)) return [];
+  const levels = levelsOf(cardDef(c.id));
+  return [c.level + n, c.level - n].filter((lv) => levels.includes(lv));
+}
+// The card as it would be at another Level this Round (Hone): its form, cost and stage follow the Level.
+export function honedCard(c, level) {
+  const x = creatureAtLevel(cardDef(c.id), level, c.uid);
+  const base = c.honed?.base ?? c.level;
+  return { ...x, ...(c.retained ? { retained: true } : {}), ...(level === base ? {} : { honed: { base, round: c.honed?.round } }) };
+}
+// The card counting as at its Prime (Loremaster): its Level's stats with its "Prime:" lines.
+export function asPrimeCard(c) {
+  if (!isCreature(c) || c.stage === 'prime' || c.reward || c.campaignCreature) return c;
+  return { ...creatureAtLevel(cardDef(c.id), c.level, c.uid, { asPrime: true }), ...(c.honed ? { honed: c.honed } : {}), ...(c.retained ? { retained: true } : {}) };
 }
 function primeExtrasAt(prime, stage) {
   if (stage !== 'prime' || !prime) return {};

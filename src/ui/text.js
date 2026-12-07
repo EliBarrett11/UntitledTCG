@@ -86,6 +86,7 @@ export function printedOf(c) {
   if (c.campaignCreature) { const d = LEGENDARY_CREATURES.get(c.id); return { attack: d.attack, health: d.health }; }
   const def = safeDef(c.id);
   if (!def) return { attack: c.attack, health: c.health };
+  if (def.token) return { attack: def.attack, health: def.health };
   const p = creatureAtLevel(def, c.level, 'x');
   return { attack: p.attack, health: p.health };
 }
@@ -209,7 +210,8 @@ export function chipCardFor(line) {
 // Held Item gives is named by its source: "Protected: Tower Shield"; several are listed).
 export function protectionText(by) {
   const first = (name) => name.split(',')[0];
-  const parts = [...new Set(by.map((g) => (g.item ? g.item : `${first(g.name)} (${g.guard})`)))];
+  // (Stage NC3-1: Ghazra's protection names her alone: "Protected by Ghazra".)
+  const parts = [...new Set(by.map((g) => (g.item ? g.item : g.protect ? first(g.name) : `${first(g.name)} (${g.guard})`)))];
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
   return by.every((g) => g.item) ? `Protected: ${list}` : `Protected by ${list}`;
 }

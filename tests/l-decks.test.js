@@ -71,7 +71,7 @@ test('a damaged, foreign or newer code is refused, saying why; a version 1 code 
   assert.match(decodeDeck(code.slice(0, -3)).error, /parts can't be read/);
   assert.match(decodeDeck('hello there').error, /isn't a deck code/);
   assert.match(decodeDeck('').error, /no deck code/);
-  const newer = 'UTCG3.TWluZQ.firebolt.' + checksum('UTCG3.TWluZQ.firebolt');
+  const newer = 'UTCG4.TWluZQ.firebolt.' + checksum('UTCG4.TWluZQ.firebolt');   // (version 3 is current since stage NC3-1)
   assert.match(decodeDeck(newer).error, /newer version/);
   const body = 'UTCG1.TWluZQ.firebolt*2~zz-dragon~qq-thing';
   const unknown = decodeDeck(`${body}.${checksum(body)}`);

@@ -1,7 +1,8 @@
 // The board, drawn from the game state and the UI's own state (what's selected, what's highlighted).
 // It only draws: every action goes through src/ui/app.js, legalActions and applyAction.
 import { RULES, dominanceRenown } from '../engine/rules.js';
-import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword, isVeiled, besideOf, keywordAmount } from '../engine/game.js';
+import { isReady, locationAt, lanesOf, lanesHere, creaturesOf, actor, mightIn, mightOf, dominantIn, allLanes, boosted, primeNextRound, hasKeyword, isVeiled, besideOf, keywordAmount, protectedLanes, mightDoubled } from '../engine/game.js';
+import { honedCard } from '../engine/cards.js';
 import { enemyBand, youPanel, energyPanel, column, fullLog } from './hud.js';
 import { renderCard, cardBack, STAR_PATH, renderWideToken, TOKEN_W, TOKEN_H, undyingReady } from './cards.js';
 import { energyHtml } from './text.js';
@@ -126,7 +127,7 @@ function row(s, who, ui) {
     let body = `<div class="empty-slot${!s.lastBattle && locationAt(s, lane) ? ' on-tile' : ''}"></div>`;
     if (c) {
       const ready = isReady(s, c);
-      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', isVeiled(c) ? 'veiled' : '', cpick ? 'target' : '', refuse ? 'no-target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : ''].filter(Boolean).join(' ');
+      const cls = [c.spent ? 'spent' : '', c.frozen ? 'frozen' : '', ready ? 'ready' : '', isVeiled(c) ? 'veiled' : '', cpick ? 'target' : '', refuse ? 'no-target' : '', ui.attacker === lane && who === HUMAN ? 'selected' : '', ui.picks?.attacker?.[lane] && who === HUMAN ? 'can-attack' : '', ui.picks?.moving?.who === who && ui.picks.moving.space === lane ? 'moving' : ''].filter(Boolean).join(' ');
       // (Stage N2: a Frozen creature shows a frost crust and FROZEN until it thaws.)
       const tag = c.frozen ? '<div class="tag tag-frozen" title="Frozen: Spent, and it stays Spent at the next Dawn, then thaws">FROZEN</div><div class="frost-crust"></div>' : c.spent ? '<div class="tag tag-spent">SPENT</div>' : ready ? '<div class="tag tag-ready">READY</div>' : '';
       // (Stage X2: what lasts on it is drawn as painted light over the token: a Frenzy's rage aura while it's raging,
@@ -145,10 +146,17 @@ function row(s, who, ui) {
         hasKeyword(c, 'armour') ? '<div class="mk mk-armour" title="Armour"></div>' : '',
         hasKeyword(c, 'ward') ? '<div class="mk mk-ward" title="Ward"></div>' : '',
         hasKeyword(c, 'shield') ? '<div class="mk mk-shield" title="Shield"></div>' : '',
+        // (Stage NC3-2: Ketta's Attack flares hotter as Exhaust fills; in the Last Battle, she and the Heirloom Blade's
+        // bearer glow with embers. The Elder Hushwing's mist hangs about it.)
+        c.exhaustAttack && s.players[who].exhaust.length ? `<div class="mk mk-flare" style="--heat:${Math.min(3, s.players[who].exhaust.length)}" title="+${s.players[who].exhaust.length} Attack from Exhausted points"></div>` : '',
+        s.lastBattle && (c.lastBattle || (c.held?.ops ?? []).some((o) => o.lastBattle)) ? '<div class="mk mk-ember" title="Stronger in the Last Battle"></div>' : '',
+        c.hushBeside ? '<div class="mk mk-hush" title="Enemy Actions and Items that target a creature beside it are cancelled"></div>' : '',
       ].join('');
       // (V5: its Might, shown while the pointer is over its Location's dominance line; none in the Wilds.)
       const mloc = s.lastBattle ? 'lb' : locationAt(s, lane)?.uid;
-      const hex = mloc ? `<div class="might-hex ${who === HUMAN ? 'you' : 'them'}" data-mloc="${esc(mloc)}"><span>${mightOf(c)}</span></div>` : '';
+      // (Stage NC3-1: its Might counted double at Dusk (Ghazra, Raise the Banners) shows doubled, marked ×2.)
+      const dbl = mloc && mightDoubled(s, who, lane);
+      const hex = mloc ? `<div class="might-hex ${who === HUMAN ? 'you' : 'them'}${dbl ? ' doubled' : ''}" data-mloc="${esc(mloc)}"><span>${mightOf(c) * (dbl ? 2 : 1)}</span></div>` : '';
       const face = span > 1 ? renderWideToken(c, span * LANE_W - 12, TOKEN_H, { live: true }) : renderCard(c, { size: 'token', live: true });
       const noTag = refuse ? '<div class="tag tag-shroud">SHROUD</div>' : '';
       body = `<div class="slot-card ${cls}${span > 1 ? ' wide' : ''}" data-who="${who}" data-space="${lane}" data-uid="${esc(c.uid)}" data-hover="board"${span > 1 ? ` style="width:${(span * LANE_W - 12).toFixed(1)}px"` : ''}>${tag}${face}${marks}${noTag}${hex}</div>`;
@@ -216,9 +224,79 @@ function hand(s, ui) {
     // (Stage R: a creature whose Prime is next Round says so, in the same family as the Prime tab.)
     const nextPrime = primeNextRound(s, c);
     return `<div class="hand-card${playable ? ' playable' : ''}${sel ? ' selected' : ''}${pick ? ' target' : ''}${chosen ? ' chosen' : ''}${atPrime ? ' at-prime' : ''}${c.reward ? ' reward' : ''}" style="left:${pos[i].x}px;top:${HAND.y}px;--r:${pos[i].rot.toFixed(2)}deg;--k:${pos[i].k};z-index:${10 + i}" ${attrs}>
-      ${renderCard(c, { size: 'mini' })}${favour ? '<div class="favour-tag">FAVOUR</div>' : ''}${atPrime ? `<div class="prime-tab" aria-label="At its Prime" title="At its Prime" data-forms="PRIME|"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg><span class="pt-text">PRIME</span></div>` : ''}${nextPrime ? primeNextTab() : ''}${c.reward ? rewardMark() : ''}
+      ${renderCard(c, { size: 'mini' })}${favour ? '<div class="favour-tag">FAVOUR</div>' : ''}${atPrime ? `<div class="prime-tab" aria-label="At its Prime" title="At its Prime" data-forms="PRIME|"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg><span class="pt-text">PRIME</span></div>` : ''}${nextPrime ? primeNextTab() : ''}${c.reward ? rewardMark() : ''}${c.honed ? honedMark(c) : ''}
     </div>`;
   }).join('')}</div>`;
+}
+// Stage NC3-1: a Honed card in hand: its new Level shows on its face; this mark says it was Honed, and from what Level,
+// until Dawn (gold when the Hone brought it to its Prime).
+export const honedMark = (c) => `<div class="honed-mark${c.stage === 'prime' ? ' at-prime' : ''}" data-region="honed-mark" title="Honed this Round from Level ${c.honed.base}: at Dawn it takes the Round's Level again"><span>HONED · L${c.honed.base} ${c.level > c.honed.base ? '▲' : '▼'} L${c.level}</span></div>`;
+
+// Stage NC3-1: Ghazra's protection while you choose an attack's target: a faint red shield arc over each run of lanes
+// it covers (lanes whose creatures can't attack the Warlord), from her row down over yours.
+export function protectArcHtml(s, who) {
+  const lanes = protectedLanes(s, who);
+  const runs = [];
+  for (const l of lanes) { const r = runs.at(-1); if (r && l === r[1] + 1) r[1] = l; else runs.push([l, l]); }
+  const top = ROW_Y[who] + (who === HUMAN ? 0 : 0);
+  return runs.map(([a, b]) => `<div class="protect-arc" data-region="protect" data-lanes="${a}-${b}" style="left:${(a * LANE_W + 4).toFixed(1)}px;width:${((b - a + 1) * LANE_W - 8).toFixed(1)}px;top:${top}px"><i></i></div>`).join('');
+}
+
+// Stage NC3-1: a choice mid-effect (a push's side, a pull, a move, Nimble, a creature to pick): a plate under the board
+// says what to choose, with Skip (or Stay, for Nimble) when it may stop; the spaces and creatures light on the board.
+const PICK_WORDS = {
+  push: (c) => `choose which side to push ${c.subjectName}`,
+  move: (c) => `choose where ${c.subjectName} moves`,
+  nimble: (c) => `Nimble: move ${c.subjectName} to a space beside it, or stay`,
+  pull: () => 'choose an enemy creature, then the space across from it to pull it to',
+  moveOwn: () => 'choose one of your creatures, then where it moves',
+  pickOwn: () => 'choose one of your creatures',
+  // Stage NC3-2: where a token goes.
+  token: (c) => `choose an empty space for the ${c.token}`,
+};
+function choicePanel(s, ui) {
+  const c = s.choices?.[0];
+  if (!c || c.type !== 'pick' || c.who !== HUMAN || actor(s) !== HUMAN) return '';
+  if (c.kind === 'hone') return honePanel(s, c);
+  if (c.kind === 'cancelStrat') return cancelStratPanel(s, c);
+  const subj = c.subject ? s.players[c.subject.who].row[c.subject.space] : null;
+  const words = (PICK_WORDS[c.kind] ?? (() => 'choose'))({ subjectName: subj?.name?.split(',')[0] ?? 'it', token: TOKEN_WORD[c.op?.token] ?? 'token' });
+  const progress = c.count > 1 ? ` · ${c.made + 1} of up to ${c.count}` : '';
+  const skip = c.optional ? `<button type="button" class="btn small" data-act="pick-skip">${c.kind === 'nimble' ? 'Stay' : c.made ? 'Done' : 'Skip'}</button>` : '';
+  return `<div class="pick-panel" data-region="pick-panel"><b>${esc((c.name ?? '').toUpperCase())}</b><span>${esc(words)}${progress}</span>${skip}</div>`;
+}
+// Stage NC3-2: the Hushwing Elder's cancel: one button for each enemy Strat waiting, by its order and its target (its card
+// is face down: you see only what it was aimed at).
+const TOKEN_WORD = { sapling: 'Sapling', militia: 'Militia' };
+function cancelStratPanel(s, c) {
+  const aimed = (t) => (!t || t.none ? 'no target' : t.warlord ? 'your Warlord' : t.area ? (s.lastBattle ? 'the Last Battle' : `lane ${t.space + 1}'s Location`) : s.players[t.who]?.row[t.space]?.name?.split(',')[0] ?? `lane ${t.space + 1}`);
+  const btns = c.options.map((o, i) => `<button type="button" class="btn small strat-opt" data-pick="pk:${esc(o.key)}" title="Sealed Strat ${i + 1}, aimed at ${esc(aimed(o.target))}">STRAT ${i + 1} · ${esc(aimed(o.target))}</button>`).join('');
+  return `<div class="pick-panel" data-region="pick-panel"><b>${esc((c.name ?? '').toUpperCase())}</b><span>choose an enemy Strat to do nothing</span>${btns}</div>`;
+}
+// Hone: each card in hand that can take it, with a button for each Level it can go to (the Level's stage named; gold
+// at its Prime). Hovering a button shows the card at that Level.
+function honePanel(s, c) {
+  const byUid = new Map();
+  for (const o of c.options) (byUid.get(o.uid) ?? byUid.set(o.uid, []).get(o.uid)).push(o);
+  const hand = s.players[HUMAN].hand;
+  const cells = [...byUid].map(([uid, opts]) => {
+    const card = hand.find((x) => x.uid === uid);
+    if (!card) return '';
+    const btns = opts.map((o) => {
+      const h = honedCard(card, o.level);
+      const st = h.stage === 'prime' ? '★ PRIME' : h.stage === 'rising' ? 'RISING' : 'WANING';
+      return `<button type="button" class="btn small hone-opt${h.stage === 'prime' ? ' prime' : ''}" data-pick="pk:${esc(o.key)}" title="${esc(`${h.name}: Level ${o.level}, cost ${h.cost}, ${h.attack}/${h.health}`)}">${o.level > card.level ? '▲' : '▼'} L${o.level} · ${st}</button>`;
+    }).join('');
+    return `<div class="hone-card"><div class="hone-face">${renderCard(card, { size: 'mini' })}</div><div class="hone-opts">${btns}</div></div>`;
+  }).join('');
+  const progress = c.count > 1 ? ` · card ${c.made + 1} of up to ${c.count}` : '';
+  const skip = c.optional ? `<button type="button" class="btn" data-act="pick-skip">${c.made ? 'Done' : 'Skip'}</button>` : '';
+  return `<div class="overlay hone-overlay" data-region="hone"><div class="dialog hone">
+    <div class="dialog-title">HONE ${c.amount ?? 1} · ${esc((c.name ?? '').toUpperCase())}${progress}</div>
+    <div class="muted">Choose a card in your hand and its new Level this Round: ${c.amount ?? 1} higher or lower. Its form, cost and stage follow the Level.</div>
+    <div class="hone-cards">${cells}</div>
+    ${skip ? `<div class="dialog-buttons">${skip}</div>` : ''}
+  </div></div>`;
 }
 
 // Stage U (rule 6, reading e): a Campaign reward in hand: a wax seal and ribbon, "Campaign reward · always kept"
@@ -312,6 +390,7 @@ export function render(s, ui) {
 
   ${mulligan(s, ui)}
   ${foresee(s, ui)}
+  ${choicePanel(s, ui)}
   ${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}
   <div id="fx-cards" aria-hidden="true"></div>
   <div id="fx" aria-hidden="true"></div>

@@ -41,8 +41,11 @@ test('the match totals match the log', () => {
     if (s.lastBattle) assert.ok(s.log.some((l) => l === `The Last Battle begins (${s.lastBattle.reason}).`) && st.lastBattle === s.lastBattle.startedRound);
     else assert.equal(st.lastBattle, null);
     // An arrival's Round is the Round its log line falls in.
+    // (Both players may complete the same Campaign: the k-th arrival of a name is its k-th log line.)
+    const seen = {};
     for (const a of st.arrivals) {
-      const i = s.log.findIndex((l) => l.startsWith(`${a.name}, a Campaign Creature, arrives`));
+      const k = (seen[a.name] = (seen[a.name] ?? 0) + 1);
+      const i = s.log.map((l, j) => (l.startsWith(`${a.name}, a Campaign Creature, arrives`) ? j : -1)).filter((j) => j >= 0)[k - 1];
       const dawn = s.log.slice(0, i).filter((l) => /^Round \d+ · Dawn\.$/.test(l)).at(-1);
       assert.equal(dawn, `Round ${a.round} · Dawn.`);
     }

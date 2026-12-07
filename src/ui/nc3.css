@@ -1,0 +1,75 @@
+/* Stage NC3-1 (docs/79): position and Levels. */
+
+/* A choice mid-effect: the plate under the board, and the creature that's moving. */
+.pick-panel { position: absolute; z-index: 60; left: 50%; top: 668px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: 1100px;
+  padding: 8px 18px; border-radius: 8px; background: linear-gradient(#2a1d10, #140d07); box-shadow: 0 0 0 1px #c99a4a, 0 6px 18px rgba(0,0,0,.6);
+  color: #f4e6c4; font-size: 16px; white-space: nowrap; }
+.pick-panel b { letter-spacing: 2px; color: #ffd98a; font-size: 14px; }
+.pick-panel span { overflow: hidden; text-overflow: ellipsis; }
+.slot-card.moving { outline: 2px solid #9fd8ff; outline-offset: 3px; box-shadow: 0 0 18px rgba(140,210,255,.6); }
+
+/* Hone: the chooser. */
+.dialog.hone { max-width: 1500px; }
+.hone-cards { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 12px; max-height: 620px; overflow: auto; }
+.hone-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hone-face { width: 150px; height: 210px; position: relative; }
+.hone-face > .card { transform: scale(.75); transform-origin: top left; }
+.hone-opts { display: flex; flex-direction: column; gap: 4px; }
+.hone-opt { min-width: 140px; }
+.hone-opt.prime { color: #1a0f08; background: linear-gradient(#ffe39a, #d9a446); box-shadow: 0 0 10px rgba(255,210,110,.55); }
+
+/* A Honed card in hand. */
+/* (Near the top of the card, under its gems, at the left edge: the bottom of a hand card is off the screen and the next card covers its right side.) */
+.honed-mark { position: absolute; z-index: 31; left: 8px; top: 40px; height: 18px; box-sizing: border-box; display: flex; align-items: center;
+  padding: 0 8px; border-radius: 9px; background: rgba(20,24,34,.92); box-shadow: 0 0 0 1px #9fc4ff; color: #d8e8ff; font-size: 10px; letter-spacing: 1.4px; white-space: nowrap; pointer-events: none; }
+.honed-mark.at-prime { background: linear-gradient(#3a2812, #1d130a); box-shadow: 0 0 0 1px #d9a446, 0 0 8px rgba(255,200,90,.5); color: #ffe8a6; }
+
+/* Ghazra's protection: a faint red shield arc over the lanes she covers, while you choose an attack's target. */
+.protect-arc { position: absolute; z-index: 4; height: 628px; pointer-events: none; border-radius: 50% 50% 14px 14px / 70px 70px 14px 14px;
+  background: linear-gradient(rgba(255,70,50,.16), rgba(255,70,50,.05) 60%, rgba(255,70,50,0)); box-shadow: inset 0 3px 0 rgba(255,110,90,.55), inset 0 0 26px rgba(255,80,60,.25);
+  animation: protect-in .35s ease-out both; }
+.protect-arc i { position: absolute; left: 50%; top: 8px; width: 22px; height: 26px; transform: translateX(-50%); opacity: .75;
+  background: rgba(255,120,100,.8); clip-path: path('M11 0 L22 4 V12 C22 19 17 23 11 26 C5 23 0 19 0 12 V4 Z'); }
+.protect-arc.flare { animation: protect-flare .6s ease-out; }
+@keyframes protect-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes protect-flare { 0% { filter: brightness(2.2); } 100% { filter: none; } }
+body.low-motion .protect-arc { animation: none; }
+
+/* Moves: dust behind a shove; a pull's root-tendril. */
+.fx.move-dust { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(rgba(200,170,120,.75), rgba(160,130,90,0) 70%); pointer-events: none; }
+.fx.pull-tendril { height: 14px; margin-top: -7px; transform-origin: 0 50%; pointer-events: none; }
+.fx.pull-tendril i { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #3d2a14, #6b4a22 40%, #4f7a2a 75%, #8fbf4a);
+  box-shadow: 0 0 10px rgba(120,190,70,.6), inset 0 -3px 0 rgba(0,0,0,.35); }
+
+/* Hone: the hand card flashes (gold at its Prime). */
+.hone-flash { position: absolute; inset: 0; z-index: 40; border-radius: 10px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(170,220,255,.55), rgba(120,180,255,0) 70%); box-shadow: 0 0 0 2px rgba(160,210,255,.8), 0 0 24px rgba(140,200,255,.7); }
+.hone-flash.prime { background: radial-gradient(ellipse at 50% 30%, rgba(255,230,150,.7), rgba(255,200,90,0) 70%); box-shadow: 0 0 0 2px #ffd77a, 0 0 30px rgba(255,210,110,.85); }
+
+/* Might counted double: a gold banner glow on the creature. */
+.slot-card.banner-glow { box-shadow: 0 0 0 2px #ffd77a, 0 0 26px rgba(255,200,90,.8); transition: box-shadow .25s; }
+.might-hex.doubled span { color: #ffd77a; }
+.might-hex.doubled::after { content: '×2'; position: absolute; right: -14px; top: -6px; font-size: 11px; font-weight: 700; color: #ffd77a; text-shadow: 0 0 4px #000; }
+
+/* The Renown cut: violet smoke falling out of the ribbon. */
+.fx.cut-smoke { width: 46px; height: 46px; border-radius: 50%; pointer-events: none; background: radial-gradient(rgba(150,90,210,.8), rgba(90,40,150,0) 70%); filter: blur(1px); }
+
+/* --- Stage NC3-2 (docs/82) ---------------------------------------------------------------------------------------- */
+/* Leaves for a Sapling's sprouting; shards of a shattered Strat; Dispel's unravelling threads; Close Ranks' shield wall. */
+.fx.leaf-bit { width: 14px; height: 9px; border-radius: 0 80% 0 80%; background: linear-gradient(135deg, #b5e07a, #4f8a2c); box-shadow: 0 0 6px rgba(150,220,110,.6); pointer-events: none; }
+.fx.strat-shard { width: 16px; height: 22px; clip-path: polygon(50% 0, 100% 40%, 70% 100%, 0 70%); background: linear-gradient(160deg, #e8b0a0, #8a1a1e 60%, #3a0a0c); box-shadow: 0 0 10px rgba(255,120,90,.7); pointer-events: none; }
+.fx.dispel-thread { width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(200,230,255,0), #e9f6ff 30%, #a8d4ff 70%, rgba(200,230,255,0)); box-shadow: 0 0 8px rgba(170,215,255,.9); pointer-events: none; }
+.fx.shield-wall { height: 26px; border-radius: 6px; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(220,200,140,.0) 0 4px, rgba(235,215,150,.55) 4px 26px, rgba(220,200,140,0) 26px 30px);
+  box-shadow: 0 0 16px rgba(255,220,140,.7), inset 0 0 8px rgba(255,245,210,.6); border: 1px solid rgba(255,235,180,.8); }
+.slot-card.shield-glow { box-shadow: 0 0 0 2px #f1dfa6, 0 0 24px rgba(240,215,150,.85); transition: box-shadow .25s; }
+/* Ketta: her Attack tab flares hotter with each Exhausted point; ember glow in the Last Battle; the Elder's mist. */
+.mk-flare { inset: auto 0 2px auto; width: 46px; height: 46px; z-index: 5; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,190,90,calc(.25 + var(--heat) * .15)), rgba(255,90,30,0) 70%); animation: ketta-flare 1.6s ease-in-out infinite; }
+@keyframes ketta-flare { 50% { transform: scale(1.15); opacity: .75; } }
+.mk-ember { inset: -4px; z-index: 4; pointer-events: none; border-radius: 12px; box-shadow: 0 0 18px rgba(255,120,40,.55), inset 0 -30px 30px -20px rgba(255,110,30,.35);
+  background: radial-gradient(2px 2px at 20% 80%, #ffb35c, transparent), radial-gradient(2px 2px at 70% 60%, #ff8a3a, transparent), radial-gradient(1.5px 1.5px at 45% 30%, #ffd08a, transparent);
+  animation: ember-rise 2.4s linear infinite; }
+@keyframes ember-rise { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 -40px, 0 -60px, 0 -30px; } }
+.mk-hush { inset: -10px; z-index: 3; pointer-events: none; border-radius: 16px; background: radial-gradient(ellipse at 50% 60%, rgba(200,215,235,.0) 40%, rgba(200,215,235,.28) 75%, transparent 90%); }
+body.low-motion .mk-flare, body.low-motion .mk-ember { animation: none; }
+.fx.hush-arc { width: 220px; height: 140px; border-radius: 50%; pointer-events: none; border-top: 14px solid rgba(215,225,240,.55); filter: blur(5px); box-shadow: 0 -8px 30px rgba(200,215,235,.35); }

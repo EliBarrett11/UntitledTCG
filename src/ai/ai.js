@@ -48,9 +48,13 @@ function evaluateNow(s, who) {
     v += p.hand.reduce((n, c) => n + (c.cardType === 'Item' ? 0.2 : c.cardType === 'Hidden' ? 0.45 : isCreature(c) ? 0.5 + 0.03 * c.level : 0.5), 0);
     // Stage P: a card Retained for its Prime next Round (Prime is public: every card's Prime is on its face).
     v += p.hand.reduce((n, c) => n + (c.retained && primeNext(s, c) ? PRIME_HOLD : 0), 0);
+    v += p.hand.reduce((n, c) => n + honedWorth(c), 0);
+    // (Stage NC3-1: the Loremaster's "next creature counts as at its Prime", while it's waiting.)
+    if (p.nextPrime === s.round) v += 0.8;
     v += p.gold * 0.3;
     if (s.market.soldOut?.by === w) v += 0.4;
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
+    v += shutValue(s, w);
     for (const { card } of creaturesOf(s, w)) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
       // (Stage BP1c: an On Defeat in any of its triggers, Mott's draw too, which is his second.)
@@ -140,8 +144,82 @@ export function batch2Value(s, w, card) {
     const mine = s.lastBattle ? lastBattleDominant(s) === w : !!l && dominantOf(s, l) === w;
     v += mine ? 0.9 : l || s.lastBattle ? 0.3 : 0;
   }
+  v += nc3Value(s, w, card);
   return v;
 }
+
+// Stage NC3-1: what position and Levels are worth beyond what the board shows. Nimble is a free step after each attack;
+// a hunter whose bonus is against a lone target (Sarrow) is worth more with a lone enemy to strike, so the AI pushes and
+// pulls to isolate one; Warlord protection is worth more the more enemy creatures it shuts out (legalActions already
+// refuses the blocked attacks); "can't move" pins whoever stands across.
+export const ISOLATE = 0.3;
+export const PROTECT_EACH = 0.25;
+export function nc3Value(s, w, card) {
+  let v = 0;
+  if (hasKw(card, 'nimble')) v += 0.3;
+  const foe = opponentOf(w);
+  const alone = (card.triggers ?? []).flatMap((t) => t.ops ?? []).filter((o) => o.op === 'attackBonus' && o.when === 'targetAlone').reduce((n, o) => Math.max(n, o.amount ?? 0), 0);
+  if (alone > 0) {
+    const lone = creaturesOf(s, foe).some(({ card: c, space }) => !isVeiled(c) && besideOf(s, foe, space, c).length === 0);
+    v += lone ? ISOLATE * alone : 0;
+  }
+  if (card.protectWarlord) {
+    const space = s.players[w].row.indexOf(card);
+    const covered = creaturesOf(s, foe).filter(({ space: f, card: c }) => Math.abs(f - space) <= card.protectWarlord + (c.width ?? 1) - 1).length;
+    v += 0.3 + covered * PROTECT_EACH;
+  }
+  if (card.rootsAcross) {
+    const space = s.players[w].row.indexOf(card);
+    if (space >= 0 && occupantAt(s, foe, space)) v += 0.2;
+  }
+  // Stage NC3-2: the Hushwing keeps enemy spells off the creatures beside it; Grimble makes Items cheaper; a token removed at
+  // Dusk (Militia) is worth only this Round's fight and Might; a creature without its abilities is judged as it stands.
+  if (card.hushBeside) {
+    const space = s.players[w].row.indexOf(card);
+    v += 0.2 + (space >= 0 ? besideOf(s, w, space, card).length * 0.25 : 0);
+  }
+  if (card.itemDiscount) v += 0.3 * card.itemDiscount;
+  if (card.duskRemove) v -= 0.5;
+  return v;
+}
+// Stage NC3-2 (Close Ranks): an enemy creature shut out of the Warlord can't earn Renown off it: worth a little for each.
+export const SHUT_EACH = 0.35;
+function shutValue(s, w) {
+  const shut = s.players[w].warlordShut ?? [];
+  if (!shut.length) return 0;
+  const foe = opponentOf(w);
+  return creaturesOf(s, foe).filter(({ card, space }) => shut.some((x) => !x.lanes || s.lastBattle || Array.from({ length: card.width ?? 1 }, (_, i) => space + i).some((l) => x.lanes.includes(l)))).length * SHUT_EACH;
+}
+
+// Stage NC3-1: its choice of space or card mid-effect (a push's side, a pull's target, a move, a Hone's Level): each option
+// tried on a copy and scored, the best kept. Its own picks only; the other player's are theirs.
+export function pickChoice(s, who) {
+  const ch = s.choices?.[0];
+  if (!ch || ch.type !== 'pick' || ch.who !== who) return null;
+  // (Stage NC3-2, the Hushwing Elder: which enemy Strat does nothing. The AI can't see a sealed Strat's card, only its
+  // target: it stops the one aimed at the most of its own, or else the oldest.)
+  if (ch.kind === 'cancelStrat') {
+    const aimed = (o) => {
+      const t = o.target;
+      if (!t || t.none || t.warlord || t.released) return t?.warlord ? 2 : 0.5;
+      const lanes = t.area ? [...new Set(creaturesOf(s, who).filter(({ space }) => locationKey(s, space) === locationKey(s, t.space)).map(({ card }) => card))] : [s.players[t.who].row[t.space]].filter(Boolean);
+      return lanes.reduce((n, c) => n + (t.who === who || t.area ? Math.max(0, c.attack) + c.currentHealth : 0), 0) + (t.area ? 1 : 0);
+    };
+    const best = [...ch.options].sort((a, b) => aimed(b) - aimed(a))[0];
+    return legalActions(s, who, 'pick').find((a) => a.key === best.key) ?? null;
+  }
+  let best = null;
+  let bestScore = -Infinity;
+  for (const a of legalActions(s, who, 'pick')) {
+    const score = evaluate(applyAction(s, a), who);
+    if (score > bestScore) { best = a; bestScore = score; }
+  }
+  return best;
+}
+// A Honed card at its Prime is worth holding at it (the summon gives the Prime's +1 Renown and its Prime lines); one Honed
+// away from its Prime is worth a little less.
+export const HONED_PRIME = 0.8;
+const honedWorth = (c) => (!c?.honed ? 0 : c.stage === 'prime' || c.countsAsPrime ? HONED_PRIME : -0.1);
 
 // Stage P: a creature whose Prime is next Round (the Round it would be summoned at its Prime if kept), and what
 // Retaining it for that is worth: about the Prime summon's +1 Renown and its +1/+1, less the delay.
@@ -261,9 +339,19 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
       if (!a) break;
       next = applyAction(next, a);
     }
+    // (Stage NC3-1: and its own picks of space or card, as it would make them.)
+    for (let k = 0; k < 4 && next.choices?.[0]?.who === who && next.choices[0].type === 'pick'; k++) {
+      const a = pickChoice(next, who);
+      if (!a) break;
+      next = applyAction(next, a);
+    }
     // If the other player could React, judge the move as if they let it happen.
     if (next.reactWindow && next.reactWindow.reactor !== who) next = applyAction(next, { type: 'decline', who: next.reactWindow.reactor });
-    const score = evaluate(next, who) + rng() * 0.05;
+    // (Stage NC3-2: the AI's view leaves the other player's sealed Strats out, so a Hushwing Elder's cancel can't be seen
+    // in the look-ahead; what it can see is how many are waiting: one stopped is worth about a card.)
+    const cancels = m.type === 'summon' && (s.players[who].hand.find((c) => c.uid === m.uid)?.triggers ?? []).some((t) => t.on === 'summon' && (t.ops ?? []).some((o) => o.op === 'cancelStrat'));
+    const stopBonus = cancels && real.strats.some((x) => x.owner !== who) ? 1.5 : 0;
+    const score = evaluate(next, who) + stopBonus + rng() * 0.05;
     if (score > bestScore) { best = m; bestScore = score; }
   }
   return best;
