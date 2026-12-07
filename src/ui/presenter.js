@@ -673,7 +673,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         case 'attack': {
           const a = prevCard(e.who, e.from);
           const foe = e.who === HUMAN ? AI : HUMAN;
-          const d = e.target.kind === 'creature' ? prevCard(foe, e.target.space) : null;
+          // (Stage NC3-3: a target the Grappling Hook pulled across earlier in the same action is found where it came from.)
+          const pulled = events.find((m) => m.type === 'moved' && m.who === foe && m.to === e.target.space && events.indexOf(m) < events.indexOf(e));
+          const d = e.target.kind === 'creature' ? prevCard(foe, e.target.space) ?? (pulled ? prevCard(foe, pulled.from) : null) : null;
           lastAttack = { who: e.who, from: e.from };
           const whose = foe === HUMAN ? 'your' : "the enemy's";
           B('attack', `${POSS[e.who]} ${a?.name ?? 'creature'} attacks ${whose} ${d ? d.name : 'Warlord'} for ${e.amount}${e.back ? `; it hits back for ${e.back}` : ''}.`, async (ctx) => {
@@ -843,8 +845,19 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             // (Stage B2: Smoke and Mirrors.)
             veil: 'Veiled',
             // (Stage B3: Sanctuary's Ward until Dusk.)
-            tempGuard: e.guard ? `${e.guard} until Dusk` : null }[o] ?? null);
+            tempGuard: e.guard ? `${e.guard} until Dusk` : null,
+            // (Stage NC3-3: Tamber's Conquest, for good.)
+            stats: `+${e.attack ?? 0}/+${e.health ?? 0}` }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
+          // (Stage NC3-3: Tamber's Conquest: a Dusk banner-gleam on him and on each creature the Warden boosts.)
+          if (cardByName(e.name)?.id === 'hillhold-captain') {
+            B('trigger', `${e.name} (Conquest): ${describeOp(e)}${e.targets.length > 1 ? ` to ${e.targets.length} creatures` : ''}.`, async (ctx) => {
+              const runs = [];
+              for (const t of e.targets) { runs.push(glowTokens(ctx, t.who, [t.space], 'banner-glow', 1100), ink(ctx, label(e.op), where(t.who, t.space), 'info')); }
+              await Promise.all(runs);
+            });
+            break;
+          }
           const where = (who, space) => (space == null ? (warlordEl(who) ? box(warlordEl(who)) : centre) : whereCell(who, space));
           const nT = e.targets.length;
           const sideT = e.targets.every((t) => t.who !== e.who) ? 'enemy creatures' : e.targets.every((t) => t.who === e.who) ? `${e.who === HUMAN ? 'your' : 'their'} creatures` : 'creatures';
@@ -1173,6 +1186,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         }
         case 'attackBonus': {
           if (e.space == null) break;
+          // (Stage NC3-3: the Deadeye's bonus against a Frozen target bursts in ice shards on it.)
+          if (e.frozenTarget) { B('trigger', `${e.name}: +${e.amount} damage on this attack (its target is Frozen).`, async (ctx) => { const at = where(e.frozenTarget.who, e.frozenTarget.space); await Promise.all([tag(ctx, `+${e.amount} DAMAGE`, where(e.who, e.space)), bits(ctx, at, 'ice-bit', 12, 'shatter')]); }); break; }
           B('trigger', `${e.name}: +${e.amount} damage on this attack.`, async (ctx) => { await tag(ctx, `+${e.amount} DAMAGE`, where(e.who, e.space)); });
           break;
         }
@@ -1763,6 +1778,103 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           });
           break;
         }
+        // --- Stage NC3-3 (docs/86): Release triggers, feeding, Shatter, Light Fingers, the Crown, the Letter, the Hook --------
+        // Ysra: a wave of light runs from the hand into her Attack; the Oracle's draw glints like a shell.
+        case 'releaseGain': {
+          B('trigger', `${e.name}: +${e.amount} Attack for good (${e.cards} card${e.cards === 1 ? '' : 's'} Released).`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([ribbon(ctx, e.who === HUMAN ? myHand : foeHand(), token(e.who, e.space), '#bfe8ff'), glowTokens(ctx, e.who, [e.space], 'release-glow', 900), ink(ctx, `+${e.amount} Attack`, at, 'info')]);
+          });
+          break;
+        }
+        case 'releaseDraw': {
+          B('trigger', `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'draw' : 'draws'} a card (the first Release this Round).`, async (ctx) => {
+            const from = where(e.who, e.space);
+            await Promise.all([bits(ctx, from, 'shell-glint', 8, 'puff'), tag(ctx, 'DRAW 1', from)]);
+          });
+          break;
+        }
+        // The Ravener: a violet pulse runs from each defeat to it, and its spine lights flare.
+        case 'ravenerFeeds': {
+          B('trigger', `${e.name} feeds: +${e.attack} Attack${e.health ? ` and +${e.health} Health` : ''}.`, async (ctx) => {
+            const from = where(e.from.who, e.from.space);
+            const to = where(e.who, e.space);
+            await Promise.all([tendril(ctx, from, to, 'pull-tendril violet-pulse'), ctx.wait(300).then(() => Promise.all([glowTokens(ctx, e.who, [e.space], 'spine-flare', 900), ink(ctx, `+${e.attack}${e.health ? `/+${e.health}` : ''}`, to, 'info')]))]);
+          });
+          break;
+        }
+        // Shatter: the React's freeze is set now and lands after the attack; the Adapt and Strat crack a Frozen creature.
+        case 'freezeAfterSet': {
+          B('react', `${e.name}: the attacker will be Frozen after this attack.`, async (ctx) => { await tag(ctx, 'FROZEN AFTER THE ATTACK', where(e.attacker.who, e.attacker.space)); });
+          break;
+        }
+        case 'frozen': {
+          if (!e.after) break;
+          B('trigger', `${e.by}: ${POSS[e.who]} attacker is Frozen.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([bits(ctx, at, 'ice-bit', 10, 'puff'), tag(ctx, 'FROZEN', at)]);
+          });
+          break;
+        }
+        case 'shattered': {
+          B('effect', `${e.by}: ${POSS[e.who]} Frozen ${e.name} shatters.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([bits(ctx, at, 'ice-bit', 14, 'shatter'), tag(ctx, 'SHATTERED', at)]);
+          }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([fxRun(ctx, 'card.shatter.adapt', { anchors: anchors({ src: at, dst: at }), els: { dst: token(e.who, e.space) }, targets: [{ box: at, el: token(e.who, e.space) }], tint: '#bfe8ff', hooks: {} }), bits(ctx, at, 'ice-bit', 14, 'shatter'), tag(ctx, 'SHATTERED', at)]);
+          });
+          break;
+        }
+        // Light Fingers: the Item slides out of the enemy's socket and into one of yours.
+        case 'itemTaken': {
+          B('effect', `${e.by}: ${NAME[e.who]} ${e.who === HUMAN ? 'take' : 'takes'} the ${e.name} (to lane ${e.to.space + 1}).`, async (ctx) => {
+            const from = where(e.from.who, e.from.space);
+            const to = where(e.to.who, e.to.space);
+            await Promise.all([socketFly(ctx, e.item, from, to), tag(ctx, 'STOLEN', to)]);
+          });
+          break;
+        }
+        // The Cursed Crown: its giver gains Renown when the crowned creature falls.
+        case 'crownFalls': {
+          B('trigger', `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} Renown.`, async (ctx) => {
+            const at = where(e.of, e.space);
+            await Promise.all([smoke(ctx, at, 0.8), ink(ctx, `+${e.amount} Renown`, at, 'info')]);
+          });
+          break;
+        }
+        // The Intercepted Letter: their cards turn face up (and back again at your next action).
+        case 'handSeen': {
+          if (e.who !== HUMAN) { B('effect', `${e.name}: they see your hand.`, async (ctx) => { await tag(ctx, 'YOUR HAND IS SEEN', { cx: myHand.cx, y: myHand.cy - 120 }); }); break; }
+          B('effect', `${e.name}: their hand is shown until your next action.`, async (ctx) => {
+            const chips = [...stage.querySelectorAll('.foe-peek')];
+            if (!settings().lowMotion) await Promise.all(chips.map((c, i) => ctx.anim(c, [{ transform: 'rotateY(90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 320, delay: i * 50, easing: 'ease-out' })));
+          });
+          break;
+        }
+        case 'handUnseen': break;
+        // The Grappling Hook: the hook flies from the holder to its target, then the rope draws it across.
+        case 'hookThrown': {
+          B('trigger', `${e.name}: ${POSS[e.who]} creature throws its hook.`, async (ctx) => {
+            await hookFly(ctx, where(e.who, e.from), where(e.target.who, e.target.space));
+          });
+          break;
+        }
+        case 'hookMissed': {
+          B('trigger', 'The hook finds no empty space to pull to.', async (ctx) => { await ink(ctx, 'no room to pull', where(e.target.who, e.target.space), 'info'); });
+          break;
+        }
+        // The Watchtower: the beacon flares at Dawn for the player who draws.
+        case 'watchtowerDraw': {
+          B('location', `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'draw' : 'draws'} ${e.amount} card${e.amount === 1 ? '' : 's'}.`, async (ctx) => {
+            const tile = q(`.loc[data-loc="${e.uid}"]`);
+            const at = tile ? box(tile) : centre;
+            const runs = [tag(ctx, `BEACON · DRAW ${e.amount}`, at)];
+            if (tile) runs.push(pulse(ctx, tile, '#ffcf70'), fxRun(ctx, 'card.the-watchtower.pulse', { anchors: anchors({ dst: at, src: at }), els: {}, hooks: {} }));
+            await Promise.all(runs);
+          });
+          break;
+        }
         case 'fizzled':
           // (Stage NC3-2: hushed by a Hushwing: a misty arc closes over the target first.)
           if (/Hushwing/.test(e.why ?? '')) { B('fizzle', `${e.what} fizzled: ${e.why}.`, async (ctx) => { await Promise.all([mistArc(ctx, focus), tag(ctx, 'HUSHED', focus)]); }); break; }
@@ -2130,13 +2242,34 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     return Promise.all(runs);
   }
   // A root-tendril from the puller's space to the pulled creature: it lashes out, holds, and drags back.
-  function tendril(ctx, from, to) {
+  function tendril(ctx, from, to, cls = 'pull-tendril') {
     const len = Math.hypot(to.cx - from.cx, to.cy - from.cy);
     const ang = (Math.atan2(to.cy - from.cy, to.cx - from.cx) * 180) / Math.PI;
-    const el = add('<i></i>', from.cx, from.cy, 'pull-tendril');
+    const el = add('<i></i>', from.cx, from.cy, cls);
     el.style.width = `${len.toFixed(0)}px`;
     el.style.transform = `rotate(${ang.toFixed(1)}deg)`;
     return ctx.anim(el, [{ clipPath: 'inset(0 100% 0 0)', opacity: 1 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.3 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.55 }, { clipPath: 'inset(0 0 0 100%)', opacity: 0.6 }], { duration: 900, easing: 'ease-in-out' }).then(() => el.remove());
+  }
+  // Stage NC3-3: an Item flying from one socket to another (Light Fingers).
+  function socketFly(ctx, id, from, to) {
+    const el = add(`<img src="assets/cards-v3/${esc(id)}.jpg" alt="" draggable="false">`, from.cx, from.y + 20, 'socket-fly');
+    const dx = to.cx - from.cx; const dy = to.y - from.y;
+    return ctx.anim(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.8)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: 0.2 }, { opacity: 1, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) scale(1.15)`, offset: 0.8 }, { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) scale(1)` }], { duration: settings().lowMotion ? 400 : 900, easing: 'cubic-bezier(.4,0,.3,1)' }).then(() => el.remove());
+  }
+  // Stage NC3-3: the Grappling Hook flies out on its rope, then the rope goes taut.
+  function hookFly(ctx, from, to) {
+    const dx = to.cx - from.cx; const dy = to.cy - from.cy;
+    const len = Math.hypot(dx, dy);
+    const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+    const rope = add('', from.cx, from.cy, 'hook-rope');
+    rope.style.width = `${len.toFixed(0)}px`;
+    rope.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+    const hook = add('', from.cx, from.cy, 'hook-head');
+    const low = settings().lowMotion;
+    return Promise.all([
+      ctx.anim(rope, [{ clipPath: 'inset(0 100% 0 0)', opacity: 1 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.45 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: low ? 400 : 900, easing: 'ease-out' }).then(() => rope.remove()),
+      ctx.anim(hook, [{ opacity: 1, transform: `translate(-50%,-50%) rotate(${ang.toFixed(0)}deg)` }, { opacity: 1, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) rotate(${(ang + 360).toFixed(0)}deg)`, offset: 0.45 }, { opacity: 1, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) rotate(${(ang + 360).toFixed(0)}deg)`, offset: 0.85 }, { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(0)}px), calc(-50% + ${dy.toFixed(0)}px)) rotate(${(ang + 360).toFixed(0)}deg)` }], { duration: low ? 400 : 900, easing: 'ease-out' }).then(() => hook.remove()),
+    ]);
   }
   // Hone: the card flashes in the hand and its Level ticks over; gold at its Prime. (The other player's hand: a glint
   // over its backs.)
@@ -2448,6 +2581,8 @@ function describeOp(e) {
     case 'tempGuard': return `a ${e.guard ?? 'guard'} until Dusk`;
     case 'stripGuard': return 'loses Shield and Ward until Dusk';
     case 'recall': return 'returned from the Released Pile';
+    // Stage NC3-3.
+    case 'stats': return `+${e.attack ?? n} Attack and +${e.health ?? n} Health for good`;
     default: return e.op;
   }
 }

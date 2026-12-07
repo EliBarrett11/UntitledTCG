@@ -16240,6 +16240,1028 @@
    "triggers": [
     "summon"
    ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-augur",
+   "name": "Tidemark Augur",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 3.75,
+   "budget": 4,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-augur",
+   "name": "Tidemark Augur",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 3.75,
+   "budget": 4,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-seer",
+   "name": "Tidemark Seer",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 1,
+   "value": 6.25,
+   "budget": 6,
+   "diff": 0.25,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ],
+    [
+     "each Release: +Attack",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-seer",
+   "name": "Tidemark Seer",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "value": 8.25,
+   "budget": 8,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 4,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ],
+    [
+     "each Release: +Attack",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-oracle",
+   "name": "Tidemark Oracle",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 3,
+   "health": 3,
+   "value": 12.25,
+   "budget": 12,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 5,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ],
+    [
+     "each Release: +Attack",
+     1.5
+    ],
+    [
+     "first Release: draw",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "tidemark-seer",
+   "form": "tidemark-oracle",
+   "name": "Tidemark Oracle",
+   "firstName": "Ysra",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 2,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 5,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "patient",
+     0.5
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On retain",
+     0.25
+    ],
+    [
+     "each Release: +Attack",
+     1.5
+    ],
+    [
+     "first Release: draw",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "patient",
+    "ward"
+   ],
+   "triggers": [
+    "retain"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-sentry",
+   "name": "Hillhold Sentry",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 3.75,
+   "budget": 4,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-sentry",
+   "name": "Hillhold Sentry",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 5.75,
+   "budget": 6,
+   "diff": -0.25,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-captain",
+   "name": "Hillhold Captain",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.5,
+   "budget": 6,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-captain",
+   "name": "Hillhold Captain",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 3,
+   "health": 5,
+   "value": 10.5,
+   "budget": 10,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-warden",
+   "name": "Hillhold Warden",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "value": 8.25,
+   "budget": 8,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "hillhold-captain",
+   "form": "hillhold-warden",
+   "name": "Hillhold Warden",
+   "firstName": "Tamber",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 3,
+   "health": 4,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On conquest",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "conquest"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-scout",
+   "name": "Rimeshot Scout",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "chill",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-scout",
+   "name": "Rimeshot Scout",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "chill",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-ranger",
+   "name": "Rimeshot Ranger",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.5,
+   "budget": 6,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "chill",
+     1
+    ],
+    [
+     "cleave",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill",
+    "cleave"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-ranger",
+   "name": "Rimeshot Ranger",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 3,
+   "value": 10.5,
+   "budget": 10,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "chill",
+     1
+    ],
+    [
+     "cleave",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill",
+    "cleave"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-deadeye",
+   "name": "Rimeshot Deadeye",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 2,
+   "health": 2,
+   "value": 8.38,
+   "budget": 8,
+   "diff": 0.38,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "chill",
+     1
+    ],
+    [
+     "cleave",
+     1.5
+    ],
+    [
+     "On attack",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill",
+    "cleave"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "rimeshot-ranger",
+   "form": "rimeshot-deadeye",
+   "name": "Rimeshot Deadeye",
+   "firstName": "Thalen",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 4,
+   "health": 2,
+   "value": 10.38,
+   "budget": 10,
+   "diff": 0.38,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "chill",
+     1
+    ],
+    [
+     "cleave",
+     1.5
+    ],
+    [
+     "On attack",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "chill",
+    "cleave"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener-spawn",
+   "name": "Ravener Spawn",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 3,
+   "health": 3,
+   "value": 6.75,
+   "budget": 7,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "feeds on defeats",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener-spawn",
+   "name": "Ravener Spawn",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 4,
+   "health": 4,
+   "value": 8.75,
+   "budget": 9,
+   "diff": -0.25,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "feeds on defeats",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener",
+   "name": "Ravener",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 4,
+   "health": 4,
+   "value": 9.5,
+   "budget": 9,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "feeds on defeats",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener",
+   "name": "Ravener",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 6,
+   "health": 6,
+   "value": 13.5,
+   "budget": 13,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     12
+    ],
+    [
+     "feeds on defeats",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener-matriarch",
+   "name": "Ravener Matriarch",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 5,
+   "health": 5,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     10
+    ],
+    [
+     "cleave",
+     1.5
+    ],
+    [
+     "feeds on defeats",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "cleave"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "ravener",
+   "form": "ravener-matriarch",
+   "name": "Ravener Matriarch",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 6,
+   "health": 6,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     12
+    ],
+    [
+     "cleave",
+     1.5
+    ],
+    [
+     "feeds on defeats",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "cleave"
+   ],
+   "triggers": []
   }
  ],
  "others": [
@@ -18136,6 +19158,154 @@
    "width": 2,
    "rounds": 4,
    "perCreature": 2,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "shatter",
+   "name": "Shatter",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "muster",
+   "name": "Muster",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1,
+     "budget": 1.5,
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 2,
+     "budget": 2,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0.5,
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "veterans-counsel",
+   "name": "Veteran's Counsel",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 2.81,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "light-fingers",
+   "name": "Light Fingers",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3.38,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "intercepted-letter",
+   "name": "Intercepted Letter",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 2.81,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "cursed-crown",
+   "name": "Cursed Crown",
+   "kind": "Held",
+   "price": 2,
+   "value": 2.8,
+   "budget": 3,
+   "diff": -0.2,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "grappling-hook",
+   "name": "Grappling Hook",
+   "kind": "Held",
+   "price": 1,
+   "value": 1.5,
+   "budget": 1.5,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-watchtower",
+   "name": "The Watchtower",
+   "width": 2,
+   "rounds": 4,
+   "perCreature": 0,
    "value": 4,
    "budget": 4,
    "diff": 0,

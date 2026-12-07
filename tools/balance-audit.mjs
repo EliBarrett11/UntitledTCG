@@ -26,6 +26,7 @@ const SCOPE_OF_TO = {
   eachOwn: 'side', eachOwnOther: 'side', eachEnemy: 'side',
   eachBeside: 'beside', besideChosen: 'beside',
   pickOwn: 'single',   // (stage NC3-1: one of your creatures, picked as it resolves)
+  otherEnemyInArea: 'location',   // (stage NC3-3: Shatter's Strat, each other enemy creature there)
 };
 const SCOPE_OF_SPEC = {
   enemy: 'single', own: 'single', attacked: 'single', attacker: 'single', enemyOrWarlord: 'single', otherEnemy: 'single', ownSpent: 'single', otherEnemyThere: 'single', acrossEnemy: 'single', attack: 'single',
@@ -33,6 +34,8 @@ const SCOPE_OF_SPEC = {
   honeable: 'single',
   pendingSpell: 'single', ownInAttackerLocation: 'single', placedLocation: 'single', countdownLocation: 'single',
   enemyLocation: 'location', ownLocation: 'location', ownSpentLocation: 'location', anyLocation: 'location',
+  // (Stage NC3-3.)
+  enemyFrozen: 'single', enemyFrozenLocation: 'location', attackedWithRoom: 'single', enemyHolding: 'single',
 };
 export function scopeOf(op, spec) {
   if (op.to) return SCOPE_OF_TO[op.to] ?? `unknown:${op.to}`;
@@ -110,6 +113,14 @@ export function opValue(op, spec, V, { held = false } = {}) {
     case 'shutWarlord': { const v = E.shutWarlord?.[op.area ? 'area' : 'all']; return v == null ? miss('effect: shutWarlord') : { vp: v, unpriced: [] }; }
     case 'cancelStrat': case 'cancelSpell': case 'redirect': case 'removeLocation': case 'extendLocation': case 'recoverExhaust':
       return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'extendLocation' || op.op === 'recoverExhaust' ? n : 1), unpriced: [] };
+    // Stage NC3-3 (docs/84 section 3): Shatter, Tamber, the Crown, the Hook, Light Fingers, the Letter.
+    // (Defeating a Frozen creature 4; each Frozen creature in a Location 4 too: not scaled by the Location.)
+    case 'destroy': return typeof E.destroy !== 'number' ? miss('effect: destroy') : { vp: E.destroy, unpriced: [] };
+    case 'freezeAfter': return typeof E.freeze !== 'number' ? miss('effect: freezeAfter') : { vp: E.freeze, unpriced: [] };
+    case 'stats': return scoped(E.attack == null || E.health == null ? null : E.attack * (op.attack ?? 0) + E.health * (op.health ?? 0), 'effect: stats');
+    case 'pullTarget': return E.pull == null || V.triggers.attack == null ? miss('effect: pullTarget') : { vp: E.pull * V.triggers.attack, unpriced: [] };
+    case 'takeItem': case 'seeHand': case 'defeatRenown':
+      return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'defeatRenown' ? n : 1), unpriced: [] };
     case 'returnHand': {
       if (spec === 'attacked' || /^own/.test(spec ?? '')) return { vp: E.returnHand?.own ?? 0, unpriced: E.returnHand?.own == null ? ['effect: returnHand (your own)'] : [] };
       const m = /^enemyUpTo(\d+)$/.exec(spec ?? '');
@@ -199,6 +210,13 @@ export function creatureLine(def, form, level, V) {
   if (entry.rootsAcross ?? form.rootsAcross) add("can't move across", S.rootsAcross == null ? { vp: 0, unpriced: ['standing: rootsAcross'] } : { vp: S.rootsAcross, unpriced: [] });
   // Stage NC3-2: Grimble's discount, Ketta's Exhaust Attack, the Hushwing's protection; Ketta's Last Battle line (x 0.5).
   for (const k of ['itemDiscount', 'exhaustAttack', 'hushBeside']) if (entry[k] ?? form[k]) add(k, S[k] == null ? { vp: 0, unpriced: [`standing: ${k}`] } : { vp: S[k], unpriced: [] });
+  // Stage NC3-3 (docs/84 section 3): Ysra's "each time you Release" lines (x 1.5) and the Ravener's feeding (x 0.75).
+  const relA = entry.releaseAttack ?? form.releaseAttack;
+  if (relA) add('each Release: +Attack', V.triggers.release == null ? { vp: 0, unpriced: ['trigger: release'] } : { vp: relA * V.effects.attack * V.triggers.release, unpriced: [] });
+  const relD = entry.releaseDraw ?? form.releaseDraw;
+  if (relD) add('first Release: draw', V.triggers.release == null ? { vp: 0, unpriced: ['trigger: release'] } : { vp: relD * V.effects.draw * V.triggers.release, unpriced: [] });
+  const feed = entry.feedOnDefeat ?? form.feedOnDefeat;
+  if (feed) add('feeds on defeats', V.triggers.feed == null ? { vp: 0, unpriced: ['trigger: feed'] } : { vp: ((feed.attack ?? 0) * V.effects.attack + (feed.health ?? 0) * V.effects.health) * V.triggers.feed, unpriced: [] });
   const lb = entry.lastBattle ?? form.lastBattle;
   if (lb) {
     const kv = Object.entries(lb.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
@@ -272,7 +290,8 @@ export function eventLine(def, V) {
 }
 export function itemLine(def, V) {
   const held = def.kind === 'Held';
-  const o = opsValue(def.ops, def.target, V, { held });
+  // (Stage NC3-3: an Item given to an enemy creature, the Cursed Crown: its minus counts at its size.)
+  const o = opsValue(def.ops, def.giveToEnemy ? 'enemy' : def.target, V, { held });
   const value = held ? o.vp * V.items.heldFactor : o.vp;
   const budget = V.items.perPrice * def.price;
   return { type: 'Item', id: def.id, name: def.name, kind: def.kind, price: def.price, value: r2(value), budget, diff: r2(value - budget), unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
@@ -287,8 +306,16 @@ export function orderLine(def, V) {
 // heal counts like Regrow. A Legendary's own Location (no Round count) has no budget.
 export function locationLine(def, V) {
   const L = V.locations;
-  const ops = (def.passive?.ops ?? []).map((o) => (o.op === 'dawnHeal' ? { op: 'keyword', keyword: 'regrow', amount: o.amount } : o));
+  // (Stage NC3-3: "the player who dominated it draws at Dawn" counts per Round, not per creature: 2 x 0.5 a Round.)
+  const perRound = (def.passive?.ops ?? []).filter((o) => o.op === 'dominatedDraw');
+  const ops = (def.passive?.ops ?? []).filter((o) => o.op !== 'dominatedDraw').map((o) => (o.op === 'dawnHeal' ? { op: 'keyword', keyword: 'regrow', amount: o.amount } : o));
   const o = opsValue(ops, null, V);
+  if (perRound.length && def.rounds != null) {
+    const D = V.effects.dominatedDraw;
+    if (typeof D !== 'number') o.unpriced.push('effect: dominatedDraw');
+    const vp = perRound.reduce((n, x) => n + (D ?? 0) * (x.amount ?? 1), 0) * L.perCreatureRound * def.rounds;
+    return { type: 'Location', id: def.id, name: def.name, width: def.width, rounds: def.rounds, perCreature: r2(o.vp), value: r2(vp + o.vp * L.perCreatureRound * (def.width / 2) * def.rounds), budget: L.budget, diff: r2(vp + o.vp * L.perCreatureRound * (def.width / 2) * def.rounds - L.budget), unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
+  }
   const per = o.vp;
   if (def.rounds == null) return { type: 'Location', id: def.id, name: def.name, width: def.width, rounds: null, perCreature: r2(per), value: null, budget: null, diff: null, unpriced: [...new Set(o.unpriced)], partial: o.unpriced.length > 0 };
   const value = per * L.perCreatureRound * (def.width / 2) * def.rounds;

@@ -107,6 +107,7 @@ const shortPassive = (card) => {
   if (o.op === 'attack') return `${signed(o.amount)} Attack`;
   if (o.op === 'health') return `${signed(o.amount)} Health`;
   if (o.op === 'dawnHeal') return `Dawn: heal ${o.amount}`;
+  if (o.op === 'dominatedDraw') return `Dawn: its dominator draws ${o.amount ?? 1}`;   // (Stage NC3-3: The Watchtower)
   return defText(card);
 };
 

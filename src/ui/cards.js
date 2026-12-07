@@ -436,7 +436,12 @@ function miniLine(c) {
   switch (c.cardType) {
     case 'Action': return `<div class="cv-rule nowrap" data-z="text">${Object.entries(c.modes).map(([m, x]) => `<span class="cv-mini-mode" style="color:${MODE_COL[m]}">${m.toUpperCase()}</span> <span class="en-word">${x.cost}</span>`).join(' · ')}</div>`;
     case 'Event': return RULE(`<b>Release ${c.release}</b> · ${esc(defText(c))}`);
-    case 'Item': return RULE(`${c.kind === 'Held' ? '<b>Held</b> · ' : ''}${triggerHtml(defText(c))}`);
+    case 'Item': {
+      // (Stage NC3-3: a line too long for the Mini card (the Cursed Crown's) keeps its first sentence; the full card has it all.)
+      const t = defText(c);
+      const line = t.length > 90 ? t.slice(0, t.search(/\.\s/) + 1) || t : t;
+      return RULE(`${c.kind === 'Held' ? '<b>Held</b> · ' : ''}${triggerHtml(line)}`);
+    }
     case 'Location': return RULE(esc(defText(c)));
     case 'Campaign': return RULE(`<b>Quest</b> · ${esc(c.quest.text)}`);
     default: return '';

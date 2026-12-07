@@ -19,7 +19,12 @@ import { viewFor } from '../engine/view.js';
 export function hiddenView(s, who) {
   const v = viewFor(s, who);
   const own = { ...v.players[who], drawPile: s.players[who].drawPile };
-  return { ...v, rng: s.rng, players: { ...v.players, [who]: own }, log: [], events: [], strats: v.strats.filter((x) => x.owner === who) };
+  // (Stage NC3-3, the Intercepted Letter: the other player's hand as the AI saw it, while the look lasts, if they haven't
+  // drawn or played since (the same number of cards): only what the state records, never more.)
+  const foe = opponentOf(who);
+  const seen = own.peek?.cards;
+  const fp = seen && seen.length === v.players[foe].hand.length ? { ...v.players[foe], hand: structuredClone(seen) } : v.players[foe];
+  return { ...v, rng: s.rng, players: { ...v.players, [who]: own, [foe]: fp }, log: [], events: [], strats: v.strats.filter((x) => x.owner === who) };
 }
 
 // A sealed Strat changes nothing yet, so a state with the AI's own pending Strats is judged partly as if they had
@@ -49,6 +54,8 @@ function evaluateNow(s, who) {
     // Stage P: a card Retained for its Prime next Round (Prime is public: every card's Prime is on its face).
     v += p.hand.reduce((n, c) => n + (c.retained && primeNext(s, c) ? PRIME_HOLD : 0), 0);
     v += p.hand.reduce((n, c) => n + honedWorth(c), 0);
+    // (Stage NC3-3: a Patient card Retained for its On Retain (Ysra) costs no draw: kept for that.)
+    v += p.hand.reduce((n, c) => n + (c.retained && retainsFree(c) ? RETAIN_FREE : 0), 0);
     // (Stage NC3-1: the Loremaster's "next creature counts as at its Prime", while it's waiting.)
     if (p.nextPrime === s.round) v += 0.8;
     v += p.gold * 0.3;
@@ -64,6 +71,10 @@ function evaluateNow(s, who) {
       // Stage N2: a Frozen creature misses next Round: it can't attack, and being Spent, it can't hit back. The
       // look-ahead sees an attacker Frozen by a Chill creature, so attacking one costs that Round in the score.
       if (card.frozen) v -= FROZEN_COST + Math.max(0, card.attack) * 0.35;
+      // Stage NC3-3: a Cursed Crown on an enemy creature pays its giver Renown when it falls: worth more the nearer it is to
+      // falling (a hurt or fragile creature), counted for the giver.
+      const crown = (card.held?.ops ?? []).find((o) => o.op === 'defeatRenown');
+      if (crown && card.held.givenBy && card.held.givenBy !== w) v -= crownWorth(card, crown.amount);
     }
     // Stage B1: against an enemy with Cleave, creatures side by side take its splash: keep them spread out.
     if (cleaveAgainst(s, w)) for (const { card, space } of creaturesOf(s, w)) v -= besideOf(s, w, space, card).filter((o) => o.space > space).length * CLEAVE_CROWD;
@@ -74,6 +85,9 @@ function evaluateNow(s, who) {
     const d = dominantOf(s, l);
     // (Stage R: Renown by the Location's width; a Legendary's own Location has no countdown: valued as 2 more Dusks.)
     if (d) dom += (d === who ? 1 : -1) * dominanceRenown(l.width) * (l.roundsLeft ?? 2) * 1.6 * 0.8;
+    // (Stage NC3-3, The Watchtower: holding it draws a card at each Dawn: worth about a card a Round, while it lasts.
+    // Not one placed this Round: it doesn't draw for that Dusk.)
+    if (d && (l.passive?.ops ?? []).some((o) => o.op === 'dominatedDraw')) dom += (d === who ? 1 : -1) * WATCH_DRAW * Math.max(0, (l.roundsLeft ?? 1) - (l.placedRound === s.round ? 1 : 0));
   }
   if (s.lastBattle) {
     const d = lastBattleDominant(s);
@@ -81,8 +95,17 @@ function evaluateNow(s, who) {
   }
   const me = s.players[who];
   // Energy left this Round is worth something on either player's turn (a React or a Strat spends it too).
+  // (Stage NC3-3: a crown counted against its holder's side is the giver's gain.)
   return side(who) - side(foe) + dom + (s.phase === 'battle' ? me.baseEnergy * 0.3 : 0) - me.exhaust.length * 0.6;
 }
+
+// Stage NC3-3: what the new set's standing values are worth beyond the board.
+export const RETAIN_FREE = 1;   // (a card kept through Dusk with no draw lost is about a card gained)
+export const WATCH_DRAW = 0.6;
+export const SEEN_REACT = 0.5;
+const retainsFree = (c) => !!c?.keywords?.patient && (c.triggers ?? [c.trigger]).some((t) => t?.on === 'retain');
+// The chance a crowned creature falls soon: higher the less Health it has left.
+const crownWorth = (card, amount) => amount * 1.6 * Math.min(0.8, Math.max(0.2, 1.5 / Math.max(1, card.currentHealth)));
 
 // Stage N2: what being Frozen costs a creature, beyond its Attack's share (about a Round of being Ready).
 export const FROZEN_COST = 0.6;
@@ -103,6 +126,10 @@ export function newAbilitiesValue(card) {
   if (has('tinker')) v += 0.4;
   if (has('frenzy') && card.currentHealth >= card.health) v += 0.3;
   v += (card.triggers ?? []).filter((t) => ONGOING.has(t.on) && !(t.prime && !card.primeSummon)).length * 0.5;
+  // Stage NC3-3: Ysra grows with each Release (and the Oracle draws); the Ravener feeds on defeats near it; the Hook pulls.
+  if (card.releaseAttack) v += 0.3 * card.releaseAttack + (card.releaseDraw ? 0.4 : 0);
+  if (card.feedOnDefeat) v += 0.3 * ((card.feedOnDefeat.attack ?? 0) + (card.feedOnDefeat.health ?? 0));
+  if ((card.held?.ops ?? []).some((o) => o.op === 'pullTarget')) v += 0.3;
   return v;
 }
 
@@ -298,6 +325,9 @@ export function candidates(s, who) {
   // with Energy to spare.
   const retains = legalActions(s, who, 'retain');
   const forPrime = retains.filter((a) => primeNext(s, byUid[a.uid])).sort((a, b) => worth(byUid[b.uid]) - worth(byUid[a.uid]))[0];
+  // (Stage NC3-3: a Patient card with an On Retain (Ysra) is Retained for it: it costs no draw.)
+  const forTrigger = retains.find((a) => retainsFree(byUid[a.uid]));
+  if (forTrigger && forTrigger !== forPrime) out.push(forTrigger);
   if (forPrime) out.push(forPrime);
   else if (retains.length && p.baseEnergy > 1) out.push([...retains].sort((a, b) => worth(byUid[b.uid]) - worth(byUid[a.uid]))[0]);
   return out;
@@ -346,12 +376,20 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
       next = applyAction(next, a);
     }
     // If the other player could React, judge the move as if they let it happen.
-    if (next.reactWindow && next.reactWindow.reactor !== who) next = applyAction(next, { type: 'decline', who: next.reactWindow.reactor });
+    // (Stage NC3-3: unless the hand it saw with the Intercepted Letter holds a React they can pay for: then the move is
+    // riskier by a little. Only what the state records: the look's cards, and their Energy.)
+    let risk = 0;
+    if (next.reactWindow && next.reactWindow.reactor !== who) {
+      const r = next.reactWindow.reactor;
+      const seen = s.players[who].peek?.cards ?? [];
+      if (seen.some((c) => c.cardType === 'Action' && c.modes?.react && c.modes.react.cost <= next.players[r].baseEnergy)) risk = SEEN_REACT;
+      next = applyAction(next, { type: 'decline', who: r });
+    }
     // (Stage NC3-2: the AI's view leaves the other player's sealed Strats out, so a Hushwing Elder's cancel can't be seen
     // in the look-ahead; what it can see is how many are waiting: one stopped is worth about a card.)
     const cancels = m.type === 'summon' && (s.players[who].hand.find((c) => c.uid === m.uid)?.triggers ?? []).some((t) => t.on === 'summon' && (t.ops ?? []).some((o) => o.op === 'cancelStrat'));
     const stopBonus = cancels && real.strats.some((x) => x.owner !== who) ? 1.5 : 0;
-    const score = evaluate(next, who) + stopBonus + rng() * 0.05;
+    const score = evaluate(next, who) + stopBonus - risk + rng() * 0.05;
     if (score > bestScore) { best = m; bestScore = score; }
   }
   return best;

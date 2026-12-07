@@ -56,7 +56,9 @@ export function chronicleOf(prev, next, events = [], actor = null) {
       case 'attack': {
         const a = prev.players[e.who].row[e.from];
         const foeSide = e.who === HUMAN ? Object.keys(prev.players).find((w) => w !== HUMAN) : HUMAN;
-        const d = e.target?.kind === 'creature' ? prev.players[foeSide].row[e.target.space] : null;
+        // (Stage NC3-3: a creature the Grappling Hook pulled into place is found where it stood before.)
+        const pulled = events.find((m) => m.type === 'moved' && m.who === foeSide && m.to === e.target?.space && events.indexOf(m) < events.indexOf(e));
+        const d = e.target?.kind === 'creature' ? prev.players[foeSide].row[e.target.space] ?? (pulled ? prev.players[foeSide].row[pulled.from] : null) : null;
         const to = d ? `${e.who === HUMAN ? `${foe()}’s` : 'your'} ${short(d.name)}` : `${e.who === HUMAN ? `${foe()}’s` : 'your'} Warlord`;
         add({ side: e.who, icon: 'attack', text: `${poss(e.who)} ${short(a?.name ?? 'creature')} attacks ${to}: ${e.amount} damage`, card: a, marks: [ref(a?.uid), d ? ref(d.uid) : lord(foeSide)], lead: true });
         break;

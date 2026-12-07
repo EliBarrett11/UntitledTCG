@@ -93,6 +93,12 @@ const SCENES = [
   { name: 'cl1-board', query: '?seed=10&scene=cl1-board&pace=100000', need: '.cv-socket' },
   { name: 'cl1-socket-hover', query: '?seed=10&scene=cl1-board&pace=100000', need: '.cv-socket', steps: async (p) => { await p.hover('.slot-card .cv-socket'); await p.waitForTimeout(400); }, preview: true },
   { name: 'nc3b-barrow', query: '?seed=10&scene=nc3b-barrow&pace=100000', need: '.kw-lost', only: [1366] },
+  // Stage NC3-3 (docs/86): the new cards in hand, the board (Watchtower, Crown in an enemy socket, seen hand), Hook, Shatter.
+  { name: 'nc3c-hand', query: '?seed=10&scene=nc3c-hand&pace=100000', need: '.hand-card' },
+  { name: 'nc3c-hand-hover', query: '?seed=10&scene=nc3c-hand&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', 0); }, preview: true },
+  { name: 'nc3c-board', query: '?seed=10&scene=nc3c-board&pace=100000', need: '.foe-peek' },
+  { name: 'nc3c-hook', query: '?seed=10&scene=nc3c-hook&pace=100000', need: '.cv-socket' },
+  { name: 'nc3c-shatter', query: '?seed=10&scene=nc3c-shatter&pace=100000', need: '.loc .loc-art' },
   { name: 'v5-turn-you', query: '?seed=10&scene=mid&pace=100000', need: '[data-region="turn-plaque"][data-whose="you"]' },
   { name: 'v5-turn-enemy', query: '?seed=10&scene=enemy&pace=100000', need: '[data-region="turn-plaque"][data-whose="them"]' },
   { name: 'v5-announce', query: '?seed=10&scene=mid&autoplay=1&pace=600&speed=slow&lowmotion=1', steps: async (p) => { await p.waitForSelector('[data-region="announce"]:not(.out)', { timeout: 90000 }); await p.waitForTimeout(150); }, need: '[data-region="announce"]' },

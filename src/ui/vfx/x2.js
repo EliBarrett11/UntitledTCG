@@ -1198,5 +1198,54 @@ function cardSignatures() {
     { at: 0, op: 'burst', tex: 'vfx-fog-bank', on: 'dst', n: 3, area: 'wide', speed: [10, 30], spread: 360, life: [900, 1200], size: [240, 320], scaleEnd: 1.3, alpha: 0.45, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#8aa0a8', tintK: 0.6 },
     { at: 80, op: 'burst', tex: 'vfx-ghostlight-flames', on: 'dst', n: 6, area: 'wide', speed: [10, 50], angle: 'up', spread: 60, life: [700, 1000], size: [40, 70], alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps') },
     { at: 0, op: 'light', on: 'dst', col: '#a8d0c8', radius: 500, peak: 0.35, attack: 200, hold: 300, decay: 400 }]);
+  // Stage NC3-3 (docs/86): each new card's own signatures.
+  // Shatter: the Frozen creature cracks, then bursts into shards (the Strat across the Location); the React's cold
+  // gathers on the attacker.
+  const ICE = '#bfe8ff';
+  const crack = (at, on = 'dst') => [
+    { at, op: 'sprite', tex: 'vfx-crack', on, size: 200, scale: [0.6, 1.05], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-cells'), tint: ICE, tintK: 0.6 },
+    { at: at + 260, op: 'burst', tex: 'vfx-ice-shards', on, n: 16, speed: [160, 420], spread: 360, life: [450, 750], size: [18, 34], gravity: 300, spin: [-400, 400], alpha: 1, ...burn(0.4, 'vfx-noise-cells'), tint: ICE, tintK: 0.4 },
+    { at: at + 260, op: 'light', on, col: ICE, radius: 300, peak: 0.5, attack: 40, hold: 120, decay: 400 },
+    { at: at + 260, op: 'shake', weight: 'medium' }];
+  add('shatter', 'react', [{ at: 0, op: 'sprite', tex: 'vfx-frost-crust', on: 'dst', size: 220, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), tint: ICE, tintK: 0.5 }, { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('shatter', 'adapt', [...cast('water', { dur: 200, ring: null }), ...crack(200), { at: 460, op: 'call', fn: 'land' }]);
+  add('shatter', 'strat', [...cast('water', { dur: 300, ring: null }), ...crack(300, 'span'), { at: 560, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Muster: a war banner and the dust of marching feet.
+  const march = (at, on = 'dst') => [
+    { ...BANNER(on, { size: 160 }), at },
+    { at: at + 60, op: 'burst', tex: 'vfx-dust-burst', on, n: 5, speed: [30, 120], spread: 160, life: [600, 900], size: [140, 200], scaleEnd: 1.3, alpha: 0.55, ...burn(0.3, 'vfx-noise-wisps') }];
+  add('muster', 'react', [...march(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('muster', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...march(200, 'src'), { at: 320, op: 'call', fn: 'land' }]);
+  add('muster', 'strat', [...cast('steel', { dur: 300, ring: null }), ...march(300, 'src'), { at: 420, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Veteran's Counsel: an old soldier's steel catches the light (Favour: the omen of what's to come).
+  ev('veterans-counsel', [
+    { at: 0, op: 'sprite', tex: 'vfx-slash-crescent', on: 'card', size: 220, rot: -20, scale: [0.6, 1.05], curve: 'out', life: 500, alpha: 0.9, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.4) },
+    { at: 0, op: 'light', on: 'card', col: '#f1dfa6', radius: 320, peak: 0.4, attack: 80, hold: 200, decay: 500 }], 'steel',
+  [{ at: 160, op: 'burst', tex: 'vfx-rune-glyphs', on: 'card', n: 10, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: GOLD, tintK: 0.7 }]);
+  // Light Fingers: a flick of smoke and a glint of coin (Favour: the purse).
+  ev('light-fingers', [
+    { at: 0, op: 'burst', tex: 'vfx-smoke-puffs', on: 'card', n: 6, area: 'card', speed: [30, 100], spread: 360, life: [600, 900], size: [80, 130], scaleEnd: 1.4, alpha: 0.6, ...burn(0.4, 'vfx-noise-wisps') },
+    { at: 80, op: 'burst', tex: 'vfx-sparks', on: 'card', n: 8, area: 'card', speed: [60, 200], spread: 360, life: [300, 500], size: [10, 18], alpha: 1, tint: GOLD, tintK: 0.6 }], 'shadow',
+  [{ at: 160, op: 'burst', tex: 'vfx-coins', on: 'card', n: 8, area: 'card', speed: [60, 180], angle: 'up', spread: 70, life: [600, 900], size: [20, 30], gravity: 500, alpha: 1 }]);
+  // The Intercepted Letter: the seal breaks and ink spills (Favour: the reading of it).
+  ev('intercepted-letter', [
+    { at: 0, op: 'sprite', tex: 'vfx-wax-seal', on: 'card', size: 160, scale: [1, 1.2], curve: 'out', life: 500, alpha: 1, ...burn(0.4, 'vfx-noise-cells') },
+    { at: 120, op: 'burst', tex: 'vfx-ink-splashes', on: 'card', n: 6, area: 'card', speed: [40, 140], spread: 360, life: [500, 800], size: [40, 70], alpha: 0.9, ...burn(0.4, 'vfx-noise-cells') }], 'shadow',
+  [{ at: 160, op: 'burst', tex: 'vfx-rune-glyphs', on: 'card', n: 10, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: '#bfe8ff', tintK: 0.7 }]);
+  // The Cursed Crown: purple smoke rings the socket of the creature it's given to.
+  bought('cursed-crown', 'vfx-smoke-puffs', 'shadow');
+  held('cursed-crown', on1([
+    { at: 0, op: 'burst', tex: 'vfx-smoke-puffs', on: 'dst', n: 10, speed: [30, 90], spread: 360, life: [800, 1100], size: [70, 120], scaleEnd: 1.5, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#8a4ac8', tintK: 0.85 },
+    { at: 60, op: 'light', on: 'dst', col: '#a070e0', radius: 260, peak: 0.4, attack: 80, hold: 200, decay: 500 }]));
+  // The Grappling Hook: the hook and its rope.
+  bought('grappling-hook', 'vfx-rope-hook', 'steel');
+  held('grappling-hook', on1([{ at: 0, op: 'sprite', tex: 'vfx-rope-hook', on: 'dst', size: 160, scale: [0.6, 1.05], curve: 'out', life: 600, alpha: 1, ...burn(0.3, 'vfx-noise-cells') }]));
+  // The Watchtower: the beacon flares on the tower.
+  placed('the-watchtower', [
+    { at: 0, op: 'burst', tex: 'vfx-fire-tongues', on: 'dst', n: 6, area: 'wide', speed: [30, 120], angle: 'up', spread: 40, life: [600, 900], size: [60, 100], alpha: 0.9, ...burn(0.4, 'vfx-noise-embers', { flow: 0.3 }), ...P('fire', 0.4) },
+    { at: 0, op: 'light', on: 'dst', col: '#ffcf70', radius: 500, peak: 0.45, attack: 120, hold: 300, decay: 400 }]);
+  add('the-watchtower', 'pulse', [
+    { at: 0, op: 'sprite', tex: 'vfx-light-flare', on: 'dst', size: 340, scale: [0.4, 1.1], curve: 'out', life: 700, alpha: 0.95, ...burn(0.4, 'vfx-noise-wisps'), ...P('fire', 0.5) },
+    { at: 0, op: 'light', on: 'dst', col: '#ffcf70', radius: 500, peak: 0.55, attack: 80, hold: 300, decay: 500 }], { duration: 900, budget: 'location' });
   return S;
 }

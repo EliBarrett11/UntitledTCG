@@ -70,7 +70,9 @@ export function enemyBand(s, ui) {
   const n = p.hand.length;
   // (Stage U, reading e: their Campaign reward is face up: shown beside the backs, with its seal; hover for the card.)
   const rewards = p.hand.filter((c) => c.reward);
-  const backs = Array.from({ length: Math.min(n - rewards.length, 8) }, () => '<i></i>').join('') +
+  // (Stage NC3-3: after an Intercepted Letter, their hand as it was then is shown face up until your next action.)
+  const peek = s.players[HUMAN]?.peek?.cards;
+  const backs = peek ? peek.map((c) => `<span class="foe-reward foe-peek" data-hover="foe-peek" data-uid="${esc(c.uid)}" title="${esc(`${c.name}: seen in their hand`)}">${chipFor(c, 30)}</span>`).join('') : Array.from({ length: Math.min(n - rewards.length, 8) }, () => '<i></i>').join('') +
     rewards.map((c) => `<span class="foe-reward" data-hover="foe-reward" data-uid="${esc(c.uid)}" title="${esc(`${c.name}: their Campaign reward, face up`)}">${chipFor(c, 30)}</span>`).join('');
   return `<div class="hud band them${active(s, AI) ? ' active' : ''}${ui.react ? ' reacting' : ''}" data-region="topbar">
     <div class="hc hc-warlord warlord warlord-enemy${pick ? ' target' : ''}" ${pick ? `data-pick="${esc(pick)}"` : ''} data-region="warlord-${AI}" data-codex="term" data-term="warlord">

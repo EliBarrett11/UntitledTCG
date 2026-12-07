@@ -21,7 +21,7 @@ const SIZES = [[1920, 1080], [1366, 768], [1280, 720]];
 const SEED = Number(process.argv[2] ?? 11);
 const MAX_CLICKS = 4000;
 // Stage NC3-2 (docs/82, a lean run): NEW_CARDS=1 gives both players a saved deck with every card of New Cards Batch 3,
-// set 2 (two copies where allowed, the rest from the first deck), chosen for the match, and runs once, at 1366×768.
+// the newest set (set 3 since NC3-3, docs/86; two copies where allowed, the rest from the first deck), chosen for the match, and runs once, at 1366×768.
 const NEW_CARDS = process.env.NEW_CARDS === '1';
 let newDeck = null;
 if (NEW_CARDS) {
@@ -29,7 +29,7 @@ if (NEW_CARDS) {
   const { CARDS, DECKS } = await import('../src/data/cards.js');
   defineCards(CARDS);
   const D = await import('../src/engine/decks.js');
-  const NEW = ['bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing', 'close-ranks', 'dispel', 'raze', 'call-the-militia', 'stand-fast', 'brewmasters-stout', 'heirloom-blade', 'the-barrow-mounds'];
+  const NEW = ['tidemark-seer', 'hillhold-captain', 'rimeshot-ranger', 'ravener', 'shatter', 'muster', 'veterans-counsel', 'light-fingers', 'intercepted-letter', 'cursed-crown', 'grappling-hook', 'the-watchtower'];
   const add = NEW.flatMap((id) => Array(Math.min(2, D.maxCopiesOf(id))).fill(id));
   const list = D.idsToList([...D.listToIds(DECKS.first.cards).slice(0, 40 - add.length), ...add]);
   if (!D.isLegal(list)) throw new Error(`the new-cards deck isn't legal: ${D.listIssues(list).join('; ')}`);
@@ -147,7 +147,12 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
     await page.mouse.click(p.x, p.y, { button: 'right' });
     await page.waitForTimeout(80);
     const open = await read();
-    if (open.codex !== 'open') throw new Error(`a right-click on ${sel} ${when} did not open the Codex`);
+    if (open.codex !== 'open') {
+      // (What was under the pointer, and a screenshot, for the report.)
+      const top = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')}` : 'nothing'; }, [p.x, p.y]);
+      await page.screenshot({ path: join(shotDir, `realinput-codex-${page.viewportSize().width}.png`) }).catch(() => {});
+      throw new Error(`a right-click on ${sel} ${when} did not open the Codex (under the pointer: ${top}; step ${before.step})`);
+    }
     if (open.menu !== before.menu) throw new Error(`the browser menu opened on a right-click on ${sel} ${when}`);
     if (open.step !== before.step || open.react !== before.react) throw new Error(`a right-click on ${sel} ${when} broke the choice in progress (${before.step} → ${open.step})`);
     await page.keyboard.press('Escape');
@@ -314,7 +319,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
   // (NEW_CARDS: how often each new card, and the tokens, came up in the match's log, and how often in your own lines.)
   if (NEW_CARDS) {
     const seen = await page.evaluate(() => {
-      const names = ['Bryony', 'Grimble', 'Ketta', 'Hushwing', 'Close Ranks', 'Dispel', 'Raze', 'Call the Militia', 'Stand Fast', "Brewmaster's Stout", 'Heirloom Blade', 'The Barrow Mounds', 'Sapling', 'Militia'];
+      const names = ['Ysra', 'Tamber', 'Thalen', 'Ravener', 'Deadeye', 'Shatter', 'Muster', "Veteran's Counsel", 'Light Fingers', 'Intercepted Letter', 'Cursed Crown', 'Grappling Hook', 'The Watchtower', 'Militia'];
       const lines = window.__match.state().log.map((l) => (typeof l === 'string' ? l : l.text ?? JSON.stringify(l)));
       return names.map((n) => `${n} ${lines.filter((l) => l.includes(n)).length} (yours ${lines.filter((l) => l.includes(n) && /^(You|Your)\b/.test(l)).length})`);
     });

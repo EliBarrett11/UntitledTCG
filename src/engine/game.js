@@ -1315,7 +1315,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
       }
       if (o.op === 'attackBonus' && ctx.pending?.type === 'attack' && attackCondition(s, ctx.pending, o.when)) {
         ctx.pending.bonus = (ctx.pending.bonus ?? 0) + n;
-        emit(s, 'attackBonus', { who: ctx.who, space: ctx.src?.space ?? null, amount: n, name: ctx.name });
+        emit(s, 'attackBonus', { who: ctx.who, space: ctx.src?.space ?? null, amount: n, name: ctx.name, ...(o.when === 'targetFrozen' && ctx.pending.target ? { frozenTarget: { who: ctx.pending.target.who, space: ctx.pending.target.space } } : {}) });
         log(s, `${ctx.name} deals +${n} damage with this attack.`);
       }
       continue;
@@ -1449,7 +1449,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
     // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
     if (o.op === 'destroy') continue;
     const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.guard ? { guard: o.guard } : {}) });
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.guard ? { guard: o.guard } : {}), ...(o.op === 'stats' ? { attack: o.attack ?? 0, health: o.health ?? 0 } : {}) });
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.
@@ -2565,6 +2565,9 @@ function duskAfterArrivals(s) {
     for (const { card, space } of creaturesOf(s, who)) if (card.duskRemove) removeToken(s, who, space, 'dusk');
   }
   syncBonuses(s);
+  // (Stage NC3-3 fix: a Health minus held back by the floor of 1 (Stormbreak Crags on a 1-Health creature) is given back
+  // as the "until Dusk" Health ends; a creature is never left above its Health by that.)
+  for (const { card } of allCreatures(s)) card.currentHealth = Math.min(card.currentHealth, card.health);
   // 6. Each player discards their hand, except Retained cards.
   for (const who of PLAYERS) {
     const p = s.players[who];

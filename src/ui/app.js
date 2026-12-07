@@ -999,6 +999,43 @@ export function startApp(params) {
       dispelled.silenced = { until: 'dusk', backup: { keywords: dispelled.keywords, hushBeside: dispelled.hushBeside }, kwWas: dispelled.keywords };
       dispelled.keywords = {}; delete dispelled.hushBeside;
     }),
+    // Stage NC3-3 (docs/86): the new cards in hand; Ysra, Tamber, Thalen and a Ravener on the board with The Watchtower, a
+    // Cursed Crown in an enemy socket and the enemy's hand seen through the Intercepted Letter; Thalen with the Grappling
+    // Hook and a target to pull; Frozen enemies in a Location with Shatter in hand.
+    'nc3c-hand': nc3b(({ me, them, L }) => {
+      me.hand = handOf('shatter', 'muster', 'veterans-counsel', 'light-fingers', 'intercepted-letter', 'cursed-crown', 'grappling-hook', 'the-watchtower', 'tidemark-seer', 'hillhold-captain');
+      me.row[2] = L('rimeshot-ranger', 4, 'nc3c-thalen');
+      them.row[4] = L('ravener', 4, 'nc3c-ravener');
+    }),
+    'nc3c-board': nc3b(({ me, them, L, loc }) => {
+      loc('the-watchtower', HUMAN, 2, 'nc3c-tower');
+      s.locations.at(-1).placedRound = s.round - 1;
+      me.row[0] = L('tidemark-seer', 5, 'nc3c-ysra');
+      me.row[2] = L('hillhold-captain', 5, 'nc3c-tamber');
+      me.row[3] = L('rimeshot-ranger', 6, 'nc3c-thalen', { held: cardAtRound('grappling-hook', s.round, 'nc3c-hook') });
+      me.row[6] = L('ravener', 6, 'nc3c-ravener');
+      them.row[2] = L('ironhide-brawler', 5, 'nc3c-gorran', { held: { ...cardAtRound('cursed-crown', s.round, 'nc3c-crown'), givenBy: HUMAN } });
+      them.row[3] = L('gloomfang-wolf', 3, 'nc3c-wolf', { width: 1, frozen: true });
+      them.row[5] = L('stonewatch-bulwark', 5, 'nc3c-hilde');
+      me.peek = { round: s.round, cards: structuredClone(them.hand), by: 'Intercepted Letter' };
+    }),
+    'nc3c-hook': nc3b(({ me, them, L }) => {
+      me.row[2] = L('rimeshot-ranger', 4, 'nc3c-thalen', { spent: false, held: cardAtRound('grappling-hook', s.round, 'nc3c-hook') });
+      them.row[5] = L('ironhide-brawler', 4, 'nc3c-gorran');
+      them.row[0] = L('gloomfang-wolf', 3, 'nc3c-wolf', { width: 1 });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3c-shatter': nc3b(({ me, them, L, loc }) => {
+      loc('the-hollow-hills', AI, 2, 'nc3c-hills');
+      me.row[1] = L('rimeshot-ranger', 5, 'nc3c-thalen');
+      them.row[2] = L('gloomfang-wolf', 3, 'nc3c-wolf', { width: 1, frozen: true });
+      them.row[3] = L('ironhide-brawler', 5, 'nc3c-gorran', { frozen: true });
+      them.row[5] = L('stonewatch-bulwark', 4, 'nc3c-hilde');
+      them.row[7] = L('cairn-revenant', 4, 'nc3c-cairn', { frozen: true });
+      me.hand = [...handOf('shatter', 'muster'), ...me.hand.filter((c) => c.cardType !== 'Action').slice(0, 3)];
+      me.baseEnergy = Math.max(me.baseEnergy, 6);
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action' && !(c.cardType === 'Event'));
+    }),
   });
 
   function apply(a) {
@@ -2290,6 +2327,7 @@ export function startApp(params) {
     // (Stage CL1: a held Item's socket on a board creature shows the Item card in full.)
     if (k === 'held') { const sc = el.closest('.slot-card'); const c = sc ? s.players[sc.dataset.who].row[Number(sc.dataset.space)] : null; return one(c?.held); }
     if (k === 'hand' || k === 'react') { const c = s.players[HUMAN].hand.find((x) => x.uid === uid); return c ? { card: c, opts: {}, strip: k === 'hand' } : null; }
+    if (k === 'foe-peek') { const c = s.players[HUMAN].peek?.cards.find((x) => x.uid === uid); return c ? { card: c, opts: {} } : null; }
     if (k === 'foe-reward') { const c = s.players[AI].hand.find((x) => x.uid === uid && x.reward); return c ? { card: c, opts: {} } : null; }
     if (k === 'market') return s.market.onSale ? { card: s.market.onSale, opts: { priceNow: priceOf(s, s.market.onSale, 'market', HUMAN) }, strip: true } : null;
     if (k === 'location') {
