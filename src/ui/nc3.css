@@ -95,3 +95,13 @@ body.low-motion .mk-flare, body.low-motion .mk-ember { animation: none; }
 .band .foe-reward.foe-peek:first-child { margin-left: 0; }
 /* The Cursed Crown in an enemy socket: a violet curse-ring. */
 .cv-socket[data-held="cursed-crown"] { box-shadow: 0 0 0 2px #a46ae0, 0 0 14px 3px rgba(150,80,220,.85); }
+
+/* --- Stage NC3-4 (docs/87) ---------------------------------------------------------------------------------------- */
+/* A Thrall's bone shards; a Cinderwasp's embers. */
+.fx.bone-bit { width: 8px; height: 20px; border-radius: 4px; background: linear-gradient(180deg, #f4ecd8, #c8b890); box-shadow: 0 0 8px rgba(160,240,200,.7); pointer-events: none; }
+.fx.ember-bit { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(#fff2b8, #ff8a2a 55%, #c03a08); box-shadow: 0 0 10px rgba(255,150,60,.9); pointer-events: none; }
+/* Hex of Forgetting: the hand to choose from. */
+.hex-choose .release-cards { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 1100px; }
+.release-opt { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 4px; cursor: pointer; border-radius: 10px; }
+.release-opt:hover, .release-opt:focus-visible { box-shadow: 0 0 0 2px #a070e0, 0 0 18px rgba(160,112,224,.7); outline: none; }
+.release-opt .btn { pointer-events: none; }

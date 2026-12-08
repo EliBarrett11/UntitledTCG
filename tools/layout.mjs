@@ -99,6 +99,13 @@ const SCENES = [
   { name: 'nc3c-board', query: '?seed=10&scene=nc3c-board&pace=100000', need: '.foe-peek' },
   { name: 'nc3c-hook', query: '?seed=10&scene=nc3c-hook&pace=100000', need: '.cv-socket' },
   { name: 'nc3c-shatter', query: '?seed=10&scene=nc3c-shatter&pace=100000', need: '.loc .loc-art' },
+  // Stage NC3-4 (docs/87): the new cards in hand, two Levels on the board, The Riven Spire, Hex's Favour choosing from their hand.
+  { name: 'nc3d-hand', query: '?seed=10&scene=nc3d-hand&pace=100000', need: '.hand-card' },
+  { name: 'nc3d-hand-hover', query: '?seed=10&scene=nc3d-hand&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', 0); }, preview: true },
+  { name: 'nc3d-low', query: '?seed=10&scene=nc3d-low&pace=100000', need: '.slot-card' },
+  { name: 'nc3d-high', query: '?seed=10&scene=nc3d-high&pace=100000', need: '.slot-card' },
+  { name: 'nc3d-spire', query: '?seed=10&scene=nc3d-spire&pace=100000', need: '.loc .loc-art' },
+  { name: 'nc3d-hex', query: '?seed=10&scene=nc3d-hex&pace=100000', need: '.release-opt' },
   { name: 'v5-turn-you', query: '?seed=10&scene=mid&pace=100000', need: '[data-region="turn-plaque"][data-whose="you"]' },
   { name: 'v5-turn-enemy', query: '?seed=10&scene=enemy&pace=100000', need: '[data-region="turn-plaque"][data-whose="them"]' },
   { name: 'v5-announce', query: '?seed=10&scene=mid&autoplay=1&pace=600&speed=slow&lowmotion=1', steps: async (p) => { await p.waitForSelector('[data-region="announce"]:not(.out)', { timeout: 90000 }); await p.waitForTimeout(150); }, need: '[data-region="announce"]' },

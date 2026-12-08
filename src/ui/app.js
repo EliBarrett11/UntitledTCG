@@ -1036,6 +1036,75 @@ export function startApp(params) {
       me.baseEnergy = Math.max(me.baseEnergy, 6);
       them.hand = them.hand.filter((c) => c.cardType !== 'Action' && !(c.cardType === 'Event'));
     }),
+    // Stage NC3-4 (docs/87): the new cards in hand; the four creatures at a low Level and a high one; a Thrall rising
+    // after a defeat beside the enemy's Vesna; Cinderwasps spreading from a wounded Hive; The Riven Spire with a Shield and
+    // a Ward in it; Hex of Forgetting's Favour, choosing from their hand.
+    'nc3d-hand': nc3b(({ me, them, L }) => {
+      me.hand = handOf('grave-pact', 'updraft', 'hex-of-forgetting', 'last-rites', 'victors-feast', 'heartwood-seed', 'vipers-kiss', 'the-riven-spire', 'gravebind-necromancer', 'brinepact-warlock');
+      me.row[2] = L('tor-giant', 4, 'nc3d-tor');
+      them.row[4] = L('cinderwasp-brood', 4, 'nc3d-wasp');
+    }),
+    'nc3d-low': nc3b(({ me, them, L, loc }) => {
+      loc('the-hollow-hills', HUMAN, 4, 'nc3d-hills');
+      me.row[0] = L('gravebind-necromancer', 1, 'nc3d-vesna');
+      me.row[1] = L('brinepact-warlock', 1, 'nc3d-skreel');
+      me.row[2] = L('cinderwasp-brood', 2, 'nc3d-wasp');
+      me.row[4] = L('tor-giant', 2, 'nc3d-tor');
+      them.row[1] = L('gravebind-necromancer', 3, 'nc3d-vesna2');
+      them.row[3] = L('brinepact-warlock', 3, 'nc3d-skreel2');
+      them.row[5] = L('tor-giant', 4, 'nc3d-tor2');
+    }),
+    'nc3d-high': nc3b(({ me, them, L, loc }) => {
+      loc('the-hollow-hills', HUMAN, 4, 'nc3d-hills');
+      me.row[0] = L('gravebind-necromancer', 5, 'nc3d-vesna');
+      me.row[1] = L('brinepact-warlock', 5, 'nc3d-skreel');
+      me.row[2] = L('cinderwasp-brood', 6, 'nc3d-wasp');
+      me.row[4] = L('tor-giant', 6, 'nc3d-tor');
+      them.row[1] = L('gravebind-necromancer', 6, 'nc3d-vesna2');
+      them.row[3] = L('brinepact-warlock', 6, 'nc3d-skreel2');
+      them.row[5] = L('cinderwasp-brood', 7, 'nc3d-wasp2');
+    }),
+    // (Then your attack defeats the enemy's Ironhide: the enemy Deathcaller raises a Thrall where it fell.)
+    'nc3d-thrall': () => { R_SCENES['nc3d-thrall-setup'](); const a = legalActions(s, HUMAN).find((x) => x.type === 'attack' && x.from === 3 && x.target?.space === 3); if (a) apply(a); },
+    'nc3d-thrall-setup': nc3b(({ me, them, L, T }) => {
+      me.row[3] = L('ironhide-brawler', 6, 'nc3d-gorran', { spent: false, summonedRound: s.round - 1 });
+      me.row[6] = L('thornwood-scout', 4, 'nc3d-ilyra');
+      them.row[0] = L('gravebind-necromancer', 5, 'nc3d-vesna');
+      them.row[3] = L('thornwood-scout', 3, 'nc3d-ilyra2', { currentHealth: 1 });
+      them.row[6] = T('thrall', 'nc3d-old-thrall', { attack: 2, health: 1, currentHealth: 1 });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    // (Then your attack wounds the enemy's Hive: a Cinderwasp flies out to each empty space beside it.)
+    'nc3d-hive': () => { R_SCENES['nc3d-hive-setup'](); const a = legalActions(s, HUMAN).find((x) => x.type === 'attack' && x.from === 2 && x.target?.space === 2); if (a) apply(a); },
+    'nc3d-hive-setup': nc3b(({ me, them, L }) => {
+      me.row[2] = L('thornwood-scout', 4, 'nc3d-ilyra', { spent: false, summonedRound: s.round - 1 });
+      me.row[6] = L('ironhide-brawler', 4, 'nc3d-gorran');
+      them.row[2] = L('cinderwasp-brood', 6, 'nc3d-hive');
+      them.row[6] = L('gravebind-necromancer', 3, 'nc3d-vesna');
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc3d-spire': nc3b(({ me, them, L, loc }) => {
+      loc('the-riven-spire', HUMAN, 2, 'nc3d-spire');
+      me.row[2] = L('stonewatch-bulwark', 5, 'nc3d-hilde');
+      me.row[3] = L('ironhide-brawler', 5, 'nc3d-gorran', { spent: false, summonedRound: s.round - 1 });
+      me.row[6] = L('tor-giant', 4, 'nc3d-tor');
+      them.row[2] = L('stonewatch-bulwark', 4, 'nc3d-hilde2');
+      them.row[3] = L('saltwhisper-tidecaller', 4, 'nc3d-neris');
+      them.row[6] = L('brinepact-warlock', 4, 'nc3d-skreel');
+    }),
+    // (Then you play Hex of Forgetting, Releasing Skreel for its Favour: their hand, face up while you choose.)
+    'nc3d-hex': () => {
+      R_SCENES['nc3d-hex-setup']();
+      const hex = s.players[HUMAN].hand.find((c) => c.id === 'hex-of-forgetting');
+      const a = legalActions(s, HUMAN).find((x) => x.type === 'event' && x.uid === hex?.uid && x.release.some((r) => s.players[HUMAN].hand.find((c) => c.uid === r)?.id === 'brinepact-warlock'));
+      if (a) apply(a);
+    },
+    'nc3d-hex-setup': nc3b(({ me, them, L }) => {
+      me.hand = handOf('hex-of-forgetting', 'brinepact-warlock', 'tor-giant');
+      me.row[3] = L('gravebind-necromancer', 4, 'nc3d-vesna');
+      them.row[4] = L('cinderwasp-brood', 4, 'nc3d-wasp');
+      them.hand = handOf('firebolt', 'grave-pact', 'stonewatch-bulwark', 'healers-salve').map((c, i) => ({ ...c, uid: `nc3d-their-${i}` }));
+    }),
   });
 
   function apply(a) {
@@ -1450,6 +1519,7 @@ export function startApp(params) {
     // (Stage NC3-2: a token's empty space; the Hushwing Elder's Strat to stop is a panel.)
     if (ch.kind === 'token') { for (const o of ch.options) for (const lane of o.lanes ?? [o.lane]) p.cell[`${ch.who}:${lane}`] = `pk:${o.key}`; return p; }
     if (ch.kind === 'cancelStrat') return p;
+    if (ch.kind === 'enemyRelease' || ch.kind === 'hexChoose') return p;   // (Stage NC3-4: Hex, a panel)
     const uids = [...new Set(ch.options.map((o) => o.uid))];
     const subj = uids.length === 1 ? uids[0] : uids.includes(ui.pickSubject) ? ui.pickSubject : null;
     if (!subj) { for (const o of ch.options) p.creature[`${o.who}:${o.from}`] = `pks:${o.uid}`; return p; }

@@ -23,7 +23,11 @@ export function hiddenView(s, who) {
   // drawn or played since (the same number of cards): only what the state records, never more.)
   const foe = opponentOf(who);
   const seen = own.peek?.cards;
-  const fp = seen && seen.length === v.players[foe].hand.length ? { ...v.players[foe], hand: structuredClone(seen) } : v.players[foe];
+  let fp = seen && seen.length === v.players[foe].hand.length ? { ...v.players[foe], hand: structuredClone(seen) } : v.players[foe];
+  // (Stage NC3-4, Hex of Forgetting's Favour: while its player chooses, it sees the other player's hand: the choice's
+  // options are those cards, and a Campaign reward, which is face up anyway.)
+  const hex = s.choices?.[0];
+  if (hex?.kind === 'hexChoose' && hex.who === who) fp = { ...fp, hand: [...fp.hand.filter((c) => c.reward), ...hex.options.map((o) => structuredClone(o.card))] };
   return { ...v, rng: s.rng, players: { ...v.players, [who]: own, [foe]: fp }, log: [], events: [], strats: v.strats.filter((x) => x.owner === who) };
 }
 
@@ -64,6 +68,8 @@ function evaluateNow(s, who) {
     v += shutValue(s, w);
     for (const { card } of creaturesOf(s, w)) {
       v += Math.max(0, card.attack) * 0.9 + card.currentHealth * 0.45 + (isReady(s, card) ? 0.5 : 0) + guardsOf(card).length * 0.3;
+      // (Stage NC3-4: Health that ends at Dusk (Updraft's React) is worth less than the board shows, beyond the hit it answers.)
+      v -= (card.tempHealth ?? 0) * TEMP_HEALTH_LOSS;
       // (Stage BP1c: an On Defeat in any of its triggers, Mott's draw too, which is his second.)
       v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + ((card.triggers ?? [card.trigger]).some((t) => t?.on === 'defeat') ? 0.5 : 0);
       v += newAbilitiesValue(card);
@@ -103,6 +109,9 @@ function evaluateNow(s, who) {
 export const RETAIN_FREE = 1;   // (a card kept through Dusk with no draw lost is about a card gained)
 export const WATCH_DRAW = 0.6;
 export const SEEN_REACT = 0.5;
+// Stage NC3-4: what a card Hexed away is worth beyond the hand's count, over how many they hold.
+export const HEX_FEW = 2.5;
+export const TEMP_HEALTH_LOSS = 0.3;
 const retainsFree = (c) => !!c?.keywords?.patient && (c.triggers ?? [c.trigger]).some((t) => t?.on === 'retain');
 // The chance a crowned creature falls soon: higher the less Health it has left.
 const crownWorth = (card, amount) => amount * 1.6 * Math.min(0.8, Math.max(0.2, 1.5 / Math.max(1, card.currentHealth)));
@@ -121,8 +130,11 @@ export function newAbilitiesValue(card) {
   const has = (k) => keywordAmount(card, k) > 0 || !!card.keywords?.[k] || !!card.locKw?.[k] || !!card.tempKw?.[k] || (card.held?.ops ?? []).some((o) => o.op === 'keyword' && o.keyword === k);
   if (has('venom')) v += 0.6;
   if (has('chill')) v += 0.7;   // (stage N2: Frozen keeps attackers off it for a Round)
-  if (has('undying') && !card.undyingUsed) v += 0.45 * 2.5;
-  if (has('soaring')) v += 0.5;
+  // (Stage NC3-4: an Undying or Soaring only until Dusk (Grave Pact's and Updraft's React) is worth little beyond the
+  // hit it answers, which the look-ahead already sees: so the React is saved for a creature about to fall.)
+  const lasting = (k) => has(k) && !(card.tempKw?.[k] && !card.keywords?.[k] && !card.permKw?.[k] && !card.locKw?.[k]);
+  if (has('undying') && !card.undyingUsed) v += lasting('undying') ? 0.45 * 2.5 : 0.1;
+  if (has('soaring')) v += lasting('soaring') ? 0.5 : 0.1;
   if (has('tinker')) v += 0.4;
   if (has('frenzy') && card.currentHealth >= card.health) v += 0.3;
   v += (card.triggers ?? []).filter((t) => ONGOING.has(t.on) && !(t.prime && !card.primeSummon)).length * 0.5;
@@ -207,6 +219,40 @@ export function nc3Value(s, w, card) {
   }
   if (card.itemDiscount) v += 0.3 * card.itemDiscount;
   if (card.duskRemove) v -= 0.5;
+  v += nc3SetFourValue(s, w, card);
+  return v;
+}
+
+// Stage NC3-4: Vesna's Thrall is worth more the more creatures she stands behind (each could leave one), so she is kept
+// back while they trade; Skreel's and the Cinderwasp's wounds pay (a card, a token), so standing across from an enemy
+// that can't kill them is worth something; the Tor Giant grows alone in a Location; in The Riven Spire (attacks there are
+// Arcane) a Shield guards against nothing and a Ward against everything.
+export const THRALL_EACH = 0.3;
+export const WOUND_PAYS = 0.4;
+export const SPIRE_GUARD = 0.4;
+function nc3SetFourValue(s, w, card) {
+  let v = 0;
+  const foe = opponentOf(w);
+  const space = s.players[w].row.indexOf(card);
+  if (card.thrallOnDefeat && card.thrallRound !== s.round) {
+    const others = creaturesOf(s, w).filter(({ card: c }) => c !== card).length;
+    const t = card.thrallOnDefeat;
+    v += 0.3 + Math.min(3, others) * THRALL_EACH * ((t.attack + t.health) / 2 + (t.undying ? 0.5 : 0));
+  }
+  const pays = (card.triggers ?? []).filter((t) => t.on === 'wounded').flatMap((t) => t.ops ?? []).filter((o) => o.op === 'draw' || o.op === 'createToken').length;
+  if (pays && space >= 0) {
+    const across = occupantAt(s, foe, space);
+    if (across && Math.max(0, across.attack) < card.currentHealth) v += WOUND_PAYS * pays;
+  }
+  if (card.territorial && space >= 0) {
+    const key = locationKey(s, space);
+    const alone = key !== 'wilds' && !creaturesOf(s, w).some(({ card: c, space: o }) => c !== card && locationKey(s, o) === key);
+    if (alone) v += 0.5 * (card.territorial.attack + card.territorial.health);
+  }
+  if (card.locKind === 'Arcane') {
+    if (card.guard === 'Shield') v -= SPIRE_GUARD;
+    if (card.guard === 'Ward') v += SPIRE_GUARD;
+  }
   return v;
 }
 // Stage NC3-2 (Close Ranks): an enemy creature shut out of the Warlord can't earn Renown off it: worth a little for each.
@@ -375,6 +421,22 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
       if (!a) break;
       next = applyAction(next, a);
     }
+    // (Stage NC3-4, Hex of Forgetting: the other player's choice of which card to Release is theirs, and their hand is
+    // unseen: judged as one card gone, worth more the fewer they hold (the one they lose is more likely to matter).)
+    let hexBonus = 0;
+    const hexCard = m.type === 'event' ? s.players[who].hand.find((c) => c.uid === m.uid) : null;
+    if ((hexCard?.ops ?? []).some((o) => o.op === 'enemyRelease')) {
+      const held = s.players[opponentOf(who)].hand.filter((c) => !c.reward).length;
+      hexBonus = held ? HEX_FEW / held : 0;
+    }
+    if (next.choices?.[0]?.kind === 'enemyRelease' && next.choices[0].who !== who) {
+      const f = next.choices[0].who;
+      next = structuredClone(next);
+      const i = next.players[f].hand.findIndex((c) => !c.reward);
+      if (i >= 0) next.players[f].released.push(...next.players[f].hand.splice(i, 1));
+      next.choices.shift();
+      if (!next.choices.length) delete next.choices;
+    }
     // If the other player could React, judge the move as if they let it happen.
     // (Stage NC3-3: unless the hand it saw with the Intercepted Letter holds a React they can pay for: then the move is
     // riskier by a little. Only what the state records: the look's cards, and their Energy.)
@@ -389,7 +451,7 @@ export function chooseAction(real, who, rng = makeRng(real.rng ^ 0x9e3779b9)) {
     // in the look-ahead; what it can see is how many are waiting: one stopped is worth about a card.)
     const cancels = m.type === 'summon' && (s.players[who].hand.find((c) => c.uid === m.uid)?.triggers ?? []).some((t) => t.on === 'summon' && (t.ops ?? []).some((o) => o.op === 'cancelStrat'));
     const stopBonus = cancels && real.strats.some((x) => x.owner !== who) ? 1.5 : 0;
-    const score = evaluate(next, who) + stopBonus - risk + rng() * 0.05;
+    const score = evaluate(next, who) + stopBonus + hexBonus - risk + rng() * 0.05;
     if (score > bestScore) { best = m; bestScore = score; }
   }
   return best;

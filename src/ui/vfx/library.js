@@ -165,7 +165,8 @@ export function attackEffectFor(card) {
   const cls = card?.traits?.class;
   if (BY_KIND[kind]) return BY_KIND[kind];
   if (BY_CLASS[cls]) return BY_CLASS[cls];
-  return card?.attackKind === 'Arcane' ? 'attack.arcane' : 'attack.martial';
+  // (Stage NC3-4: in The Riven Spire its attack is Arcane.)
+  return (card?.locKind ?? card?.attackKind) === 'Arcane' ? 'attack.arcane' : 'attack.martial';
 }
 // Flags and textures for an attack: slash or burst texture, the bolt, heavy, Undead, stone, the form...
 export function attackVars(card, rand = Math.random) {

@@ -15,6 +15,7 @@ import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
 import { interruptOf } from './interrupt.js';
 import { gameParams } from './devparams.js';
+import { attackKindOf } from '../engine/game.js';
 import { BEAT_EFFECTS, attackEffectFor, attackVars, effectFor, healFlags, heldEffectFor, cardByName, eventFlags, reactFlags, cinematicFor, CINEMATICS, arrivalEffectFor, placedEffectFor, signatureFor, MOMENT_OF_KIND } from './vfx/library.js';
 import { EFFECTS } from './vfx/library.js';
 // The Legendaries whose arrival is a cinematic (stage X2: both).
@@ -706,7 +707,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             focus = toBox;
             const colour = a ? accentOf(a) : '#c7a15a';
             const av = attackVars(a);
-            const guardKind = a?.attackKind === 'Arcane' ? 'Ward' : 'Shield';
+            const guardKind = attackKindOf(a) === 'Arcane' ? 'Ward' : 'Shield';
+            // (Stage NC3-4: an attack in The Riven Spire is Arcane: an arcane ribbon runs over it.)
+            if (a?.locKind === 'Arcane') fxRun(ctx, 'card.the-riven-spire.pulse', { anchors: anchors({ src: fromBox, dst: toBox }), els: {}, hooks: {} });
             const armour = d ? armourFor(ei, foe, e.target.space) : 0;
             const armourBack = armourFor(ei, e.who, e.from);
             const tb = d ? token(foe, e.target.space) ?? q(`[data-ghost="${foe}:${e.target.space}"]`) : null;
@@ -847,7 +850,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             // (Stage B3: Sanctuary's Ward until Dusk.)
             tempGuard: e.guard ? `${e.guard} until Dusk` : null,
             // (Stage NC3-3: Tamber's Conquest, for good.)
-            stats: `+${e.attack ?? 0}/+${e.health ?? 0}` }[o] ?? null);
+            stats: `+${e.attack ?? 0}/+${e.health ?? 0}`,
+            // (Stage NC3-4: Grave Pact, Updraft, Viper's Kiss; Last Rites.)
+            grant: grantLabel(e), gainTrigger: 'On Defeat: draw 2' }[o] ?? null);
           if (!e.targets?.length || !label(e.op)) break;
           // (Stage NC3-3: Tamber's Conquest: a Dusk banner-gleam on him and on each creature the Warden boosts.)
           if (cardByName(e.name)?.id === 'hillhold-captain') {
@@ -928,6 +933,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             focus = at;
             const src = rallyFrom ? where(rallyFrom.who, rallyFrom.space) : at;
             await fxRun(ctx, fx, { anchors: anchors({ src, dst: at }), tint: c ? accentOf(c) : '#c7a15a', hooks: { tag: () => tag(ctx, name.toUpperCase(), at) } });
+            // (Stage NC3-4: Skreel's wound pays: teal rune-glyphs rise off him.)
+            if (e.point === 'wounded' && c?.id === 'brinepact-warlock') await fxRun(ctx, 'card.brinepact-warlock.wounded', { anchors: anchors({ dst: at }), els: {}, hooks: {} });
             if (modeWords) await fxRun(ctx, 'mode.chosen', { anchors: anchors({ dst: at }), hooks: { tag: () => ink(ctx, modeWords.length > 46 ? `${modeWords.slice(0, 44)}…` : modeWords, { cx: at.cx, cy: at.y - 6 }, 'mode') } });
           });
           break;
@@ -945,6 +952,9 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             const at = where(e.who, e.space);
             focus = at;
             await fxRun(ctx, `kw.${e.type}`, { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => { tag(ctx, word, at); ink(ctx, state, at, 'info'); } } });
+            // (Stage NC3-4: a Cinderwasp's sting drips venom.)
+            const stinger = Object.values(prev.players).flatMap((p) => p.row).find((x) => x?.uid === e.by);
+            if (e.type === 'venom' && stinger?.id === 'cinderwasp') await fxRun(ctx, 'card.cinderwasp.venom', { anchors: anchors({ dst: at }), els: {}, hooks: {} });
           });
           break;
         }
@@ -1694,6 +1704,23 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         // --- Stage NC3-2 (docs/82): tokens, Dispel, the Elder's cancel, Close Ranks, Raze, Stand Fast, Exhaust -----------
         // A Sapling sprouts with a puff of leaves; Militia march in (dust at their feet); Militia fade at Dusk.
         case 'tokenCreated': {
+          // (Stage NC3-4: a Thrall climbs out of the earth where a creature fell; a Cinderwasp flies out of the wounded Monster.)
+          if (e.token === 'thrall' || e.token === 'cinderwasp') {
+            const thrall = e.token === 'thrall';
+            const src = thrall ? null : Object.entries(next.players[e.who].row).find(([, c]) => c?.id === 'cinderwasp-brood' && c.name === e.by)?.[0];
+            B('trigger', thrall ? `A Thrall rises for ${NAME[e.who]} in lane ${e.space + 1}.` : `${e.by ? `${e.by}: ` : ''}a Cinderwasp flies out for ${NAME[e.who]} to lane ${e.space + 1}.`, async (ctx) => {
+              const at = where(e.who, e.space);
+              const tk = token(e.who, e.space);
+              const runs = [bits(ctx, at, thrall ? 'bone-bit' : 'ember-bit', 10, thrall ? 'shatter' : 'puff'), tag(ctx, thrall ? 'THRALL' : 'CINDERWASP', at)];
+              if (tk && !settings().lowMotion) runs.push(ctx.anim(tk, thrall ? [{ opacity: 0, transform: 'translateY(30px) scale(.8)' }, { opacity: 1, transform: 'translateY(-4px)', offset: 0.6 }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'scale(.4) rotate(-20deg)' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.6 }, { transform: 'none' }], { duration: 560, easing: 'ease-out' }));
+              await Promise.all(runs);
+            }, async (ctx) => {
+              const at = where(e.who, e.space);
+              const from = src != null ? where(e.who, Number(src)) : at;
+              await Promise.all([fxRun(ctx, thrall ? 'card.gravebind-necromancer.thrall' : 'card.cinderwasp-brood.split', { anchors: anchors({ src: from, dst: at }), els: {}, hooks: {} }), tag(ctx, thrall ? 'THRALL' : 'CINDERWASP', at)]);
+            });
+            break;
+          }
           B('trigger', `${e.by ? `${e.by}: ` : ''}a ${e.name} ${e.token === 'militia' ? 'marches in' : 'sprouts'} for ${NAME[e.who]} in lane ${e.space + 1}.`, async (ctx) => {
             const at = where(e.who, e.space);
             const t = token(e.who, e.space);
@@ -1872,6 +1899,54 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             const runs = [tag(ctx, `BEACON · DRAW ${e.amount}`, at)];
             if (tile) runs.push(pulse(ctx, tile, '#ffcf70'), fxRun(ctx, 'card.the-watchtower.pulse', { anchors: anchors({ dst: at, src: at }), els: {}, hooks: {} }));
             await Promise.all(runs);
+          });
+          break;
+        }
+        // --- Stage NC3-4 (docs/87): Vesna's Thralls, Territorial, Hex of Forgetting, Victors' Feast, the Heartwood Seed ------
+        case 'thrallRises': break;   // (its tokenCreated beat follows, with the Thrall's own moment)
+        case 'territorial': {
+          B('trigger', `${e.name} (Territorial): alone in its Location, ${describeOp({ op: 'stats', attack: e.attack, health: e.health })}.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([bits(ctx, at, 'move-dust', 8, 'dust'), ink(ctx, `+${e.attack}/+${e.health}`, at, 'info')]);
+          }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await fxRun(ctx, 'card.tor-giant.territorial', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => ink(ctx, `+${e.attack}/+${e.health}`, at, 'info') } });
+          });
+          break;
+        }
+        case 'enemyReleased': {
+          const mine = e.who === HUMAN;
+          B('effect', `${e.name}: ${mine ? 'you Release' : 'the enemy Releases'} ${e.card?.name ?? 'a card'}${e.chosenBy !== e.who ? ` (${e.chosenBy === HUMAN ? 'your' : 'their'} choice)` : ''}.`, async (ctx) => {
+            const c = e.card;
+            const from = mine ? myHand : foeHand();
+            const at = { cx: from.cx, cy: from.cy + (mine ? -160 : 140), x: from.cx - 60, y: from.cy + (mine ? -240 : 60), w: 120, h: 160 };
+            const runs = [tag(ctx, 'FORGOTTEN', at)];
+            if (c) runs.push(slide(ctx, renderCard(c, { size: 'mini' }), from, at, { hold: 500 }).then(() => smoke(ctx, at, 0.7)));
+            await Promise.all(runs);
+          });
+          break;
+        }
+        case 'feastSet': {
+          B('effect', `${e.name}: at the next Dusk, ${NAME[e.who]} ${e.who === HUMAN ? 'draw' : 'draws'} ${e.amount} for each Location ${e.who === HUMAN ? 'you dominate' : 'they dominate'}.`, async (ctx) => { await tag(ctx, 'THE FEAST IS SET', { cx: centre.cx, cy: centre.cy, y: centre.cy - 18 }); });
+          break;
+        }
+        case 'feast': {
+          B('effect', `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'draw' : 'draws'} ${e.amount} card${e.amount === 1 ? '' : 's'} (${e.locations} Location${e.locations === 1 ? '' : 's'} dominated).`, async (ctx) => {
+            const at = { cx: centre.cx, cy: centre.cy, y: centre.cy - 18 };
+            await tag(ctx, `VICTORS' FEAST · DRAW ${e.amount}`, at);
+          }, async (ctx) => {
+            const at = { ...centre, y: centre.cy - 18 };
+            await Promise.all([fxRun(ctx, 'card.victors-feast.dusk', { anchors: anchors({ dst: centre }), els: {}, hooks: {} }), tag(ctx, `VICTORS' FEAST · DRAW ${e.amount}`, at)]);
+          });
+          break;
+        }
+        case 'heartwoodGrows': {
+          B('trigger', `${e.item}: ${POSS[e.who].toLowerCase()} ${e.name} grows, +${e.attack}/+${e.health} for good.`, async (ctx) => {
+            const at = where(e.who, e.space);
+            await Promise.all([bits(ctx, at, 'leaf-bit', 10, 'puff'), ink(ctx, `+${e.attack}/+${e.health}`, at, 'info')]);
+          }, async (ctx) => {
+            const at = where(e.who, e.space);
+            await fxRun(ctx, 'card.heartwood-seed.dawn', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => ink(ctx, `+${e.attack}/+${e.health}`, at, 'info') } });
           });
           break;
         }
@@ -2561,6 +2636,11 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
 }
 
 // A short phrase for an effect op ("3 damage", "heal 4").
+// Stage NC3-4: a grant's keywords and stats, as a short label ("Undying, +1 Health").
+function grantLabel(e) {
+  const kw = (Array.isArray(e.keywords) ? e.keywords : Object.keys(e.keywords ?? {})).map((k) => k.replace(/^./, (c) => c.toUpperCase()));
+  return [...kw, e.attack ? `+${e.attack} Attack` : null, e.health ? `+${e.health} Health` : null].filter(Boolean).join(', ') || 'granted';
+}
 function describeOp(e) {
   const n = e.amount;
   switch (e.op) {
@@ -2581,6 +2661,9 @@ function describeOp(e) {
     case 'tempGuard': return `a ${e.guard ?? 'guard'} until Dusk`;
     case 'stripGuard': return 'loses Shield and Ward until Dusk';
     case 'recall': return 'returned from the Released Pile';
+    // Stage NC3-4.
+    case 'grant': return `${grantLabel(e)} ${e.until === 'dusk' ? 'until Dusk' : 'for good'}`;
+    case 'gainTrigger': return 'gains "On Defeat: Draw 2 cards" for good';
     // Stage NC3-3.
     case 'stats': return `+${e.attack ?? n} Attack and +${e.health ?? n} Health for good`;
     default: return e.op;

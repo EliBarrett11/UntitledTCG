@@ -1247,5 +1247,84 @@ function cardSignatures() {
   add('the-watchtower', 'pulse', [
     { at: 0, op: 'sprite', tex: 'vfx-light-flare', on: 'dst', size: 340, scale: [0.4, 1.1], curve: 'out', life: 700, alpha: 0.95, ...burn(0.4, 'vfx-noise-wisps'), ...P('fire', 0.5) },
     { at: 0, op: 'light', on: 'dst', col: '#ffcf70', radius: 500, peak: 0.55, attack: 80, hold: 300, decay: 500 }], { duration: 900, budget: 'location' });
+  // Stage NC3-4 (docs/87, docs/89): each new card's own signatures, and its board moments (card.<id>.<moment>).
+  const GHOST = '#9fe8c0';
+  const VIOLET = '#a070e0';
+  // Vesna's Thrall: the earth bursts, bone shards fly, ghostlight flames rise where it climbs out.
+  add('gravebind-necromancer', 'thrall', [
+    { at: 0, op: 'sprite', tex: 'vfx-earth-burst', on: 'dst', size: 220, dy: 40, scale: [0.4, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells') },
+    { at: 60, op: 'burst', tex: 'vfx-bone-shards', on: 'dst', n: 10, speed: [120, 320], angle: 'up', spread: 120, life: [500, 800], size: [18, 32], gravity: 700, spin: [-400, 400], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: 140, op: 'sprite', tex: 'vfx-ghostlight-flames', on: 'dst', size: 200, scale: [0.4, 1.05], curve: 'out', life: 800, alpha: 0.9, ...burn(0.4, 'vfx-noise-embers'), tint: GHOST, tintK: 0.6 },
+    { at: 140, op: 'light', on: 'dst', col: GHOST, radius: 240, peak: 0.45, attack: 80, hold: 200, decay: 400 },
+    { at: 0, op: 'shake', weight: 'light' }], { duration: 1000 });
+  // The Cinderwasp: it flies out of the wounded Hive on noise-embers and sparks.
+  add('cinderwasp-brood', 'split', [
+    { at: 0, op: 'burst', tex: 'vfx-sparks', on: 'src', n: 14, speed: [120, 340], spread: 360, life: [300, 600], size: [8, 16], alpha: 1, ...P('fire', 0.4) },
+    { at: 0, op: 'projectile', tex: 'fx-dot', from: 'src', to: 'dst', dur: 420, bend: 80, size: 18, alpha: 1, tint: '#ffcf70', tint1: '#ff5a10', tintK: 1, trail: { tex: 'vfx-sparks', rate: 60, life: [200, 400], size: [6, 12] } },
+    { at: 400, op: 'burst', tex: 'vfx-sparks', on: 'dst', n: 10, speed: [80, 220], spread: 360, life: [300, 500], size: [8, 14], alpha: 1, ...burn(0.3, 'vfx-noise-embers'), ...P('fire', 0.4) },
+    { at: 400, op: 'light', on: 'dst', col: '#ff9a3a', radius: 200, peak: 0.4, attack: 40, hold: 120, decay: 300 }], { duration: 900 });
+  // A Cinderwasp's Venom hit: green drips on what it stung.
+  add('cinderwasp', 'venom', [
+    { at: 0, op: 'emit', tex: 'vfx-venom-drips', on: 'dst', area: 'card', rate: 20, dur: 400, speed: [10, 40], angle: 'down', spread: 20, life: [500, 700], size: [22, 36], gravity: 600, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('venom', 0.6) }], { duration: 900 });
+  // Skreel's wound pays: teal rune-glyphs rise off him.
+  add('brinepact-warlock', 'wounded', [
+    { at: 0, op: 'burst', tex: 'vfx-rune-glyphs', on: 'dst', n: 9, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: '#4ad8c8', tintK: 0.8 },
+    { at: 0, op: 'light', on: 'dst', col: '#4ad8c8', radius: 220, peak: 0.4, attack: 60, hold: 160, decay: 400 }], { duration: 900 });
+  // The Tor Giant's Territorial: a low earth-burst at Dusk.
+  add('tor-giant', 'territorial', [
+    { at: 0, op: 'sprite', tex: 'vfx-earth-burst', on: 'dst', size: 260, dy: 60, flat: 0.5, scale: [0.4, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells') },
+    { at: 0, op: 'shake', weight: 'light' }, { at: 100, op: 'call', fn: 'land' }], { duration: 900 });
+  // Grave Pact: pale green ghostlight on what it binds.
+  const pactGhost = (at, on = 'dst') => [
+    { at, op: 'sprite', tex: 'vfx-ghostlight-flames', on, size: 220, scale: [0.4, 1.05], curve: 'out', life: 800, alpha: 0.9, ...burn(0.4, 'vfx-noise-embers'), tint: GHOST, tintK: 0.7 },
+    { at, op: 'light', on, col: GHOST, radius: 240, peak: 0.45, attack: 80, hold: 200, decay: 400 }];
+  add('grave-pact', 'react', [...pactGhost(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('grave-pact', 'adapt', [...cast('ghostlight', { dur: 200, ring: null }), ...pactGhost(200), { at: 320, op: 'call', fn: 'land' }]);
+  add('grave-pact', 'strat', [...cast('ghostlight', { dur: 300, ring: null }), ...pactGhost(300, 'span'), { at: 420, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Updraft: a gust of wind with leaves lifting the creature.
+  const updraftGust = (at, on = 'dst') => [
+    { at, op: 'sprite', tex: 'vfx-wind-gust', on, size: 300, rot: -70, scale: [0.4, 1.1], curve: 'out', life: 650, alpha: 1, ...burn(0.3, 'vfx-noise-wisps'), ...P('nature', 0.3) },
+    { at: at + 60, op: 'burst', tex: 'vfx-leaves', on, n: 10, speed: [120, 300], angle: 'up', spread: 60, life: [600, 900], size: [18, 30], gravity: -60, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') }];
+  add('updraft', 'react', [...updraftGust(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('updraft', 'adapt', [...cast('nature', { dur: 200, ring: null }), ...updraftGust(200), { at: 320, op: 'call', fn: 'land' }]);
+  add('updraft', 'strat', [...cast('nature', { dur: 300, ring: null }), ...updraftGust(300, 'span'), { at: 420, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Hex of Forgetting: the forgotten card burns away into violet ash (Favour: the eye that chose it).
+  ev('hex-of-forgetting', [
+    { at: 0, op: 'sprite', tex: 'vfx-burn-edge', on: 'card', size: 200, h: 260, life: 700, alpha: 1.1, ...burn(0.3, 'vfx-noise-embers'), tint: VIOLET, tintK: 0.8 },
+    { at: 120, op: 'emit', tex: 'fx-dot', on: 'card', area: 'card', rate: 80, dur: 500, speed: [30, 120], angle: 'up', spread: 60, life: [600, 1000], size: [3, 8], gravity: -80, curl: 100, alpha: 1, tint: '#e0c8ff', tint1: '#6a2ab0', tintK: 1 }], 'shadow',
+  [{ at: 160, op: 'sprite', tex: 'vfx-shadow-eyes', on: 'card', dy: -40, size: 200, life: 700, alpha: 1.1, ...burn(0.5, 'vfx-noise-wisps'), tint: VIOLET, tintK: 0.6 }]);
+  // Last Rites: holy motes settle on the creature (Favour: and a heal's bloom).
+  ev('last-rites', [
+    { at: 0, op: 'burst', tex: 'vfx-holy-motes', on: 'card', n: 14, area: 'card', speed: [20, 80], angle: 'down', spread: 60, life: [800, 1200], size: [10, 20], alpha: 1, ...P('holy', 0.5) },
+    { at: 0, op: 'light', on: 'card', col: '#f1dfa6', radius: 320, peak: 0.4, attack: 80, hold: 240, decay: 500 }], 'holy',
+  [{ at: 160, op: 'sprite', tex: 'vfx-heal-bloom', on: 'card', size: 220, scale: [0.4, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), ...P('holy', 0.6) }]);
+  add('last-rites', 'defeat', [
+    { at: 0, op: 'burst', tex: 'vfx-holy-motes', on: 'dst', n: 12, area: 'card', speed: [30, 120], angle: 'up', spread: 60, life: [700, 1100], size: [10, 20], alpha: 1, ...P('holy', 0.5) }], { duration: 900 });
+  // Victors' Feast: a laurel flash at the card, and at Dusk for each Location held.
+  ev('victors-feast', [
+    { at: 0, op: 'sprite', tex: 'vfx-laurel-wreath', on: 'card', size: 280, scale: [0.6, 1], curve: 'out', life: 700, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('holy', 0.6) },
+    ...coins('card', 'card', { at: 120, n: 8 })], 'holy');
+  add('victors-feast', 'dusk', [
+    { at: 0, op: 'sprite', tex: 'vfx-laurel-wreath', on: 'dst', size: 260, scale: [0.6, 1], curve: 'out', life: 700, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('holy', 0.6) },
+    { at: 0, op: 'light', on: 'dst', col: GOLD, radius: 320, peak: 0.5, attack: 60, hold: 200, decay: 500 }], { duration: 900 });
+  // The Heartwood Seed: a bloom of leaves on its holder, and again at each Dawn as it grows.
+  bought('heartwood-seed', 'vfx-heal-bloom', 'nature');
+  const seedBloom = [
+    { at: 0, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', size: 220, scale: [0.4, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), ...P('nature', 0.6) },
+    { at: 60, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 12, speed: [60, 200], angle: 'up', spread: 140, life: [700, 1000], size: [18, 30], gravity: 120, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') }];
+  held('heartwood-seed', seedBloom);
+  add('heartwood-seed', 'dawn', [...seedBloom, { at: 100, op: 'call', fn: 'land' }], { duration: 900 });
+  // Viper's Kiss: venom drips down the creature's weapon.
+  bought('vipers-kiss', 'vfx-venom-drips', 'venom');
+  add('vipers-kiss', 'consumed', [
+    { at: 0, op: 'sprite', tex: 'vfx-slash-crescent', ...EACH, sizeK: 1.5, rot: 30, scale: [0.8, 1.1], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('venom', 0.6) },
+    { at: 60, op: 'emit', tex: 'vfx-venom-drips', ...EACH, area: 'card', rate: 20, dur: 500, speed: [10, 40], angle: 'down', spread: 20, life: [500, 700], size: [24, 40], gravity: 600, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('venom', 0.6) }]);
+  // The Riven Spire: the violet rift opens across the tile; an arcane ribbon over each attack in it.
+  placed('the-riven-spire', [
+    { at: 0, op: 'sprite', tex: 'vfx-crack', on: 'dst', sizeSpan: 0.5, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 1, ...burn(0.3, 'vfx-noise-cells'), tint: VIOLET, tintK: 0.8 },
+    { at: 80, op: 'burst', tex: 'vfx-arcane-ribbon', on: 'dst', n: 4, area: 'wide', speed: [20, 60], angle: 'up', spread: 60, life: [800, 1100], size: [160, 220], alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps'), ...P('arcane', 0.6) },
+    { at: 0, op: 'light', on: 'dst', col: VIOLET, radius: 500, peak: 0.45, attack: 120, hold: 300, decay: 400 }]);
+  add('the-riven-spire', 'pulse', [
+    { at: 0, op: 'sprite', tex: 'vfx-arcane-ribbon', on: 'dst', size: 300, scale: [0.4, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), ...P('arcane', 0.6) }], { duration: 700, budget: 'location' });
   return S;
 }

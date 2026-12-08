@@ -260,6 +260,7 @@ function choicePanel(s, ui) {
   if (!c || c.type !== 'pick' || c.who !== HUMAN || actor(s) !== HUMAN) return '';
   if (c.kind === 'hone') return honePanel(s, c);
   if (c.kind === 'cancelStrat') return cancelStratPanel(s, c);
+  if (c.kind === 'enemyRelease' || c.kind === 'hexChoose') return releasePanel(s, c);
   const subj = c.subject ? s.players[c.subject.who].row[c.subject.space] : null;
   const words = (PICK_WORDS[c.kind] ?? (() => 'choose'))({ subjectName: subj?.name?.split(',')[0] ?? 'it', token: TOKEN_WORD[c.op?.token] ?? 'token' });
   const progress = c.count > 1 ? ` · ${c.made + 1} of up to ${c.count}` : '';
@@ -268,11 +269,28 @@ function choicePanel(s, ui) {
 }
 // Stage NC3-2: the Hushwing Elder's cancel: one button for each enemy Strat waiting, by its order and its target (its card
 // is face down: you see only what it was aimed at).
-const TOKEN_WORD = { sapling: 'Sapling', militia: 'Militia' };
+const TOKEN_WORD = { sapling: 'Sapling', militia: 'Militia', thrall: 'Thrall', cinderwasp: 'Cinderwasp' };
 function cancelStratPanel(s, c) {
   const aimed = (t) => (!t || t.none ? 'no target' : t.warlord ? 'your Warlord' : t.area ? (s.lastBattle ? 'the Last Battle' : `lane ${t.space + 1}'s Location`) : s.players[t.who]?.row[t.space]?.name?.split(',')[0] ?? `lane ${t.space + 1}`);
   const btns = c.options.map((o, i) => `<button type="button" class="btn small strat-opt" data-pick="pk:${esc(o.key)}" title="Sealed Strat ${i + 1}, aimed at ${esc(aimed(o.target))}">STRAT ${i + 1} · ${esc(aimed(o.target))}</button>`).join('');
   return `<div class="pick-panel" data-region="pick-panel"><b>${esc((c.name ?? '').toUpperCase())}</b><span>choose an enemy Strat to do nothing</span>${btns}</div>`;
+}
+// Stage NC3-4, Hex of Forgetting: a card to Release from a hand. The enemy's Hex: one of yours, your choice. Your Hex's
+// Favour: their hand, face up only while you choose (the choice's options carry the cards; no one else sees them).
+function releasePanel(s, c) {
+  const mine = c.kind === 'enemyRelease';
+  const hand = s.players[HUMAN].hand;
+  const cells = c.options.map((o) => {
+    const card = mine ? hand.find((x) => x.uid === o.uid) : o.card;
+    if (!card) return '';
+    return `<button type="button" class="release-opt" data-pick="pk:${esc(o.key)}" title="${esc(`Release ${card.name}`)}">${renderCard(card, { size: 'mini' })}<span class="btn small">RELEASE</span></button>`;
+  }).join('');
+  const words = mine ? 'The enemy\'s Hex: choose a card from your hand to Release.' : 'Their hand, shown while you choose: choose the card they Release.';
+  return `<div class="overlay hone-overlay" data-region="hex"><div class="dialog hone hex-choose">
+    <div class="dialog-title">${esc((c.name ?? '').toUpperCase())}</div>
+    <div class="muted">${esc(words)}</div>
+    <div class="hone-cards release-cards">${cells}</div>
+  </div></div>`;
 }
 // Hone: each card in hand that can take it, with a button for each Level it can go to (the Level's stage named; gold
 // at its Prime). Hovering a button shows the card at that Level.

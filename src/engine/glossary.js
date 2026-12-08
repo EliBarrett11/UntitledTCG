@@ -199,6 +199,9 @@ export const GLOSSARY = Object.freeze({
   triumph: { term: 'Triumph', section: '12.2', names: ['Triumph'], quotes: ["resolves just after this creature's attack defeats a creature."] },
   onWounded: { term: 'On Wounded', section: '12.2', names: ['On Wounded'], quotes: ['resolves each time it takes damage and survives.'] },
   conquest: { term: 'Conquest', section: '12.2', names: ['Conquest'], quotes: ['resolves at Dusk when its owner dominates its Location, after dominance is scored.'], see: ['dominance'] },
+  // Stage NC3-4 (docs/87; readings 176 and 182, awaiting Elliott's approval).
+  territorial: { term: 'Territorial', section: 'reading 182', names: ['Territorial'], quotes: ['is checked at Dusk, after dominance (after Conquest), for each Tor Giant on the battlefield.'], see: ['dominance'] },
+  thrall: { term: 'Thrall', section: 'reading 176', names: ['Thrall', 'Thralls'], quotes: ['The Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near).'] },
   exerted: { term: '"Exerted:" lines', section: '6, 12.2', names: ['Exerted:', 'Exerted'], quotes: [
     'before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).',
     'when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.'], see: ['exert'] },
