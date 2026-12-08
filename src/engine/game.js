@@ -152,7 +152,10 @@ const guardFor = (attackKind) => (attackKind === 'Martial' ? 'Shield' : 'Ward');
 export const guardsOf = (card) => (isVeiled(card) || card?.guardless ? [] : [card?.guard, card?.tempGuard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
 export const hasGuard = (card, kind) => guardsOf(card).includes(kind);
 // 12.1 Soaring (stage N): Shields can't guard against its attacks; Wards still can, if it's Arcane.
-const guardKindVs = (attacker) => (attacker && hasKeyword(attacker, 'soaring') && guardFor(attacker.attackKind) === 'Shield' ? null : guardFor(attacker?.attackKind));
+// Stage NC3-4 (The Riven Spire, rule 10 of docs/87, reading 186): the kind of its attacks: "Attacks here are Arcane" (locKind,
+// kept by syncBonuses) comes before its own kind or a Held Item's.
+export const attackKindOf = (card) => card?.locKind ?? card?.attackKind;
+const guardKindVs = (attacker) => (attacker && hasKeyword(attacker, 'soaring') && guardFor(attackKindOf(attacker)) === 'Shield' ? null : guardFor(attackKindOf(attacker)));
 export function guardOf(s, side, space, attackKind, attacker = null) {
   const kind = attacker ? guardKindVs(attacker) : guardFor(attackKind);
   if (!kind) return null;
@@ -310,6 +313,8 @@ export function specTargets(s, who, spec) {
     case 'enemy': return creaturesOf(s, foe).map(({ space }) => ({ who: foe, space }));
     case 'own': return creaturesOf(s, who).map(({ space }) => ({ who, space }));
     case 'ownNoHeld': return creaturesOf(s, who).filter(({ card }) => !card.held).map(({ space }) => ({ who, space }));
+    // Stage NC3-4 (Last Rites, reading 184): not a token.
+    case 'ownNoToken': return creaturesOf(s, who).filter(({ card }) => !card.token).map(({ space }) => ({ who, space }));
     case 'ownDeckCard': return creaturesOf(s, who).filter(({ card }) => !card.campaignCreature).map(({ space }) => ({ who, space }));
     // A Location with a creature of that side in it: one target per Location (its leftmost lane); in the
     // Wilds each lane is its own area (rulebook 12); during the Last Battle, the whole battlefield.
@@ -1307,6 +1312,12 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
       if (o.op === 'recoverExhaust') recoverExhaust(s, ctx.who, n, ctx.name);
       // Stage NC3-3: Shatter's React (the attacker becomes Frozen once the attack has resolved); Intercepted Letter.
       if (o.op === 'freezeAfter' && ctx.pending?.type === 'attack') { ctx.pending.freezeAfter = ctx.name; emit(s, 'freezeAfterSet', { who: ctx.who, name: ctx.name, attacker: { who: ctx.pending.who, space: ctx.pending.from } }); }
+      // Stage NC3-4 (Victors' Feast, rule 9 of docs/87, reading 185): a draw waiting for the next Dusk, after dominance.
+      if (o.op === 'feastDraw') {
+        (p.feasts ??= []).push({ amount: n, name: ctx.name });
+        emit(s, 'feastSet', { who: ctx.who, name: ctx.name, amount: n });
+        log(s, `${ctx.name}: at the next Dusk ${NAME[ctx.who]} draws ${n} for each Location they dominate.`);
+      }
       if (o.op === 'seeHand') {
         const foe = opponentOf(ctx.who);
         p.peek = { round: s.round, cards: structuredClone(s.players[foe].hand), by: ctx.name };
@@ -1442,6 +1453,26 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
         case 'returnHand': returnToHand(s, t.who, t.space); break;
         // Stage NC3-2 (Dispel, rule 7 of docs/80): it loses its abilities, until the next Dusk or for good.
         case 'silence': silence(c, o.until); emit(s, 'silenced', { who: t.who, space: t.space, uid: c.uid, name: c.name, until: o.until, by: ctx.name }); log(s, `${c.name} loses its abilities ${o.until === 'ever' ? 'for good' : 'until the next Dusk'}.`); break;
+        // Stage NC3-4 (Grave Pact, Updraft, Viper's Kiss): keywords and stats together, until Dusk or for good. A granted
+        // Undying is fresh (rule 3 of docs/87, reading 179).
+        case 'grant': {
+          const dusk = o.until === 'dusk';
+          for (const [k, v] of Object.entries(o.keywords ?? {})) {
+            if (dusk) c.tempKw = { ...(c.tempKw ?? {}), [k]: v };
+            else c.permKw = { ...(c.permKw ?? {}), [k]: v };
+            if (k === 'undying') delete c.undyingUsed;
+            if (k === 'veiled') delete c.unveiled;
+          }
+          const a = Math.max(o.attack ?? 0, -c.attack);
+          c.attack += a;
+          const h = o.health ?? 0;
+          c.health += h; c.currentHealth += h;
+          if (dusk) { c.tempAttack += a; c.tempHealth += h; }
+          break;
+        }
+        // Stage NC3-4 (Last Rites, rule 8 of docs/87, reading 184): a trigger of its own, for good ("loses its abilities"
+        // removes it).
+        case 'gainTrigger': c.triggers = [...triggersOfCard(c), structuredClone(o.trigger)]; break;
         default: throw new Error(`Unknown op ${o.op}`);
       }
       if (s.players[t.who].row[t.space] === c) syncFrenzy(s, t.who, t.space);
@@ -1449,7 +1480,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
     // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
     if (o.op === 'destroy') continue;
     const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.guard ? { guard: o.guard } : {}), ...(o.op === 'stats' ? { attack: o.attack ?? 0, health: o.health ?? 0 } : {}) });
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.op === 'grant' ? { keywords: Object.keys(o.keywords ?? {}), attack: o.attack ?? 0, health: o.health ?? 0, until: o.until } : {}), ...(o.guard ? { guard: o.guard } : {}), ...(o.op === 'stats' ? { attack: o.attack ?? 0, health: o.health ?? 0 } : {}) });
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.
@@ -1560,7 +1591,7 @@ function effectTargets(s, ctx, o) {
 
 // --- Stage NC3-1: moving, pushing, pulling and Hone (docs/77, rulebook 12) -----------------------------------------
 
-const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat', 'takeItem']);
+const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat', 'takeItem', 'enemyRelease']);
 // Where a creature stands now (it may have moved): its space on its side, or null.
 export const spaceOfUid = (s, who, uid) => { const i = s.players[who].row.findIndex((c) => c?.uid === uid); return i < 0 ? null : i; };
 // "Enemy creatures across from it can't move" (the Strangleroot): the creature rooting this one, or null.
@@ -1658,6 +1689,14 @@ function nextStep(s, ctx, o, st) {
       const options = creaturesOf(s, ctx.who).filter(({ card }) => !card.held).map(({ card, space }) => ({ key: `hold:${space}`, who: ctx.who, uid: card.uid, space }));
       return options.length ? { who: ctx.who, kind: 'takeItem', optional: false, options } : null;
     }
+    // Stage NC3-4 (Hex of Forgetting, rule 7 of docs/87, reading 183): the enemy chooses a card from their hand to Release;
+    // with the Favour, its player sees that hand and chooses (the hand is in the options, which only the chooser sees).
+    // A Campaign reward can't leave the hand (8.4).
+    case 'enemyRelease': {
+      if (st.n >= 1) return null;
+      const options = s.players[foe].hand.filter((c) => !c.reward).map((c) => ({ key: `rel:${c.uid}`, uid: c.uid, ...(o.youChoose ? { card: structuredClone(c) } : {}) }));
+      return options.length ? { who: o.youChoose ? ctx.who : foe, kind: o.youChoose ? 'hexChoose' : 'enemyRelease', optional: false, options } : null;
+    }
     case 'pickOwn': {
       if (st.n >= 1) return null;
       const options = creaturesOf(s, ctx.who).map(({ card, space }) => ({ key: `${ctx.who}:${space}`, who: ctx.who, uid: card.uid, space }));
@@ -1719,6 +1758,20 @@ function applyPick(s, c, opt) {
       for (const lane of opt.lanes ?? [opt.lane]) createToken(s, ctx.who, lane, o, ctx.name);
       st.n += 1;
       break;
+    case 'enemyRelease': {
+      st.n = 1;
+      const foe = opponentOf(ctx.who);
+      const fp = s.players[foe];
+      const i = fp.hand.findIndex((c) => c.uid === opt.uid);
+      if (i < 0) break;
+      const [card] = fp.hand.splice(i, 1);
+      fp.released.push(card);
+      emit(s, 'enemyReleased', { who: foe, by: ctx.who, name: ctx.name, uid: card.uid, card: structuredClone(card), chosenBy: o.youChoose ? ctx.who : foe });
+      log(s, `${ctx.name}: ${NAME[foe]} Releases ${card.name} from their hand${o.youChoose ? ` (${NAME[ctx.who]} chose it)` : ''}.`);
+      // (It counts as Released by its owner: Ysra's Release lines count it for them.)
+      onReleased(s, foe, [card]);
+      break;
+    }
     case 'cancelStrat': {
       const x = s.strats.find((y) => y.uid === opt.uid);
       st.n = 1;
@@ -1865,7 +1918,12 @@ function tokenSpaces(s, ctx, o) {
 function createToken(s, who, lane, o, by) {
   if (!laneFree(s, who, lane)) return;
   s.tokensMade = (s.tokensMade ?? 0) + 1;
-  const card = onBoard(s, tokenCard(o.token, `tok-${s.tokensMade}`));
+  const base = tokenCard(o.token, `tok-${s.tokensMade}`);
+  // (Stage NC3-4: Vesna's Thralls have her form's stats, and the Deathcaller's Undying.)
+  if (o.attack != null) base.attack = o.attack;
+  if (o.health != null) base.health = o.health;
+  if (o.keywords) base.keywords = { ...base.keywords, ...o.keywords };
+  const card = onBoard(s, base);
   if (o.dusk) card.duskRemove = true;
   s.players[who].row[lane] = card;
   emit(s, 'tokenCreated', { who, space: lane, uid: card.uid, token: o.token, name: card.name, by, dusk: !!o.dusk });
@@ -1883,7 +1941,7 @@ function removeToken(s, who, space, why) {
 // Rule 7 of docs/80: "loses its abilities": its keywords, triggers and passive text (a form's standing lines and "Prime:"
 // abilities), and what it had gained, until the next Dusk (kept to come back then) or for good. Its stats, Held Item and
 // guard stay; abilities it gains later work.
-const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw', 'releaseAttack', 'releaseDraw', 'feedOnDefeat'];
+const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial'];
 const EMPTY_ABILITIES = { keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false };
 function silence(c, until) {
   if (c.silenced?.until === 'ever') return;
@@ -1945,6 +2003,7 @@ function defeat(s, who, space, by) {
   const hill = locationAt(s, space);
   const dd = passiveOps(hill).filter((o) => o.op === 'defeatDraw').reduce((k, o) => k + o.amount, 0);
   if (dd) draw(s, who, dd, { name: hill.name, kind: 'passive' });
+  queueThralls(s, who, space, card);
   // (Stage NC3-3, the Cursed Crown, reading 171: its giver gains its Renown, whoever defeated the creature.)
   const crown = (held?.ops ?? []).find((o) => o.op === 'defeatRenown');
   if (crown && held.givenBy) {
@@ -1983,6 +2042,29 @@ function feedRaveners(s, who, space, card, where) {
     log(s, `${o.card.name} feeds on ${card.name}'s fall: ${a ? `+${a} Attack` : ''}${a && h ? ' and ' : ''}${h ? `+${h} Health` : ''}.`);
   }
 }
+// Stage NC3-4 (Vesna, rules 1–2 of docs/87, readings 176–178): each Vesna of its owner standing when another creature of
+// theirs is defeated (tokens included) makes a Thrall in its space, after its On Defeat, once each Round. A 2-lane creature's
+// Thrall takes the lane nearer that Vesna (the left one if both are as near).
+function queueThralls(s, who, space, card) {
+  for (const v of creaturesOf(s, who)) {
+    const t = v.card.thrallOnDefeat;
+    if (!t || v.card.uid === card.uid || v.card.currentHealth <= 0 || v.card.thrallRound === s.round) continue;
+    const lanes = lanesOfCard(space, card);
+    const lane = lanes.reduce((b, l) => (Math.abs(l - v.space) < Math.abs(b - v.space) ? l : b), lanes[0]);
+    s.triggers.push({ who, space: v.space, uid: v.card.uid, trig: null, card: null, point: 'thrall', ctx: { lane, stats: t, fell: card.name }, depth: s.triggerDepth ?? 0 });
+  }
+}
+function raiseThrall(s, t) {
+  const v = s.players[t.who].row[t.space];
+  if (v?.uid !== t.uid || v.thrallRound === s.round) return;
+  const { lane, stats } = t.ctx;
+  // (No room: nothing, and the Round's one is still there.)
+  if (!laneFree(s, t.who, lane)) return;
+  v.thrallRound = s.round;
+  emit(s, 'thrallRises', { who: t.who, space: t.space, uid: v.uid, name: v.name, lane, fell: t.ctx.fell, undying: !!stats.undying });
+  createToken(s, t.who, lane, { token: 'thrall', attack: stats.attack, health: stats.health, ...(stats.undying ? { keywords: { undying: true } } : {}) }, v.name);
+}
+
 // Stage NC3-3 (Ysra, rule 1 of docs/84, readings 163–164): each card its player Releases gives each of their creatures with
 // the line +N Attack for good; the Oracle also draws, the first time each Round.
 function onReleased(s, who, cards) {
@@ -2054,6 +2136,7 @@ export function drainTriggers(s) {
         log(s, 'A chain of triggers stops here.');
         continue;
       }
+      if (t.point === 'thrall') { raiseThrall(s, t); continue; }
       const live = s.players[t.who].row[t.space];
       const live2 = t.space == null ? null : live;
       const card = t.point === 'defeat' || t.point === 'retain' ? t.card : live2?.uid === t.uid ? live2 : null;
@@ -2239,6 +2322,7 @@ export function syncBonuses(s) {
     if (Object.keys(kw).length) card.locKw = kw; else delete card.locKw;
     // (Stage NC3-2, rule 4 of docs/80: "In the Last Battle, it has Cleave": while the Last Battle is on.)
     if (s.lastBattle && card.lastBattle?.keywords) card.lbKw = { ...card.lastBattle.keywords }; else delete card.lbKw;
+    if (lanesOfCard(space, card).some((l) => passiveOps(locationAt(s, l)).some((o) => o.op === 'arcaneAttacks'))) card.locKind = 'Arcane'; else delete card.locKind;
     const want = wantedBonus(s, space, card, who);
     // (Stage R: Attack can't go below 0; a creature gets back only what it lost.)
     const base = card.attack - card.bonusAttack;
@@ -2377,6 +2461,14 @@ function dawn(s, round) {
         emit(s, 'regrow', { who, space, uid: card.uid, amount: card.currentHealth - before });
         log(s, `${card.name} Regrows ${card.currentHealth - before}.`);
       }
+      // Stage NC3-4 (Heartwood Seed, reading 188): "At Dawn: its holder gets +1 Attack and +1 Health for good", after Regrow.
+      for (const g of heldOps(card).filter((o) => o.op === 'dawnGrow')) {
+        card.attack += g.attack ?? 0;
+        card.health += g.health ?? 0; card.currentHealth += g.health ?? 0;
+        syncFrenzy(s, who, space);
+        emit(s, 'heartwoodGrows', { who, space, uid: card.uid, name: card.name, item: card.held.name, attack: g.attack ?? 0, health: g.health ?? 0 });
+        log(s, `${card.held.name}: ${card.name} gets +${g.attack ?? 0} Attack and +${g.health ?? 0} Health for good.`);
+      }
     }
   }
   // 6 (stage N): On Dawn triggers resolve at the healing step, the player with initiative first, then left to right.
@@ -2477,7 +2569,50 @@ function duskAfterStrats(s) {
   for (const who of PLAYERS) if (dominated[who]) progressQuests(s, who, 'dominate', dominated[who]);
   drainTriggers(s);
   if (s.phase === 'gameOver') return;
+  // 3b (stage NC3-4): Territorial, then Victors' Feast, after dominance (rules 6 and 9 of docs/87).
+  territorial(s);
+  feastDraws(s, dominated);
+  if (s.phase === 'gameOver') return;
   duskAfterArrivals(s);
+}
+// Stage NC3-4 (the Tor Giant, rule 6 of docs/87, reading 182): at Dusk, after dominance, a Tor Giant with no other creature
+// of its player in its Location (tokens count) grows for good. In the Wilds it has no Location, so it doesn't grow. The
+// player with initiative first, then left to right.
+function territorial(s) {
+  for (const who of [s.initiative, opponentOf(s.initiative)]) {
+    for (const { card, space } of creaturesOf(s, who)) {
+      const t = card.territorial;
+      if (!t || card.currentHealth <= 0) continue;
+      const key = locationKey(s, space);
+      if (key === 'wilds') continue;
+      if (creaturesOf(s, who).some((o) => o.card.uid !== card.uid && locationKey(s, o.space) === key)) continue;
+      const a = t.attack ?? 0;
+      const h = t.health ?? 0;
+      card.attack += a;
+      card.health += h; card.currentHealth += h;
+      syncFrenzy(s, who, space);
+      emit(s, 'territorial', { who, space, uid: card.uid, name: card.name, attack: a, health: h });
+      log(s, `${card.name} holds its ground alone: ${a ? `+${a} Attack and ` : ''}+${h} Health for good.`);
+    }
+  }
+}
+// Stage NC3-4 (Victors' Feast, rule 9 of docs/87, reading 185): the draws waiting for this Dusk, 1 for each Location (or
+// the Last Battle) the player dominated; the cards drawn stay in hand through this Dusk's discard (not Retained).
+function feastDraws(s, dominated) {
+  for (const who of [s.initiative, opponentOf(s.initiative)]) {
+    const p = s.players[who];
+    const list = p.feasts ?? [];
+    delete p.feasts;
+    for (const f of list) {
+      const n = f.amount * (dominated[who] ?? 0);
+      emit(s, 'feast', { who, name: f.name, locations: dominated[who] ?? 0, amount: n });
+      log(s, `${f.name}: ${NAME[who]} dominated ${dominated[who] ?? 0} and draws ${n}.`);
+      if (!n) continue;
+      const before = new Set(p.hand.map((c) => c.uid));
+      draw(s, who, n, { name: f.name, kind: 'event' });
+      for (const c of p.hand) if (!before.has(c.uid)) c.feastKeep = true;
+    }
+  }
 }
 function queueConquests(s) {
   const rule = (who, space) => {
@@ -2574,11 +2709,12 @@ function duskAfterArrivals(s) {
     // (Stage NC3-3, reading 172: a look at the enemy's hand ends at Dusk at the latest.)
     if (p.peek) { delete p.peek; emit(s, 'handUnseen', { who }); }
     // (Stage U, reading d: a Campaign reward stays, and never reduces the next draw.)
-    const kept = p.hand.filter((c) => c.retained || c.reward);
-    p.discard.push(...p.hand.filter((c) => !c.retained && !c.reward));
+    const kept = p.hand.filter((c) => c.retained || c.reward || c.feastKeep);
+    p.discard.push(...p.hand.filter((c) => !c.retained && !c.reward && !c.feastKeep));
     p.hand = kept;
-    // Stage P: a Patient card doesn't reduce the next draw.
-    p.retainedNext = kept.filter((c) => !c.reward && !hasKeyword(c, 'patient')).length;
+    // Stage P: a Patient card doesn't reduce the next draw. (Stage NC3-4: nor does a card the Feast drew, unless Retained.)
+    p.retainedNext = kept.filter((c) => c.retained && !c.reward && !hasKeyword(c, 'patient')).length;
+    for (const c of kept) delete c.feastKeep;
   }
   checkOutOfCreatures(s);
   if (s.phase === 'gameOver') return;

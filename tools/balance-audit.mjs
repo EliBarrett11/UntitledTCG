@@ -15,6 +15,9 @@ import { baseEnergyFor } from '../src/engine/energy.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const loadValues = () => JSON.parse(readFileSync(join(ROOT, 'docs', 'balance', 'values.json'), 'utf8'));
 export const loadCards = () => JSON.parse(readFileSync(join(ROOT, 'docs', 'cards.json'), 'utf8')).cards;
+// (Stage NC3-4: a token's own keywords count with it: the Cinderwasp's Venom.)
+let TOKENS = null;
+const tokenOf = (id) => { TOKENS ??= Object.fromEntries((JSON.parse(readFileSync(join(ROOT, 'docs', 'cards.json'), 'utf8')).tokens ?? []).map((t) => [t.id, t])); return TOKENS[id] ?? null; };
 
 const r2 = (x) => Math.round(x * 100) / 100;
 export const TOLERANCE = 0.5;   // docs/70 section 3: every line should be within ±0.5 VP
@@ -36,6 +39,8 @@ const SCOPE_OF_SPEC = {
   enemyLocation: 'location', ownLocation: 'location', ownSpentLocation: 'location', anyLocation: 'location',
   // (Stage NC3-3.)
   enemyFrozen: 'single', enemyFrozenLocation: 'location', attackedWithRoom: 'single', enemyHolding: 'single',
+  // (Stage NC3-4: Last Rites.)
+  ownNoToken: 'single',
 };
 export function scopeOf(op, spec) {
   if (op.to) return SCOPE_OF_TO[op.to] ?? `unknown:${op.to}`;
@@ -107,7 +112,8 @@ export function opValue(op, spec, V, { held = false } = {}) {
       const T = E.createToken;
       if (T?.perToken == null) return miss('effect: createToken');
       const count = op.each ? 2 : op.count ?? 1;   // ("each empty space beside it": up to 2)
-      return { vp: T.perToken * count * (op.dusk ? T.removedAtDusk : 1), unpriced: [] };
+      const kws = Object.entries(tokenOf(op.token)?.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
+      return { vp: (T.perToken + kws.reduce((x, k) => x + k.vp, 0)) * count * (op.dusk ? T.removedAtDusk : 1), unpriced: kws.flatMap((k) => k.unpriced) };
     }
     case 'silence': return scoped(E.silence?.[op.until], `effect: silence (${op.until})`);
     case 'shutWarlord': { const v = E.shutWarlord?.[op.area ? 'area' : 'all']; return v == null ? miss('effect: shutWarlord') : { vp: v, unpriced: [] }; }
@@ -121,6 +127,26 @@ export function opValue(op, spec, V, { held = false } = {}) {
     case 'pullTarget': return E.pull == null || V.triggers.attack == null ? miss('effect: pullTarget') : { vp: E.pull * V.triggers.attack, unpriced: [] };
     case 'takeItem': case 'seeHand': case 'defeatRenown':
       return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'defeatRenown' ? n : 1), unpriced: [] };
+    // Stage NC3-4 (docs/87 section 3): keywords and stats together; a keyword until Dusk at half its value.
+    case 'grant': {
+      const dusk = op.until === 'dusk';
+      const half = V.conditions.untilDusk;
+      const kws = Object.entries(op.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
+      const un = kws.flatMap((k) => k.unpriced);
+      if (dusk && half == null) un.push('condition: untilDusk');
+      const vp = kws.reduce((x, k) => x + k.vp, 0) * (dusk ? half ?? 0 : 1) + (op.attack ?? 0) * E[dusk ? 'tempAttack' : 'attack'] + (op.health ?? 0) * E[dusk ? 'tempHealth' : 'health'];
+      const r = scoped(vp, 'effect: grant');
+      r.unpriced.push(...un);
+      return r;
+    }
+    case 'enemyRelease': {
+      if (typeof E.enemyRelease !== 'number') return miss('effect: enemyRelease');
+      if (op.youChoose && typeof E.enemyReleaseChoose !== 'number') return miss('effect: enemyReleaseChoose');
+      return { vp: E.enemyRelease + (op.youChoose ? E.enemyReleaseChoose : 0), unpriced: [] };
+    }
+    case 'gainTrigger': return scoped(triggerValue(op.trigger, V).vp, 'effect: gainTrigger');
+    case 'feastDraw': return typeof E.feastDraw !== 'number' ? miss('effect: feastDraw') : { vp: E.feastDraw * n, unpriced: [] };
+    case 'dawnGrow': return V.triggers.dawn == null ? miss('trigger: dawn') : { vp: ((op.attack ?? 0) * E.attack + (op.health ?? 0) * E.health) * V.triggers.dawn, unpriced: [] };
     case 'returnHand': {
       if (spec === 'attacked' || /^own/.test(spec ?? '')) return { vp: E.returnHand?.own ?? 0, unpriced: E.returnHand?.own == null ? ['effect: returnHand (your own)'] : [] };
       const m = /^enemyUpTo(\d+)$/.exec(spec ?? '');
@@ -217,6 +243,12 @@ export function creatureLine(def, form, level, V) {
   if (relD) add('first Release: draw', V.triggers.release == null ? { vp: 0, unpriced: ['trigger: release'] } : { vp: relD * V.effects.draw * V.triggers.release, unpriced: [] });
   const feed = entry.feedOnDefeat ?? form.feedOnDefeat;
   if (feed) add('feeds on defeats', V.triggers.feed == null ? { vp: 0, unpriced: ['trigger: feed'] } : { vp: ((feed.attack ?? 0) * V.effects.attack + (feed.health ?? 0) * V.effects.health) * V.triggers.feed, unpriced: [] });
+  // Stage NC3-4 (docs/87 section 3): Vesna's Thralls (an On Defeat on the Thrall's stats and keywords, no discount for
+  // "once each Round"); the Tor Giant's Territorial (a Dusk line on its stats, x 0.5 for "alone in its Location").
+  const thr = entry.thrallOnDefeat ?? form.thrallOnDefeat;
+  if (thr) add('Thrall on defeat', V.triggers.thrall == null ? { vp: 0, unpriced: ['trigger: thrall'] } : { vp: ((thr.attack ?? 0) + (thr.health ?? 0) + (thr.undying ? keywordValue('undying', true, V).vp : 0)) * V.triggers.thrall, unpriced: [] });
+  const terr = entry.territorial ?? form.territorial;
+  if (terr) add('Territorial', V.conditions.alone == null ? { vp: 0, unpriced: ['condition: alone'] } : { vp: ((terr.attack ?? 0) * V.effects.attack + (terr.health ?? 0) * V.effects.health) * V.triggers.dusk * V.conditions.alone, unpriced: [] });
   const lb = entry.lastBattle ?? form.lastBattle;
   if (lb) {
     const kv = Object.entries(lb.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));

@@ -43,7 +43,7 @@ test('the 12 cards and 2 tokens: rarities, copy limits and stats from docs/80; t
   assert.deepEqual(st('hushwing', 5), ['Hushwing', 6, 4, 3]);
   assert.deepEqual([cardDef('hushwing').guard, cardDef('hushwing').speed, cardDef('bramblewick-druid').speed, cardDef('emberforge-berserker').speed], ['Ward', 'Swift', 'Slow', 'Steady']);
   assert.deepEqual([cardDef('the-barrow-mounds').width, cardDef('the-barrow-mounds').rounds], [2, 4]);
-  assert.deepEqual(TOKENS.map((t) => [t.id, t.attack, t.health, t.speed]), [['sapling', 1, 1, 'Slow'], ['militia', 1, 1, 'Steady']]);
+  assert.deepEqual(TOKENS.slice(0, 2).map((t) => [t.id, t.attack, t.health, t.speed]), [['sapling', 1, 1, 'Slow'], ['militia', 1, 1, 'Steady']]);   // (stage NC3-4: and the Thrall and Cinderwasp)
   assert.equal(tokenDef('sapling').traits.kind, 'Verdant');
   assert.deepEqual(tokenDef('militia').traits, { class: 'Fighter', race: 'Human' });
   assert.ok(!CARDS.some((c) => c.token), 'no token is a deck card');

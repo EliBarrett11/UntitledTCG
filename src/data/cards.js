@@ -12285,6 +12285,792 @@ export const CARDS = [
       ]
     },
     "text": "At Dawn, the player who dominated it at the last Dusk draws 1 card."
+  },
+  {
+    "id": "gravebind-necromancer",
+    "cardType": "Character",
+    "rarity": "Epic",
+    "series": "Light",
+    "firstName": "Vesna",
+    "speed": "Slow",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 5,
+    "traits": {
+      "class": "Necromancer",
+      "race": "Human",
+      "realm": "The Frostmarch"
+    },
+    "forms": [
+      {
+        "id": "gravebind-acolyte",
+        "name": "Vesna, the Gravebind Acolyte",
+        "art": "assets/cards/gravebind-acolyte.jpg",
+        "artFull": "assets/cards-v3/gravebind-acolyte.jpg",
+        "cardX": 780,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 2,
+            "cost": 1
+          },
+          "2": {
+            "attack": 1,
+            "health": 2,
+            "cost": 1
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "thrallOnDefeat": {
+          "attack": 1,
+          "health": 1
+        },
+        "text": [
+          "Whenever another creature of yours is defeated, create a 1/1 Thrall in its space. Once each Round."
+        ],
+        "firstName": "Vesna",
+        "title": "the Gravebind Acolyte"
+      },
+      {
+        "id": "gravebind-necromancer",
+        "name": "Vesna, the Gravebind Necromancer",
+        "art": "assets/cards/gravebind-necromancer.jpg",
+        "artFull": "assets/cards-v3/gravebind-necromancer.jpg",
+        "cardX": 900,
+        "levels": {
+          "3": {
+            "attack": 2,
+            "health": 2,
+            "cost": 2
+          },
+          "4": {
+            "attack": 2,
+            "health": 4,
+            "cost": 3
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "thrallOnDefeat": {
+          "attack": 2,
+          "health": 1
+        },
+        "text": [
+          "Whenever another creature of yours is defeated, create a 2/1 Thrall in its space. Once each Round."
+        ],
+        "firstName": "Vesna",
+        "title": "the Gravebind Necromancer"
+      },
+      {
+        "id": "gravebind-deathcaller",
+        "name": "Vesna, the Gravebind Deathcaller",
+        "art": "assets/cards/gravebind-deathcaller.jpg",
+        "artFull": "assets/cards-v3/gravebind-deathcaller.jpg",
+        "cardX": 800,
+        "levels": {
+          "5": {
+            "attack": 3,
+            "health": 5,
+            "cost": 4
+          },
+          "6": {
+            "attack": 3,
+            "health": 3,
+            "cost": 4
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "thrallOnDefeat": {
+          "attack": 2,
+          "health": 1,
+          "undying": true
+        },
+        "text": [
+          "Whenever another creature of yours is defeated, create a 2/1 Thrall with Undying in its space. Once each Round."
+        ],
+        "firstName": "Vesna",
+        "title": "the Gravebind Deathcaller"
+      }
+    ]
+  },
+  {
+    "id": "brinepact-warlock",
+    "cardType": "Character",
+    "rarity": "Rare",
+    "series": "Light",
+    "firstName": "Skreel",
+    "speed": "Steady",
+    "attackKind": "Arcane",
+    "guard": null,
+    "prime": 4,
+    "traits": {
+      "class": "Warlock",
+      "race": "Goblin",
+      "realm": "The Sunken Coast"
+    },
+    "forms": [
+      {
+        "id": "brinepact-initiate",
+        "name": "Skreel, the Brinepact Initiate",
+        "art": "assets/cards/brinepact-initiate.jpg",
+        "artFull": "assets/cards-v3/brinepact-initiate.jpg",
+        "cardX": 760,
+        "levels": {
+          "1": {
+            "attack": 1,
+            "health": 2,
+            "cost": 1
+          },
+          "2": {
+            "attack": 1,
+            "health": 2,
+            "cost": 1
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        "text": [
+          "**On Wounded:** Draw 1 card."
+        ],
+        "firstName": "Skreel",
+        "title": "the Brinepact Initiate"
+      },
+      {
+        "id": "brinepact-warlock",
+        "name": "Skreel, the Brinepact Warlock",
+        "art": "assets/cards/brinepact-warlock.jpg",
+        "artFull": "assets/cards-v3/brinepact-warlock.jpg",
+        "cardX": 780,
+        "levels": {
+          "3": {
+            "attack": 1,
+            "health": 3,
+            "cost": 2
+          },
+          "4": {
+            "attack": 2,
+            "health": 6,
+            "cost": 3
+          }
+        },
+        "keywords": {},
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self",
+              "and": true
+            }
+          ]
+        },
+        "text": [
+          "**On Wounded:** Draw 1 card, and it gets +1 Attack for good."
+        ],
+        "firstName": "Skreel",
+        "title": "the Brinepact Warlock"
+      },
+      {
+        "id": "brinepact-hexlord",
+        "name": "Skreel, the Brinepact Hexlord",
+        "art": "assets/cards/brinepact-hexlord.jpg",
+        "artFull": "assets/cards-v3/brinepact-hexlord.jpg",
+        "cardX": 760,
+        "levels": {
+          "5": {
+            "attack": 2,
+            "health": 3,
+            "cost": 3
+          },
+          "6": {
+            "attack": 3,
+            "health": 4,
+            "cost": 4
+          }
+        },
+        "keywords": {
+          "frenzy": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "attack",
+              "amount": 1,
+              "to": "self",
+              "and": true
+            }
+          ]
+        },
+        "text": [
+          "Frenzy",
+          "**On Wounded:** Draw 1 card, and it gets +1 Attack for good."
+        ],
+        "firstName": "Skreel",
+        "title": "the Brinepact Hexlord"
+      }
+    ]
+  },
+  {
+    "id": "cinderwasp-brood",
+    "cardType": "Monster",
+    "rarity": "Rare",
+    "series": "Mid",
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "prime": 5,
+    "traits": {
+      "kind": "Swarm",
+      "realm": "The Emberwastes"
+    },
+    "forms": [
+      {
+        "id": "cinderwasp-brood",
+        "name": "Cinderwasp Brood",
+        "art": "assets/cards/cinderwasp-brood.jpg",
+        "artFull": "assets/cards-v3/cinderwasp-brood.jpg",
+        "cardX": 760,
+        "levels": {
+          "2": {
+            "attack": 1,
+            "health": 2,
+            "cost": 1
+          },
+          "3": {
+            "attack": 2,
+            "health": 3,
+            "cost": 2
+          }
+        },
+        "keywords": {
+          "venom": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "cinderwasp",
+              "where": "beside"
+            }
+          ]
+        },
+        "text": [
+          "Venom",
+          "**On Wounded:** Create a 1/1 Cinderwasp with Venom in an empty space beside it."
+        ]
+      },
+      {
+        "id": "cinderwasp-swarm",
+        "name": "Cinderwasp Swarm",
+        "art": "assets/cards/cinderwasp-swarm.jpg",
+        "artFull": "assets/cards-v3/cinderwasp-swarm.jpg",
+        "cardX": 880,
+        "levels": {
+          "4": {
+            "attack": 2,
+            "health": 2,
+            "cost": 2
+          },
+          "5": {
+            "attack": 4,
+            "health": 4,
+            "cost": 3
+          }
+        },
+        "keywords": {
+          "venom": true,
+          "soaring": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "cinderwasp",
+              "where": "beside"
+            }
+          ]
+        },
+        "text": [
+          "Venom",
+          "Soaring",
+          "**On Wounded:** Create a 1/1 Cinderwasp with Venom in an empty space beside it."
+        ]
+      },
+      {
+        "id": "cinderwasp-hive",
+        "name": "Cinderwasp Hive",
+        "art": "assets/cards/cinderwasp-hive.jpg",
+        "artFull": "assets/cards-v3/cinderwasp-hive.jpg",
+        "cardX": 770,
+        "levels": {
+          "6": {
+            "attack": 2,
+            "health": 3,
+            "cost": 4
+          },
+          "7": {
+            "attack": 3,
+            "health": 4,
+            "cost": 5
+          }
+        },
+        "keywords": {
+          "venom": true,
+          "soaring": true
+        },
+        "trigger": {
+          "on": "wounded",
+          "target": "none",
+          "ops": [
+            {
+              "op": "createToken",
+              "token": "cinderwasp",
+              "where": "beside",
+              "each": true
+            }
+          ]
+        },
+        "text": [
+          "Venom",
+          "Soaring",
+          "**On Wounded:** Create a 1/1 Cinderwasp with Venom in each empty space beside it."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tor-giant",
+    "cardType": "Monster",
+    "rarity": "Common",
+    "series": "Mid",
+    "speed": "Slow",
+    "attackKind": "Martial",
+    "guard": "Shield",
+    "prime": 5,
+    "traits": {
+      "kind": "Giant",
+      "realm": "The Crownlands"
+    },
+    "forms": [
+      {
+        "id": "tor-giant-youngling",
+        "name": "Tor Giant Youngling",
+        "art": "assets/cards/tor-giant-youngling.jpg",
+        "artFull": "assets/cards-v3/tor-giant-youngling.jpg",
+        "cardX": 830,
+        "levels": {
+          "2": {
+            "attack": 2,
+            "health": 3,
+            "cost": 1
+          },
+          "3": {
+            "attack": 3,
+            "health": 4,
+            "cost": 2
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "territorial": {
+          "attack": 0,
+          "health": 1
+        },
+        "text": [
+          "**Territorial:** At Dusk, if no other creature of yours is in its Location, it gets +1 Health for good."
+        ]
+      },
+      {
+        "id": "tor-giant",
+        "name": "Tor Giant",
+        "art": "assets/cards/tor-giant.jpg",
+        "artFull": "assets/cards-v3/tor-giant.jpg",
+        "cardX": 800,
+        "levels": {
+          "4": {
+            "attack": 3,
+            "health": 4,
+            "cost": 2
+          },
+          "5": {
+            "attack": 5,
+            "health": 6,
+            "cost": 3
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "territorial": {
+          "attack": 1,
+          "health": 1
+        },
+        "text": [
+          "**Territorial:** At Dusk, if no other creature of yours is in its Location, it gets +1 Attack and +1 Health for good."
+        ]
+      },
+      {
+        "id": "tor-giant-elder",
+        "name": "Tor Giant Elder",
+        "art": "assets/cards/tor-giant-elder.jpg",
+        "artFull": "assets/cards-v3/tor-giant-elder.jpg",
+        "cardX": 900,
+        "levels": {
+          "6": {
+            "attack": 4,
+            "health": 5,
+            "cost": 4
+          },
+          "7": {
+            "attack": 5,
+            "health": 6,
+            "cost": 5
+          }
+        },
+        "keywords": {},
+        "trigger": null,
+        "territorial": {
+          "attack": 2,
+          "health": 2
+        },
+        "text": [
+          "**Territorial:** At Dusk, if no other creature of yours is in its Location, it gets +2 Attack and +2 Health for good."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grave-pact",
+    "cardType": "Action",
+    "rarity": "Epic",
+    "name": "Grave Pact",
+    "art": "assets/cards/grave-pact.jpg",
+    "artFull": "assets/cards-v3/grave-pact.jpg",
+    "cardX": 800,
+    "traits": {
+      "class": "Necromancer"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "undying": true
+            },
+            "health": 1,
+            "until": "dusk"
+          }
+        ],
+        "text": "The creature being attacked gets Undying and +1 Health until Dusk."
+      },
+      "adapt": {
+        "cost": 2,
+        "target": "own",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "undying": true
+            },
+            "health": 2,
+            "until": "good"
+          }
+        ],
+        "text": "A creature of yours gets Undying and +2 Health for good."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "ownLocation",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "undying": true
+            },
+            "attack": 1,
+            "health": 1,
+            "until": "good"
+          }
+        ],
+        "text": "Each creature of yours in a Location gets Undying, +1 Attack and +1 Health for good."
+      }
+    }
+  },
+  {
+    "id": "updraft",
+    "cardType": "Action",
+    "rarity": "Common",
+    "name": "Updraft",
+    "art": "assets/cards/updraft.jpg",
+    "artFull": "assets/cards-v3/updraft.jpg",
+    "cardX": 690,
+    "traits": {
+      "class": "Druid"
+    },
+    "modes": {
+      "react": {
+        "cost": 1,
+        "target": "attacked",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "soaring": true
+            },
+            "health": 2,
+            "until": "dusk"
+          }
+        ],
+        "text": "The creature being attacked gets Soaring and +2 Health until Dusk."
+      },
+      "adapt": {
+        "cost": 1,
+        "target": "own",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "soaring": true
+            },
+            "attack": 1,
+            "until": "good"
+          }
+        ],
+        "text": "A creature of yours gets Soaring and +1 Attack for good."
+      },
+      "strat": {
+        "cost": 3,
+        "target": "none",
+        "ops": [
+          {
+            "op": "grant",
+            "keywords": {
+              "soaring": true
+            },
+            "attack": 1,
+            "until": "good",
+            "to": "eachOwn"
+          }
+        ],
+        "text": "Each creature of yours gets Soaring and +1 Attack for good."
+      }
+    }
+  },
+  {
+    "id": "hex-of-forgetting",
+    "cardType": "Event",
+    "rarity": "Rare",
+    "name": "Hex of Forgetting",
+    "art": "assets/cards/hex-of-forgetting.jpg",
+    "artFull": "assets/cards-v3/hex-of-forgetting.jpg",
+    "cardX": 760,
+    "release": 1,
+    "target": "none",
+    "ops": [
+      {
+        "op": "enemyRelease"
+      }
+    ],
+    "text": "The enemy Releases a card from their hand, of their choice.",
+    "favour": {
+      "condition": {
+        "class": "Warlock"
+      },
+      "conditionText": "a Warlock",
+      "ops": [
+        {
+          "op": "enemyRelease",
+          "youChoose": true
+        }
+      ],
+      "text": "The enemy Releases a card from their hand; you see their hand and choose it."
+    }
+  },
+  {
+    "id": "last-rites",
+    "cardType": "Event",
+    "rarity": "Common",
+    "name": "Last Rites",
+    "art": "assets/cards/last-rites.jpg",
+    "artFull": "assets/cards-v3/last-rites.jpg",
+    "cardX": 900,
+    "release": 1,
+    "target": "ownNoToken",
+    "ops": [
+      {
+        "op": "gainTrigger",
+        "trigger": {
+          "on": "defeat",
+          "target": "none",
+          "ops": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      }
+    ],
+    "text": "A creature of yours gains \"**On Defeat:** Draw 2 cards\" for good.",
+    "favour": {
+      "condition": {
+        "class": "Cleric"
+      },
+      "conditionText": "a Cleric",
+      "ops": [
+        {
+          "op": "gainTrigger",
+          "trigger": {
+            "on": "defeat",
+            "target": "none",
+            "ops": [
+              {
+                "op": "draw",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "op": "health",
+          "amount": 1,
+          "forGood": true
+        }
+      ],
+      "text": "A creature of yours gains \"**On Defeat:** Draw 2 cards\" for good. +1 Health to it for good."
+    }
+  },
+  {
+    "id": "victors-feast",
+    "cardType": "Event",
+    "rarity": "Rare",
+    "name": "Victors' Feast",
+    "art": "assets/cards/victors-feast.jpg",
+    "artFull": "assets/cards-v3/victors-feast.jpg",
+    "cardX": 768,
+    "release": 1,
+    "target": "none",
+    "ops": [
+      {
+        "op": "feastDraw",
+        "amount": 1
+      }
+    ],
+    "text": "At the next Dusk, after dominance, draw 1 card for each Location you dominate.",
+    "favour": {
+      "condition": {
+        "class": "Bard"
+      },
+      "conditionText": "a Bard",
+      "ops": [
+        {
+          "op": "feastDraw",
+          "amount": 1
+        },
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ],
+      "text": "At the next Dusk, after dominance, draw 1 card for each Location you dominate. Foresee 2."
+    }
+  },
+  {
+    "id": "heartwood-seed",
+    "cardType": "Item",
+    "rarity": "Rare",
+    "name": "Heartwood Seed",
+    "art": "assets/cards/heartwood-seed.jpg",
+    "artFull": "assets/cards-v3/heartwood-seed.jpg",
+    "cardX": 760,
+    "price": 2,
+    "kind": "Held",
+    "ops": [
+      {
+        "op": "keyword",
+        "keyword": "regrow",
+        "amount": 1
+      },
+      {
+        "op": "dawnGrow",
+        "attack": 1,
+        "health": 1
+      }
+    ],
+    "text": "Regrow 1. **At Dawn:** its holder gets +1 Attack and +1 Health for good."
+  },
+  {
+    "id": "vipers-kiss",
+    "cardType": "Item",
+    "rarity": "Common",
+    "name": "Viper's Kiss",
+    "art": "assets/cards/vipers-kiss.jpg",
+    "artFull": "assets/cards-v3/vipers-kiss.jpg",
+    "cardX": 960,
+    "price": 1,
+    "kind": "Consumed",
+    "target": "own",
+    "ops": [
+      {
+        "op": "grant",
+        "keywords": {
+          "venom": true
+        },
+        "attack": 1,
+        "until": "dusk"
+      }
+    ],
+    "text": "A creature of yours gets Venom and +1 Attack until Dusk."
+  },
+  {
+    "id": "the-riven-spire",
+    "cardType": "Location",
+    "rarity": "Rare",
+    "name": "The Riven Spire",
+    "art": "assets/cards/the-riven-spire.jpg",
+    "artFull": "assets/cards-v3/the-riven-spire.jpg",
+    "cardX": 860,
+    "tileX": 790,
+    "tileY": 440,
+    "width": 2,
+    "rounds": 4,
+    "passive": {
+      "ops": [
+        {
+          "op": "arcaneAttacks"
+        }
+      ]
+    },
+    "text": "Attacks here are Arcane."
   }
 ];
 
@@ -12451,6 +13237,49 @@ export const TOKENS = [
       "race": "Human"
     },
     "text": []
+  },
+  {
+    "id": "thrall",
+    "cardType": "Character",
+    "token": true,
+    "name": "Thrall",
+    "art": "assets/cards/thrall.jpg",
+    "artFull": "assets/cards-v3/gravebind-necromancer.jpg",
+    "cardX": 260,
+    "focusY": 0.5,
+    "attack": 1,
+    "health": 1,
+    "speed": "Slow",
+    "attackKind": "Martial",
+    "guard": null,
+    "traits": {
+      "kind": "Undead"
+    },
+    "text": []
+  },
+  {
+    "id": "cinderwasp",
+    "cardType": "Character",
+    "token": true,
+    "name": "Cinderwasp",
+    "art": "assets/cards/cinderwasp.jpg",
+    "artFull": "assets/cards-v3/cinderwasp-brood.jpg",
+    "cardX": 1180,
+    "focusY": 0.6,
+    "attack": 1,
+    "health": 1,
+    "speed": "Swift",
+    "attackKind": "Martial",
+    "guard": null,
+    "keywords": {
+      "venom": true
+    },
+    "traits": {
+      "kind": "Swarm"
+    },
+    "text": [
+      "Venom"
+    ]
   }
 ];
 

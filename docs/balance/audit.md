@@ -15,7 +15,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 
 ## The 25 most over budget and the 25 most under, by type
 
-### Creatures (411 lines)
+### Creatures (435 lines)
 
 **Most over:**
 
@@ -64,20 +64,20 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Ruk, Dustrunner Khan (L5) | 9.63 | 10 | -0.37 | cost 4, fits 4 |
 | Ruk, Dustrunner Raider (L4) | 7.63 | 8 | -0.37 | cost 3, fits 3 |
 | Ruk, Dustrunner Raider (L3) | 5.63 | 6 | -0.37 | cost 2, fits 2 |
+| Tor Giant Youngling (L3) | 8.75 | 9 | -0.25 | cost 2, fits 2 |
+| Tor Giant Youngling (L2) | 6.75 | 7 | -0.25 | cost 1, fits 1 |
+| Cinderwasp Hive (L7) | 14.75 | 15 | -0.25 | cost 5, fits 5 |
+| Cinderwasp Hive (L6) | 12.75 | 13 | -0.25 | cost 4, fits 4 |
+| Vesna, Gravebind Deathcaller (L6) | 9.75 | 10 | -0.25 | cost 4, fits 4 |
+| Vesna, Gravebind Deathcaller (L5, Prime) | 11.75 | 12 | -0.25 | cost 4, fits 4 |
 | Ravener Spawn (L3) | 8.75 | 9 | -0.25 | cost 2, fits 2 |
 | Ravener Spawn (L2) | 6.75 | 7 | -0.25 | cost 1, fits 1 |
 | Tamber, Hillhold Sentry (L2) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
 | Tamber, Hillhold Sentry (L1) | 3.75 | 4 | -0.25 | cost 1, fits 1 |
 | Ysra, Tidemark Augur (L2) | 3.75 | 4 | -0.25 | cost 1, fits 1 |
 | Ysra, Tidemark Augur (L1) | 3.75 | 4 | -0.25 | cost 1, fits 1 |
-| Brassbound Sentinel (L3, Prime) | 10.75 | 11 | -0.25 | cost 2, fits 2 |
-| Fathomless Dread (L7, Prime) | 16.75 | 17 | -0.25 | cost 5, fits 5 |
-| Bramwell, Hedgewarden Marksman (L5, Prime) | 9.75 | 10 | -0.25 | cost 3, fits 3 |
-| Bramwell, Hedgewarden Tracker (L4) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
-| Bramwell, Hedgewarden Tracker (L3) | 5.75 | 6 | -0.25 | cost 2, fits 2 |
-| Quill, Starglass Arcanist (L5) | 7.75 | 8 | -0.25 | cost 3, fits 3 |
 
-### Actions (67 lines)
+### Actions (73 lines)
 
 **Most over:**
 
@@ -137,9 +137,9 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Mending Prayer · adapt (2) | 3.75 | 4 | -0.25 |  |
 | Firebolt · adapt (2) | 3.75 | 4 | -0.25 |  |
 | Firebolt · react (1) | 1.25 | 1.5 | -0.25 |  |
-| Muster · strat (3) | 6 | 6 | 0 |  |
+| Updraft · strat (3) | 6 | 6 | 0 |  |
 
-### Events (20 lines)
+### Events (23 lines)
 
 **Most over:**
 
@@ -155,11 +155,14 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Whispered Slander (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
 | Raise the Banners (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
 | Veteran's Counsel (Release 1) | 3 | 2.5 | +0.5 | Favour 2.81 of 1.25 |
+| Light Fingers (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
+| Intercepted Letter (Release 1) | 3 | 2.5 | +0.5 | Favour 2.81 of 1.25 |
 
 **Most under:**
 
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
+| Hex of Forgetting (Release 1) | 2 | 2.5 | -0.5 | Favour 2.25 of 1.25 |
 | Call the Militia (Release 1) | 2 | 2.5 | -0.5 | Favour 2.25 of 1.25 |
 | Eruption (Release 1) | 2 | 2.5 | -0.5 | Favour 1.5 of 1.25 |
 | Desperate Gambit (Release 2) | 4.5 | 5 | -0.5 | Favour 4.88 of 2.5 |
@@ -168,10 +171,11 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Stand Fast (Release 1) | 2.5 | 2.5 | 0 | Favour 2.81 of 1.25 |
 | Raze (Release 1) | 2.5 | 2.5 | 0 | Favour 3 of 1.25 |
 | Knives in the Dark (Release 1) | 2.75 | 2.5 | +0.25 | Favour 3 of 1.25 |
+| Victors' Feast (Release 1) | 3 | 2.5 | +0.5 | Favour 2.63 of 1.25 |
+| Last Rites (Release 1) | 3 | 2.5 | +0.5 | Favour 3 of 1.25 |
 | Intercepted Letter (Release 1) | 3 | 2.5 | +0.5 | Favour 2.81 of 1.25 |
-| Light Fingers (Release 1) | 3 | 2.5 | +0.5 | Favour 3.38 of 1.25 |
 
-### Items (20 lines)
+### Items (22 lines)
 
 **Most over:**
 
@@ -183,6 +187,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Runed Blade (Held, 3 Gold) | 4.8 | 4.5 | +0.3 |  |
 | Tower Shield (Held, 2 Gold) | 3.2 | 3 | +0.2 |  |
 | Cinderfeather Amulet (Held, 2 Gold) | 3.2 | 3 | +0.2 |  |
+| Heartwood Seed (Held, 2 Gold) | 3.2 | 3 | +0.2 |  |
 | Fleetfoot Boots (Held, 1 Gold) | 1.6 | 1.5 | +0.1 |  |
 | Heirloom Blade (Held, 1 Gold) | 1.6 | 1.5 | +0.1 |  |
 | Healer's Salve (Consumed, 1 Gold) | 1.5 | 1.5 | 0 |  |
@@ -196,6 +201,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Scroll of Recall (Consumed, 2 Gold) | 2.5 | 3 | -0.5 |  |
 | Banner of the Crownlands (Held, 3 Gold) | 4 | 4.5 | -0.5 |  |
 | Hoarfrost Wand (Held, 4 Gold) | 5.6 | 6 | -0.4 |  |
+| Viper's Kiss (Consumed, 1 Gold) | 1.25 | 1.5 | -0.25 |  |
 | Cursed Crown (Held, 2 Gold) | 2.8 | 3 | -0.2 |  |
 | Wraithbone Charm (Held, 2 Gold) | 2.8 | 3 | -0.2 |  |
 | Venomglass Dagger (Held, 2 Gold) | 2.8 | 3 | -0.2 |  |
@@ -203,7 +209,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Drillmaster's Whistle (Consumed, 2 Gold) | 3 | 3 | 0 |  |
 | Warhorn of the Vanguard (Consumed, 2 Gold) | 3 | 3 | 0 |  |
 
-### Locations (13 lines)
+### Locations (14 lines)
 
 **Most over:**
 
@@ -222,12 +228,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Card | Value | Budget | Diff |  |
 |---|---|---|---|---|
 | The Rimefields (2 lanes, 3 Rounds) | 3.75 | 4 | -0.25 |  |
+| The Riven Spire (2 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | The Watchtower (2 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | The Barrow Mounds (2 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | The Drovers' Road (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 | The Thundering Plains (4 lanes, 2 Rounds) | 4 | 4 | 0 |  |
 | The Hollow Hills (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
-| Stormbreak Crags (4 lanes, 4 Rounds) | 4 | 4 | 0 |  |
 
 ### Campaign Creatures (9 lines)
 
@@ -489,6 +495,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Sarrow, Brushfang Huntress | Light | 4 ★ | 4 | 3 | 5/3 | nimble 1, On attack 1.25 | 10.25 | 10 | +0.25 | 3 |
 | Character | Sarrow, Brushfang Prowler | Light | 1 | 1 | 1 | 2/1 | nimble 1 | 4 | 4 | 0 | 1 |
 | Character | Sarrow, Brushfang Prowler | Light | 2 | 2 | 2 | 3/2 | nimble 1 | 6 | 6 | 0 | 2 |
+| Character | Skreel, Brinepact Hexlord | Light | 5 | 5 | 3 | 2/3 | frenzy 1, On wounded 2.25 | 8.25 | 8 | +0.25 | 3 |
+| Character | Skreel, Brinepact Hexlord | Light | 6 | 6 | 4 | 3/4 | frenzy 1, On wounded 2.25 | 10.25 | 10 | +0.25 | 4 |
+| Character | Skreel, Brinepact Initiate | Light | 1 | 1 | 1 | 1/2 | On wounded 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Skreel, Brinepact Initiate | Light | 2 | 2 | 1 | 1/2 | On wounded 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Skreel, Brinepact Warlock | Light | 3 | 3 | 2 | 1/3 | On wounded 2.25 | 6.25 | 6 | +0.25 | 2 |
+| Character | Skreel, Brinepact Warlock | Light | 4 ★ | 4 | 3 | 2/6 | On wounded 2.25 | 10.25 | 10 | +0.25 | 3 |
 | Character | Snikkit, Gutterknife Cutthroat | Light | 3 ★ | 3 | 2 | 3/2 | veiled 1, On triumph 1.13, Prime: On triumph 0.75 | 7.88 | 8 | -0.12 | 2 |
 | Character | Snikkit, Gutterknife Cutthroat | Light | 4 | 4 | 2 | 2/2 | veiled 1, On triumph 1.13 | 6.13 | 6 | +0.13 | 2 |
 | Character | Snikkit, Gutterknife Kingpin | Light | 5 | 5 | 3 | 3/2 | veiled 1, On triumph 2.25 | 8.25 | 8 | +0.25 | 3 |
@@ -531,6 +543,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Character | Vaelith, Thornpact Hexblade | Heavy | 6 | 4 | 4 | 4/2 | drain 1.5, On summon 2.4 | 9.9 | 10 | -0.1 | 4 |
 | Character | Vaelith, Thornpact Oathtaker | Heavy | 3 | 1 | 1 | 2/1 | drain 1.5 | 4.5 | 4 | +0.5 | 1 |
 | Character | Vaelith, Thornpact Oathtaker | Heavy | 4 ★ | 2 | 2 | 4/2 | drain 1.5, Prime: On summon 0.75 | 8.25 | 8 | +0.25 | 2 |
+| Character | Vesna, Gravebind Acolyte | Light | 1 | 1 | 1 | 1/2 | Thrall on defeat 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Vesna, Gravebind Acolyte | Light | 2 | 2 | 1 | 1/2 | Thrall on defeat 1.5 | 4.5 | 4 | +0.5 | 1 |
+| Character | Vesna, Gravebind Deathcaller | Light | 5 ★ | 5 | 4 | 3/5 | Thrall on defeat 3.75 | 11.75 | 12 | -0.25 | 4 |
+| Character | Vesna, Gravebind Deathcaller | Light | 6 | 6 | 4 | 3/3 | Thrall on defeat 3.75 | 9.75 | 10 | -0.25 | 4 |
+| Character | Vesna, Gravebind Necromancer | Light | 3 | 3 | 2 | 2/2 | Thrall on defeat 2.25 | 6.25 | 6 | +0.25 | 2 |
+| Character | Vesna, Gravebind Necromancer | Light | 4 | 4 | 3 | 2/4 | Thrall on defeat 2.25 | 8.25 | 8 | +0.25 | 3 |
 | Character | Vessa, Nightglass Blade | Light | 3 | 3 | 2 | 2/2 | On attack 1.88 | 5.88 | 6 | -0.12 | 2 |
 | Character | Vessa, Nightglass Blade | Light | 4 | 4 | 2 | 2/2 | On attack 1.88 | 5.88 | 6 | -0.12 | 2 |
 | Character | Vessa, Nightglass Cutthroat | Light | 1 | 1 | 1 | 2/1 | On attack 1.25 | 4.25 | 4 | +0.25 | 1 |
@@ -591,6 +609,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | Cinderborn Inferno | Mid | 7 | 6 | 5 | 8/5 | overrun 1, On triumph 1.5 | 15.5 | 15 | +0.5 | 5 |
 | Monster | Cinderborn Spark | Mid | 2 | 1 | 1 | 4/2 | overrun 1 | 7 | 7 | 0 | 1 |
 | Monster | Cinderborn Spark | Mid | 3 | 2 | 2 | 5/3 | overrun 1 | 9 | 9 | 0 | 2 |
+| Monster | Cinderwasp Brood | Mid | 2 | 1 | 1 | 1/2 | venom 1.5, On wounded 2.63 | 7.13 | 7 | +0.13 | 1 |
+| Monster | Cinderwasp Brood | Mid | 3 | 2 | 2 | 2/3 | venom 1.5, On wounded 2.63 | 9.13 | 9 | +0.13 | 2 |
+| Monster | Cinderwasp Hive | Mid | 6 | 5 | 4 | 2/3 | venom 1.5, soaring 1, On wounded 5.25 | 12.75 | 13 | -0.25 | 4 |
+| Monster | Cinderwasp Hive | Mid | 7 | 6 | 5 | 3/4 | venom 1.5, soaring 1, On wounded 5.25 | 14.75 | 15 | -0.25 | 5 |
+| Monster | Cinderwasp Swarm | Mid | 4 | 3 | 2 | 2/2 | venom 1.5, soaring 1, On wounded 2.63 | 9.13 | 9 | +0.13 | 2 |
+| Monster | Cinderwasp Swarm | Mid | 5 ★ | 4 | 3 | 4/4 | venom 1.5, soaring 1, On wounded 2.63 | 13.13 | 13 | +0.13 | 3 |
 | Monster | Cogforged Colossus | Heavy | 7 | 5 | 4 | 3/5 | tinker 1, armour 1.5, cleave 1.5, shield 1 | 13 | 13 | 0 | 4 |
 | Monster | Cogforged Colossus | Heavy | 8 | 6 | 5 | 4/6 | tinker 1, armour 1.5, cleave 1.5, shield 1 | 15 | 15 | 0 | 5 |
 | Monster | Cogforged Golem | Heavy | 5 ★ | 3 | 3 | 3/5 | tinker 1, armour 1.5, shield 1, Prime: On summon 1.5 | 13 | 13 | 0 | 3 |
@@ -690,6 +714,12 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Monster | The Ashen Wyrm | Legendary | 8 ★ | 6 | 5 | 9/6 | On summon 2 | 17 | 17 | 0 | 5 |
 | Monster | The Deepmaw | Legendary | 8 ★ | 6 | 5 | 6/9 | On summon 2.25 | 17.25 | 17 | +0.25 | 5 |
 | Monster | The Mere-Queen | Legendary | 8 ★ | 6 | 5 | 7/7 | shroud 1, ward 1, On summon 1.5 | 17.5 | 17 | +0.5 | 5 |
+| Monster | Tor Giant | Mid | 4 | 3 | 2 | 3/4 | shield 1, Territorial 1.5 | 9.5 | 9 | +0.5 | 2 |
+| Monster | Tor Giant | Mid | 5 ★ | 4 | 3 | 5/6 | shield 1, Territorial 1.5 | 13.5 | 13 | +0.5 | 3 |
+| Monster | Tor Giant Elder | Mid | 6 | 5 | 4 | 4/5 | shield 1, Territorial 3 | 13 | 13 | 0 | 4 |
+| Monster | Tor Giant Elder | Mid | 7 | 6 | 5 | 5/6 | shield 1, Territorial 3 | 15 | 15 | 0 | 5 |
+| Monster | Tor Giant Youngling | Mid | 2 | 1 | 1 | 2/3 | shield 1, Territorial 0.75 | 6.75 | 7 | -0.25 | 1 |
+| Monster | Tor Giant Youngling | Mid | 3 | 2 | 2 | 3/4 | shield 1, Territorial 0.75 | 8.75 | 9 | -0.25 | 2 |
 
 ### Actions
 
@@ -703,6 +733,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Foresight | 1.5 / 1.5 (0) | 4.5 / 4 (+0.5) | 6 / 6 (0) | 0.5 |
 | Frost Lance | 1.5 / 1.5 (0) | 4 / 4 (0) | 6 / 6 (0) | 0 |
 | Glass Veil | 3 / 3.5 (-0.5) | 4 / 4 (0) | 6 / 6 (0) | 0.5 |
+| Grave Pact | 1.5 / 1.5 (0) | 4 / 4 (0) | 6 / 6 (0) | 0 |
 | Hunter's Snare | 1.75 / 1.5 (+0.25) | 3.5 / 4 (-0.5) | 3.75 / 4 (-0.25) | 0.75 |
 | Manoeuvre | 4 / 3.5 (+0.5) | 3.5 / 4 (-0.5) | 6 / 6 (0) | 1 |
 | Mending Prayer | 2 / 1.5 (+0.5) | 3.75 / 4 (-0.25) | 6 / 6 (0) | 0.75 |
@@ -716,6 +747,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Shoulder Charge | 1.5 / 1.5 (0) | 2 / 2 (0) | 3.25 / 4 (-0.75) | 0.75 |
 | Siege Ladders | 1.5 / 1.5 (0) | 2 / 2 (0) | 3.75 / 4 (-0.25) | 0.25 |
 | Smoke and Mirrors | 1.5 / 1.5 (0) | 1.5 / 2 (-0.5) | 3.5 / 4 (-0.5) | 0.5 |
+| Updraft | 1.5 / 1.5 (0) | 2 / 2 (0) | 6 / 6 (0) | 0 |
 | Volley | 3.75 / 3.5 (+0.25) | 3.5 / 4 (-0.5) | 5.5 / 6 (-0.5) | 0.75 |
 | Wild Growth | 1 / 1.5 (-0.5) | 4.5 / 4 (+0.5) | 6 / 6 (0) | 1 |
 
@@ -729,8 +761,10 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Desperate Gambit | 2 | 4.5 | 5 | -0.5 | 4.88 | 2.5 |
 | Eruption | 1 | 2 | 2.5 | -0.5 | 1.5 | 1.25 |
 | Harvest Festival | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
+| Hex of Forgetting | 1 | 2 | 2.5 | -0.5 | 2.25 | 1.25 |
 | Intercepted Letter | 1 | 3 | 2.5 | +0.5 | 2.81 | 1.25 |
 | Knives in the Dark | 1 | 2.75 | 2.5 | +0.25 | 3 | 1.25 |
+| Last Rites | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
 | Light Fingers | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | Market Day | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | Raise the Banners | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
@@ -741,6 +775,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Stand Fast | 1 | 2.5 | 2.5 | 0 | 2.81 | 1.25 |
 | The Long Winter | 1 | 2.25 | 2.5 | -0.25 | 2.44 | 1.25 |
 | Veteran's Counsel | 1 | 3 | 2.5 | +0.5 | 2.81 | 1.25 |
+| Victors' Feast | 1 | 3 | 2.5 | +0.5 | 2.63 | 1.25 |
 | War Drums | 1 | 3 | 2.5 | +0.5 | 3.38 | 1.25 |
 | Whispered Slander | 1 | 3 | 2.5 | +0.5 | 3 | 1.25 |
 
@@ -758,6 +793,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Fleetfoot Boots | Held | 1 | 1.6 | 1.5 | +0.1 |
 | Grappling Hook | Held | 1 | 1.5 | 1.5 | 0 |
 | Healer's Salve | Consumed | 1 | 1.5 | 1.5 | 0 |
+| Heartwood Seed | Held | 2 | 3.2 | 3 | +0.2 |
 | Heirloom Blade | Held | 1 | 1.6 | 1.5 | +0.1 |
 | Hoarfrost Wand | Held | 4 | 5.6 | 6 | -0.4 |
 | Runed Blade | Held | 3 | 4.8 | 4.5 | +0.3 |
@@ -765,6 +801,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | Tidebrew Tonic | Consumed | 1 | 2 | 1.5 | +0.5 |
 | Tower Shield | Held | 2 | 3.2 | 3 | +0.2 |
 | Venomglass Dagger | Held | 2 | 2.8 | 3 | -0.2 |
+| Viper's Kiss | Consumed | 1 | 1.25 | 1.5 | -0.25 |
 | Warhorn of the Vanguard | Consumed | 2 | 3 | 3 | 0 |
 | Whetstone | Consumed | 1 | 1 | 1.5 | -0.5 |
 | Wraithbone Charm | Held | 2 | 2.8 | 3 | -0.2 |
@@ -813,6 +850,7 @@ Written by `tools/balance-audit.mjs` from `docs/cards.json` and `docs/balance/va
 | The Glass Dunes | 3 | 3 | 2 | 4.5 | 4 | +0.5 |
 | The Hollow Hills | 4 | 4 | 1 | 4 | 4 | 0 |
 | The Rimefields | 2 | 3 | 2.5 | 3.75 | 4 | -0.25 |
+| The Riven Spire | 2 | 4 | 2 | 4 | 4 | 0 |
 | The Sunlit Shrine | 3 | 3 | 2 | 4.5 | 4 | +0.5 |
 | The Thundering Plains | 4 | 2 | 2 | 4 | 4 | 0 |
 | The Watchtower | 2 | 4 | 0 | 4 | 4 | 0 |
@@ -826,43 +864,43 @@ Today's costs (count of forms at each Level):
 
 | Round | New range | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 | 55 | 13 |  |  |  |  |  |
-| 2 | 0–3 | 25 | 42 | 1 |  |  |  |  |
-| 3 | 0–4 | 3 | 37 | 27 | 1 |  |  |  |
-| 4 | 0–5 |  | 15 | 36 | 16 | 1 |  |  |
-| 5 | 0–6 |  | 2 | 20 | 31 | 14 | 1 |  |
-| 6 | 0–7 |  |  | 9 | 17 | 29 | 15 | 1 |
+| 1 | 0–2 | 59 | 13 |  |  |  |  |  |
+| 2 | 0–3 | 27 | 44 | 1 |  |  |  |  |
+| 3 | 0–4 | 3 | 41 | 27 | 1 |  |  |  |
+| 4 | 0–5 |  | 15 | 40 | 16 | 1 |  |  |
+| 5 | 0–6 |  | 2 | 21 | 34 | 14 | 1 |  |
+| 6 | 0–7 |  |  | 9 | 19 | 31 | 15 | 1 |
 
 The cost that fits each form's value:
 
 | Round | New range | cost 1 | cost 2 | cost 3 | cost 4 | cost 5 | cost 6 | cost 7 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0–2 | 55 | 13 |  |  |  |  |  |
-| 2 | 0–3 | 25 | 42 | 1 |  |  |  |  |
-| 3 | 0–4 | 3 | 37 | 27 | 1 |  |  |  |
-| 4 | 0–5 |  | 15 | 36 | 16 | 1 |  |  |
-| 5 | 0–6 |  | 2 | 20 | 31 | 14 | 1 |  |
-| 6 | 0–7 |  |  | 9 | 17 | 29 | 15 | 1 |
+| 1 | 0–2 | 59 | 13 |  |  |  |  |  |
+| 2 | 0–3 | 27 | 44 | 1 |  |  |  |  |
+| 3 | 0–4 | 3 | 41 | 27 | 1 |  |  |  |
+| 4 | 0–5 |  | 15 | 40 | 16 | 1 |  |  |
+| 5 | 0–6 |  | 2 | 21 | 34 | 14 | 1 |  |
+| 6 | 0–7 |  |  | 9 | 19 | 31 | 15 | 1 |
 
 ### Attack against Health
 
 | Lean | Forms | Swift | Steady | Slow |
 |---|---|---|---|---|
-| Health 3+ over Attack | 14 | 0 | 0 | 14 |
-| Health 1–2 over | 80 | 0 | 7 | 73 |
-| Even | 151 | 27 | 96 | 28 |
+| Health 3+ over Attack | 15 | 0 | 1 | 14 |
+| Health 1–2 over | 99 | 4 | 12 | 83 |
+| Even | 155 | 29 | 96 | 30 |
 | Attack 1–2 over | 164 | 104 | 60 | 0 |
 | Attack 3+ over Health | 2 | 2 | 0 | 0 |
 
-Across all 411 creature lines: 1274 Attack and 1229 Health (1.04 Attack per Health).
+Across all 435 creature lines: 1332 Attack and 1313 Health (1.01 Attack per Health).
 
 ### Abilities per form
 
 | Abilities | Forms |
 |---|---|
-| 1 | 99 |
-| 2 | 189 |
-| 3 | 93 |
+| 1 | 109 |
+| 2 | 199 |
+| 3 | 97 |
 | 4 | 27 |
 | 5 | 3 |
 
@@ -872,32 +910,32 @@ Across all 411 creature lines: 1274 Attack and 1229 Health (1.04 Attack per Heal
 |---|---|
 | On summon | 153 |
 | ward | 103 |
-| shield | 66 |
+| shield | 72 |
 | ambush | 32 |
 | tinker | 30 |
 | regrow | 26 |
 | veiled | 26 |
+| frenzy | 24 |
 | On triumph | 24 |
-| frenzy | 22 |
 | chill | 22 |
 | drain | 22 |
+| On wounded | 22 |
 | armour | 20 |
 | siege | 20 |
 | riposte | 18 |
 | inspire | 18 |
+| venom | 18 |
 | On conquest | 18 |
 | patient | 16 |
 | On rally | 16 |
 | On attack | 16 |
+| soaring | 16 |
 | cleave | 16 |
 | On defeat | 12 |
-| venom | 12 |
 | On dawn | 12 |
 | undying | 12 |
-| soaring | 12 |
 | overrun | 12 |
 | shroud | 11 |
-| On wounded | 10 |
 | On retain | 8 |
 | On dusk | 8 |
 | nimble | 6 |

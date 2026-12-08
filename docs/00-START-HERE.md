@@ -100,9 +100,9 @@ Every renameable term is in this table, so the final names can be swapped in one
 | **Dawn** | The start of each Round |
 | **Dusk** | The end of each Round |
 | **Traits** | A card's identity tags: a Character has a Class and a Race; a Monster has a Kind |
-| **Kind** | A Monster's trait: Beast, Undead, Dragon, Verdant and so on |
+| **Kind** | A Monster's trait: Beast, Undead, Dragon, Verdant, Swarm and so on (**Swarm**, stage NC3-4: a mass of small creatures) |
 | **creature** | In card text: a Character or Monster |
-| **Class** | Fighter, Wizard, Rogue, Cleric, Ranger and so on |
+| **Class** | Fighter, Wizard, Rogue, Cleric, Ranger, Necromancer and so on (**Necromancer**, stage NC3-4: a spellcaster who raises the dead) |
 | **Race** | Human, Elf, Dwarf, Orc, Wildkin and so on |
 | **Martial / Arcane** | The two attack kinds: weapons and spells |
 | **Shield / Ward** guard | A Shield guards against Martial attacks, a Ward against Arcane |
@@ -113,7 +113,7 @@ Every renameable term is in this table, so the final names can be swapped in one
 | **Ready, Active, Spent, Retain, Release, Favour, Exert, Exhaust, Released Pile** | Game terms, defined in the rulebook |
 | **Nimble** | A keyword: after its attack, it may move to an empty space beside it (stage NC3-1) |
 | **Hone** | "Hone N": a card in your hand is N Levels higher or lower this Round (stage NC3-1) |
-| **token** | A creature a card creates (a Sapling, Militia): not summoned, never in a deck or hand, and it leaves the match when defeated or removed (stage NC3-2) |
+| **token** | A creature a card creates (a Sapling, Militia, Thrall, Cinderwasp): not summoned, never in a deck or hand, and it leaves the match when defeated or removed (stage NC3-2) |
 
 ## 4. How we work
 

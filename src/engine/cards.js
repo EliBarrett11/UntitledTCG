@@ -36,7 +36,7 @@ export function tokenCard(id, uid) {
   return {
     uid, id: t.id, form: t.id, cardType: t.cardType, token: true, name: t.name, art: t.art ?? null, series: 'Token', level: null, prime: null, primeRound: null,
     stage: null, cost: 0, legendary: false, width: 1, ownLocation: null, attack: t.attack, health: t.health, speed: t.speed, attackKind: t.attackKind,
-    guard: t.guard ?? null, traits: structuredClone(t.traits ?? {}), keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false,
+    guard: t.guard ?? null, traits: structuredClone(t.traits ?? {}), keywords: structuredClone(t.keywords ?? {}), primeKeywords: [], trigger: null, triggers: [], chooseBoth: false,
   };
 }
 export const hasCard = (id) => LIBRARY.has(id);
@@ -110,7 +110,7 @@ export function creatureAtLevel(def, level, uid, { asPrime = false } = {}) {
 }
 function standingAt(form, entry) {
   const out = {};
-  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'releaseAttack', 'releaseDraw', 'feedOnDefeat']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
+  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
   return out;
 }
 // Stage NC3-1 (Hone N, docs/77 rule 5): a card in hand that can be Honed: a Character or Monster with more than one Level

@@ -125,6 +125,11 @@ export const EFFECT_OPS = Object.freeze({
   destroy: 'Defeat it (On Defeat and Undying apply; the defeat pays as any does)',
   takeItem: 'Take the Item the chosen enemy creature holds; one of your creatures with no Item, chosen as it resolves, now holds it',
   seeHand: 'Look at the enemy\'s hand (shown until your next action)',
+  // Stage NC3-4 (docs/87).
+  grant: 'It gets keywords and +A Attack, +H Health together (keywords, attack, health), until: "dusk" or "good"; a granted Undying is fresh',
+  enemyRelease: 'The enemy Releases a card from their hand, of their choice (youChoose: you see their hand and choose it)',
+  gainTrigger: 'It gains a trigger (trigger) for good, as its own ability',
+  feastDraw: 'At the next Dusk, after dominance, draw N cards for each Location you dominate',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -197,7 +202,9 @@ export const TARGET_SPECS = Object.freeze({
   enemyFrozenLocation: 'a Location with a Frozen enemy creature in it',
   attackedWithRoom: 'your creature being attacked, with an empty space beside it (a React to an attack)',
   enemyHolding: 'an enemy creature holding an Item (and you have a creature with no Item)',
+  // Stage NC3-4 (Last Rites).
+  ownNoToken: 'one of your creatures that isn\'t a token',
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust', 'freezeAfter', 'takeItem', 'seeHand']);
+export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust', 'freezeAfter', 'takeItem', 'seeHand', 'enemyRelease', 'feastDraw']);

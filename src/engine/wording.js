@@ -47,10 +47,12 @@ const CHOSEN = {
   enemyFrozenLocation: 'each Frozen enemy creature in a Location',
   attackedWithRoom: 'your creature being attacked',
   enemyHolding: 'an enemy creature holding an Item',
+  // Stage NC3-4 (docs/87, Last Rites: not a token).
+  ownNoToken: 'a creature of yours',
 };
 // (Stage N: the chosen card named again in the same effect is "it", or "them" for a Location's creatures.)
 const AREA_SPECS = new Set(['enemyLocation', 'ownLocation', 'ownSpentLocation', 'anyLocation', 'enemyFrozenLocation']);
-const OWN_SPECS = new Set(['own', 'ownNoHeld', 'attacked', 'attackedWithRoom', 'ownSpent', 'ownSpentLocation', 'ownLocation']);
+const OWN_SPECS = new Set(['own', 'ownNoToken', 'ownNoHeld', 'attacked', 'attackedWithRoom', 'ownSpent', 'ownSpentLocation', 'ownLocation']);
 // The words for a chosen target (for a card face's "Target" line).
 export const chosenTargetWords = (spec) => CHOSEN[spec] ?? null;
 const TO = {
@@ -98,7 +100,15 @@ const who = (o, spec, ctx = {}) => {
   return TO[to];
 };
 // Stage NC3-2: the tokens' names (docs/80), and counts in words ("Create two 1/1 Militia").
-const TOKEN_NAMES = { sapling: 'Sapling', militia: 'Militia' };
+const TOKEN_NAMES = { sapling: 'Sapling', militia: 'Militia', thrall: 'Thrall', cinderwasp: 'Cinderwasp' };
+// Stage NC3-4 (docs/87): a token's keywords, named after it ("a 1/1 Cinderwasp with Venom"); tests/nc3-4.test.js checks
+// them against the token data.
+export const TOKEN_KEYWORDS = { cinderwasp: ['venom'] };
+// Stage NC3-4 (Grave Pact, Updraft, Viper's Kiss): who "gets" a grant.
+const GRANT_WHO = { attacked: 'the creature being attacked', own: 'a creature of yours', ownNoToken: 'a creature of yours', ownLocation: 'each creature of yours in a Location' };
+const GRANT_TO = { eachOwn: 'each creature of yours', self: 'it' };
+// "Undying, +1 Attack and +1 Health": a list with "and" before the last.
+const andList = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const NUMBER_WORDS = { 2: 'two', 3: 'three', 4: 'four' };
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const sentence = (s) => `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
@@ -176,7 +186,8 @@ export function opClause(o, spec = 'none', ctx = {}) {
       // (Stage NC3-3, Muster: beside your creature being attacked; "…; it's removed at Dusk" joined, or ". They stay.")
       const at = o.where === 'besideChosen' ? `beside ${who({ to: 'chosen' }, spec, {})}` : where;
       const gone = o.dusk ? (o.joined ? `; ${count > 1 ? "they're" : "it's"} removed at Dusk` : `. ${count > 1 ? "They're" : "It's"} removed at Dusk`) : o.stay ? `. ${count > 1 ? 'They stay' : 'It stays'}` : '';
-      return `create ${o.each || count === 1 ? 'a' : NUMBER_WORDS[count]} 1/1 ${name} ${at}${gone}`;
+      const kw = (TOKEN_KEYWORDS[o.token] ?? []).map((k) => keywordLine(k));
+      return `create ${o.each || count === 1 ? 'a' : NUMBER_WORDS[count]} 1/1 ${name}${kw.length ? ` with ${andList(kw)}` : ''} ${at}${gone}`;
     }
     case 'cancelStrat': return 'an enemy Strat waiting to resolve does nothing';
     case 'cancelSpell': return `${CHOSEN.pendingSpell} does nothing`;
@@ -191,6 +202,17 @@ export function opClause(o, spec = 'none', ctx = {}) {
     case 'destroy': return `defeat ${w()}`;
     case 'takeItem': return 'take an Item an enemy creature holds; one of your creatures now holds it';
     case 'seeHand': return "look at the enemy's hand";
+    // Stage NC3-4 (docs/87): keywords and stats given together; the enemy Releasing a card; a trigger gained; the Feast.
+    case 'grant': {
+      const to = o.to ?? 'chosen';
+      const subject = to === 'chosen' ? (ctx.named ? 'it' : GRANT_WHO[spec]) : GRANT_TO[to];
+      if (!subject) throw new Error(`No wording for a grant to "${to === 'chosen' ? spec : to}"`);
+      const parts = [...Object.entries(o.keywords ?? {}).map(([k, v]) => keywordLine(k, v)), ...(o.attack ? [`${signed(o.attack)} Attack`] : []), ...(o.health ? [`${signed(o.health)} Health`] : [])];
+      return `${subject} gets ${andList(parts)} ${o.until === 'dusk' ? 'until Dusk' : 'for good'}`;
+    }
+    case 'enemyRelease': return o.youChoose ? 'the enemy Releases a card from their hand; you see their hand and choose it' : 'the enemy Releases a card from their hand, of their choice';
+    case 'gainTrigger': return `${w()} gains "${triggerLine(o.trigger).replace(/\.$/, '')}" for good`;
+    case 'feastDraw': return `at the next Dusk, after dominance, draw ${plural(n, 'card')} for each Location you dominate`;
     default: throw new Error(`No wording for op "${o.op}"`);
   }
 }
@@ -199,12 +221,20 @@ export function opClause(o, spec = 'none', ctx = {}) {
 export function effectText(ops, spec = 'none', point = null) {
   let named = false;
   let moved = false;
-  return ops.map((o) => {
+  const out = [];
+  for (const o of ops) {
+    // (Stage NC3-4, Skreel: "Draw 1 card, and it gets +1 Attack for good": an op joined to the sentence before.)
+    if (o.and && out.length) {
+      const x = o.op === 'attack' && o.to === 'self' ? `it gets ${signed(o.amount)} Attack for good` : opClause(o, spec, { named, point, moved });
+      out[out.length - 1] = `${out[out.length - 1].replace(/\.$/, '')}, and ${x}.`;
+      continue;
+    }
     const line = sentence(opClause(o, spec, { named, point, moved }));
-    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble', 'createToken', 'cancelStrat', 'cancelSpell', 'shutWarlord', 'recoverExhaust', 'takeItem', 'seeHand'].includes(o.op)) named = true;
+    if ((o.to ?? 'chosen') === 'chosen' && !['draw', 'gold', 'energy', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'mightDouble', 'createToken', 'cancelStrat', 'cancelSpell', 'shutWarlord', 'recoverExhaust', 'takeItem', 'seeHand', 'enemyRelease', 'feastDraw'].includes(o.op)) named = true;
     if (o.op === 'push' || o.op === 'move') moved = true;
-    return line;
-  }).join(' ');
+    out.push(line);
+  }
+  return out.join(' ');
 }
 
 export function keywordLine(key, amount) {
@@ -273,6 +303,15 @@ export function standingLines(standing = {}) {
     const f = standing.feedOnDefeat;
     out.push(`Whenever another creature in its Location is defeated, it gets ${[f.attack ? `${signed(f.attack)} Attack` : null, f.health ? `${signed(f.health)} Health` : null].filter(Boolean).join(' and ')} for good.`);
   }
+  // Stage NC3-4 (docs/87): Vesna's Thralls and the Tor Giant's Territorial.
+  if (standing?.thrallOnDefeat) {
+    const t = standing.thrallOnDefeat;
+    out.push(`Whenever another creature of yours is defeated, create a ${t.attack}/${t.health} Thrall${t.undying ? ' with Undying' : ''} in its space. Once each Round.`);
+  }
+  if (standing?.territorial) {
+    const t = standing.territorial;
+    out.push(`**Territorial:** At Dusk, if no other creature of yours is in its Location, it gets ${[t.attack ? `${signed(t.attack)} Attack` : null, t.health ? `${signed(t.health)} Health` : null].filter(Boolean).join(' and ')} for good.`);
+  }
   return out;
 }
 // Stage NC3-2 (docs/80): the standing lines that come before a creature's triggers (Grimble's discount, Ketta's Exhaust
@@ -324,6 +363,8 @@ export function heldText(ops, { enemy = false } = {}) {
     if (o.op === 'keyword') return `${keywordLine(o.keyword, o.amount)}.`;
     // Stage B3 (Hoarfrost Wand, rule 4 of docs/49).
     if (o.op === 'attackKind') return `Its holder's attacks are ${o.kind}.`;
+    // Stage NC3-4 (Heartwood Seed).
+    if (o.op === 'dawnGrow') return `**At Dawn:** its holder gets ${signed(o.attack)} Attack and ${signed(o.health)} Health for good.`;
     throw new Error(`No wording for a Held op "${o.op}"`);
   }).join(' ');
 }
@@ -350,6 +391,8 @@ export function passiveText(ops) {
     // Stage B3 (The Hollow Hills).
     else if (o.op === 'defeatDraw') out.push(`When a creature here is defeated, its owner draws ${plural(o.amount, 'card')}.`);
     // Stage NC3-3 (The Watchtower).
+    // Stage NC3-4 (The Riven Spire).
+    else if (o.op === 'arcaneAttacks') out.push('Attacks here are Arcane.');
     else if (o.op === 'dominatedDraw') out.push(`At Dawn, the player who dominated it at the last Dusk draws ${plural(o.amount, 'card')}.`);
     else throw new Error(`No wording for a passive op "${o.op}"`);
   }

@@ -110,7 +110,7 @@ test('the series line (stage F): LEVELS, six rings, NOW on this Round\'s Level, 
 test('the wording on every card is the generated wording (no card text typed by hand)', () => {
   // (A trigger reads as its name in bold, a dot, then the effect: "On Summon · 2 damage…".)
   const plain = (s) => s.replace(/^\*\*(.+?):\*\* /, '$1 · ').replace(/\*\*/g, '').replace(/&#39;|'/g, "'");
-  const strip = (html) => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const strip = (html) => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   for (const def of CARDS) {
     const c = cardAtRound(def.id, 1, 'w');
     const text = strip(renderCard(c, { size: 'full' }));

@@ -198,8 +198,10 @@ export const undyingReady = (c) => !c?.undyingUsed && (!!c?.keywords?.undying ||
 // A trigger line "**On Summon:** 2 damage…" as its name in bold, a dot, then the effect.
 const triggerHtml = (l) => {
   const m = l.match(/^\*\*(.+?):\*\* (.*)$/);
-  return m ? `<b>${esc(m[1])}</b> · ${esc(m[2])}` : esc(l);
+  return m ? `<b>${esc(m[1])}</b> · ${esc(m[2])}` : boldHtml(l);
 };
+// (Stage NC3-4: a trigger named inside a sentence, Last Rites' "**On Defeat:**" and Heartwood Seed's "**At Dawn:**", in bold.)
+const boldHtml = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const triggerLines = (c) => creatureLines(c).filter((l) => l.startsWith('**'));
 // (A line that is neither a keyword nor a trigger is a sentence: it ends with a full stop.)
 const standingOf = (c) => creatureLines(c).filter((l) => !l.startsWith('**') && l.endsWith('.'));
@@ -376,9 +378,9 @@ function fullRules(c, opts, dense = false) {
     }
     case 'Event': {
       const t = defText(c);
-      add(RULE(esc(t)), linesOf(t));
-      const f = `Release ${c.favour.conditionText}: ${c.favour.text} +${RULES.perFavour} Renown.`;
-      add(`<div class="cv-favour" data-z="text"><div class="cv-favour-head nowrap">FAVOUR</div><div>Release ${esc(c.favour.conditionText)}: ${esc(c.favour.text)} <b>+${RULES.perFavour} Renown.</b></div></div>`, linesOf(f, 40), 30);
+      add(RULE(boldHtml(t)), linesOf(t.replace(/\*\*/g, '')));
+      const f = `Release ${c.favour.conditionText}: ${c.favour.text.replace(/\*\*/g, '')} +${RULES.perFavour} Renown.`;
+      add(`<div class="cv-favour" data-z="text"><div class="cv-favour-head nowrap">FAVOUR</div><div>Release ${esc(c.favour.conditionText)}: ${boldHtml(c.favour.text)} <b>+${RULES.perFavour} Renown.</b></div></div>`, linesOf(f, 40), 30);
       break;
     }
     case 'Item': {

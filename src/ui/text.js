@@ -146,7 +146,7 @@ export function bodyLines(c) {
   }
   switch (c.cardType) {
     case 'Action': return Object.entries(c.modes).map(([m, x]) => `<b>${m[0].toUpperCase()}${m.slice(1)} ${x.cost}:</b> ${esc(x.text)}`).map((h) => ({ html: h }));
-    case 'Event': return [defText(c), { html: `<b>Favour</b> (${esc(c.favour.conditionText)}): ${esc(c.favour.text)}` }];
+    case 'Event': return [defText(c), { html: `<b>Favour</b> (${esc(c.favour.conditionText)}): ${esc(c.favour.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}` }];
     case 'Item': case 'Location': return [defText(c)];
     case 'Campaign': return [{ html: `<b>Quest:</b> ${esc(c.quest.text)}` }, { html: `<b>Campaign Order ${c.order.cost}:</b> ${esc(c.order.text)}` }, { html: `<b>Campaign Creature:</b> ${esc(c.campaignCreature.name)}` }];
     default: return [];

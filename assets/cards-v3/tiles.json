@@ -15,5 +15,6 @@
  "the-thundering-plains": { "tileX": 740, "tileY": 380, "landmark": "the lightning-struck standing stone" },
  "the-drovers-road": { "tileX": 700, "tileY": 340, "landmark": "the wayside shrine and the road" },
  "the-barrow-mounds": { "tileX": 768, "tileY": 440, "landmark": "the glowing barrow door" },
- "the-watchtower": { "tileX": 770, "tileY": 360, "landmark": "the beacon burning on the tower" }
+ "the-watchtower": { "tileX": 770, "tileY": 360, "landmark": "the beacon burning on the tower" },
+ "the-riven-spire": { "tileX": 790, "tileY": 440, "landmark": "the violet rift splitting the spire" }
 }

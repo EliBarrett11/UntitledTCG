@@ -17262,6 +17262,950 @@
     "cleave"
    ],
    "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-acolyte",
+   "name": "Gravebind Acolyte",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "Thrall on defeat",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-acolyte",
+   "name": "Gravebind Acolyte",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "Thrall on defeat",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-necromancer",
+   "name": "Gravebind Necromancer",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 6.25,
+   "budget": 6,
+   "diff": 0.25,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "Thrall on defeat",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-necromancer",
+   "name": "Gravebind Necromancer",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 4,
+   "value": 8.25,
+   "budget": 8,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "Thrall on defeat",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-deathcaller",
+   "name": "Gravebind Deathcaller",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 3,
+   "health": 5,
+   "value": 11.75,
+   "budget": 12,
+   "diff": -0.25,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "Thrall on defeat",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "gravebind-necromancer",
+   "form": "gravebind-deathcaller",
+   "name": "Gravebind Deathcaller",
+   "firstName": "Vesna",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 3,
+   "health": 3,
+   "value": 9.75,
+   "budget": 10,
+   "diff": -0.25,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "Thrall on defeat",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-initiate",
+   "name": "Brinepact Initiate",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "On wounded",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-initiate",
+   "name": "Brinepact Initiate",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "On wounded",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-warlock",
+   "name": "Brinepact Warlock",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 3,
+   "value": 6.25,
+   "budget": 6,
+   "diff": 0.25,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "On wounded",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-warlock",
+   "name": "Brinepact Warlock",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 2,
+   "health": 6,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "On wounded",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-hexlord",
+   "name": "Brinepact Hexlord",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "value": 8.25,
+   "budget": 8,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On wounded",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "brinepact-warlock",
+   "form": "brinepact-hexlord",
+   "name": "Brinepact Hexlord",
+   "firstName": "Skreel",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 3,
+   "health": 4,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "frenzy",
+     1
+    ],
+    [
+     "On wounded",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "frenzy"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-brood",
+   "name": "Cinderwasp Brood",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 7.13,
+   "budget": 7,
+   "diff": 0.13,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On wounded",
+     2.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-brood",
+   "name": "Cinderwasp Brood",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "value": 9.13,
+   "budget": 9,
+   "diff": 0.13,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "On wounded",
+     2.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-swarm",
+   "name": "Cinderwasp Swarm",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "value": 9.13,
+   "budget": 9,
+   "diff": 0.13,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On wounded",
+     2.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom",
+    "soaring"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-swarm",
+   "name": "Cinderwasp Swarm",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 4,
+   "health": 4,
+   "value": 13.13,
+   "budget": 13,
+   "diff": 0.13,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On wounded",
+     2.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom",
+    "soaring"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-hive",
+   "name": "Cinderwasp Hive",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 3,
+   "value": 12.75,
+   "budget": 13,
+   "diff": -0.25,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On wounded",
+     5.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom",
+    "soaring"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "cinderwasp-brood",
+   "form": "cinderwasp-hive",
+   "name": "Cinderwasp Hive",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 3,
+   "health": 4,
+   "value": 14.75,
+   "budget": 15,
+   "diff": -0.25,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "venom",
+     1.5
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On wounded",
+     5.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "venom",
+    "soaring"
+   ],
+   "triggers": [
+    "wounded"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant-youngling",
+   "name": "Tor Giant Youngling",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 3,
+   "value": 6.75,
+   "budget": 7,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant-youngling",
+   "name": "Tor Giant Youngling",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 4,
+   "value": 8.75,
+   "budget": 9,
+   "diff": -0.25,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant",
+   "name": "Tor Giant",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 4,
+   "value": 9.5,
+   "budget": 9,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant",
+   "name": "Tor Giant",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 6,
+   "value": 13.5,
+   "budget": 13,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     11
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     1.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant-elder",
+   "name": "Tor Giant Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     9
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "tor-giant",
+   "form": "tor-giant-elder",
+   "name": "Tor Giant Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 5,
+   "health": 6,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     11
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "Territorial",
+     3
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
   }
  ],
  "others": [
@@ -19306,6 +20250,154 @@
    "width": 2,
    "rounds": 4,
    "perCreature": 0,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "grave-pact",
+   "name": "Grave Pact",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "updraft",
+   "name": "Updraft",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 2,
+     "budget": 2,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "hex-of-forgetting",
+   "name": "Hex of Forgetting",
+   "release": 1,
+   "value": 2,
+   "budget": 2.5,
+   "diff": -0.5,
+   "favour": 2.25,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "last-rites",
+   "name": "Last Rites",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "victors-feast",
+   "name": "Victors' Feast",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 2.63,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "heartwood-seed",
+   "name": "Heartwood Seed",
+   "kind": "Held",
+   "price": 2,
+   "value": 3.2,
+   "budget": 3,
+   "diff": 0.2,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "vipers-kiss",
+   "name": "Viper's Kiss",
+   "kind": "Consumed",
+   "price": 1,
+   "value": 1.25,
+   "budget": 1.5,
+   "diff": -0.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-riven-spire",
+   "name": "The Riven Spire",
+   "width": 2,
+   "rounds": 4,
+   "perCreature": 2,
    "value": 4,
    "budget": 4,
    "diff": 0,
