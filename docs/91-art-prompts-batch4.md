@@ -137,7 +137,7 @@ Setting: a sea-cave at night, barrels and crates, moonlight on the water, a smal
 
 Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: deep sea blue and black against warm lantern gold and russet fur, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 
-Composition: Rusk on the cave steps in the centre of the frame, his head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames him perfectly. Keep the lower third directly beneath simpler and darker (the water in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
+Composition: Rusk on the cave steps in the centre of the frame, his head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames him perfectly. Keep the lower third directly beneath simpler and darker (the forest floor in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
 
 Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
 ```
@@ -253,7 +253,7 @@ Setting: a misty marsh at dusk, reeds and still water, will-o'-wisp lights far o
 
 Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: misty violet and grey-green against glowing pale lilac, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 
-Composition: the hovering sprite in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the water in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
+Composition: the hovering sprite in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the forest floor in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
 
 Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
 ```
@@ -295,59 +295,59 @@ Any glyphs or runes are abstract shapes, never letters. Do not include any text,
 ```
 
 
-## The Fathomjaw series (Leviathan)
-Make the Fathomjaw first: it's the series image for the other two.
+## The Vastwing series (Leviathan)
+Make the Vastwing first: it's the series image for the other two.
 
-### 16. Fathomjaw · adult (series image) → `fathomjaw`
+### 16. Vastwing · adult (series image) → `vastwing`
 
 *Attach the style reference `assets/cards-v3/gloomfang-wolf.jpg`.*
 
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference, but not its subject.
 
-Subject: a Fathomjaw: a huge sea-beast the length of a ship, an eel-like body armoured in barnacled blue-black plates, a wide jaw of long needle teeth, small glowing green eyes. It surges alone up out of a stormy sea, water streaming from its plates.
+Subject: a Vastwing: a sky leviathan the size of a great hall, a gentle whale-like body with soft moss-green and cream hide, long fin-like wings that ripple like sails, small kind amber eyes, ferns and flowers growing along its back. It drifts alone above an ancient forest canopy, trailing leaves and mist.
 
-Setting: a stormy open sea at dusk, towering waves, rain.
+Setting: the canopy of an ancient forest at golden afternoon, towering trees, drifting clouds.
 
-Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: storm grey and deep blue against foam white and a glint of green, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
+Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: moss green and cream against warm afternoon gold and pale sky blue, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 
-Composition: the rising sea-beast in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the waves in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
-
-Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
-```
-
-### 17. Fathomjaw Calf · young → `fathomjaw-calf`
-
-*Attach the style reference `assets/cards-v3/gloomfang-wolf.jpg` and the series image `fathomjaw`.*
-
-```
-Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference. The second attached image shows this species in another form: keep the same features and colouring, but change its size and age as described.
-
-Subject: a Fathomjaw Calf: the same kind, young and only the size of a rowing boat, smooth blue plates without barnacles, playful, leaping alone out of calm water.
-
-Setting: a calm cove at morning, clear green water, rocks.
-
-Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: clear sea green and blue against bright morning light, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
-
-Composition: the leaping calf in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the water in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
+Composition: the drifting sky leviathan in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the canopy in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
 
 Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
 ```
 
-### 18. Fathomjaw Ancient · elder → `fathomjaw-ancient`
+### 17. Vastwing Calf · young → `vastwing-calf`
 
-*Attach the style reference `assets/cards-v3/gloomfang-wolf.jpg` and the series image `fathomjaw`.*
+*Attach the style reference `assets/cards-v3/gloomfang-wolf.jpg` and the series image `vastwing`.*
 
 ```
 Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference. The second attached image shows this species in another form: keep the same features and colouring, but change its size and age as described.
 
-Subject: a Fathomjaw Ancient: the same kind grown colossal, plates crusted with coral and old wreckage, a broken mast caught in its jaws. It rises alone out of a dark sea, dwarfing a lighthouse on the rocks behind it.
+Subject: a Vastwing Calf: the same kind, young and only the size of a cart, a round soft body with stubby wing-fins, curious and playful, floating alone among the branches of a great tree.
 
-Setting: a dark sea at night, a lighthouse beam cutting through rain.
+Setting: a sunlit forest glade at morning, beams of light through the leaves.
 
-Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: black and deep blue against a pale lighthouse beam, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
+Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: fresh leaf green and cream against bright morning light, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
 
-Composition: the colossal beast in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the sea in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
+Composition: the floating calf in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the forest floor in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
+
+Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
+```
+
+### 18. Vastwing Elder · elder → `vastwing-elder`
+
+*Attach the style reference `assets/cards-v3/gloomfang-wolf.jpg` and the series image `vastwing`.*
+
+```
+Create an original fantasy illustration for a collectible card game: a cinematic full-art frame in landscape format, 3:2 (1536 × 1024), like a still from a painterly animated fantasy film. Match the painting style, brushwork and lighting of the attached style reference. The second attached image shows this species in another form: keep the same features and colouring, but change its size and age as described.
+
+Subject: a Vastwing Elder: the same kind grown colossal, as long as a castle, a whole small woodland of trees and waterfalls growing along its back, wings like vast sails. It glides alone above the forest at sunset, its shadow covering the trees.
+
+Setting: an endless ancient forest at sunset, mist in the valleys.
+
+Style: a frame from a high-end, painterly animated fantasy film. Stylised 3D-feeling forms with hand-painted textures and visible brushstrokes on skin, hair, fur, cloth and metal; slightly stylised proportions with bold, graphic shape design and a strong, readable silhouette. Backgrounds painted loosely like cinematic concept art, softer than the subject. Rich, vibrant colour scripting: deep forest green and gold against a blazing orange sunset, with saturated complementary accents and bold rim lighting from one motivated key light; atmospheric depth and a shallow-focus lens feel. Expressive, intense acting through the eyes, brow and posture, but restrained: no wide grins or comic faces. Serious, beautiful and cinematic. Not photorealistic, not cel-shaded cartoon, not anime, not glossy plastic 3D.
+
+Composition: the colossal sky leviathan in the centre of the frame, its head in its upper half with clear space above, so a tall portrait crop from the centre (about half the width) frames it perfectly. Keep the lower third directly beneath simpler and darker (the forest in shadow), as card text will sit there. Use the full width for atmosphere, with soft, uncluttered edges. No other figures.
 
 Any glyphs or runes are abstract shapes, never letters. Do not include any text, letters, logos, borders, frames, card layouts or watermarks.
 ```

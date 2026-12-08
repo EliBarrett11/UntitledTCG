@@ -9,10 +9,11 @@ Twenty-four new cards in one stage, which need 40 pictures (art prompts in `docs
   - **Merchant,** a Class;
   - **Stoneborn,** a Race;
   - **Fey** and **Leviathan,** Monster Kinds.
+- **Distinct from the Deepmaw:** the Leviathan here is a sky creature of The Thornwood, not a sea-beast.
 - **It fills thin spots:**
   - the Wildkin Race, and the Druid, Wizard and Warlock Classes;
   - Elemental and Construct Monsters;
-  - Riposte, Shield, Overrun and Shroud;
+  - Riposte, Shield, Regrow and Overrun;
   - Dawn and Dusk triggers;
   - Gold.
 
@@ -83,18 +84,18 @@ Costs and stats follow `docs/58`. Every Level is within ±0.5 VP, priced with `v
 | 6 | Gloamsprite Monarch | 4 | 3/3 | Veiled. Soaring. **On Attack:** The target **and each enemy creature beside it** lose their abilities until Dusk. |
 | 7 | Gloamsprite Monarch | 5 | 4/4 | Same |
 
-### The Fathomjaw series: Leviathan Monster (Rare)
-- **Card:** The Sunken Coast; Slow; Martial; no guard.
-- **Identity:** a sea-beast that simply gets bigger and harder to stop. It is built from keywords only.
+### The Vastwing series: Leviathan Monster (Rare)
+- **Card:** The Thornwood; Slow; Martial; no guard.
+- **Identity:** a sky leviathan, a vast whale-like creature that drifts above the forest, out of reach and slowly healing. It is built from keywords only.
 
 | Level | Form | Cost | Stats | Abilities |
 |---|---|---|---|---|
-| 2 | Fathomjaw Calf | 1 | 3/3 | Overrun. |
-| 3 | Fathomjaw Calf | 2 | 4/4 | Same |
-| 4 | Fathomjaw | 2 | 3/4 | Overrun. Shroud. |
-| 5 **Prime** | Fathomjaw | 3 | 5/6 | Same |
-| 6 | Fathomjaw Ancient | 4 | 4/5 | Overrun. Shroud. Cleave. |
-| 7 | Fathomjaw Ancient | 5 | 5/6 | Same |
+| 2 | Vastwing Calf | 1 | 3/3 | Soaring. |
+| 3 | Vastwing Calf | 2 | 4/4 | Same |
+| 4 | Vastwing | 2 | 3/4 | Soaring. Regrow 1. |
+| 5 **Prime** | Vastwing | 3 | 5/6 | Same |
+| 6 | Vastwing Elder | 4 | 4/5 | Soaring. Regrow 2. Overrun. |
+| 7 | Vastwing Elder | 5 | 5/6 | Same |
 
 ### The Thunderhead series: Elemental Monster (Common)
 - **Card:** The Highpeaks; Swift; Arcane; no guard.
@@ -166,7 +167,7 @@ The existing kit covers every card:
 - **Shield and Granite:** stone plates (armour-plates) and the shield sigil.
 - **The Gloamsprite:** a ghost-veil and petals.
 - **The Thunderhead's Dawn strike:** a lightning fork.
-- **The Fathomjaw:** a water surge.
+- **The Vastwing:** a wind-gust with leaves as it drifts, and a heal-bloom at Dawn.
 - **The Bastion Golem's aura:** a shield sigil on its neighbours.
 - **Runeburst:** an arcane lance.
 - **Hexfire:** shadow wisps.
@@ -179,6 +180,6 @@ The existing kit covers every card:
 - **Classes:** Druid +2, Wizard +2, Warlock +1, Bard +1, Rogue +1, Fighter +1.
 - **Races:** Wildkin 1 → 2; Dwarf and Halfling +1.
 - **Kinds:** Elemental 2 → 3; Construct 2 → 3.
-- **Realms:** The Crownlands, The Emberwastes, The Sunken Coast (two), The Frostmarch, The Mistveil, The Highpeaks and The Red Steppe.
-- **Keywords:** Riposte +3, Shield +5, Soaring +3, Overrun +1, Shroud +1, Veiled +3.
+- **Realms:** The Crownlands, The Emberwastes, The Sunken Coast, The Frostmarch, The Mistveil, The Thornwood, The Highpeaks and The Red Steppe.
+- **Keywords:** Riposte +3, Shield +5, Soaring +3, Regrow +1, Overrun +1, Veiled +3.
 - **Triggers:** Dawn +3, Dusk +1, plus the new Action trigger.
