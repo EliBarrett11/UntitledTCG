@@ -1049,5 +1049,65 @@
   },
   "runeburst": {
     "cardX": 760
+  },
+  "copperkettle-merchant": {
+    "cardX": 820
+  },
+  "copperkettle-peddler": {
+    "cardX": 760
+  },
+  "steel-answer": {
+    "cardX": 760
+  },
+  "vastwing-elder": {
+    "cardX": 1050
+  },
+  "vastwing-calf": {
+    "cardX": 820
+  },
+  "vastwing": {
+    "cardX": 1000
+  },
+  "thunderhead-tempest": {
+    "cardX": 770
+  },
+  "thunderhead-gust": {
+    "cardX": 820
+  },
+  "thunderhead": {
+    "cardX": 760
+  },
+  "gloamsprite-monarch": {
+    "cardX": 768
+  },
+  "gloamsprite-wisp": {
+    "cardX": 720
+  },
+  "gloamsprite": {
+    "cardX": 760
+  },
+  "runeforge-runelord": {
+    "cardX": 780
+  },
+  "runeforge-apprentice": {
+    "cardX": 740
+  },
+  "runeforge-wizard": {
+    "cardX": 780
+  },
+  "copperkettle-guildmaster": {
+    "cardX": 760
+  },
+  "cinderstone-shaper": {
+    "cardX": 768
+  },
+  "saltbrush-shadow": {
+    "cardX": 800
+  },
+  "saltbrush-cutpurse": {
+    "cardX": 760
+  },
+  "saltbrush-smuggler": {
+    "cardX": 800
   }
 }

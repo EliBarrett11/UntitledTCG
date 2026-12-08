@@ -1,4 +1,4 @@
-# New Cards Batch 4: 24 cards (proposal for Elliott's approval, 8 December 2026)
+# New Cards Batch 4: 24 cards (approved by Elliott, 8 December 2026)
 
 Twenty-four new cards in one stage, which need 40 pictures (art prompts in `docs/91`). It's built for a cheaper build (Elliott, 8 December):
 - **One stage with lean checks** (`docs/82`'s section), instead of two stages with full checks.
