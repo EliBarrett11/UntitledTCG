@@ -989,5 +989,125 @@
     "cardX": 1180,
     "art": "cinderwasp-brood",
     "focusY": 0.6
+  },
+  "cinderstone-tender": {
+    "cardX": 780
+  },
+  "cinderstone-druid": {
+    "cardX": 800
+  },
+  "the-silver-market": {
+    "cardX": 768
+  },
+  "the-stormspire": {
+    "cardX": 780
+  },
+  "duelists-rapier": {
+    "cardX": 800
+  },
+  "smoke-pellet": {
+    "cardX": 760
+  },
+  "granite-charm": {
+    "cardX": 770
+  },
+  "scrying-pool": {
+    "cardX": 768
+  },
+  "merchants-ledger": {
+    "cardX": 800
+  },
+  "forced-march": {
+    "cardX": 800
+  },
+  "marching-song": {
+    "cardX": 820
+  },
+  "landslide": {
+    "cardX": 780
+  },
+  "war-chant": {
+    "cardX": 760
+  },
+  "hexfire": {
+    "cardX": 760
+  },
+  "a-good-bargain": {
+    "cardX": 760
+  },
+  "bastion-colossus": {
+    "cardX": 860
+  },
+  "bastion-golemling": {
+    "cardX": 790
+  },
+  "bastion-golem": {
+    "cardX": 780
+  },
+  "living-stone": {
+    "cardX": 770
+  },
+  "runeburst": {
+    "cardX": 760
+  },
+  "copperkettle-merchant": {
+    "cardX": 820
+  },
+  "copperkettle-peddler": {
+    "cardX": 760
+  },
+  "steel-answer": {
+    "cardX": 760
+  },
+  "vastwing-elder": {
+    "cardX": 1050
+  },
+  "vastwing-calf": {
+    "cardX": 820
+  },
+  "vastwing": {
+    "cardX": 1000
+  },
+  "thunderhead-tempest": {
+    "cardX": 770
+  },
+  "thunderhead-gust": {
+    "cardX": 820
+  },
+  "thunderhead": {
+    "cardX": 760
+  },
+  "gloamsprite-monarch": {
+    "cardX": 768
+  },
+  "gloamsprite-wisp": {
+    "cardX": 720
+  },
+  "gloamsprite": {
+    "cardX": 760
+  },
+  "runeforge-runelord": {
+    "cardX": 780
+  },
+  "runeforge-apprentice": {
+    "cardX": 740
+  },
+  "runeforge-wizard": {
+    "cardX": 780
+  },
+  "copperkettle-guildmaster": {
+    "cardX": 760
+  },
+  "cinderstone-shaper": {
+    "cardX": 768
+  },
+  "saltbrush-shadow": {
+    "cardX": 800
+  },
+  "saltbrush-cutpurse": {
+    "cardX": 760
+  },
+  "saltbrush-smuggler": {
+    "cardX": 800
   }
 }
