@@ -602,8 +602,9 @@ export function renderCard(c, opts = {}) {
     h += `<div class="cv-name nowrap" data-z="text" style="left:16px;right:16px;top:${panel + (aff ? 10 : 22)}px;font-size:${npx}px${foil ? ';color:#ffe9b0' : ''}">${esc(np.first)}</div>`;
     // (Stage N: with home groups the line runs longer; stage U: with Realms, "HALFLING · ROGUE · THE HEARTHVALES": it
     // shrinks to fit its width.)
-    const apx = Math.max(12, Math.min(17, Math.floor(296 / (aff.length * (aff.length > 22 ? 0.82 : 0.9)))));
-    if (aff) h += `<div class="cv-type cv-type-mini nowrap" data-z="text" style="top:${panel + 52}px;color:${acc};font-size:${apx}px${aff.length > 22 ? ';letter-spacing:1px' : ''}">${esc(aff.toUpperCase())}</div>`;
+    // (Stage NC3-4: "HUMAN · NECROMANCER · THE FROSTMARCH", the longest yet, sets its letters closer.)
+    const apx = Math.max(12, Math.min(17, Math.floor(296 / (aff.length * (aff.length > 32 ? 0.72 : aff.length > 22 ? 0.82 : 0.9)))));
+    if (aff) h += `<div class="cv-type cv-type-mini nowrap" data-z="text" style="top:${panel + 52}px;color:${acc};font-size:${apx}px${aff.length > 32 ? ';letter-spacing:0.2px' : aff.length > 22 ? ';letter-spacing:1px' : ''}">${esc(aff.toUpperCase())}</div>`;
     const line = miniLine(c);
     // (Stage N: a long line, a choose-one On Summon or a long "Prime:" line, is set smaller to fit its box.)
     const len = line.replace(/<[^>]+>/g, '').length;
