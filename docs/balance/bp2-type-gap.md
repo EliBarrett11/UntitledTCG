@@ -83,7 +83,7 @@ All Renown gained in the 1000 matches (148,183), by where it came from: Location
 
 Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card edges (100 plays or more); *side edge* in brackets. *Spread*: the standard deviation of all card edges, and how many are within ±5.
 
-| Variant | Character | Monster | Location | Action | Event | Item | Campaign |
+| Variant | Character | Monster | Action | Event | Item | Location | Campaign |
 |---|---|---|---|---|---|---|---|
 | Live rules | -4.9 (-0.2) | -2.2 (+0.1) | -2.7 (-0.4) | -2.5 (-0.6) | -0.8 (-0.0) | +8.5 (+3.3) | +5.3 (+2.9) |
 | First forms cost 1 less | -2.2 (+0.0) | -4.1 (-0.1) | -3.0 (-0.2) | -1.3 (-0.3) | -0.0 (+0.0) | +6.5 (+3.2) | +5.7 (+3.6) |
@@ -91,6 +91,7 @@ Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card e
 | Passives at half | -4.2 (-0.3) | -2.4 (+0.1) | -2.3 (-0.3) | -2.4 (-0.4) | -0.9 (-0.1) | +8.4 (+3.3) | +5.0 (+3.3) |
 | Locations cost 1 Energy | -6.2 (-0.2) | -1.2 (+0.1) | -2.6 (-0.5) | -1.5 (-0.5) | -0.4 (+0.0) | +7.3 (+3.9) | +4.9 (+2.9) |
 | Dominance −1 Renown | -5.0 (-0.2) | -2.7 (-0.0) | -2.0 (-0.1) | -1.3 (-0.2) | -0.1 (+0.0) | +8.1 (+3.2) | +6.3 (+3.4) |
+| Diagnostic: no dominance Renown | -5.0 (-0.1) | -4.3 (-0.0) | -0.3 (+0.1) | +2.0 (+0.1) | +2.5 (+0.0) | +8.1 (+2.7) | +4.6 (+2.5) |
 
 | Variant | Seat 1 won | Rounds | Spread (sd) | Within ±5 | Location dominance Renown per match | Location − Character mean edge |
 |---|---|---|---|---|---|---|
@@ -100,4 +101,5 @@ Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card e
 | Passives at half | 48.8% | 8.19 | 6.2 | 108 of 188 | 42.9 | +12.6 |
 | Locations cost 1 Energy | 47.3% | 8.55 | 6.0 | 109 of 188 | 38.6 | +13.5 |
 | Dominance −1 Renown | 49.9% | 8.39 | 6.0 | 109 of 189 | 35.2 | +13.1 |
+| Diagnostic: no dominance Renown | 51.4% | 9.54 | 6.3 | 109 of 192 | 0.0 | +13.1 |
 

@@ -125,6 +125,12 @@ function partC(V, B) {
   o.push(`*Spare Energy*: a side's average Energy left unspent at each Dusk (Base and available Exert). The median side had ${med.toFixed(2)}. Splitting the sides there: sides with less spare Energy won ${pct(lowS.filter((s) => s.won).length / lowS.length)}, sides with more won ${pct(highS.filter((s) => s.won).length / highS.length)}. Within each half, the win rate of sides that played the type against sides that didn't:`, '');
   o.push(table(['Type', 'Low spare: played (sides)', 'Low spare: didn\'t (sides)', 'Low spare: gap', 'High spare: played (sides)', 'High spare: didn\'t (sides)', 'High spare: gap'], ['Location', 'Character', 'Monster', 'Campaign'].map((t) => { const l = inHalf(lowS, t); const h = inHalf(highS, t); return [t, `${pct(l.ry)} (${l.yes})`, `${pct(l.rn)} (${l.no})`, pts(l.gap), `${pct(h.ry)} (${h.yes})`, `${pct(h.rn)} (${h.no})`, pts(h.gap)]; })), '');
   o.push('*(A gap resting on fewer than 50 sides that didn\'t play the type means little: nearly every side plays a Character and a Monster.)*', '');
+  o.push('### Win rate by how many different cards of a type a side played', '');
+  o.push('Each side counted once, by how many different cards of the type it played in the match (each copy of a card counts once). If playing a type *caused* wins, more would be better for every type. Instead, more Characters goes with losing (a losing side keeps summoning new ones as its creatures fall), and more Locations goes with winning (the AI places a Location where its creatures already hold the lanes).', '');
+  const typeOf = new Map(A.cards.map((c) => [c.id, c.type]));
+  const byCount = (t, cap) => { const b = {}; for (const sd of A.sides) { const k = Math.min(sd.played.filter((i) => typeOf.get(i) === t).length, cap); (b[k] ??= [0, 0]); b[k][0] += 1; b[k][1] += sd.won ? 1 : 0; } return b; };
+  const counts = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  o.push(table(['Type', ...counts.map((k) => (k === 8 ? '8+' : String(k)))], ['Character', 'Monster', 'Action', 'Event', 'Item', 'Location'].map((t) => { const b = byCount(t, 8); return [t, ...counts.map((k) => (b[k] ? `${pct(b[k][1] / b[k][0])} (${b[k][0]})` : '–'))]; })), '');
   // 2. Variants.
   o.push('## 2. The variants', '');
   o.push('Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card edges (100 plays or more); *side edge* in brackets. *Spread*: the standard deviation of all card edges, and how many are within ±5.', '');
