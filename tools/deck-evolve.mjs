@@ -211,13 +211,18 @@ export function analyse(runs, stats = null) {
   const sets = finals.map((f) => new Set(f.deck));
   const ids = cards.filter((c) => c.inclusion > 0).map((c) => c.id);
   const MIN = Math.max(10, Math.round(N * 0.05));
+  const MIN_RUNS = Math.max(3, Math.ceil(runs.length / 5));
   const pairs = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
     const a = ids[i]; const b = ids[j];
     let both = 0; for (const s of sets) if (s.has(a) && s.has(b)) both += 1;
     if (both < MIN) continue;
     const lift = both / N / (incl.get(a) * incl.get(b));
-    pairs.push({ a, b, both, lift, runs: new Set(finals.filter((f, k) => sets[k].has(a) && sets[k].has(b)).map((f) => f.run)).size });
+    const runsWith = new Set(finals.filter((f, k) => sets[k].has(a) && sets[k].has(b)).map((f) => f.run)).size;
+    // (A run's final decks are near-copies of each other, so a pair found in one or two runs is that lineage, not a
+    // pairing evolution keeps finding: it must recur in MIN_RUNS independent runs.)
+    if (runsWith < MIN_RUNS) continue;
+    pairs.push({ a, b, both, lift, runs: runsWith });
   }
   pairs.sort((x, y) => y.lift - x.lift || y.both - x.both);
   // Clusters: three or more cards whose every pair has a lift of 1.5 or more and the minimum count, and that appear
@@ -228,7 +233,8 @@ export function analyse(runs, stats = null) {
   const grow = (group, cands) => {
     if (group.length >= 3) {
       const together = sets.filter((s) => group.every((x) => s.has(x))).length;
-      if (together >= MIN) clusters.push({ cards: [...group], together, runs: new Set(finals.filter((f, k) => group.every((x) => sets[k].has(x))).map((f) => f.run)).size });
+      const runsWith = new Set(finals.filter((f, k) => group.every((x) => sets[k].has(x))).map((f) => f.run)).size;
+      if (together >= MIN && runsWith >= MIN_RUNS) clusters.push({ cards: [...group], together, runs: runsWith });
       else return;
     }
     for (const c of cands) if (c > group[group.length - 1]) grow([...group, c], [...cands].filter((x) => strong.get(c)?.has(x)));
@@ -261,7 +267,7 @@ export function analyse(runs, stats = null) {
       everywhere: cards.map(row).filter((c) => c.inclusion >= 0.6).sort((a, b) => b.inclusion - a.inclusion),
     };
   }
-  return { N, runs: runs.length, settings: { pop: runs[0].pop, opponents: runs[0].opponents }, matches: runs.reduce((k, r) => k + r.matches, 0), cards, ignored: cards.filter((c) => c.inclusion < 0.02), pairs: pairs.slice(0, 25), pairsMin: MIN, clusters: kept.slice(0, 15), shapes, convergence, cross };
+  return { N, runs: runs.length, settings: { pop: runs[0].pop, opponents: runs[0].opponents }, matches: runs.reduce((k, r) => k + r.matches, 0), cards, ignored: cards.filter((c) => c.inclusion < 0.02), pairs: pairs.slice(0, 25), pairsMin: MIN, pairsMinRuns: MIN_RUNS, clusters: kept.slice(0, 15), shapes, convergence, cross };
 }
 
 export function reportMd(A, runs, { stats = null, timing = null } = {}) {
@@ -277,9 +283,9 @@ export function reportMd(A, runs, { stats = null, timing = null } = {}) {
   o.push('## 2. Ignored cards (in under 2% of final decks)', '');
   o.push(A.ignored.length ? table(['Card', 'Type', 'Inclusion', 'Random'], A.ignored.map((c) => [c.name, c.type, pct(c.inclusion), pct(c.startInclusion)])) : 'None.', '');
   o.push('## 3. Pairs and clusters', '');
-  o.push(`*Lift*: how much more often the two appear together than their inclusion rates alone predict (1 = chance). Pairs found together in at least ${A.pairsMin} final decks.`, '');
+  o.push(`*Lift*: how much more often the two appear together than their inclusion rates alone predict (1 = chance). Pairs found together in at least ${A.pairsMin} final decks *and in at least ${A.pairsMinRuns} different runs*: a run's final decks are close relatives (section 5), so a pair seen in only one or two runs is one lineage's habit, not a pairing evolution keeps finding.`, '');
   o.push(table(['Card', 'Card', 'Together', 'Lift', 'Runs'], A.pairs.map((p) => [nm(p.a), nm(p.b), p.both, p.lift.toFixed(2), p.runs])), '');
-  o.push(`**Clusters** (three or more cards, every pair with a lift of 1.5 or more, all together in at least ${A.pairsMin} final decks):`, '');
+  o.push(`**Clusters** (three or more cards, every pair with a lift of 1.5 or more, all together in at least ${A.pairsMin} final decks and ${A.pairsMinRuns} runs):`, '');
   o.push(A.clusters.length ? table(['Cards', 'Together', 'Runs'], A.clusters.map((c) => [c.cards.map(nm).join(' · '), c.together, c.runs])) : 'None.', '');
   o.push('## 4. Deck shape: evolved against random', '');
   const se = A.shapes.evolved; const ss = A.shapes.start;
