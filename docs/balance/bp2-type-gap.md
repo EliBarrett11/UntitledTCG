@@ -70,12 +70,14 @@ All Renown gained in the 1000 matches (148,183), by where it came from: Location
 
 *Spare Energy*: a side's average Energy left unspent at each Dusk (Base and available Exert). The median side had 1.33. Splitting the sides there: sides with less spare Energy won 55.6%, sides with more won 44.4%. Within each half, the win rate of sides that played the type against sides that didn't:
 
-| Type | Low spare: played (sides) | Low spare: didn't | Low spare: gap | High spare: played (sides) | High spare: didn't | High spare: gap |
+| Type | Low spare: played (sides) | Low spare: didn't (sides) | Low spare: gap | High spare: played (sides) | High spare: didn't (sides) | High spare: gap |
 |---|---|---|---|---|---|---|
-| Location | 58.4% (886) | 33.3% | +25.0 | 47.9% (849) | 25.5% | +22.5 |
-| Character | 55.5% (988) | 83.3% | -27.9 | 44.2% (997) | 66.7% | -22.4 |
-| Monster | 55.6% (986) | 62.5% | -6.9 | 44.7% (1000) | 0.0% | +44.7 |
-| Campaign | 58.4% (788) | 45.1% | +13.2 | 47.3% (766) | 35.4% | +11.8 |
+| Location | 58.4% (886) | 33.3% (108) | +25.0 | 47.9% (849) | 25.5% (157) | +22.5 |
+| Character | 55.5% (988) | 83.3% (6) | -27.9 | 44.2% (997) | 66.7% (9) | -22.4 |
+| Monster | 55.6% (986) | 62.5% (8) | -6.9 | 44.7% (1000) | 0.0% (6) | +44.7 |
+| Campaign | 58.4% (788) | 45.1% (206) | +13.2 | 47.3% (766) | 35.4% (240) | +11.8 |
+
+*(A gap resting on fewer than 50 sides that didn't play the type means little: nearly every side plays a Character and a Monster.)*
 
 ## 2. The variants
 
@@ -84,8 +86,18 @@ Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card e
 | Variant | Character | Monster | Location | Action | Event | Item | Campaign |
 |---|---|---|---|---|---|---|---|
 | Live rules | -4.9 (-0.2) | -2.2 (+0.1) | -2.7 (-0.4) | -2.5 (-0.6) | -0.8 (-0.0) | +8.5 (+3.3) | +5.3 (+2.9) |
+| First forms cost 1 less | -2.2 (+0.0) | -4.1 (-0.1) | -3.0 (-0.2) | -1.3 (-0.3) | -0.0 (+0.0) | +6.5 (+3.2) | +5.7 (+3.6) |
+| First forms +1 Health | -4.2 (-0.2) | -2.1 (+0.1) | -2.6 (-0.4) | -1.6 (+0.1) | -0.5 (-0.0) | +6.5 (+2.9) | +4.5 (+2.8) |
+| Passives at half | -4.2 (-0.3) | -2.4 (+0.1) | -2.3 (-0.3) | -2.4 (-0.4) | -0.9 (-0.1) | +8.4 (+3.3) | +5.0 (+3.3) |
+| Locations cost 1 Energy | -6.2 (-0.2) | -1.2 (+0.1) | -2.6 (-0.5) | -1.5 (-0.5) | -0.4 (+0.0) | +7.3 (+3.9) | +4.9 (+2.9) |
+| Dominance −1 Renown | -5.0 (-0.2) | -2.7 (-0.0) | -2.0 (-0.1) | -1.3 (-0.2) | -0.1 (+0.0) | +8.1 (+3.2) | +6.3 (+3.4) |
 
 | Variant | Seat 1 won | Rounds | Spread (sd) | Within ±5 | Location dominance Renown per match | Location − Character mean edge |
 |---|---|---|---|---|---|---|
 | Live rules | 50.5% | 8.14 | 6.5 | 107 of 188 | 42.4 | +13.4 |
+| First forms cost 1 less | 49.9% | 7.50 | 5.8 | 120 of 189 | 39.9 | +8.7 |
+| First forms +1 Health | 50.1% | 8.05 | 5.9 | 110 of 189 | 42.3 | +10.8 |
+| Passives at half | 48.8% | 8.19 | 6.2 | 108 of 188 | 42.9 | +12.6 |
+| Locations cost 1 Energy | 47.3% | 8.55 | 6.0 | 109 of 188 | 38.6 | +13.5 |
+| Dominance −1 Renown | 49.9% | 8.39 | 6.0 | 109 of 189 | 35.2 | +13.1 |
 

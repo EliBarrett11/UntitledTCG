@@ -49,4 +49,8 @@ export const VARIANTS = {
   // 5. Dominating a Location at Dusk gives 4, 5 or 6 Renown by its width (rulebook 2, 9); this gives 3, 4 or 5. The Last
   // Battle's own dominance (5) is a separate rule and stays.
   dominance: { name: 'Location dominance gives 1 less Renown (3/4/5 by width, not 4/5/6)', short: 'Dominance −1 Renown', cards: (cs) => cs, state: { dominanceDelta: -1 } },
+  // Diagnostics (stage BP2): not candidates, but tests of where the Location edge comes from. If it survives with no
+  // dominance Renown and no passives at all, placing a Location marks a side that is already winning the board.
+  noDominance: { name: 'Diagnostic: Location dominance gives no Renown at all', short: 'Diagnostic: no dominance Renown', diagnostic: true, cards: (cs) => cs, state: { dominanceDelta: -99 } },
+  noPassives: { name: 'Diagnostic: Locations have no passives at all', short: 'Diagnostic: no passives', diagnostic: true, cards: (cs) => cs.map((d) => (d.cardType === 'Location' ? { ...d, passive: { ops: [] } } : d.location?.passive ? { ...d, location: { ...d.location, passive: { ops: [] } } } : d)), state: null },
 };

@@ -259,5 +259,1309 @@
     "q3": 0.01592532430260596
    }
   }
+ },
+ "cheapChars": {
+  "name": "Characters' first-form Levels cost 1 less",
+  "seatRate": {
+   "p1": 0.499,
+   "p2": 0.501
+  },
+  "avgRounds": 7.503,
+  "quests": {
+   "the-grove-accord": {
+    "inLog": 396,
+    "completed": 195,
+    "wonWith": 172
+   },
+   "the-drowned-fleet": {
+    "inLog": 338,
+    "completed": 193,
+    "wonWith": 143
+   },
+   "the-ember-crown": {
+    "inLog": 426,
+    "completed": 235,
+    "wonWith": 192
+   },
+   "lady-corwens-commission": {
+    "inLog": 374,
+    "completed": 95,
+    "wonWith": 88
+   },
+   "the-siege-of-greywater": {
+    "inLog": 390,
+    "completed": 172,
+    "wonWith": 153
+   },
+   "the-barrow-vigil": {
+    "inLog": 380,
+    "completed": 150,
+    "wonWith": 87
+   },
+   "the-smugglers-run": {
+    "inLog": 356,
+    "completed": 261,
+    "wonWith": 146
+   },
+   "the-bounty-board": {
+    "inLog": 350,
+    "completed": 275,
+    "wonWith": 196
+   },
+   "the-realms-united": {
+    "inLog": 370,
+    "completed": 121,
+    "wonWith": 62
+   }
+  },
+  "renownBy": {
+   "Location dominance": {
+    "dominance": 39934
+   },
+   "Action": {
+    "defeat": 4902,
+    "warlord": 5519,
+    "crown": 161,
+    "drain": 13
+   },
+   "Character": {
+    "defeat": 11488,
+    "prime": 3052,
+    "warlord": 16016,
+    "crown": 304,
+    "drain": 23
+   },
+   "Monster": {
+    "defeat": 8048,
+    "prime": 2790,
+    "warlord": 16979,
+    "crown": 249
+   },
+   "Event": {
+    "defeat": 1976,
+    "favour": 7294,
+    "crown": 102,
+    "effect": 34
+   },
+   "Last Battle dominance": {
+    "lastBattle": 4118
+   },
+   "Quests": {
+    "quest": 3695
+   },
+   "Campaign": {
+    "prime": 1827,
+    "warlord": 5158,
+    "defeat": 2390,
+    "effect": 1755,
+    "crown": 67
+   },
+   "Dawn and Dusk effects": {
+    "defeat": 3989,
+    "warlord": 4273,
+    "crown": 129,
+    "drain": 10
+   },
+   "Token": {
+    "warlord": 373,
+    "defeat": 226,
+    "crown": 4
+   },
+   "Item": {
+    "defeat": 2065,
+    "crown": 87
+   },
+   "Location": {
+    "defeat": 126,
+    "crown": 2
+   }
+  },
+  "energyByType": {
+   "Monster": {
+    "plays": 7916,
+    "energy": 24769
+   },
+   "Location": {
+    "plays": 3220,
+    "energy": 0
+   },
+   "Event": {
+    "plays": 6045,
+    "energy": 0
+   },
+   "Character": {
+    "plays": 13077,
+    "energy": 25121
+   },
+   "Action": {
+    "plays": 9583,
+    "energy": 14292
+   },
+   "Item": {
+    "plays": 17345,
+    "energy": 0
+   },
+   "Campaign": {
+    "plays": 3692,
+    "energy": 2809
+   }
+  },
+  "types": {
+   "Character": {
+    "cards": 51,
+    "meanEdge": -0.02163104853035516,
+    "median": -0.029711864406779698,
+    "sd": 0.04455057099124003,
+    "q1": -0.0569478550295858,
+    "q3": 0.015781373039385538,
+    "min": -0.12229777777777806,
+    "max": 0.06087826086956544,
+    "within5": 32,
+    "sideEdge": 0,
+    "sideNot": 0,
+    "energyPerPlay": 1.9210063470214882,
+    "plays": 13077
+   },
+   "Monster": {
+    "cards": 32,
+    "meanEdge": -0.04062297792237228,
+    "median": -0.03381746861924681,
+    "sd": 0.046515311349759496,
+    "q1": -0.07609279517163337,
+    "q3": -0.008748855744949546,
+    "min": -0.21605806451612897,
+    "max": 0.02532258064516102,
+    "within5": 20,
+    "sideEdge": -0.0007556789500252625,
+    "sideNot": 0.07878947368421052,
+    "energyPerPlay": 3.1289792824658917,
+    "plays": 7916
+   },
+   "Action": {
+    "cards": 30,
+    "meanEdge": -0.030111630772547488,
+    "median": -0.025770191570881174,
+    "sd": 0.06221785157331732,
+    "q1": -0.07376979313530058,
+    "q3": 0.012498379129361026,
+    "min": -0.15006250000000032,
+    "max": 0.09149361702127651,
+    "within5": 18,
+    "sideEdge": -0.0020531697341512056,
+    "sideNot": 0.09127272727272745,
+    "energyPerPlay": 1.4913910049045185,
+    "plays": 9583
+   },
+   "Event": {
+    "cards": 25,
+    "meanEdge": -0.013079592746295705,
+    "median": -0.004247863247863248,
+    "sd": 0.04377018229130419,
+    "q1": -0.030488549618320704,
+    "q3": 0.015595155709342667,
+    "min": -0.11401754385964907,
+    "max": 0.09997391304347836,
+    "within5": 19,
+    "sideEdge": -0.0030865979381444753,
+    "sideNot": 0.0998,
+    "energyPerPlay": 0,
+    "plays": 6045
+   },
+   "Item": {
+    "cards": 26,
+    "meanEdge": -0.0003604390476434435,
+    "median": -0.0013544059567376365,
+    "sd": 0.044576888391808345,
+    "q1": -0.03384581540353046,
+    "q3": 0.022233001100648395,
+    "min": -0.07326804123711367,
+    "max": 0.11294711538461533,
+    "within5": 21,
+    "sideEdge": 0,
+    "sideNot": null,
+    "energyPerPlay": 0,
+    "plays": 17345
+   },
+   "Location": {
+    "cards": 16,
+    "meanEdge": 0.06506527795316208,
+    "median": 0.06701081974203174,
+    "sd": 0.04292945636694253,
+    "q1": 0.03172154725745943,
+    "q3": 0.09551897800429196,
+    "min": -0.015193939393939648,
+    "max": 0.1321509433962264,
+    "within5": 5,
+    "sideEdge": 0.03160405797101434,
+    "sideNot": -0.1982436363636368,
+    "energyPerPlay": 0,
+    "plays": 3220
+   },
+   "Campaign": {
+    "cards": 9,
+    "meanEdge": 0.05731766079700421,
+    "median": 0.044314516129032144,
+    "sd": 0.060599097111409005,
+    "q1": 0.002834285714285678,
+    "q3": 0.11396514745308312,
+    "min": -0.02000000000000013,
+    "max": 0.13836531365313665,
+    "within5": 5,
+    "sideEdge": 0.03568238375900468,
+    "sideNot": -0.11519450317124724,
+    "energyPerPlay": 0.7608342361863488,
+    "plays": 3692
+   },
+   "All": {
+    "sd": 0.057786474645955176,
+    "within5": 120,
+    "n": 189,
+    "q1": -0.04480544747081722,
+    "q3": 0.01872499999999977
+   }
+  }
+ },
+ "sturdyChars": {
+  "name": "Characters' first-form Levels get +1 Health",
+  "seatRate": {
+   "p1": 0.501,
+   "p2": 0.499
+  },
+  "avgRounds": 8.047,
+  "quests": {
+   "the-grove-accord": {
+    "inLog": 396,
+    "completed": 203,
+    "wonWith": 173
+   },
+   "the-drowned-fleet": {
+    "inLog": 338,
+    "completed": 203,
+    "wonWith": 159
+   },
+   "the-ember-crown": {
+    "inLog": 426,
+    "completed": 151,
+    "wonWith": 129
+   },
+   "lady-corwens-commission": {
+    "inLog": 374,
+    "completed": 92,
+    "wonWith": 87
+   },
+   "the-siege-of-greywater": {
+    "inLog": 390,
+    "completed": 179,
+    "wonWith": 160
+   },
+   "the-barrow-vigil": {
+    "inLog": 380,
+    "completed": 163,
+    "wonWith": 94
+   },
+   "the-smugglers-run": {
+    "inLog": 356,
+    "completed": 259,
+    "wonWith": 131
+   },
+   "the-bounty-board": {
+    "inLog": 350,
+    "completed": 217,
+    "wonWith": 177
+   },
+   "the-realms-united": {
+    "inLog": 370,
+    "completed": 80,
+    "wonWith": 40
+   }
+  },
+  "renownBy": {
+   "Location dominance": {
+    "dominance": 42302
+   },
+   "Action": {
+    "defeat": 4330,
+    "warlord": 5678,
+    "crown": 157,
+    "drain": 26
+   },
+   "Character": {
+    "defeat": 8452,
+    "warlord": 14813,
+    "prime": 3205,
+    "crown": 277,
+    "drain": 18
+   },
+   "Event": {
+    "defeat": 1364,
+    "favour": 7630,
+    "effect": 40,
+    "crown": 40
+   },
+   "Monster": {
+    "defeat": 8278,
+    "warlord": 20111,
+    "prime": 2766,
+    "crown": 270
+   },
+   "Item": {
+    "defeat": 1510,
+    "crown": 63
+   },
+   "Location": {
+    "defeat": 62,
+    "crown": 2
+   },
+   "Dawn and Dusk effects": {
+    "defeat": 3811,
+    "warlord": 4411,
+    "crown": 121
+   },
+   "Last Battle dominance": {
+    "lastBattle": 3870
+   },
+   "Quests": {
+    "quest": 3416
+   },
+   "Campaign": {
+    "prime": 1659,
+    "defeat": 2292,
+    "warlord": 4578,
+    "effect": 1771,
+    "crown": 54
+   },
+   "Token": {
+    "defeat": 143,
+    "warlord": 274,
+    "crown": 6
+   }
+  },
+  "energyByType": {
+   "Monster": {
+    "plays": 8178,
+    "energy": 26333
+   },
+   "Item": {
+    "plays": 16743,
+    "energy": 0
+   },
+   "Location": {
+    "plays": 3325,
+    "energy": 0
+   },
+   "Event": {
+    "plays": 6052,
+    "energy": 0
+   },
+   "Character": {
+    "plays": 10545,
+    "energy": 32650
+   },
+   "Action": {
+    "plays": 9491,
+    "energy": 14043
+   },
+   "Campaign": {
+    "plays": 3562,
+    "energy": 2897
+   }
+  },
+  "types": {
+   "Character": {
+    "cards": 50,
+    "meanEdge": -0.04232220847656715,
+    "median": -0.03888360579479008,
+    "sd": 0.04829055708692112,
+    "q1": -0.07170696285801023,
+    "q3": -0.004479059760956083,
+    "min": -0.17272727272727262,
+    "max": 0.058008928571428475,
+    "within5": 28,
+    "sideEdge": -0.001506024096385672,
+    "sideNot": 0.375,
+    "energyPerPlay": 3.096254148885728,
+    "plays": 10545
+   },
+   "Monster": {
+    "cards": 32,
+    "meanEdge": -0.0209390764016714,
+    "median": -0.019720932078917147,
+    "sd": 0.050411027398952216,
+    "q1": -0.053464482044691855,
+    "q3": 0.017076492332467122,
+    "min": -0.18470469798657707,
+    "max": 0.072118644067797,
+    "within5": 20,
+    "sideEdge": 0.0005045317220543355,
+    "sideNot": -0.07157142857142856,
+    "energyPerPlay": 3.2199804353142576,
+    "plays": 8178
+   },
+   "Action": {
+    "cards": 30,
+    "meanEdge": -0.025524595827536353,
+    "median": -0.020122601279317698,
+    "sd": 0.050316447592726146,
+    "q1": -0.053155213803450826,
+    "q3": 0.007687368421052554,
+    "min": -0.15400628930817584,
+    "max": 0.06395744680851045,
+    "within5": 21,
+    "sideEdge": -0.003847300771208373,
+    "sideNot": 0.1360545454545451,
+    "energyPerPlay": 1.4796122642503424,
+    "plays": 9491
+   },
+   "Event": {
+    "cards": 26,
+    "meanEdge": -0.016301130420944113,
+    "median": -0.014529391304347827,
+    "sd": 0.05604001628607309,
+    "q1": -0.05487353973064407,
+    "q3": 0.013394928931522249,
+    "min": -0.15577868852459026,
+    "max": 0.11264426877470346,
+    "within5": 16,
+    "sideEdge": 0.0010246659815005277,
+    "sideNot": -0.036925925925925696,
+    "energyPerPlay": 0,
+    "plays": 6052
+   },
+   "Item": {
+    "cards": 26,
+    "meanEdge": -0.004983885646436052,
+    "median": -0.01241999329365423,
+    "sd": 0.05229888302697101,
+    "q1": -0.04464014231169726,
+    "q3": 0.02051065573770526,
+    "min": -0.07977891654465569,
+    "max": 0.13353435114503787,
+    "within5": 17,
+    "sideEdge": -0.0002496248124062017,
+    "sideNot": 0.499,
+    "energyPerPlay": 0,
+    "plays": 16743
+   },
+   "Location": {
+    "cards": 16,
+    "meanEdge": 0.06534807638344145,
+    "median": 0.06513735420503372,
+    "sd": 0.03064377992940169,
+    "q1": 0.048585514485514694,
+    "q3": 0.09024590079934439,
+    "min": 0.007009302325581446,
+    "max": 0.11247499999999988,
+    "within5": 4,
+    "sideEdge": 0.028667431192660575,
+    "sideNot": -0.19529687499999965,
+    "energyPerPlay": 0,
+    "plays": 3325
+   },
+   "Campaign": {
+    "cards": 9,
+    "meanEdge": 0.044981436328560206,
+    "median": 0.024772594752186516,
+    "sd": 0.06879825275075431,
+    "q1": -0.004226890756302559,
+    "q3": 0.1148445945945945,
+    "min": -0.0695298013245031,
+    "max": 0.15142957746478863,
+    "within5": 4,
+    "sideEdge": 0.02832272437937633,
+    "sideNot": -0.10371794871794865,
+    "energyPerPlay": 0.813307130825379,
+    "plays": 3562
+   },
+   "All": {
+    "sd": 0.059281104189955434,
+    "within5": 110,
+    "n": 189,
+    "q1": -0.0555287356321838,
+    "q3": 0.02133333333333365
+   }
+  }
+ },
+ "halfPassives": {
+  "name": "Location passives at half strength",
+  "seatRate": {
+   "p1": 0.488,
+   "p2": 0.512
+  },
+  "avgRounds": 8.188,
+  "quests": {
+   "the-grove-accord": {
+    "inLog": 396,
+    "completed": 206,
+    "wonWith": 175
+   },
+   "the-drowned-fleet": {
+    "inLog": 338,
+    "completed": 214,
+    "wonWith": 163
+   },
+   "the-ember-crown": {
+    "inLog": 426,
+    "completed": 170,
+    "wonWith": 148
+   },
+   "lady-corwens-commission": {
+    "inLog": 374,
+    "completed": 113,
+    "wonWith": 105
+   },
+   "the-siege-of-greywater": {
+    "inLog": 390,
+    "completed": 186,
+    "wonWith": 166
+   },
+   "the-barrow-vigil": {
+    "inLog": 380,
+    "completed": 170,
+    "wonWith": 105
+   },
+   "the-smugglers-run": {
+    "inLog": 356,
+    "completed": 252,
+    "wonWith": 131
+   },
+   "the-bounty-board": {
+    "inLog": 350,
+    "completed": 214,
+    "wonWith": 157
+   },
+   "the-realms-united": {
+    "inLog": 370,
+    "completed": 83,
+    "wonWith": 45
+   }
+  },
+  "renownBy": {
+   "Location dominance": {
+    "dominance": 42851
+   },
+   "Monster": {
+    "defeat": 8647,
+    "warlord": 20193,
+    "prime": 2856,
+    "crown": 290
+   },
+   "Character": {
+    "warlord": 13418,
+    "defeat": 7896,
+    "prime": 3172,
+    "crown": 287,
+    "drain": 23
+   },
+   "Event": {
+    "defeat": 1535,
+    "favour": 7711,
+    "effect": 36,
+    "crown": 48
+   },
+   "Token": {
+    "warlord": 238,
+    "crown": 8,
+    "defeat": 145
+   },
+   "Action": {
+    "defeat": 4317,
+    "warlord": 5891,
+    "drain": 13,
+    "crown": 156
+   },
+   "Dawn and Dusk effects": {
+    "defeat": 3923,
+    "warlord": 4826,
+    "crown": 125,
+    "drain": 6
+   },
+   "Last Battle dominance": {
+    "lastBattle": 3682
+   },
+   "Quests": {
+    "quest": 3534
+   },
+   "Campaign": {
+    "prime": 1668,
+    "warlord": 4861,
+    "defeat": 2293,
+    "effect": 1862,
+    "crown": 68
+   },
+   "Item": {
+    "defeat": 1564,
+    "crown": 51
+   },
+   "Location": {
+    "defeat": 78,
+    "crown": 2
+   }
+  },
+  "energyByType": {
+   "Monster": {
+    "plays": 8521,
+    "energy": 27572
+   },
+   "Item": {
+    "plays": 16754,
+    "energy": 0
+   },
+   "Location": {
+    "plays": 3361,
+    "energy": 0
+   },
+   "Event": {
+    "plays": 6010,
+    "energy": 0
+   },
+   "Character": {
+    "plays": 10422,
+    "energy": 32837
+   },
+   "Action": {
+    "plays": 9596,
+    "energy": 14242
+   },
+   "Campaign": {
+    "plays": 3707,
+    "energy": 3036
+   }
+  },
+  "types": {
+   "Character": {
+    "cards": 50,
+    "meanEdge": -0.04204257643254606,
+    "median": -0.036218796992481206,
+    "sd": 0.046514915450142115,
+    "q1": -0.07127109548482609,
+    "q3": -0.017405396232818574,
+    "min": -0.14876335877862595,
+    "max": 0.053382488479262746,
+    "within5": 29,
+    "sideEdge": -0.002520161290322509,
+    "sideNot": 0.3125,
+    "energyPerPlay": 3.1507388217232775,
+    "plays": 10422
+   },
+   "Monster": {
+    "cards": 32,
+    "meanEdge": -0.024262077336639237,
+    "median": -0.032033533717744256,
+    "sd": 0.04742071619023101,
+    "q1": -0.04824183764495986,
+    "q3": 0.01190376676043986,
+    "min": -0.11316129032258071,
+    "max": 0.055328000000000044,
+    "within5": 22,
+    "sideEdge": 0.0009929648241207012,
+    "sideNot": -0.19759999999999994,
+    "energyPerPlay": 3.235770449477761,
+    "plays": 8521
+   },
+   "Action": {
+    "cards": 30,
+    "meanEdge": -0.022855480719447333,
+    "median": -0.022362573099415195,
+    "sd": 0.05499514610949738,
+    "q1": -0.04714307422165197,
+    "q3": 0.01740313585183627,
+    "min": -0.15978877887788778,
+    "max": 0.07738709677419364,
+    "within5": 22,
+    "sideEdge": -0.003058823529411836,
+    "sideNot": 0.09561290322580651,
+    "energyPerPlay": 1.484160066694456,
+    "plays": 9596
+   },
+   "Event": {
+    "cards": 25,
+    "meanEdge": -0.024331029045454446,
+    "median": -0.03262337662337661,
+    "sd": 0.05833923145159422,
+    "q1": -0.058938775510204044,
+    "q3": 0.015147058823529402,
+    "min": -0.14991869918699186,
+    "max": 0.12396694214876036,
+    "within5": 14,
+    "sideEdge": -0.004127966976264108,
+    "sideNot": 0.12903225806451613,
+    "energyPerPlay": 0,
+    "plays": 6010
+   },
+   "Item": {
+    "cards": 26,
+    "meanEdge": -0.009349687119448957,
+    "median": -0.015900479216125835,
+    "sd": 0.052186845425701345,
+    "q1": -0.05729057707992691,
+    "q3": 0.026348717948718,
+    "min": -0.0842139917695473,
+    "max": 0.12617821782178218,
+    "within5": 14,
+    "sideEdge": -0.0007571357035552895,
+    "sideNot": 0.504,
+    "energyPerPlay": 0,
+    "plays": 16754
+   },
+   "Location": {
+    "cards": 16,
+    "meanEdge": 0.08401744690111292,
+    "median": 0.08632307308555748,
+    "sd": 0.02528746848955318,
+    "q1": 0.06310139647844573,
+    "q3": 0.10263687782805428,
+    "min": 0.02838974358974361,
+    "max": 0.12206557377049176,
+    "within5": 1,
+    "sideEdge": 0.03316195965417884,
+    "sideNot": -0.2171169811320755,
+    "energyPerPlay": 0,
+    "plays": 3361
+   },
+   "Campaign": {
+    "cards": 9,
+    "meanEdge": 0.05032745761849425,
+    "median": 0.037506849315068536,
+    "sd": 0.06257204264670012,
+    "q1": 0.009698841698841665,
+    "q3": 0.0796765498652291,
+    "min": -0.0462798634812287,
+    "max": 0.15807594936708858,
+    "within5": 6,
+    "sideEdge": 0.033418770226537275,
+    "sideNot": -0.11347692307692309,
+    "energyPerPlay": 0.8189910979228486,
+    "plays": 3707
+   },
+   "All": {
+    "sd": 0.061517715359378,
+    "within5": 108,
+    "n": 188,
+    "q1": -0.05299009287925696,
+    "q3": 0.0308947126436781
+   }
+  }
+ },
+ "locationCost": {
+  "name": "Locations cost 1 more to place (1 Energy; today they cost none)",
+  "seatRate": {
+   "p1": 0.473,
+   "p2": 0.527
+  },
+  "avgRounds": 8.554,
+  "quests": {
+   "the-grove-accord": {
+    "inLog": 396,
+    "completed": 179,
+    "wonWith": 163
+   },
+   "the-drowned-fleet": {
+    "inLog": 338,
+    "completed": 172,
+    "wonWith": 124
+   },
+   "the-ember-crown": {
+    "inLog": 426,
+    "completed": 188,
+    "wonWith": 162
+   },
+   "lady-corwens-commission": {
+    "inLog": 374,
+    "completed": 86,
+    "wonWith": 80
+   },
+   "the-siege-of-greywater": {
+    "inLog": 390,
+    "completed": 183,
+    "wonWith": 159
+   },
+   "the-barrow-vigil": {
+    "inLog": 380,
+    "completed": 171,
+    "wonWith": 99
+   },
+   "the-smugglers-run": {
+    "inLog": 356,
+    "completed": 259,
+    "wonWith": 147
+   },
+   "the-bounty-board": {
+    "inLog": 350,
+    "completed": 222,
+    "wonWith": 180
+   },
+   "the-realms-united": {
+    "inLog": 370,
+    "completed": 91,
+    "wonWith": 49
+   }
+  },
+  "renownBy": {
+   "Location": {
+    "defeat": 94,
+    "crown": 6
+   },
+   "Monster": {
+    "warlord": 22850,
+    "prime": 2968,
+    "defeat": 8993,
+    "crown": 315
+   },
+   "Character": {
+    "warlord": 14291,
+    "prime": 3161,
+    "defeat": 7898,
+    "crown": 286,
+    "drain": 29
+   },
+   "Location dominance": {
+    "dominance": 38619
+   },
+   "Dawn and Dusk effects": {
+    "defeat": 4178,
+    "warlord": 5387,
+    "crown": 136,
+    "drain": 5
+   },
+   "Item": {
+    "defeat": 1524,
+    "crown": 48
+   },
+   "Action": {
+    "defeat": 4454,
+    "warlord": 5770,
+    "crown": 162,
+    "drain": 10
+   },
+   "Event": {
+    "defeat": 1504,
+    "favour": 8110,
+    "effect": 40,
+    "crown": 59
+   },
+   "Token": {
+    "warlord": 326,
+    "defeat": 156,
+    "crown": 2
+   },
+   "Quests": {
+    "quest": 3434
+   },
+   "Campaign": {
+    "prime": 1638,
+    "defeat": 2234,
+    "effect": 1963,
+    "warlord": 4132,
+    "crown": 66
+   },
+   "Last Battle dominance": {
+    "lastBattle": 3837
+   }
+  },
+  "energyByType": {
+   "Monster": {
+    "plays": 8751,
+    "energy": 29288
+   },
+   "Item": {
+    "plays": 17120,
+    "energy": 0
+   },
+   "Event": {
+    "plays": 6144,
+    "energy": 0
+   },
+   "Action": {
+    "plays": 9744,
+    "energy": 14412
+   },
+   "Location": {
+    "plays": 3027,
+    "energy": 3027
+   },
+   "Character": {
+    "plays": 10595,
+    "energy": 34802
+   },
+   "Campaign": {
+    "plays": 3755,
+    "energy": 3192
+   }
+  },
+  "types": {
+   "Character": {
+    "cards": 49,
+    "meanEdge": -0.06202398741899191,
+    "median": -0.0546912751677851,
+    "sd": 0.051237872688377185,
+    "q1": -0.09699999999999998,
+    "q3": -0.03400819672131139,
+    "min": -0.18334042553191487,
+    "max": 0.04817514124293781,
+    "within5": 22,
+    "sideEdge": -0.0017461035696329508,
+    "sideNot": 0.31572727272727275,
+    "energyPerPlay": 3.2847569608305807,
+    "plays": 10595
+   },
+   "Monster": {
+    "cards": 32,
+    "meanEdge": -0.012071987796125878,
+    "median": -0.008985342600017876,
+    "sd": 0.03107546408608615,
+    "q1": -0.03338591671486402,
+    "q3": 0.005047927299887983,
+    "min": -0.07120512820512831,
+    "max": 0.04903278688524615,
+    "within5": 27,
+    "sideEdge": 0.0007940733299850455,
+    "sideNot": -0.1756666666666667,
+    "energyPerPlay": 3.3468175065706776,
+    "plays": 8751
+   },
+   "Action": {
+    "cards": 30,
+    "meanEdge": -0.02565811562411287,
+    "median": -0.026019918330308617,
+    "sd": 0.05406629402373371,
+    "q1": -0.05072918340026773,
+    "q3": 0.003044397463002224,
+    "min": -0.20546987951807227,
+    "max": 0.08888844621513947,
+    "within5": 20,
+    "sideEdge": -0.004888147768086382,
+    "sideNot": 0.18680392156862752,
+    "energyPerPlay": 1.479064039408867,
+    "plays": 9744
+   },
+   "Event": {
+    "cards": 26,
+    "meanEdge": -0.015134338673675623,
+    "median": -0.012903813847088913,
+    "sd": 0.047418294217914644,
+    "q1": -0.05952968470482997,
+    "q3": 0.020711657832333558,
+    "min": -0.10360317460317475,
+    "max": 0.06683783783783781,
+    "within5": 15,
+    "sideEdge": -0.004597122302158307,
+    "sideNot": 0.16566666666666663,
+    "energyPerPlay": 0,
+    "plays": 6144
+   },
+   "Item": {
+    "cards": 26,
+    "meanEdge": -0.004382889547246416,
+    "median": -0.004160719889248488,
+    "sd": 0.044411074118272685,
+    "q1": -0.03933722546666181,
+    "q3": 0.02436848127600555,
+    "min": -0.08657723577235765,
+    "max": 0.0838391376451082,
+    "within5": 19,
+    "sideEdge": 0,
+    "sideNot": null,
+    "energyPerPlay": 0,
+    "plays": 17120
+   },
+   "Location": {
+    "cards": 16,
+    "meanEdge": 0.07275230654370954,
+    "median": 0.06340525114155254,
+    "sd": 0.028119689044355793,
+    "q1": 0.05306119194737893,
+    "q3": 0.09313846894559455,
+    "min": 0.03378431372549018,
+    "max": 0.13080582524271844,
+    "within5": 3,
+    "sideEdge": 0.03907847800237796,
+    "sideNot": -0.2066981132075475,
+    "energyPerPlay": 1,
+    "plays": 3027
+   },
+   "Campaign": {
+    "cards": 9,
+    "meanEdge": 0.049205935072858115,
+    "median": 0.0646714285714286,
+    "sd": 0.054701376321261805,
+    "q1": -0.01297134670487099,
+    "q3": 0.09480901856763901,
+    "min": -0.04191406249999996,
+    "max": 0.11612666666666671,
+    "within5": 3,
+    "sideEdge": 0.029493573264781747,
+    "sideNot": -0.10336036036036012,
+    "energyPerPlay": 0.8500665778961385,
+    "plays": 3755
+   },
+   "All": {
+    "sd": 0.05976151424783821,
+    "within5": 109,
+    "n": 188,
+    "q1": -0.053078313253012196,
+    "q3": 0.023434022998712348
+   }
+  }
+ },
+ "dominance": {
+  "name": "Location dominance gives 1 less Renown (3/4/5 by width, not 4/5/6)",
+  "seatRate": {
+   "p1": 0.499,
+   "p2": 0.501
+  },
+  "avgRounds": 8.391,
+  "quests": {
+   "the-grove-accord": {
+    "inLog": 396,
+    "completed": 215,
+    "wonWith": 184
+   },
+   "the-drowned-fleet": {
+    "inLog": 338,
+    "completed": 215,
+    "wonWith": 157
+   },
+   "the-ember-crown": {
+    "inLog": 426,
+    "completed": 196,
+    "wonWith": 173
+   },
+   "lady-corwens-commission": {
+    "inLog": 374,
+    "completed": 108,
+    "wonWith": 99
+   },
+   "the-siege-of-greywater": {
+    "inLog": 390,
+    "completed": 196,
+    "wonWith": 168
+   },
+   "the-barrow-vigil": {
+    "inLog": 380,
+    "completed": 184,
+    "wonWith": 115
+   },
+   "the-smugglers-run": {
+    "inLog": 356,
+    "completed": 285,
+    "wonWith": 160
+   },
+   "the-bounty-board": {
+    "inLog": 350,
+    "completed": 237,
+    "wonWith": 177
+   },
+   "the-realms-united": {
+    "inLog": 370,
+    "completed": 100,
+    "wonWith": 56
+   }
+  },
+  "renownBy": {
+   "Location dominance": {
+    "dominance": 35164
+   },
+   "Action": {
+    "defeat": 4763,
+    "warlord": 6469,
+    "crown": 168,
+    "drain": 17
+   },
+   "Character": {
+    "defeat": 8438,
+    "prime": 3197,
+    "warlord": 15235,
+    "crown": 327,
+    "drain": 14
+   },
+   "Event": {
+    "defeat": 1561,
+    "favour": 7824,
+    "effect": 31,
+    "crown": 35
+   },
+   "Monster": {
+    "defeat": 8941,
+    "prime": 2809,
+    "warlord": 22063,
+    "crown": 272
+   },
+   "Quests": {
+    "quest": 3756
+   },
+   "Campaign": {
+    "prime": 1789,
+    "defeat": 2433,
+    "warlord": 5473,
+    "effect": 1952,
+    "crown": 76
+   },
+   "Item": {
+    "defeat": 1675,
+    "crown": 60
+   },
+   "Dawn and Dusk effects": {
+    "defeat": 4460,
+    "crown": 152,
+    "warlord": 5514,
+    "drain": 16
+   },
+   "Token": {
+    "warlord": 346,
+    "defeat": 130,
+    "crown": 6
+   },
+   "Last Battle dominance": {
+    "lastBattle": 3573
+   },
+   "Location": {
+    "defeat": 82,
+    "crown": 4
+   }
+  },
+  "energyByType": {
+   "Monster": {
+    "plays": 8699,
+    "energy": 28413
+   },
+   "Item": {
+    "plays": 17876,
+    "energy": 0
+   },
+   "Location": {
+    "plays": 3512,
+    "energy": 0
+   },
+   "Event": {
+    "plays": 6240,
+    "energy": 0
+   },
+   "Character": {
+    "plays": 11090,
+    "energy": 35158
+   },
+   "Action": {
+    "plays": 10433,
+    "energy": 15490
+   },
+   "Campaign": {
+    "plays": 3947,
+    "energy": 3140
+   }
+  },
+  "types": {
+   "Character": {
+    "cards": 50,
+    "meanEdge": -0.05046779424706705,
+    "median": -0.044095980506318105,
+    "sd": 0.042486040531597505,
+    "q1": -0.08062292614396586,
+    "q3": -0.02742808491001389,
+    "min": -0.16448993288590558,
+    "max": 0.07084999999999986,
+    "within5": 26,
+    "sideEdge": -0.0017564038171772878,
+    "sideNot": 0.38855555555555554,
+    "energyPerPlay": 3.1702434625788998,
+    "plays": 11090
+   },
+   "Monster": {
+    "cards": 32,
+    "meanEdge": -0.027135091266332897,
+    "median": -0.02945429798328353,
+    "sd": 0.03508682332289613,
+    "q1": -0.05766978770742581,
+    "q3": -0.000011884236453027497,
+    "min": -0.07936900369003691,
+    "max": 0.03486046511627916,
+    "within5": 21,
+    "sideEdge": -0.00025239294710321936,
+    "sideNot": 0.03340000000000004,
+    "energyPerPlay": 3.2662374985630533,
+    "plays": 8699
+   },
+   "Action": {
+    "cards": 30,
+    "meanEdge": -0.020212565398015983,
+    "median": -0.006449079047752493,
+    "sd": 0.057462954398281814,
+    "q1": -0.05733238278791708,
+    "q3": 0.03311669404892295,
+    "min": -0.18452380952380976,
+    "max": 0.04291406250000007,
+    "within5": 21,
+    "sideEdge": -0.0010226104830421967,
+    "sideNot": 0.036851851851852024,
+    "energyPerPlay": 1.4847119716284864,
+    "plays": 10433
+   },
+   "Event": {
+    "cards": 26,
+    "meanEdge": -0.012852164027145572,
+    "median": -0.002866123499142448,
+    "sd": 0.04717686556457268,
+    "q1": -0.03314117461485881,
+    "q3": 0.010237751546611676,
+    "min": -0.1296172839506171,
+    "max": 0.1016016260162601,
+    "within5": 19,
+    "sideEdge": -0.002305996924653997,
+    "sideNot": 0.09181632653061222,
+    "energyPerPlay": 0,
+    "plays": 6240
+   },
+   "Item": {
+    "cards": 26,
+    "meanEdge": -0.0013700828821990372,
+    "median": -0.011608234825111807,
+    "sd": 0.04966196457181525,
+    "q1": -0.04501474015645762,
+    "q3": 0.034333520839915976,
+    "min": -0.07935439137134093,
+    "max": 0.09618890814558051,
+    "within5": 15,
+    "sideEdge": 0,
+    "sideNot": null,
+    "energyPerPlay": 0,
+    "plays": 17876
+   },
+   "Location": {
+    "cards": 16,
+    "meanEdge": 0.08100838451425413,
+    "median": 0.0833579274891775,
+    "sd": 0.027641646085351145,
+    "q1": 0.06173541666666647,
+    "q3": 0.09849141595814266,
+    "min": 0.037893939393939424,
+    "max": 0.134178861788618,
+    "within5": 4,
+    "sideEdge": 0.032304498269896176,
+    "sideNot": -0.21058646616541354,
+    "energyPerPlay": 0,
+    "plays": 3512
+   },
+   "Campaign": {
+    "cards": 9,
+    "meanEdge": 0.06285292094508337,
+    "median": 0.07563815789473693,
+    "sd": 0.061463489582702036,
+    "q1": 0.02615032679738566,
+    "q3": 0.09192432432432435,
+    "min": -0.046138461538461795,
+    "max": 0.17068674698795178,
+    "within5": 3,
+    "sideEdge": 0.034057924888606095,
+    "sideNot": -0.12472027972027983,
+    "energyPerPlay": 0.7955409171522675,
+    "plays": 3947
+   },
+   "All": {
+    "sd": 0.05961775607878227,
+    "within5": 109,
+    "n": 189,
+    "q1": -0.05723880597014952,
+    "q3": 0.03051145038167946
+   }
+  }
  }
 }

@@ -130,7 +130,7 @@ function partC(V, B) {
   o.push('Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card edges (100 plays or more); *side edge* in brackets. *Spread*: the standard deviation of all card edges, and how many are within ±5.', '');
   const names = Object.keys(V);
   const F = Object.fromEntries(names.map((n) => [n, typeFigures(V[n])]));
-  o.push(table(['Variant', 'Character', 'Monster', 'Location', 'Action', 'Event', 'Item', 'Campaign'], names.map((n) => [VARIANTS[n].short, ...TYPES.map((t) => `${pts(F[n][t].meanEdge)} (${pts(F[n][t].sideEdge)})`)])), '');
+  o.push(table(['Variant', ...TYPES], names.map((n) => [VARIANTS[n].short, ...TYPES.map((t) => `${pts(F[n][t].meanEdge)} (${pts(F[n][t].sideEdge)})`)])), '');
   o.push(table(['Variant', 'Seat 1 won', 'Rounds', 'Spread (sd)', 'Within ±5', 'Location dominance Renown per match', 'Location − Character mean edge'], names.map((n) => {
     const J = V[n]; const dom = Object.values(J.renownBy['Location dominance'] ?? {}).reduce((a, b) => a + b, 0);
     return [VARIANTS[n].short, pct(J.seatRate.p1), J.avgRounds.toFixed(2), F[n].All.sd != null ? (F[n].All.sd * 100).toFixed(1) : '–', `${F[n].All.within5} of ${F[n].All.n}`, (dom / J.matches).toFixed(1), pts(F[n].Location.meanEdge - F[n].Character.meanEdge)];
