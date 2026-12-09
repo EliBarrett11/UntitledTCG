@@ -63,6 +63,8 @@ function evaluateNow(s, who) {
     // (Stage NC3-1: the Loremaster's "next creature counts as at its Prime", while it's waiting.)
     if (p.nextPrime === s.round) v += 0.8;
     v += p.gold * 0.3;
+    // (Stage NC4, A Good Bargain's Favour: the next Item this Round costs 1 less.)
+    if (p.nextItemDiscount?.round === s.round) v += NEXT_ITEM * p.nextItemDiscount.amount;
     if (s.market.soldOut?.by === w) v += 0.4;
     for (const q of p.quests.filter((x) => !x.complete)) v += (2 * q.progress) / q.quest.need;
     v += shutValue(s, w);
@@ -74,6 +76,7 @@ function evaluateNow(s, who) {
       v += keywordAmount(card, 'armour') * 0.6 + keywordAmount(card, 'riposte') * 0.5 + ((card.triggers ?? [card.trigger]).some((t) => t?.on === 'defeat') ? 0.5 : 0);
       v += newAbilitiesValue(card);
       v += batch2Value(s, w, card);
+      v += nc4Value(s, w, card);
       // Stage N2: a Frozen creature misses next Round: it can't attack, and being Spent, it can't hit back. The
       // look-ahead sees an attacker Frozen by a Chill creature, so attacking one costs that Round in the score.
       if (card.frozen) v -= FROZEN_COST + Math.max(0, card.attack) * 0.35;
@@ -124,7 +127,7 @@ export const FROZEN_COST = 0.6;
 // Health; Soaring reaches past Shields; Frenzy is worth more the more it's hurt (its Attack already counts the +2);
 // Tinker grows with every Item bought; a trigger that keeps working (Rally, On Attack, On Dawn, On Dusk) is worth a
 // little each.
-const ONGOING = new Set(['rally', 'attack', 'dawn', 'dusk', 'triumph', 'wounded', 'conquest']);
+const ONGOING = new Set(['rally', 'attack', 'dawn', 'dusk', 'triumph', 'wounded', 'conquest', 'action']);
 export function newAbilitiesValue(card) {
   let v = 0;
   const has = (k) => keywordAmount(card, k) > 0 || !!card.keywords?.[k] || !!card.locKw?.[k] || !!card.tempKw?.[k] || (card.held?.ops ?? []).some((o) => o.op === 'keyword' && o.keyword === k);
@@ -255,6 +258,44 @@ function nc3SetFourValue(s, w, card) {
   }
   return v;
 }
+// Stage NC4: what the batch's lasting effects are worth beyond the board. Pip's Dawn grows a creature holding an Item (each
+// for the Guildmaster), so Items are worth more on the board while Pip is out; Torva grows with each Action, so the Actions
+// in hand are worth more while she is out; Orra shares her Shield at Dusk with a creature in her Location; the Ledger pays
+// Gold at Dawn; Rusk's On Attack costs the enemy Gold, worth more the more they hold; an Arcane attack ignores Shields.
+export const PIP_HOLDER = 0.6;
+export const TORVA_ACTION = 0.35;
+export const ORRA_SHARE = 0.4;
+export const LEDGER_GOLD = 0.4;
+export const RUSK_GOLD = 0.25;
+export const ARCANE_VS_SHIELD = 0.2;
+export const NEXT_ITEM = 0.3;
+const opsOfTriggers = (card, on) => (card.triggers ?? [card.trigger]).filter((t) => t?.on === on).flatMap((t) => t.ops ?? []);
+export function nc4Value(s, w, card) {
+  let v = 0;
+  const foe = opponentOf(w);
+  const mine = creaturesOf(s, w);
+  const space = s.players[w].row.indexOf(card);
+  const pip = opsOfTriggers(card, 'dawn').find((o) => o.op === 'grant' && /Holding$/.test(o.to ?? ''));
+  if (pip) {
+    const holders = mine.filter(({ card: c }) => c.held).length;
+    v += PIP_HOLDER * (pip.to === 'eachOwnHolding' ? holders : Math.min(1, holders));
+  }
+  // (Each holder, while a Pip with a holder's Dawn is out: so a bought Item is worth more with Pip on the board.)
+  if (card.held && mine.some(({ card: c }) => c !== card && opsOfTriggers(c, 'dawn').some((o) => o.op === 'grant' && /Holding$/.test(o.to ?? '')))) v += PIP_HOLDER * 0.5;
+  if (opsOfTriggers(card, 'action').some((o) => o.op === 'grant')) {
+    const actions = s.players[w].hand.filter((c) => c.cardType === 'Action').length;
+    v += TORVA_ACTION * Math.min(3, actions);
+  }
+  if (space >= 0 && opsOfTriggers(card, 'dusk').some((o) => o.op === 'grant' && /OtherHere$/.test(o.to ?? ''))) {
+    const key = locationKey(s, space);
+    if (key !== 'wilds') v += ORRA_SHARE * Math.min(2, mine.filter(({ card: c, space: o }) => c !== card && locationKey(s, o) === key).length);
+  }
+  if ((card.held?.ops ?? []).some((o) => o.op === 'dawnGold')) v += LEDGER_GOLD;
+  if (opsOfTriggers(card, 'attack').some((o) => o.op === 'goldLoss') && isReady(s, card)) v += RUSK_GOLD * Math.min(2, s.players[foe].gold);
+  if (card.permKind === 'Arcane' && creaturesOf(s, foe).some(({ card: c }) => guardsOf(c).includes('Shield'))) v += ARCANE_VS_SHIELD;
+  return v;
+}
+
 // Stage NC3-2 (Close Ranks): an enemy creature shut out of the Warlord can't earn Renown off it: worth a little for each.
 export const SHUT_EACH = 0.35;
 function shutValue(s, w) {
@@ -327,7 +368,8 @@ export function summonSpaces(s, who) {
   const keep = new Set();
   // (Stage B1: where it stands beside matters with an Inspire creature of its own on the board, or Cleave against it:
   // every space is worth trying then.)
-  if (cleaveAgainst(s, who) || creaturesOf(s, who).some(({ card }) => keywordAmount(card, 'inspire') > 0)) return new Set(emptySpaces(s, who));
+  // (Stage NC4: and with a Bastion Golem's aura, or a creature waiting for The Silver Market's Item bonus, likewise.)
+  if (cleaveAgainst(s, who) || creaturesOf(s, who).some(({ card }) => keywordAmount(card, 'inspire') > 0 || card.besideAura)) return new Set(emptySpaces(s, who));
   const seen = new Set();
   for (const space of emptySpaces(s, who)) {
     const k = `${locationKey(s, space)}:${occupantAt(s, foe, space) ? 'faced' : 'open'}`;

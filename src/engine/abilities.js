@@ -46,6 +46,8 @@ export const TRIGGERS = Object.freeze({
   triumph: Object.freeze({ name: 'Triumph', rule: 'Resolves just after this creature\'s attack defeats a creature.' }),
   wounded: Object.freeze({ name: 'On Wounded', rule: 'Resolves each time it takes damage and survives.' }),
   conquest: Object.freeze({ name: 'Conquest', rule: 'Resolves at Dusk when its owner dominates its Location, after dominance is scored.' }),
+  // Stage NC4 (docs/90, rule 1: Torva).
+  action: Object.freeze({ name: 'Each time you play an Action', rule: 'Resolves after each Action its player plays (any mode, a React included) has resolved, once per Action. An Action that was cancelled (Dispel) still counts as played.' }),
 });
 
 // Stage B1: "Exerted:" (a prefix, like "Prime:"): the line works only if Exert was spent to play that card. When you
@@ -61,7 +63,7 @@ export const CHOOSE_RULE = 'An On Summon with modes: you pick one as part of the
 export const PRIME_PREFIX = 'Prime';
 
 // The moments the engine raises, where a trigger can be attached (only approved ones appear on cards).
-export const TRIGGER_POINTS = Object.freeze(['summon', 'attack', 'defend', 'defeat', 'dawn', 'dusk', 'rally', 'retain', 'triumph', 'wounded', 'conquest']);
+export const TRIGGER_POINTS = Object.freeze(['summon', 'attack', 'defend', 'defeat', 'dawn', 'dusk', 'rally', 'retain', 'triumph', 'wounded', 'conquest', 'action']);
 
 // Triggers resolve in a queue after the action that caused them; chains stop at this depth.
 export const MAX_CHAIN = 4;
@@ -130,6 +132,12 @@ export const EFFECT_OPS = Object.freeze({
   enemyRelease: 'The enemy Releases a card from their hand, of their choice (youChoose: you see their hand and choose it)',
   gainTrigger: 'It gains a trigger (trigger) for good, as its own ability',
   feastDraw: 'At the next Dusk, after dominance, draw N cards for each Location you dominate',
+  // Stage NC4 (docs/90). (grant also takes guard: "Shield", until: "nextDusk" (Orra's), and healthGood: Health for good.)
+  goldLoss: 'The enemy loses N Gold (never below 0)',
+  arcaneKind: 'Its attacks are Arcane, for good (a Held Item that sets the attack kind wins while held)',
+  nextItemDiscount: 'The next Item you buy this Round costs N less Gold',
+  readySpent: 'Make up to N (count) of your Spent creatures Active, chosen as it resolves (attack: each also gets +A Attack until Dusk)',
+  landslide: 'Damage to each enemy creature in the chosen Location (enemy) and to each of yours there (own), at once',
 });
 
 // Who an op acts on. 'chosen' is the target picked when the card was played (or, for an On Summon, as part
@@ -160,6 +168,12 @@ export const EFFECT_TARGETS = Object.freeze({
   pickOwn: 'one of your creatures, chosen as the effect resolves',
   // Stage NC3-3 (Shatter's Strat).
   otherEnemyInArea: 'each enemy creature in the chosen Location that this effect didn\'t defeat',
+  // Stage NC4 (docs/90). Pip's and Orra's single creature is picked without a choice (readings 193, 194).
+  ownHolding: 'a creature of yours holding an Item (the first from the left)',
+  eachOwnHolding: 'each creature of yours holding an Item',
+  otherOwnHere: 'another creature of yours in its Location (the first from the left with no Shield, else the first)',
+  eachOwnOtherHere: 'each other creature of yours in its Location',
+  attackTarget: 'the creature it attacks (an On Attack)',
 });
 
 // What a card asks you to choose when you play it.
@@ -207,4 +221,4 @@ export const TARGET_SPECS = Object.freeze({
 });
 
 // Ops that act on the player, or on the action being Reacted to, rather than a card.
-export const PLAYER_OPS = Object.freeze(['draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust', 'freezeAfter', 'takeItem', 'seeHand', 'enemyRelease', 'feastDraw']);
+export const PLAYER_OPS = Object.freeze(['goldLoss', 'nextItemDiscount', 'readySpent', 'landslide', 'draw', 'energy', 'gold', 'reduce', 'cancel', 'attackBonus', 'foresee', 'noDamage', 'renown', 'hone', 'nextPrime', 'renownCut', 'moveOwn', 'pull', 'createToken', 'cancelStrat', 'cancelSpell', 'recoverExhaust', 'freezeAfter', 'takeItem', 'seeHand', 'enemyRelease', 'feastDraw']);

@@ -12,11 +12,13 @@ import { makeRng } from '../src/engine/random.js';
 defineCards(CARDS);
 const FIRST = idsToList(FIRST_DECK);
 
-test('the stable card list: the 168 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
+test('the stable card list: the 192 deck cards in the order they were added (never reordered; new cards go on the end)', () => {
   assert.equal(CODE_VERSION, 3);
-  assert.equal(CODE_IDS.length, 168);
+  assert.equal(CODE_IDS.length, 192);
+  // Stage NC4 (Batch 4), on the end.
+  assert.deepEqual(CODE_IDS.slice(168), ['copperkettle-merchant', 'cinderstone-druid', 'saltbrush-smuggler', 'runeforge-wizard', 'gloamsprite', 'vastwing', 'thunderhead', 'bastion-golem', 'steel-answer', 'living-stone', 'runeburst', 'war-chant', 'hexfire', 'a-good-bargain', 'forced-march', 'marching-song', 'landslide', 'scrying-pool', 'merchants-ledger', 'granite-charm', 'duelists-rapier', 'smoke-pellet', 'the-silver-market', 'the-stormspire']);
   // Stage NC3-4 (Batch 3, set 4), on the end.
-  assert.deepEqual(CODE_IDS.slice(156), ['gravebind-necromancer', 'brinepact-warlock', 'cinderwasp-brood', 'tor-giant', 'grave-pact', 'updraft', 'hex-of-forgetting', 'last-rites', 'victors-feast', 'heartwood-seed', 'vipers-kiss', 'the-riven-spire']);
+  assert.deepEqual(CODE_IDS.slice(156, 168), ['gravebind-necromancer', 'brinepact-warlock', 'cinderwasp-brood', 'tor-giant', 'grave-pact', 'updraft', 'hex-of-forgetting', 'last-rites', 'victors-feast', 'heartwood-seed', 'vipers-kiss', 'the-riven-spire']);
   // Stage NC3-3 (Batch 3, set 3), on the end.
   assert.deepEqual(CODE_IDS.slice(144, 156), ['tidemark-seer', 'hillhold-captain', 'rimeshot-ranger', 'ravener', 'shatter', 'muster', 'veterans-counsel', 'light-fingers', 'intercepted-letter', 'cursed-crown', 'grappling-hook', 'the-watchtower']);
   assert.deepEqual(CODE_IDS.slice(0, 29), ['oathsworn-recruit', 'hollowfoot-cutpurse', 'ashen-spire-apprentice', 'deepforge-acolyte', 'thornwood-scout', 'ironhide-brawler', 'gloomfang-wolf',

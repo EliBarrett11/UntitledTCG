@@ -579,8 +579,14 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
               },
             });
             // (Stage N2: a card's own arrival moment, like the Deepmaw rising on its water surge.)
-            const own = arrivalEffectFor(card);
+            const own = arrivalEffectFor(card) ?? (card?.id === 'vastwing' ? 'card.vastwing.arrive' : null);
             if (own) await fxRun(ctx, own, { anchors: anchors({ dst: focus }), els: { dst: t }, tint: card ? accentOf(card) : '#c7a15a' });
+            // (Stage NC4: the Bastion Golem's aura: a stone shield sigil on each creature of its own beside it.)
+            if (card?.besideAura) {
+              const row = next.players[e.who].row;
+              const near = [e.space - 1, e.space + (card.width ?? 1)].filter((x) => row[x] && x >= 0);
+              await Promise.all(near.map((x) => fxRun(ctx, 'card.bastion-golem.aura', { anchors: anchors({ dst: where(e.who, x) }), els: {}, hooks: {} })));
+            }
           }, LEGEND_CINE.has(cinematicFor(card)) ? { cine: cinematicFor(card), cineFirst: true } : {});
           if (LEGEND_CINE.has(cinematicFor(card))) activeCine = cinematicFor(card);
           break;
@@ -919,7 +925,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
         case 'trigger': {
           const inCine = !!activeCine;
           const c = e.point === 'defeat' ? prevCard(e.who, e.space) : next.players[e.who].row[e.space] ?? prevCard(e.who, e.space);
-          const name = { summon: 'On Summon', defeat: 'On Defeat', dawn: 'On Dawn', dusk: 'On Dusk', rally: 'Rally', attack: 'On Attack', defend: 'On Defend', triumph: 'Triumph', wounded: 'On Wounded', conquest: 'Conquest' }[e.point] ?? 'Trigger';
+          const name = { summon: 'On Summon', defeat: 'On Defeat', dawn: 'On Dawn', dusk: 'On Dusk', rally: 'Rally', attack: 'On Attack', defend: 'On Defend', triumph: 'Triumph', wounded: 'On Wounded', conquest: 'Conquest', action: 'Each Action' }[e.point] ?? 'Trigger';
           // (Stage N: On Dusk and On Dawn pulse in their moment's colour.)
           // (Stage X1: Rally carries gold light on a gust from the creature just summoned to each one it Rallies.)
           // (Stage X2: every trigger point its own moment: On Summon, On Attack, On Defend, On Defeat, On Dawn, On Dusk, Rally.)
@@ -933,8 +939,11 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
             focus = at;
             const src = rallyFrom ? where(rallyFrom.who, rallyFrom.space) : at;
             await fxRun(ctx, fx, { anchors: anchors({ src, dst: at }), tint: c ? accentOf(c) : '#c7a15a', hooks: { tag: () => tag(ctx, name.toUpperCase(), at) } });
-            // (Stage NC3-4: Skreel's wound pays: teal rune-glyphs rise off him.)
-            if (e.point === 'wounded' && c?.id === 'brinepact-warlock') await fxRun(ctx, 'card.brinepact-warlock.wounded', { anchors: anchors({ dst: at }), els: {}, hooks: {} });
+            // (Stage NC3-4: Skreel's wound pays: teal rune-glyphs rise off him. Stage NC4: every card's own moment for the
+            // trigger, when it has one: Pip's coins, Orra's stone shield, Rusk's pickpocket, Torva's runes, the Gloamsprite's
+            // veil, the Thunderhead's lightning.)
+            const own = c ? `card.${c.id}.${e.point}` : null;
+            if (own && EFFECTS[own]) await fxRun(ctx, own, { anchors: anchors({ dst: at }), els: {}, hooks: {} });
             if (modeWords) await fxRun(ctx, 'mode.chosen', { anchors: anchors({ dst: at }), hooks: { tag: () => ink(ctx, modeWords.length > 46 ? `${modeWords.slice(0, 44)}…` : modeWords, { cx: at.cx, cy: at.y - 6 }, 'mode') } });
           });
           break;
@@ -1045,7 +1054,8 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           const c = next.players[e.who].row[e.space];
           B('trigger', `Regrow: ${POSS[e.who].toLowerCase()} ${c?.name ?? 'creature'} heals ${e.amount}.`, async (ctx) => { await ink(ctx, `+${e.amount}`, where(e.who, e.space), 'heal'); }, async (ctx) => {
             const at = where(e.who, e.space);
-            await fxRun(ctx, 'kw.regrow', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => {
+            // (Stage NC4: the Vastwing's own heal-bloom.)
+            await fxRun(ctx, c?.id === 'vastwing' ? 'card.vastwing.regrow' : 'kw.regrow', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => {
               const tk = token(e.who, e.space);
               if (tk && c) setText(tk.querySelector('.tab-h span'), c.currentHealth);
               tag(ctx, 'REGROW', at);
@@ -1911,6 +1921,53 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           }, async (ctx) => {
             const at = where(e.who, e.space);
             await fxRun(ctx, 'card.tor-giant.territorial', { anchors: anchors({ dst: at }), els: { dst: token(e.who, e.space) }, hooks: { land: () => ink(ctx, `+${e.attack}/+${e.health}`, at, 'info') } });
+          });
+          break;
+        }
+        // --- Stage NC4 (docs/90): Gold lost, the Ledger, Landslide, an aura lost, A Good Bargain's discount ------------------
+        case 'goldLost': {
+          const before = held.gold[e.who];
+          held.gold[e.who] -= e.amount;
+          const after = held.gold[e.who];
+          B('gold', e.amount ? `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'lose' : 'loses'} ${e.amount} Gold.` : `${e.name}: ${NAME[e.who]} ${e.who === HUMAN ? 'have' : 'has'} no Gold to lose.`, async (ctx) => {
+            const g = goldEl(e.who);
+            if (g) await ink(ctx, e.amount ? `−${e.amount} Gold` : 'no Gold', box(g), 'gold');
+            if (g) g.lastChild.textContent = String(after);
+          }, async (ctx) => {
+            const g = goldEl(e.who);
+            if (!e.amount) { if (g) await ink(ctx, 'no Gold', box(g), 'gold'); return; }
+            if (g) g.lastChild.textContent = String(before);
+            await fxRun(ctx, 'gold.lost', {
+              anchors: anchors({ dst: focus, gold: g ? box(g) : centre }),
+              hooks: { tick: () => { if (g) { g.lastChild.textContent = String(after); ink(ctx, `−${e.amount} Gold`, box(g), 'gold'); } } },
+            });
+          });
+          break;
+        }
+        case 'ledgerGold': {
+          B('trigger', `${e.item}: ${NAME[e.who]} ${e.who === HUMAN ? 'gain' : 'gains'} ${e.amount} Gold at Dawn.`, async (ctx) => { await tag(ctx, 'LEDGER', where(e.who, e.space)); }, async (ctx) => {
+            const at = where(e.who, e.space);
+            const g = goldEl(e.who);
+            await Promise.all([tag(ctx, 'LEDGER', at), fxRun(ctx, 'card.merchants-ledger.dawn', { anchors: anchors({ dst: at, gold: g ? box(g) : centre }), els: {}, hooks: {} })]);
+          });
+          break;
+        }
+        case 'landslide': {
+          const all = [...e.enemy, ...e.own].map((t) => ({ box: where(t.who, t.space), el: token(t.who, t.space) }));
+          B('effect', `${e.name}: the ground breaks under the Location${e.ownSpared ? '; your creatures there are spared' : ''}.`, async (ctx) => { await tag(ctx, 'LANDSLIDE', all[0]?.box ?? focus); }, async (ctx) => {
+            const at = all[0]?.box ?? focus;
+            await Promise.all([fxRun(ctx, 'card.landslide.quake', { anchors: anchors({ dst: at }), targets: all, els: {}, hooks: {} }), tag(ctx, 'LANDSLIDE', at)]);
+          });
+          break;
+        }
+        case 'auraLost': {
+          B('trigger', `${POSS[e.who]} ${e.name} loses the Health a Bastion Golem gave it.`, async (ctx) => { await tag(ctx, 'AURA LOST', where(e.who, e.space)); });
+          break;
+        }
+        case 'itemDiscountSet': {
+          B('effect', `${e.name}: ${NAME[e.who]}'s next Item this Round costs ${e.amount} less Gold.`, async (ctx) => {
+            const g = goldEl(e.who);
+            await tag(ctx, `NEXT ITEM −${e.amount} GOLD`, g ? box(g) : { cx: centre.cx, cy: centre.cy, y: centre.cy - 18 });
           });
           break;
         }

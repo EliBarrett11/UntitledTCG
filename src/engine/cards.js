@@ -110,7 +110,7 @@ export function creatureAtLevel(def, level, uid, { asPrime = false } = {}) {
 }
 function standingAt(form, entry) {
   const out = {};
-  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
+  for (const k of ['protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial', 'besideAura']) if (entry[k] ?? form[k]) out[k] = structuredClone(entry[k] ?? form[k]);
   return out;
 }
 // Stage NC3-1 (Hone N, docs/77 rule 5): a card in hand that can be Honed: a Character or Monster with more than one Level

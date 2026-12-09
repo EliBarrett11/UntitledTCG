@@ -29,8 +29,9 @@ if (NEW_CARDS) {
   const { CARDS, DECKS } = await import('../src/data/cards.js');
   defineCards(CARDS);
   const D = await import('../src/engine/decks.js');
-  const NEW = ['gravebind-necromancer', 'brinepact-warlock', 'cinderwasp-brood', 'tor-giant', 'grave-pact', 'updraft', 'hex-of-forgetting', 'last-rites', 'victors-feast', 'heartwood-seed', 'vipers-kiss', 'the-riven-spire'];
-  const add = NEW.flatMap((id) => Array(Math.min(2, D.maxCopiesOf(id))).fill(id));
+  // (NC4, docs/92: New Cards Batch 4's 24 cards, one copy each, the rest from the first deck.)
+  const NEW = ['copperkettle-merchant', 'cinderstone-druid', 'saltbrush-smuggler', 'runeforge-wizard', 'gloamsprite', 'vastwing', 'thunderhead', 'bastion-golem', 'steel-answer', 'living-stone', 'runeburst', 'war-chant', 'hexfire', 'a-good-bargain', 'forced-march', 'marching-song', 'landslide', 'scrying-pool', 'merchants-ledger', 'granite-charm', 'duelists-rapier', 'smoke-pellet', 'the-silver-market', 'the-stormspire'];
+  const add = NEW.slice();
   const list = D.idsToList([...D.listToIds(DECKS.first.cards).slice(0, 40 - add.length), ...add]);
   if (!D.isLegal(list)) throw new Error(`the new-cards deck isn't legal: ${D.listIssues(list).join('; ')}`);
   newDeck = list;
@@ -319,7 +320,7 @@ async function playOne(browser, url, [w, h], log, { skipRate = 0.2 } = {}) {
   // (NEW_CARDS: how often each new card, and the tokens, came up in the match's log, and how often in your own lines.)
   if (NEW_CARDS) {
     const seen = await page.evaluate(() => {
-      const names = ['Vesna', 'Skreel', 'Cinderwasp', 'Tor Giant', 'Grave Pact', 'Updraft', 'Hex of Forgetting', 'Last Rites', "Victors' Feast", 'Heartwood Seed', "Viper's Kiss", 'The Riven Spire', 'Thrall'];
+      const names = ['Pip', 'Orra', 'Rusk', 'Torva', 'Gloamsprite', 'Vastwing', 'Thunderhead', 'Bastion Golem', 'Steel Answer', 'Living Stone', 'Runeburst', 'War Chant', 'Hexfire', 'A Good Bargain', 'Forced March', 'Marching Song', 'Landslide', 'Scrying Pool', "Merchant's Ledger", 'Granite Charm', "Duelist's Rapier", 'Smoke Pellet', 'The Silver Market', 'The Stormspire'];
       const lines = window.__match.state().log.map((l) => (typeof l === 'string' ? l : l.text ?? JSON.stringify(l)));
       return names.map((n) => `${n} ${lines.filter((l) => l.includes(n)).length} (yours ${lines.filter((l) => l.includes(n) && /^(You|Your)\b/.test(l)).length})`);
     });

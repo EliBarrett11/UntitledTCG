@@ -19,8 +19,8 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   // Pending: its old picture is retired. Stage B1: Batch 2 set 1 adds 32, docs/46. Stage NC3-1: Batch 3 set 1 adds 20, docs/78. Stage NC3-2: set 2 adds 20, docs/81. Stage NC3-3: set 3 adds 20, docs/85.)
   const PENDING = ['knives-in-the-dark'];
   const pendingOf = (x) => PENDING.includes(x.art.split('/').pop().replace('.jpg', '')) && !existsSync(x.art);
-  assert.equal(withArt.length, 324);   // (stage NC3-4: set 4's 20)
-  assert.equal(ART.size, 324 + 4 - withArt.filter(pendingOf).length);   // (+4: the Sapling and Militia tokens' art, stage NC3-2; the Thrall and Cinderwasp, NC3-4)
+  assert.equal(withArt.length, 364);   // (stage NC3-4: set 4's 20; NC4: Batch 4's 40)
+  assert.equal(ART.size, 364 + 4 - withArt.filter(pendingOf).length);   // (+4: the Sapling and Militia tokens' art, stage NC3-2; the Thrall and Cinderwasp, NC3-4)
   for (const x of withArt.filter((y) => !pendingOf(y))) {
     const id = x.art.split('/').pop().replace('.jpg', '');
     assert.ok(existsSync(x.art), `${x.art} exists`);
@@ -30,7 +30,7 @@ test('every card has its new art: the card crop, its full scene and its crop cen
   }
   // (docs/cards.json carries the same, written by tools/buildcards.mjs.)
   const jsonArt = json.cards.flatMap((d) => [...(d.forms ?? [d]), ...(d.campaignCreature ? [d.campaignCreature] : [])]).filter((x) => x.art);
-  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 324 - withArt.filter(pendingOf).length);
+  assert.equal(jsonArt.filter((x) => x.artFull && Number.isFinite(x.cardX)).length, 364 - withArt.filter(pendingOf).length);
   for (const x of withArt.filter(pendingOf)) assert.ok(!x.artFull && !existsSync(x.art.replace('cards/', 'cards-v3/')), `${x.art}: Art Pending, no old picture`);
 });
 
@@ -73,7 +73,9 @@ test('Characters have first names shared by all three forms, and three forms are
     // Stage NC3-3 (Batch 3, set 3).
     'tidemark-seer': 'Ysra', 'hillhold-captain': 'Tamber', 'rimeshot-ranger': 'Thalen',
     // Stage NC3-4 (Batch 3, set 4).
-    'gravebind-necromancer': 'Vesna', 'brinepact-warlock': 'Skreel' };
+    'gravebind-necromancer': 'Vesna', 'brinepact-warlock': 'Skreel',
+    // Stage NC4 (Batch 4).
+    'copperkettle-merchant': 'Pip', 'cinderstone-druid': 'Orra', 'saltbrush-smuggler': 'Rusk', 'runeforge-wizard': 'Torva' };
   for (const d of CARDS.filter((x) => x.cardType === 'Character')) {
     assert.equal(d.firstName, FIRST[d.id], d.id);
     for (const f of d.forms) {

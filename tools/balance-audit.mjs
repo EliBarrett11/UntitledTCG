@@ -30,6 +30,8 @@ const SCOPE_OF_TO = {
   eachBeside: 'beside', besideChosen: 'beside',
   pickOwn: 'single',   // (stage NC3-1: one of your creatures, picked as it resolves)
   otherEnemyInArea: 'location',   // (stage NC3-3: Shatter's Strat, each other enemy creature there)
+  // (Stage NC4: Pip's holder(s), Orra's creature(s) in its Location, the Gloamsprite's target.)
+  ownHolding: 'single', eachOwnHolding: 'location', otherOwnHere: 'single', eachOwnOtherHere: 'location', attackTarget: 'single',
 };
 const SCOPE_OF_SPEC = {
   enemy: 'single', own: 'single', attacked: 'single', attacker: 'single', enemyOrWarlord: 'single', otherEnemy: 'single', ownSpent: 'single', otherEnemyThere: 'single', acrossEnemy: 'single', attack: 'single',
@@ -48,7 +50,7 @@ export function scopeOf(op, spec) {
   if (!spec || spec === 'none') return 'single';
   return SCOPE_OF_SPEC[spec] ?? `unknown:${spec}`;
 }
-const PLAYER_OPS = new Set(['draw', 'gold', 'energy', 'renown', 'foresee', 'recall']);
+const PLAYER_OPS = new Set(['draw', 'gold', 'energy', 'renown', 'foresee', 'recall', 'goldLoss', 'nextItemDiscount']);
 
 // --- One op's value -----------------------------------------------------------------------------------------------------
 // Returns { vp, unpriced: [labels] }. held: an Item's bonus on its holder ("for good", × the Held factor later).
@@ -115,7 +117,19 @@ export function opValue(op, spec, V, { held = false } = {}) {
       const kws = Object.entries(tokenOf(op.token)?.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
       return { vp: (T.perToken + kws.reduce((x, k) => x + k.vp, 0)) * count * (op.dusk ? T.removedAtDusk : 1), unpriced: kws.flatMap((k) => k.unpriced) };
     }
-    case 'silence': return scoped(E.silence?.[op.until], `effect: silence (${op.until})`);
+    // (Stage NC4: "until Dusk" from an attack reads thisDusk; the Monarch's "and each enemy creature beside it" adds
+    // effects.silenceBeside creatures, about 1 on average.)
+    case 'silence': {
+      const until = op.until === 'thisDusk' ? 'dusk' : op.until;
+      const r = scoped(E.silence?.[until], `effect: silence (${op.until})`);
+      if (op.beside) { if (typeof E.silenceBeside !== 'number') r.unpriced.push('effect: silenceBeside'); else r.vp *= 1 + E.silenceBeside; }
+      return r;
+    }
+    // Stage NC4 (docs/90 section 4): Forced March, Landslide, the Ledger, The Silver Market.
+    case 'readySpent': return typeof E.activate !== 'number' ? miss('effect: readySpent') : { vp: (E.activate + (op.attack ?? 0) * E.tempAttack) * (op.count ?? 1), unpriced: [] };
+    case 'landslide': return { vp: E.damage.location * (op.enemy ?? 0) - E.damage.location * (op.own ?? 0), unpriced: [] };
+    case 'dawnGold': return V.triggers.dawn == null ? miss('trigger: dawn') : { vp: E.gold * V.triggers.dawn * n, unpriced: [] };
+    case 'holdingAttack': return { vp: E.attack * n, unpriced: [] };
     case 'shutWarlord': { const v = E.shutWarlord?.[op.area ? 'area' : 'all']; return v == null ? miss('effect: shutWarlord') : { vp: v, unpriced: [] }; }
     case 'cancelStrat': case 'cancelSpell': case 'redirect': case 'removeLocation': case 'extendLocation': case 'recoverExhaust':
       return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'extendLocation' || op.op === 'recoverExhaust' ? n : 1), unpriced: [] };
@@ -129,13 +143,18 @@ export function opValue(op, spec, V, { held = false } = {}) {
       return typeof E[op.op] !== 'number' ? miss(`effect: ${op.op}`) : { vp: E[op.op] * (op.op === 'defeatRenown' ? n : 1), unpriced: [] };
     // Stage NC3-4 (docs/87 section 3): keywords and stats together; a keyword until Dusk at half its value.
     case 'grant': {
-      const dusk = op.until === 'dusk';
+      // (Stage NC4: "until the next Dusk" (Orra) lasts about a Round, priced as until Dusk; a guard at its keyword value;
+      // +N Health for good alongside; a minus given to an enemy creature counts at its size.)
+      const dusk = op.until === 'dusk' || op.until === 'nextDusk';
+      const sgn = ENEMY.test(op.to ?? '') || (!op.to && ENEMY.test(spec ?? '')) ? -1 : 1;
       const half = V.conditions.untilDusk;
       const kws = Object.entries(op.keywords ?? {}).map(([k, a]) => keywordValue(k, a, V));
+      if (op.guard) kws.push(keywordValue(String(op.guard).toLowerCase(), true, V));
       const un = kws.flatMap((k) => k.unpriced);
       if (dusk && half == null) un.push('condition: untilDusk');
       const vp = kws.reduce((x, k) => x + k.vp, 0) * (dusk ? half ?? 0 : 1) + (op.attack ?? 0) * E[dusk ? 'tempAttack' : 'attack'] + (op.health ?? 0) * E[dusk ? 'tempHealth' : 'health'];
-      const r = scoped(vp, 'effect: grant');
+      const stat = (op.attack ?? 0) * E[dusk ? 'tempAttack' : 'attack'] + (op.health ?? 0) * E[dusk ? 'tempHealth' : 'health'];
+      const r = scoped(vp - stat + (sgn < 0 && stat < 0 ? -stat : stat) + (op.healthGood ?? 0) * E.health, 'effect: grant');
       r.unpriced.push(...un);
       return r;
     }
@@ -227,6 +246,12 @@ export function creatureLine(def, form, level, V) {
   }
   // A standing "the creatures beside it also have +N Health": +N Health × the beside scope (2 creatures).
   const standingHealth = entry.inspireHealth ?? form.inspireHealth ?? 0;
+  // Stage NC4 (docs/90 section 4): the Bastion Golem's aura, its Health and guard to your creatures beside it, x 2.
+  const aura = entry.besideAura ?? form.besideAura;
+  if (aura) {
+    const g = aura.guard ? keywordValue(String(aura.guard).toLowerCase(), true, V) : { vp: 0, unpriced: [] };
+    add('aura beside', V.standing?.aura == null ? { vp: 0, unpriced: ['standing: aura'] } : { vp: ((aura.health ?? 0) * V.effects.health + g.vp) * V.standing.aura, unpriced: g.unpriced });
+  }
   if (standingHealth) add('beside +Health', { vp: standingHealth * V.effects.health * V.scopes.beside, unpriced: [] });
   // Stage NC3-1: standing lines (Warlord protection, Might counted double, "can't move" across from it).
   const S = V.standing ?? {};

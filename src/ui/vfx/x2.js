@@ -521,6 +521,8 @@ export function x2Effects() {
 
   // The economy: Gold, Energy, Renown, Prime, the Market.
   E['gold.gain'] = { duration: 900, stageE: true, steps: [...coins('src', 'gold', { n: 8 }), { at: 450, op: 'call', fn: 'tick' }] };
+  // (Stage NC4: Gold lost to Rusk: the coins fly out of the purse to the thief.)
+  E['gold.lost'] = { duration: 900, stageE: true, steps: [...coins('gold', 'dst', { n: 8 }), { at: 300, op: 'call', fn: 'tick' }] };
   E['item.bought'] = { duration: 1000, stageE: true, steps: [...coins('gold', 'market', { n: 8, dur: 360 }), { at: 0, op: 'call', fn: 'tick' },
     { at: 380, op: 'sprite', tex: 'vfx-light-flare', on: 'market', size: 260, scale: [0.4, 1.05], curve: 'out', life: 420, alpha: 0.8, ...burn(0.4, 'vfx-noise-wisps'), ...P('holy', 0.6) },
     { at: 380, op: 'call', fn: 'slide', wait: true }] };
@@ -1326,5 +1328,107 @@ function cardSignatures() {
     { at: 0, op: 'light', on: 'dst', col: VIOLET, radius: 500, peak: 0.45, attack: 120, hold: 300, decay: 400 }]);
   add('the-riven-spire', 'pulse', [
     { at: 0, op: 'sprite', tex: 'vfx-arcane-ribbon', on: 'dst', size: 300, scale: [0.4, 1.05], curve: 'out', life: 600, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), ...P('arcane', 0.6) }], { duration: 700, budget: 'location' });
+  // Stage NC4 (docs/90 section 5, docs/92 section 3): the batch's signatures and board moments, from the existing kit only.
+  const RUNE = '#8fc8ff';
+  const STONE = '#c8b89a';
+  const stonePlates = (at = 0, on = null) => (on ? plates(at).map((x) => ({ ...x, each: undefined, on, home: on })) : plates(at));
+  const shadowWisps = (at, on = null) => [
+    { at, op: 'burst', tex: 'vfx-shadow-wisps', ...(on ? { on } : EACH), n: 8, area: 'card', speed: [40, 140], spread: 360, life: [700, 1000], size: [80, 120], drag: 1.5, curl: 40, alpha: 0.85, ...burn(0.35, 'vfx-noise-wisps'), tint: VIOLET, tintK: 0.5 },
+    { at, op: 'light', ...(on ? { on } : EACH), col: '#7a4ad0', radius: 240, peak: -0.25, attack: 120, hold: 200, decay: 400 }];
+  const banner = (at, on = null) => [
+    { at, op: 'sprite', tex: 'vfx-war-banner', ...(on ? { on } : EACH), dy: -40, size: 200, scale: [0.5, 1.05], curve: 'out', life: 800, alpha: 1, ...burn(0.4, 'vfx-noise-cells'), ...P('steel', 0.4) },
+    { at: at + 60, op: 'sprite', tex: 'vfx-wind-gust', ...(on ? { on } : EACH), size: 260, scale: [0.4, 1.1], curve: 'out', life: 600, alpha: 0.8, ...burn(0.3, 'vfx-noise-wisps'), ...P('steel', 0.3) }];
+  // Steel Answer (a Fighter's riposte): a crescent parry and sparks; the Strat across a Location.
+  const parry = (at) => [
+    { at, op: 'sprite', tex: 'vfx-slash-crescent', ...EACH, sizeK: 1.6, rot: -40, scale: [0.8, 1.1], curve: 'out', life: 420, alpha: 1, ...burn(0.3, 'vfx-noise-brush', { scroll: [0.8, 0] }), ...P('steel', 0.4) },
+    { at: at + 60, op: 'burst', tex: 'vfx-sparks', ...EACH, n: 18, speed: [200, 500], spread: 220, life: [300, 500], size: [14, 26], gravity: 1200, align: true, stretch: 0.0016, alpha: 1, ...P('steel', 0.35) }];
+  add('steel-answer', 'react', [...parry(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('steel-answer', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...parry(200), ...aura('steel', { at: 320, tex: 'vfx-shield-sigil', size: 0.8 })]);
+  add('steel-answer', 'strat', [...cast('steel', { dur: 300, ring: null }), ...parry(300), ...stonePlates(380), { at: 460, op: 'call', fn: 'land' }], { duration: 1500, budget: 'stratResolve' });
+  // Living Stone (a Druid's stone skin): armour plates close round the creature, then the shield sigil.
+  add('living-stone', 'react', [...stonePlates(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('living-stone', 'adapt', [...cast('nature', { dur: 200, ring: null }), ...stonePlates(200), ...sigilSlam(520), { at: 600, op: 'call', fn: 'land' }]);
+  add('living-stone', 'strat', [...cast('nature', { dur: 300, ring: null }), ...stonePlates(300), ...sigilSlam(620), { at: 700, op: 'call', fn: 'land' }], { duration: 1600, budget: 'stratResolve' });
+  // Runeburst (a Wizard's rune): an arcane lance; the Adapt carves runes into the creature.
+  add('runeburst', 'react', beam('arcane', 'vfx-arcane-lance', { at: 40, weight: 'light', imp: { hold: 'land' } }), { duration: 1000 });
+  add('runeburst', 'adapt', [...cast('arcane', { dur: 220 }),
+    { at: 220, op: 'burst', tex: 'vfx-rune-glyphs', ...EACH, n: 10, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: RUNE, tintK: 0.8 },
+    ...aura('arcane', { at: 300, tex: 'vfx-arcane-orb', size: 0.8 })]);
+  add('runeburst', 'strat', [...cast('arcane', { dur: 300 }), ...beam('arcane', 'vfx-arcane-lance', { at: 300, weight: 'medium', imp: { hold: 'land' } })], { duration: 1500, budget: 'stratResolve' });
+  // War Chant (a Bard's song): the war banner and a gust.
+  add('war-chant', 'react', [...banner(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('war-chant', 'adapt', [...cast('steel', { dur: 200, ring: null }), ...banner(200), { at: 320, op: 'call', fn: 'land' }]);
+  add('war-chant', 'strat', [...cast('steel', { dur: 300, ring: null }), ...banner(300), ...aura('fire', { at: 420, tex: 'vfx-rage-aura' })], { duration: 1500, budget: 'stratResolve' });
+  // Hexfire (a Warlock's curse): shadow wisps wrap the creature.
+  add('hexfire', 'react', [...shadowWisps(0), { at: 120, op: 'call', fn: 'land' }], { duration: 1000 });
+  add('hexfire', 'adapt', [...cast('shadow', { dur: 220, ring: null }), ...shadowWisps(220),
+    { at: 300, op: 'sprite', tex: 'vfx-shadow-eyes', ...EACH, dy: -30, size: 180, life: 700, alpha: 1.1, ...burn(0.5, 'vfx-noise-wisps') }, { at: 360, op: 'call', fn: 'land' }]);
+  add('hexfire', 'strat', [...cast('shadow', { dur: 300, ring: null }), ...shadowWisps(300), { at: 420, op: 'call', fn: 'landEach' }], { duration: 1500, budget: 'stratResolve' });
+  // The Events: A Good Bargain (coins and a merchant's seal), Forced March (dust and speed), Marching Song (the banner),
+  // Landslide (an earth burst and debris), Scrying Pool (water and runes).
+  ev('a-good-bargain', [...coins('card', 'card', { n: 12 })], 'holy', [...seal('card', { at: 200, tint: '#c08a3a' })]);
+  ev('forced-march', [
+    { at: 0, op: 'burst', tex: 'vfx-speed-streaks', on: 'card', n: 12, speed: [500, 900], spread: 360, life: [200, 320], size: [160, 220], h: 24, align: true, alpha: 0.8, ...burn(0.2, 'vfx-noise-wisps'), ...P('steel', 0.3) },
+    { at: 60, op: 'sprite', tex: 'vfx-dust-burst', on: 'card', dy: 80, size: 320, flat: 0.5, scale: [0.4, 1.1], curve: 'out', life: 520, alpha: 0.8, ...burn(0.3, 'vfx-noise-cells') }], 'steel',
+  [{ at: 140, op: 'sprite', tex: 'vfx-rage-aura', on: 'card', size: 320, scale: [0.6, 1.1], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.3 }), ...P('fire', 0.5) }]);
+  ev('marching-song', banner(0, 'card'), 'steel',
+  [{ at: 160, op: 'burst', tex: 'vfx-rune-glyphs', on: 'card', n: 8, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: RUNE, tintK: 0.7 }]);
+  const quake = (on, at = 0) => [
+    { at, op: 'sprite', tex: 'vfx-earth-burst', on, size: 300, dy: 40, scale: [0.4, 1.05], curve: 'out', life: 620, alpha: 0.95, ...burn(0.4, 'vfx-noise-cells') },
+    { at: at + 60, op: 'burst', tex: 'vfx-debris', on, n: 14, area: 'wide', speed: [160, 420], angle: 'up', spread: 120, life: [500, 800], size: [18, 36], gravity: 900, spin: [-400, 400], alpha: 1, ...burn(0.5, 'vfx-noise-cells') },
+    { at: at + 60, op: 'sprite', tex: 'vfx-dust-burst', on, dy: 80, size: 360, flat: 0.5, scale: [0.4, 1.1], curve: 'out', life: 520, alpha: 0.8, ...burn(0.3, 'vfx-noise-cells') },
+    { at, op: 'shake', weight: 'medium' }];
+  ev('landslide', quake('card'), 'steel', [...stonePlates(160, 'card')]);
+  ev('scrying-pool', [
+    { at: 0, op: 'sprite', tex: 'vfx-water-surge', on: 'card', size: 280, scale: [0.5, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps'), ...P('frost', 0.4) },
+    { at: 120, op: 'burst', tex: 'vfx-rune-glyphs', on: 'card', n: 8, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: RUNE, tintK: 0.8 }], 'arcane',
+  [{ at: 160, op: 'sprite', tex: 'vfx-shadow-eyes', on: 'card', dy: -40, size: 200, life: 700, alpha: 1, ...burn(0.5, 'vfx-noise-wisps'), tint: RUNE, tintK: 0.7 }]);
+  // Landslide's quake across the Location it strikes (both sides at once).
+  add('landslide', 'quake', quake('span'), { duration: 1000 });
+  // The Items.
+  bought('merchants-ledger', 'vfx-coins', 'holy');
+  held('merchants-ledger', [...coins('dst', 'dst', { n: 6 })]);
+  add('merchants-ledger', 'dawn', [...coins('dst', 'gold', { n: 6 }), { at: 300, op: 'call', fn: 'tick' }], { duration: 900 });
+  bought('granite-charm', 'vfx-armour-plates', 'steel');
+  held('granite-charm', on1([...stonePlates(0), ...sigilSlam(240)]));
+  bought('duelists-rapier', 'vfx-slash-crescent', 'steel');
+  held('duelists-rapier', on1(parry(0)));
+  bought('smoke-pellet', 'vfx-smoke-puffs', 'shadow');
+  add('smoke-pellet', 'consumed', [
+    { at: 0, op: 'burst', tex: 'vfx-smoke-puffs', ...EACH, n: 12, speed: [30, 120], spread: 360, life: [800, 1100], size: [80, 130], scaleEnd: 1.6, alpha: 0.85, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), tint: '#9a9aa8', tintK: 0.6 },
+    { at: 160, op: 'call', fn: 'land' }]);
+  // The Locations.
+  placed('the-silver-market', [...coins('dst', 'dst', { n: 14 }),
+    { at: 0, op: 'light', on: 'dst', col: GOLD, radius: 500, peak: 0.45, attack: 120, hold: 300, decay: 400 }]);
+  placed('the-stormspire', [
+    { at: 0, op: 'sprite', tex: 'vfx-wind-gust', on: 'dst', sizeSpan: 0.6, scale: [0.4, 1.1], curve: 'out', life: 700, alpha: 1, ...burn(0.3, 'vfx-noise-wisps'), ...P('storm', 0.4) },
+    { at: 160, op: 'beam', tex: 'vfx-lightning-fork', from: 'dstUp', to: 'dst', life: 360, h: 160, alpha: 1.5, flicker: true, tint: '#9fd4ff', tintK: 0.5 },
+    { at: 0, op: 'light', on: 'dst', col: '#9fd4ff', radius: 500, peak: 0.45, attack: 120, hold: 300, decay: 400 }]);
+  // Board moments (card.<id>.<moment>): Pip's Dawn coins; Orra's Dusk shield; Rusk's pickpocket; Torva's blue runes; the
+  // Gloamsprite's ghost-veil; the Thunderhead's lightning; the Vastwing's arrival gust and its Regrow bloom; the Golem's
+  // sigil on each neighbour; Gold lost.
+  add('copperkettle-merchant', 'dawn', [...coins('dst', 'dst', { n: 8 })], { duration: 900 });
+  add('cinderstone-druid', 'dusk', [...stonePlates(0, 'dst'),
+    { at: 200, op: 'sprite', tex: 'vfx-shield-sigil', on: 'dst', size: 200, scale: [1.6, 1], curve: 'out', life: 700, alpha: 1.1, ...burn(0.5, 'vfx-noise-cells'), tint: STONE, tintK: 0.5 }], { duration: 1000 });
+  add('saltbrush-smuggler', 'attack', [...coins('dst', 'dst', { n: 6 })], { duration: 700 });
+  add('runeforge-wizard', 'action', [
+    { at: 0, op: 'burst', tex: 'vfx-rune-glyphs', on: 'dst', n: 10, area: 'card', speed: [30, 100], angle: 'up', spread: 60, life: [700, 1000], size: [26, 40], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: RUNE, tintK: 0.85 },
+    { at: 0, op: 'light', on: 'dst', col: RUNE, radius: 220, peak: 0.45, attack: 60, hold: 160, decay: 400 }], { duration: 900 });
+  add('gloamsprite', 'attack', [
+    { at: 0, op: 'sprite', tex: 'vfx-ghost-veil', on: 'dst', size: 260, scale: [0.5, 1.05], curve: 'out', life: 760, alpha: 0.9, ...burn(0.4, 'vfx-noise-wisps', { flow: 0.2 }), ...P('arcane', 0.6) },
+    { at: 80, op: 'burst', tex: 'vfx-petals', on: 'dst', n: 12, area: 'card', speed: [40, 140], spread: 360, life: [700, 1000], size: [16, 26], gravity: 80, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells'), tint: '#d8b8ff', tintK: 0.5 }], { duration: 900 });
+  add('thunderhead', 'dawn', [
+    { at: 0, op: 'beam', tex: 'vfx-lightning-fork', from: 'dstUp', to: 'dst', life: 360, h: 180, alpha: 1.6, flicker: true, tint: '#9fd4ff', tintK: 0.5 },
+    { at: 0, op: 'flash', k: [0.3, 0.3], dur: 140 },
+    { at: 60, op: 'light', on: 'dst', col: '#9fd4ff', radius: 300, peak: 0.55, attack: 30, hold: 100, decay: 400 }], { duration: 800 });
+  add('vastwing', 'arrive', [
+    { at: 0, op: 'sprite', tex: 'vfx-wind-gust', on: 'dst', size: 340, scale: [0.4, 1.1], curve: 'out', life: 700, alpha: 1, ...burn(0.3, 'vfx-noise-wisps'), ...P('nature', 0.3) },
+    { at: 60, op: 'burst', tex: 'vfx-leaves', on: 'dst', n: 14, area: 'wide', speed: [120, 300], spread: 160, life: [700, 1000], size: [18, 30], gravity: 60, spin: [-300, 300], alpha: 1, ...burn(0.5, 'vfx-noise-cells') }], { duration: 1000 });
+  add('vastwing', 'regrow', [
+    { at: 0, op: 'sprite', tex: 'vfx-heal-bloom', on: 'dst', size: 240, scale: [0.4, 1.05], curve: 'out', life: 700, alpha: 0.9, ...burn(0.4, 'vfx-noise-cells'), ...P('nature', 0.6) },
+    { at: 100, op: 'call', fn: 'land' }], { duration: 900 });
+  add('bastion-golem', 'aura', [
+    { at: 0, op: 'sprite', tex: 'vfx-shield-sigil', on: 'dst', size: 180, scale: [1.6, 1], curve: 'out', life: 700, alpha: 1.1, ...burn(0.5, 'vfx-noise-cells'), tint: STONE, tintK: 0.4 },
+    { at: 60, op: 'light', on: 'dst', col: STONE, radius: 220, peak: 0.35, attack: 60, hold: 160, decay: 400 }], { duration: 900 });
   return S;
 }

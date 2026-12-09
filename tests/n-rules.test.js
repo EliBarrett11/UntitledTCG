@@ -32,7 +32,7 @@ const types = (s) => s.events.map((e) => e.type);
 test('the pool: 120 deck cards (29 + Batch 1\'s 31 + Batch 2\'s 60), the three Legendaries\' Locations, every card valid and worded from its data', () => {
   assert.deepEqual(validate(json), []);
   const deckable = CARDS.filter((d) => !d.legendaryOf);
-  assert.equal(deckable.length, 168);   // (stage NC3-1: and Batch 3, set 1's 12; NC3-2: set 2's 12; NC3-3: set 3's 12; NC3-4: set 4's 12)
+  assert.equal(deckable.length, 192);   // (stage NC3-1: and Batch 3, set 1's 12; NC3-2: set 2's 12; NC3-3: set 3's 12; NC3-4: set 4's 12; NC4: Batch 4's 24)
   assert.deepEqual(CARDS.filter((d) => d.legendaryOf).map((d) => d.id).sort(), ['the-ashfall', 'the-drowned-reach', 'the-weeping-mere']);
   for (const d of json.cards) assert.deepEqual(generateText(d), approvedText(d), `${d.id}: its text is the generated wording`);
   // Every deck card can be put in a deck (as many copies as its rarity allows; one of a Campaign) and dealt.
@@ -92,7 +92,9 @@ test('Realms (stage U, approved by Elliott, 29 November 2026): every creature ha
     // Stage NC3-3 (Batch 3, set 3).
     Ysra: 'The Sunken Coast', Tamber: 'The Crownlands', Thalen: 'The Frostmarch', ravener: 'The Barrowmoor',
     // Stage NC3-4 (Batch 3, set 4).
-    Vesna: 'The Frostmarch', Skreel: 'The Sunken Coast', 'cinderwasp-brood': 'The Emberwastes', 'tor-giant': 'The Crownlands' });
+    Vesna: 'The Frostmarch', Skreel: 'The Sunken Coast', 'cinderwasp-brood': 'The Emberwastes', 'tor-giant': 'The Crownlands',
+    // Stage NC4 (Batch 4).
+    Pip: 'The Crownlands', Orra: 'The Emberwastes', Rusk: 'The Sunken Coast', Torva: 'The Frostmarch', gloamsprite: 'The Mistveil', vastwing: 'The Thornwood', thunderhead: 'The Highpeaks', 'bastion-golem': 'The Red Steppe' });
   const lc = Object.fromEntries(CARDS.filter((d) => d.cardType === 'Campaign').map((d) => [d.campaignCreature.name.split(',')[0].split(' the ')[0], d.campaignCreature.traits.realm]));
   assert.deepEqual(lc, { Aldric: 'The Crownlands', Rook: 'The Crownlands', Wren: 'The Sunken Coast', Brannoc: 'The Red Steppe', Oakheart: 'The Thornwood', Ysolde: 'The Emberwastes', Halden: 'The Barrowmoor', Saelin: 'The Sunken Coast', Aelinor: 'The Crownlands' });
   for (const r of [...Object.values(realm), ...Object.values(lc)]) assert.ok(REALMS.includes(r), r);

@@ -56,8 +56,8 @@ test('the 15 cards and Halden: valid, worded from their data, with docs/45\'s st
   // The Items at their rarities; the Market's pool now holds all 10 Items (reading 61).
   assert.deepEqual(['wraithbone-charm', 'tidebrew-tonic'].map((id) => [cardDef(id).rarity, cardDef(id).price, cardDef(id).kind]), [['Rare', 2, 'Held'], ['Common', 1, 'Consumed']]);
   const s = createGame(3, { decks: { p1: Array(40).fill('firebolt'), p2: Array(40).fill('parry') } });
-  assert.equal(s.market.pool.length + 1, 22);   // (stage B2: 11 with the Banner of the Crownlands; stage NC3-1: 16; NC3-2: 18; NC3-3: 20; NC3-4: 22)
-  assert.equal(gameItems(['firebolt']).length, 22);   // (stage NC3-1: the Whistle and the Boots; NC3-2: the Stout and the Blade; NC3-3: the Crown and the Hook; NC3-4: the Seed and the Kiss)
+  assert.equal(s.market.pool.length + 1, 26);   // (stage B2: 11 with the Banner of the Crownlands; stage NC3-1: 16; NC3-2: 18; NC3-3: 20; NC3-4: 22; NC4: 26)
+  assert.equal(gameItems(['firebolt']).length, 26);   // (stage NC3-1: the Whistle and the Boots; NC3-2: the Stout and the Blade; NC3-3: the Crown and the Hook; NC3-4: the Seed and the Kiss; NC4: the Ledger, Charm, Rapier and Pellet)
 });
 
 // --- Veiled ------------------------------------------------------------------------------------------------------

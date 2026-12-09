@@ -254,6 +254,11 @@ export const GLOSSARY = Object.freeze({
   renownCut: { term: 'Less Renown from dominance', section: '12', names: ['less Renown from dominance'], quotes: [
     "that Dusk's dominance Renown is reduced, never below 0. The cut applies after the Last Battle's increase."], see: ['dominance'] },
   verdant: { term: 'Verdant', section: '7', names: ['Verdant'], quotes: ['living plants; it replaces Treant (the Mossback Ancient and Oakheart are Verdant).'], see: ['affiliation'] },
+  // Stage NC4 (rulebook 12.6).
+  onAction: { term: 'Each time you play an Action', section: '12.6', names: ['Each time you play an Action'], quotes: [
+    'playing any mode of an Action counts, a React included. It triggers once per Action, after the Action resolves. A cancelled Action (Dispel) still counts as played.'] },
+  holdingItem: { term: 'Holding an Item', section: '12.6', names: ['holding an Item'], quotes: ['means a creature with a Held Item.'] },
+  loseGold: { term: 'The enemy loses Gold', section: '12.6', names: ['loses 1 Gold'], quotes: ['they lose up to that much; Gold never goes below 0.'] },
   gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 

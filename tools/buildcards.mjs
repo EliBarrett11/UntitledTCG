@@ -128,7 +128,7 @@ const hasOwnLines = (e) => !!(e.trigger || e.trigger2 || e.prime || e.inspireHea
 
 // A form's standing lines (stage B3's Brakka; stage NC3-1's Ghazra and Strangleroot).
 // (Stage NC3-2: Grimble's discount, Ketta's Exhaust Attack and Last Battle line, the Hushwing's protection.)
-const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross, itemDiscount: f.itemDiscount, exhaustAttack: f.exhaustAttack, hushBeside: f.hushBeside, lastBattle: f.lastBattle, releaseAttack: f.releaseAttack, releaseDraw: f.releaseDraw, feedOnDefeat: f.feedOnDefeat, thrallOnDefeat: f.thrallOnDefeat, territorial: f.territorial });
+const standingOf = (f) => ({ inspireHealth: f.inspireHealth, protectWarlord: f.protectWarlord, mightDouble: f.mightDouble, rootsAcross: f.rootsAcross, itemDiscount: f.itemDiscount, exhaustAttack: f.exhaustAttack, hushBeside: f.hushBeside, lastBattle: f.lastBattle, releaseAttack: f.releaseAttack, releaseDraw: f.releaseDraw, feedOnDefeat: f.feedOnDefeat, thrallOnDefeat: f.thrallOnDefeat, territorial: f.territorial, besideAura: f.besideAura });
 
 // The generated wording for every card, in the same shape as the text in cards.json.
 export function generateText(c) {

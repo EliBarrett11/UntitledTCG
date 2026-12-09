@@ -102,10 +102,10 @@ Every renameable term is in this table, so the final names can be swapped in one
 | **Dawn** | The start of each Round |
 | **Dusk** | The end of each Round |
 | **Traits** | A card's identity tags: a Character has a Class and a Race; a Monster has a Kind |
-| **Kind** | A Monster's trait: Beast, Undead, Dragon, Verdant, Swarm and so on (**Swarm**, stage NC3-4: a mass of small creatures) |
+| **Kind** | A Monster's trait: Beast, Undead, Dragon, Verdant, Swarm, Fey, Leviathan and so on (**Swarm**, stage NC3-4: a mass of small creatures; **Fey**, stage NC4: a trickster spirit of the wild places; **Leviathan**, stage NC4: a creature of vast size, the Vastwing a sky leviathan) |
 | **creature** | In card text: a Character or Monster |
-| **Class** | Fighter, Wizard, Rogue, Cleric, Ranger, Necromancer and so on (**Necromancer**, stage NC3-4: a spellcaster who raises the dead) |
-| **Race** | Human, Elf, Dwarf, Orc, Wildkin and so on |
+| **Class** | Fighter, Wizard, Rogue, Cleric, Ranger, Necromancer, Merchant and so on (**Necromancer**, stage NC3-4: a spellcaster who raises the dead; **Merchant**, stage NC4: a trader whose Gold works for them) |
+| **Race** | Human, Elf, Dwarf, Orc, Wildkin, Stoneborn and so on (**Stoneborn**, stage NC4: people of living stone) |
 | **Martial / Arcane** | The two attack kinds: weapons and spells |
 | **Shield / Ward** guard | A Shield guards against Martial attacks, a Ward against Arcane |
 | **Health** | The damage a card can take |

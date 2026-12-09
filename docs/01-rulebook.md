@@ -406,6 +406,16 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 - **The Watchtower:** "the player who dominated it" means at the last Dusk. If nobody dominated it, or it was placed this Round, nobody draws.
 - **The Grappling Hook's pull** works as a pull does (docs/77, rule 4): its target moves on its own side to the empty space across from the holder; with none, nothing happens. An attack on the Warlord pulls nothing.
 
+### 12.6 Rules from New Cards Batch 4 (stage NC4; rules 1–7 of docs/90, need Elliott's approval)
+
+- **"Each time you play an Action"** (Torva): playing any mode of an Action counts, a React included. It triggers once per Action, after the Action resolves. A cancelled Action (Dispel) still counts as played.
+- **"The enemy loses Gold":** they lose up to that much; Gold never goes below 0. "And you gain 1" happens even if they had none.
+- **"Holding an Item"** means a creature with a Held Item. Pip's Dawn picks a creature of yours holding one; with none, only the Gold happens.
+- **Auras "beside it"** (the Bastion Golem) follow the Hushwing's "beside": only your own creatures, and only while the Golem is on the field. The +Health leaves with it. A creature whose Health falls to 0 when the aura leaves is defeated.
+- **"Its attacks are Arcane"** (Runeburst) changes that creature's attack kind for good. An Item that sets the attack kind wins while it's held.
+- **Landslide** damages both sides at once. Defeats resolve together.
+- **Orra's Shield "until the next Dusk"** stays through the coming Round and ends at the following Dusk, as Dispel's does.
+
 ## 13. Readings and open questions
 
 (S1's readings were approved by Elliott on 13 November 2026 and are now in the rules above.)
@@ -731,6 +741,22 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 188. **Heartwood Seed**'s "At Dawn" is the Dawn healing step: Regrow 1 heals first, then +1 Attack and +1 Health for good. A Seed bought this Round first grows at the next Dawn.
 189. **Viper's Kiss**: Venom and +1 Attack until Dusk, gone at this Round's Dusk like any until-Dusk change.
 190. **The balance audit** prices docs/87's new lines with its new values (rule list in docs/87 section 3). Where docs/87 doesn't price a line, the audit reads it as an existing one; the NC3-4 build log lists those.
+
+### Readings from stage NC4 (New Cards Batch 4): need Elliott's approval
+
+191. **Torva and a Strat** (rule 1 of docs/90): a Strat is "played" when it resolves, at its owner's next turn (or when it does nothing, Dispelled or cancelled by a Hushwing); Torva's trigger comes then, not when the Strat is sealed. An Adapt or a React counts as it resolves. Torva must be on the battlefield at that moment. Two Torvas each trigger.
+192. **Gold loss** (rule 2): Rusk's loss happens as he attacks (On Attack), whatever the attack's outcome. The Shadow's "and you gain 1" is a gain, so it counts for anything that counts Gold gained.
+193. **Pip's holder** (rule 3): the Merchant's Dawn picks the first creature of yours from the left holding an Item, without a choice (Dawn can't host one); Pip counts if Pip holds one. The Guildmaster's is each of them.
+194. **Orra's Dusk** (rule 7): "another creature of yours in its Location" is picked without a choice: the first from the left without a Shield, else the first. In the Wilds Orra has no Location, so nothing happens. The Shaper gives it to each. The Druid's +1 Health is for good.
+195. **The Bastion Golem's aura** (rule 4): a creature defeated by losing the aura is defeated by its own player's effect, so the enemy gains no Renown or Gold for it. "Beside it" is the space beyond each end of the 2-lane Golem. Its Shield is the creature's guard while it stays beside; a creature with its own guard keeps that one.
+196. **Runeburst and Items** (rule 5): Arcane for good is the creature's own kind; a held Item that sets the kind (the Wand) wins while held, and the creature's attacks are Arcane again once the Item is gone.
+197. **Landslide's target** (rule 6) is a placed Location with an enemy creature in it. It deals its damage to every creature there at once; defeats on both sides resolve together, and each pays as a defeat by Landslide's player (your own creatures defeated pay nothing to the enemy). The Favour spares yours.
+198. **A Good Bargain's Favour:** the next Item you buy this Round costs 1 less (never below 1). Unused, it ends at Dusk.
+199. **Forced March:** up to 2 Spent creatures of yours become Active (you choose, and may stop); a Frozen creature chosen thaws. The Favour's +1 Attack is until Dusk.
+200. **Smoke Pellet:** Veiled until Dusk, then the creature moves to an empty space beside it (your choice; with none, it stays).
+201. **The Thunderhead** strikes "across" as other Dawn effects do (reading 95): the enemy creature in the lanes across from it; with none, nothing happens.
+202. **Wording:** the generated card text keeps the house style: "Make up to 2 of your Spent creatures Active" for "Ready", "Riposte 1" for "Riposte", the guard written as "has a Shield" on the Granite Charm, "On Dawn:" for a creature's Dawn trigger, and "Triumph:" for "When it defeats".
+203. **The balance audit** prices docs/90's lines with its new values (section 4 of docs/90). Where docs/90 doesn't price a line, the audit reads it as an existing one; the NC4 build log lists those.
 
 ### Open questions
 

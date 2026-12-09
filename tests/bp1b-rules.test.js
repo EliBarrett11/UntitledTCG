@@ -33,7 +33,8 @@ test('every Character and Monster Level in docs/cards.json matches bp1-numbers.j
   // (Stage NC3-1: Batch 3's creatures came after Balance Patch 1; tools/balance-audit.mjs prices them. NC3-2: set 2's too.)
   const LATER = ['brushfang-huntress', 'moonreed-songweaver', 'warbanner-champion', 'strangleroot', 'bramblewick-druid', 'ashpot-alchemist', 'emberforge-berserker', 'hushwing',
     'tidemark-seer', 'hillhold-captain', 'rimeshot-ranger', 'ravener',   // (NC3-3: set 3's)
-    'gravebind-necromancer', 'brinepact-warlock', 'cinderwasp-brood', 'tor-giant'];   // (NC3-4: set 4's)
+    'gravebind-necromancer', 'brinepact-warlock', 'cinderwasp-brood', 'tor-giant',   // (NC3-4: set 4's)
+    'copperkettle-merchant', 'cinderstone-druid', 'saltbrush-smuggler', 'runeforge-wizard', 'gloamsprite', 'vastwing', 'thunderhead', 'bastion-golem'];   // (NC4: Batch 4's)
   const creatures = json.cards.filter((c) => (c.cardType === 'Character' || c.cardType === 'Monster') && !LATER.includes(c.id));
   assert.equal(creatures.length, Object.keys(BP1).length);
   for (const c of creatures) {

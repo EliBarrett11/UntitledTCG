@@ -93,6 +93,8 @@ export const CLASSES = freeze({
   rogue: 'Rogue',
   cleric: 'Cleric',
   ranger: 'Ranger',
+  // (Stage NC4.)
+  merchant: 'Merchant',
 });
 
 export const RACES = freeze({
@@ -101,12 +103,17 @@ export const RACES = freeze({
   dwarf: 'Dwarf',
   orc: 'Orc',
   halfling: 'Halfling',
+  // (Stage NC4.)
+  stoneborn: 'Stoneborn',
 });
 
 export const KINDS = freeze({
   beast: 'Beast',
   undead: 'Undead',
   dragon: 'Dragon',
+  // (Stage NC4.)
+  fey: 'Fey',
+  leviathan: 'Leviathan',
 });
 
 export const RESOURCES = freeze({

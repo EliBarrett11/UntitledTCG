@@ -254,6 +254,8 @@ const PICK_WORDS = {
   pickOwn: () => 'choose one of your creatures',
   // Stage NC3-2: where a token goes.
   token: (c) => `choose an empty space for the ${c.token}`,
+  // Stage NC4: Forced March.
+  readySpent: () => 'choose a Spent creature of yours to make Active',
 };
 function choicePanel(s, ui) {
   const c = s.choices?.[0];

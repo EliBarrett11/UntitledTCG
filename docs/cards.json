@@ -12912,6 +12912,1587 @@
         ]
       },
       "text": "Attacks here are Arcane."
+    },
+    {
+      "id": "copperkettle-merchant",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Pip",
+      "speed": "Steady",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "class": "Merchant",
+        "race": "Halfling",
+        "realm": "The Crownlands"
+      },
+      "forms": [
+        {
+          "id": "copperkettle-peddler",
+          "name": "Copperkettle Peddler",
+          "art": "assets/cards/copperkettle-peddler.jpg",
+          "artFull": "assets/cards-v3/copperkettle-peddler.jpg",
+          "cardX": 760,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Gain 1 Gold."
+          ]
+        },
+        {
+          "id": "copperkettle-merchant",
+          "name": "Copperkettle Merchant",
+          "art": "assets/cards/copperkettle-merchant.jpg",
+          "artFull": "assets/cards-v3/copperkettle-merchant.jpg",
+          "cardX": 820,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 2,
+              "cost": 2
+            },
+            "4": {
+              "attack": 3,
+              "health": 4,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              },
+              {
+                "op": "grant",
+                "attack": 1,
+                "until": "good",
+                "to": "ownHolding",
+                "and": true
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Gain 1 Gold, and a creature of yours holding an Item gets +1 Attack for good."
+          ]
+        },
+        {
+          "id": "copperkettle-guildmaster",
+          "name": "Copperkettle Guildmaster",
+          "art": "assets/cards/copperkettle-guildmaster.jpg",
+          "artFull": "assets/cards-v3/copperkettle-guildmaster.jpg",
+          "cardX": 760,
+          "levels": {
+            "5": {
+              "attack": 1,
+              "health": 3,
+              "cost": 3
+            },
+            "6": {
+              "attack": 2,
+              "health": 3,
+              "cost": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              },
+              {
+                "op": "grant",
+                "attack": 1,
+                "until": "good",
+                "to": "eachOwnHolding",
+                "and": true
+              }
+            ]
+          },
+          "text": [
+            "**On Dawn:** Gain 1 Gold, and each creature of yours holding an Item gets +1 Attack for good."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinderstone-druid",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Orra",
+      "speed": "Slow",
+      "attackKind": "Arcane",
+      "guard": "Shield",
+      "prime": 5,
+      "traits": {
+        "class": "Druid",
+        "race": "Stoneborn",
+        "realm": "The Emberwastes"
+      },
+      "forms": [
+        {
+          "id": "cinderstone-tender",
+          "name": "Cinderstone Tender",
+          "art": "assets/cards/cinderstone-tender.jpg",
+          "artFull": "assets/cards-v3/cinderstone-tender.jpg",
+          "cardX": 780,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dusk",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "guard": "Shield",
+                "until": "nextDusk",
+                "to": "otherOwnHere"
+              }
+            ]
+          },
+          "text": [
+            "**On Dusk:** Another creature of yours in its Location gets Shield until the next Dusk."
+          ]
+        },
+        {
+          "id": "cinderstone-druid",
+          "name": "Cinderstone Druid",
+          "art": "assets/cards/cinderstone-druid.jpg",
+          "artFull": "assets/cards-v3/cinderstone-druid.jpg",
+          "cardX": 800,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 2,
+              "cost": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 3,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dusk",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "guard": "Shield",
+                "until": "nextDusk",
+                "healthGood": 1,
+                "to": "otherOwnHere"
+              }
+            ]
+          },
+          "text": [
+            "**On Dusk:** Another creature of yours in its Location gets Shield until the next Dusk and +1 Health for good."
+          ]
+        },
+        {
+          "id": "cinderstone-shaper",
+          "name": "Cinderstone Shaper",
+          "art": "assets/cards/cinderstone-shaper.jpg",
+          "artFull": "assets/cards-v3/cinderstone-shaper.jpg",
+          "cardX": 768,
+          "levels": {
+            "5": {
+              "attack": 3,
+              "health": 5,
+              "cost": 4
+            },
+            "6": {
+              "attack": 2,
+              "health": 4,
+              "cost": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "dusk",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "guard": "Shield",
+                "until": "nextDusk",
+                "healthGood": 1,
+                "to": "eachOwnOtherHere"
+              }
+            ]
+          },
+          "text": [
+            "**On Dusk:** Each other creature of yours in its Location gets Shield until the next Dusk and +1 Health for good."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saltbrush-smuggler",
+      "cardType": "Character",
+      "rarity": "Rare",
+      "series": "Light",
+      "firstName": "Rusk",
+      "speed": "Swift",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 4,
+      "traits": {
+        "class": "Rogue",
+        "race": "Wildkin",
+        "realm": "The Sunken Coast"
+      },
+      "forms": [
+        {
+          "id": "saltbrush-cutpurse",
+          "name": "Saltbrush Cutpurse",
+          "art": "assets/cards/saltbrush-cutpurse.jpg",
+          "artFull": "assets/cards-v3/saltbrush-cutpurse.jpg",
+          "cardX": 760,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 1,
+              "cost": 1
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": {
+            "on": "triumph",
+            "target": "none",
+            "ops": [
+              {
+                "op": "gold",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "**Triumph:** Gain 1 Gold."
+          ]
+        },
+        {
+          "id": "saltbrush-smuggler",
+          "name": "Saltbrush Smuggler",
+          "art": "assets/cards/saltbrush-smuggler.jpg",
+          "artFull": "assets/cards-v3/saltbrush-smuggler.jpg",
+          "cardX": 800,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 2,
+              "cost": 2
+            },
+            "4": {
+              "attack": 4,
+              "health": 3,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "goldLoss",
+                "amount": 1
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "**On Attack:** The enemy loses 1 Gold."
+          ]
+        },
+        {
+          "id": "saltbrush-shadow",
+          "name": "Saltbrush Shadow",
+          "art": "assets/cards/saltbrush-shadow.jpg",
+          "artFull": "assets/cards-v3/saltbrush-shadow.jpg",
+          "cardX": 800,
+          "levels": {
+            "5": {
+              "attack": 2,
+              "health": 2,
+              "cost": 4
+            },
+            "6": {
+              "attack": 3,
+              "health": 3,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "veiled": true,
+            "nimble": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "goldLoss",
+                "amount": 1
+              },
+              {
+                "op": "gold",
+                "amount": 1,
+                "and": true
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "Nimble",
+            "**On Attack:** The enemy loses 1 Gold, and you gain 1 Gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runeforge-wizard",
+      "cardType": "Character",
+      "rarity": "Epic",
+      "series": "Light",
+      "firstName": "Torva",
+      "speed": "Steady",
+      "attackKind": "Arcane",
+      "guard": "Ward",
+      "prime": 5,
+      "traits": {
+        "class": "Wizard",
+        "race": "Dwarf",
+        "realm": "The Frostmarch"
+      },
+      "forms": [
+        {
+          "id": "runeforge-apprentice",
+          "name": "Runeforge Apprentice",
+          "art": "assets/cards/runeforge-apprentice.jpg",
+          "artFull": "assets/cards-v3/runeforge-apprentice.jpg",
+          "cardX": 740,
+          "levels": {
+            "1": {
+              "attack": 1,
+              "health": 2,
+              "cost": 1
+            },
+            "2": {
+              "attack": 1,
+              "health": 2,
+              "cost": 1
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "action",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "attack": 1,
+                "until": "dusk",
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "**Each time you play an Action:** It gets +1 Attack until Dusk."
+          ]
+        },
+        {
+          "id": "runeforge-wizard",
+          "name": "Runeforge Wizard",
+          "art": "assets/cards/runeforge-wizard.jpg",
+          "artFull": "assets/cards-v3/runeforge-wizard.jpg",
+          "cardX": 780,
+          "levels": {
+            "3": {
+              "attack": 1,
+              "health": 3,
+              "cost": 2
+            },
+            "4": {
+              "attack": 2,
+              "health": 4,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "action",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "attack": 1,
+                "until": "good",
+                "to": "self"
+              }
+            ]
+          },
+          "text": [
+            "**Each time you play an Action:** It gets +1 Attack for good."
+          ]
+        },
+        {
+          "id": "runeforge-runelord",
+          "name": "Runeforge Runelord",
+          "art": "assets/cards/runeforge-runelord.jpg",
+          "artFull": "assets/cards-v3/runeforge-runelord.jpg",
+          "cardX": 780,
+          "levels": {
+            "5": {
+              "attack": 4,
+              "health": 6,
+              "cost": 4
+            },
+            "6": {
+              "attack": 3,
+              "health": 5,
+              "cost": 4
+            }
+          },
+          "keywords": {},
+          "trigger": {
+            "on": "action",
+            "target": "none",
+            "ops": [
+              {
+                "op": "grant",
+                "attack": 1,
+                "until": "good",
+                "to": "self"
+              },
+              {
+                "op": "foresee",
+                "amount": 1,
+                "and": true
+              }
+            ]
+          },
+          "text": [
+            "**Each time you play an Action:** It gets +1 Attack for good, and you Foresee 1."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gloamsprite",
+      "cardType": "Monster",
+      "rarity": "Epic",
+      "series": "Mid",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "kind": "Fey",
+        "realm": "The Mistveil"
+      },
+      "forms": [
+        {
+          "id": "gloamsprite-wisp",
+          "name": "Gloamsprite Wisp",
+          "art": "assets/cards/gloamsprite-wisp.jpg",
+          "artFull": "assets/cards-v3/gloamsprite-wisp.jpg",
+          "cardX": 720,
+          "levels": {
+            "2": {
+              "attack": 2,
+              "health": 2,
+              "cost": 1
+            },
+            "3": {
+              "attack": 3,
+              "health": 3,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "veiled": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "silence",
+                "until": "thisDusk",
+                "to": "attackTarget"
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "**On Attack:** The target loses its abilities until Dusk."
+          ]
+        },
+        {
+          "id": "gloamsprite",
+          "name": "Gloamsprite",
+          "art": "assets/cards/gloamsprite.jpg",
+          "artFull": "assets/cards-v3/gloamsprite.jpg",
+          "cardX": 760,
+          "levels": {
+            "4": {
+              "attack": 2,
+              "health": 3,
+              "cost": 2
+            },
+            "5": {
+              "attack": 5,
+              "health": 4,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "veiled": true,
+            "soaring": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "silence",
+                "until": "thisDusk",
+                "to": "attackTarget"
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "Soaring",
+            "**On Attack:** The target loses its abilities until Dusk."
+          ]
+        },
+        {
+          "id": "gloamsprite-monarch",
+          "name": "Gloamsprite Monarch",
+          "art": "assets/cards/gloamsprite-monarch.jpg",
+          "artFull": "assets/cards-v3/gloamsprite-monarch.jpg",
+          "cardX": 768,
+          "levels": {
+            "6": {
+              "attack": 3,
+              "health": 3,
+              "cost": 4
+            },
+            "7": {
+              "attack": 4,
+              "health": 4,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "veiled": true,
+            "soaring": true
+          },
+          "trigger": {
+            "on": "attack",
+            "target": "none",
+            "ops": [
+              {
+                "op": "silence",
+                "until": "thisDusk",
+                "to": "attackTarget",
+                "beside": true
+              }
+            ]
+          },
+          "text": [
+            "Veiled",
+            "Soaring",
+            "**On Attack:** The target and each enemy creature beside it lose their abilities until Dusk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vastwing",
+      "cardType": "Monster",
+      "rarity": "Rare",
+      "series": "Mid",
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "kind": "Leviathan",
+        "realm": "The Thornwood"
+      },
+      "forms": [
+        {
+          "id": "vastwing-calf",
+          "name": "Vastwing Calf",
+          "art": "assets/cards/vastwing-calf.jpg",
+          "artFull": "assets/cards-v3/vastwing-calf.jpg",
+          "cardX": 820,
+          "levels": {
+            "2": {
+              "attack": 3,
+              "health": 3,
+              "cost": 1
+            },
+            "3": {
+              "attack": 4,
+              "health": 4,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "soaring": true
+          },
+          "trigger": null,
+          "text": [
+            "Soaring"
+          ]
+        },
+        {
+          "id": "vastwing",
+          "name": "Vastwing",
+          "art": "assets/cards/vastwing.jpg",
+          "artFull": "assets/cards-v3/vastwing.jpg",
+          "cardX": 1000,
+          "levels": {
+            "4": {
+              "attack": 3,
+              "health": 4,
+              "cost": 2
+            },
+            "5": {
+              "attack": 5,
+              "health": 6,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "soaring": true,
+            "regrow": 1
+          },
+          "trigger": null,
+          "text": [
+            "Soaring",
+            "Regrow 1"
+          ]
+        },
+        {
+          "id": "vastwing-elder",
+          "name": "Vastwing Elder",
+          "art": "assets/cards/vastwing-elder.jpg",
+          "artFull": "assets/cards-v3/vastwing-elder.jpg",
+          "cardX": 1050,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 5,
+              "cost": 4
+            },
+            "7": {
+              "attack": 5,
+              "health": 6,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "soaring": true,
+            "regrow": 2,
+            "overrun": true
+          },
+          "trigger": null,
+          "text": [
+            "Soaring",
+            "Regrow 2",
+            "Overrun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thunderhead",
+      "cardType": "Monster",
+      "rarity": "Common",
+      "series": "Mid",
+      "speed": "Swift",
+      "attackKind": "Arcane",
+      "guard": null,
+      "prime": 5,
+      "traits": {
+        "kind": "Elemental",
+        "realm": "The Highpeaks"
+      },
+      "forms": [
+        {
+          "id": "thunderhead-gust",
+          "name": "Thunderhead Gust",
+          "art": "assets/cards/thunderhead-gust.jpg",
+          "artFull": "assets/cards-v3/thunderhead-gust.jpg",
+          "cardX": 820,
+          "levels": {
+            "2": {
+              "attack": 2,
+              "health": 2,
+              "cost": 1
+            },
+            "3": {
+              "attack": 3,
+              "health": 3,
+              "cost": 2
+            }
+          },
+          "keywords": {
+            "soaring": true
+          },
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 1,
+                "to": "acrossEnemy"
+              }
+            ]
+          },
+          "text": [
+            "Soaring",
+            "**On Dawn:** 1 damage to the enemy across from it."
+          ]
+        },
+        {
+          "id": "thunderhead",
+          "name": "Thunderhead",
+          "art": "assets/cards/thunderhead.jpg",
+          "artFull": "assets/cards-v3/thunderhead.jpg",
+          "cardX": 760,
+          "levels": {
+            "4": {
+              "attack": 3,
+              "health": 2,
+              "cost": 2
+            },
+            "5": {
+              "attack": 5,
+              "health": 4,
+              "cost": 3
+            }
+          },
+          "keywords": {
+            "soaring": true
+          },
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 2,
+                "to": "acrossEnemy"
+              }
+            ]
+          },
+          "text": [
+            "Soaring",
+            "**On Dawn:** 2 damage to the enemy across from it."
+          ]
+        },
+        {
+          "id": "thunderhead-tempest",
+          "name": "Thunderhead Tempest",
+          "art": "assets/cards/thunderhead-tempest.jpg",
+          "artFull": "assets/cards-v3/thunderhead-tempest.jpg",
+          "cardX": 770,
+          "levels": {
+            "6": {
+              "attack": 4,
+              "health": 3,
+              "cost": 4
+            },
+            "7": {
+              "attack": 5,
+              "health": 4,
+              "cost": 5
+            }
+          },
+          "keywords": {
+            "soaring": true
+          },
+          "trigger": {
+            "on": "dawn",
+            "target": "none",
+            "ops": [
+              {
+                "op": "damage",
+                "amount": 3,
+                "to": "acrossEnemy"
+              }
+            ]
+          },
+          "text": [
+            "Soaring",
+            "**On Dawn:** 3 damage to the enemy across from it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bastion-golem",
+      "cardType": "Monster",
+      "rarity": "Common",
+      "series": "Mid",
+      "speed": "Slow",
+      "attackKind": "Martial",
+      "guard": "Shield",
+      "prime": 5,
+      "traits": {
+        "kind": "Construct",
+        "realm": "The Red Steppe"
+      },
+      "forms": [
+        {
+          "id": "bastion-golemling",
+          "name": "Bastion Golemling",
+          "art": "assets/cards/bastion-golemling.jpg",
+          "artFull": "assets/cards-v3/bastion-golemling.jpg",
+          "cardX": 790,
+          "levels": {
+            "2": {
+              "attack": 1,
+              "health": 3,
+              "cost": 1
+            },
+            "3": {
+              "attack": 2,
+              "health": 4,
+              "cost": 2
+            }
+          },
+          "keywords": {},
+          "trigger": null,
+          "besideAura": {
+            "health": 1
+          },
+          "text": [
+            "Creatures of yours beside it have +1 Health."
+          ]
+        },
+        {
+          "id": "bastion-golem",
+          "name": "Bastion Golem",
+          "art": "assets/cards/bastion-golem.jpg",
+          "artFull": "assets/cards-v3/bastion-golem.jpg",
+          "cardX": 780,
+          "levels": {
+            "4": {
+              "attack": 1,
+              "health": 3,
+              "cost": 2
+            },
+            "5": {
+              "attack": 3,
+              "health": 5,
+              "cost": 3
+            }
+          },
+          "keywords": {},
+          "trigger": null,
+          "besideAura": {
+            "health": 1,
+            "guard": "Shield"
+          },
+          "text": [
+            "Creatures of yours beside it have Shield and +1 Health."
+          ]
+        },
+        {
+          "id": "bastion-colossus",
+          "name": "Bastion Colossus",
+          "art": "assets/cards/bastion-colossus.jpg",
+          "artFull": "assets/cards-v3/bastion-colossus.jpg",
+          "cardX": 860,
+          "levels": {
+            "6": {
+              "attack": 2,
+              "health": 4,
+              "cost": 4
+            },
+            "7": {
+              "attack": 3,
+              "health": 5,
+              "cost": 5
+            }
+          },
+          "keywords": {},
+          "trigger": null,
+          "besideAura": {
+            "health": 2,
+            "guard": "Shield"
+          },
+          "text": [
+            "Creatures of yours beside it have Shield and +2 Health."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel-answer",
+      "cardType": "Action",
+      "rarity": "Common",
+      "name": "Steel Answer",
+      "art": "assets/cards/steel-answer.jpg",
+      "artFull": "assets/cards-v3/steel-answer.jpg",
+      "cardX": 760,
+      "traits": {
+        "class": "Fighter"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacked",
+          "ops": [
+            {
+              "op": "grant",
+              "keywords": {
+                "riposte": 1
+              },
+              "health": 2,
+              "until": "dusk"
+            }
+          ],
+          "text": "The creature being attacked gets Riposte 1 and +2 Health until Dusk."
+        },
+        "adapt": {
+          "cost": 1,
+          "target": "own",
+          "ops": [
+            {
+              "op": "grant",
+              "keywords": {
+                "riposte": 1
+              },
+              "attack": 1,
+              "until": "good"
+            }
+          ],
+          "text": "A creature of yours gets Riposte 1 and +1 Attack for good."
+        },
+        "strat": {
+          "cost": 2,
+          "target": "ownLocation",
+          "ops": [
+            {
+              "op": "grant",
+              "keywords": {
+                "riposte": 1
+              },
+              "attack": 1,
+              "health": 1,
+              "until": "good"
+            }
+          ],
+          "text": "Each creature of yours in a Location gets Riposte 1, +1 Attack and +1 Health for good."
+        }
+      }
+    },
+    {
+      "id": "living-stone",
+      "cardType": "Action",
+      "rarity": "Common",
+      "name": "Living Stone",
+      "art": "assets/cards/living-stone.jpg",
+      "artFull": "assets/cards-v3/living-stone.jpg",
+      "cardX": 770,
+      "traits": {
+        "class": "Druid"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacked",
+          "ops": [
+            {
+              "op": "grant",
+              "health": 3,
+              "until": "dusk"
+            }
+          ],
+          "text": "The creature being attacked gets +3 Health until Dusk."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "own",
+          "ops": [
+            {
+              "op": "grant",
+              "guard": "Shield",
+              "attack": 1,
+              "health": 2,
+              "until": "good"
+            }
+          ],
+          "text": "A creature of yours gets Shield, +1 Attack and +2 Health for good."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "grant",
+              "guard": "Shield",
+              "health": 1,
+              "until": "good",
+              "to": "eachOwn"
+            }
+          ],
+          "text": "Each creature of yours gets Shield and +1 Health for good."
+        }
+      }
+    },
+    {
+      "id": "runeburst",
+      "cardType": "Action",
+      "rarity": "Rare",
+      "name": "Runeburst",
+      "art": "assets/cards/runeburst.jpg",
+      "artFull": "assets/cards-v3/runeburst.jpg",
+      "cardX": 760,
+      "traits": {
+        "class": "Wizard"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacker",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "attacker"
+            }
+          ],
+          "text": "2 damage to the attacker."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "own",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": 2,
+              "until": "good"
+            },
+            {
+              "op": "arcaneKind",
+              "and": true
+            }
+          ],
+          "text": "A creature of yours gets +2 Attack for good, and its attacks are Arcane."
+        },
+        "strat": {
+          "cost": 2,
+          "target": "none",
+          "ops": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "to": "eachEnemy"
+            }
+          ],
+          "text": "2 damage to each enemy creature."
+        }
+      }
+    },
+    {
+      "id": "war-chant",
+      "cardType": "Action",
+      "rarity": "Common",
+      "name": "War Chant",
+      "art": "assets/cards/war-chant.jpg",
+      "artFull": "assets/cards-v3/war-chant.jpg",
+      "cardX": 760,
+      "traits": {
+        "class": "Bard"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacked",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": 2,
+              "health": 1,
+              "until": "dusk"
+            }
+          ],
+          "text": "The creature being attacked gets +2 Attack and +1 Health until Dusk."
+        },
+        "adapt": {
+          "cost": 1,
+          "target": "none",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": 1,
+              "until": "dusk",
+              "to": "eachOwn"
+            }
+          ],
+          "text": "Each creature of yours gets +1 Attack until Dusk."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": 1,
+              "health": 1,
+              "until": "good",
+              "to": "eachOwn"
+            }
+          ],
+          "text": "Each creature of yours gets +1 Attack and +1 Health for good."
+        }
+      }
+    },
+    {
+      "id": "hexfire",
+      "cardType": "Action",
+      "rarity": "Rare",
+      "name": "Hexfire",
+      "art": "assets/cards/hexfire.jpg",
+      "artFull": "assets/cards-v3/hexfire.jpg",
+      "cardX": 760,
+      "traits": {
+        "class": "Warlock"
+      },
+      "modes": {
+        "react": {
+          "cost": 1,
+          "target": "attacker",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": -3,
+              "until": "dusk",
+              "to": "attacker"
+            }
+          ],
+          "text": "The attacker gets −3 Attack until Dusk."
+        },
+        "adapt": {
+          "cost": 2,
+          "target": "enemy",
+          "ops": [
+            {
+              "op": "silence",
+              "until": "thisDusk"
+            },
+            {
+              "op": "grant",
+              "attack": -2,
+              "until": "good",
+              "and": "verb"
+            }
+          ],
+          "text": "An enemy creature loses its abilities until Dusk and gets −2 Attack for good."
+        },
+        "strat": {
+          "cost": 3,
+          "target": "none",
+          "ops": [
+            {
+              "op": "grant",
+              "attack": -1,
+              "health": -1,
+              "until": "good",
+              "to": "eachEnemy"
+            }
+          ],
+          "text": "Each enemy creature gets −1 Attack and −1 Health for good."
+        }
+      }
+    },
+    {
+      "id": "a-good-bargain",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "A Good Bargain",
+      "art": "assets/cards/a-good-bargain.jpg",
+      "artFull": "assets/cards-v3/a-good-bargain.jpg",
+      "cardX": 760,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "gold",
+          "amount": 2
+        }
+      ],
+      "text": "Gain 2 Gold.",
+      "favour": {
+        "condition": {
+          "class": "Merchant"
+        },
+        "conditionText": "a Merchant",
+        "ops": [
+          {
+            "op": "gold",
+            "amount": 2
+          },
+          {
+            "op": "nextItemDiscount",
+            "amount": 1,
+            "and": true
+          }
+        ],
+        "text": "Gain 2 Gold, and the next Item you buy this Round costs 1 less Gold."
+      }
+    },
+    {
+      "id": "forced-march",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Forced March",
+      "art": "assets/cards/forced-march.jpg",
+      "artFull": "assets/cards-v3/forced-march.jpg",
+      "cardX": 800,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "readySpent",
+          "count": 2
+        }
+      ],
+      "text": "Make up to 2 of your Spent creatures Active.",
+      "favour": {
+        "condition": {
+          "class": "Fighter"
+        },
+        "conditionText": "a Fighter",
+        "ops": [
+          {
+            "op": "readySpent",
+            "count": 2,
+            "attack": 1
+          }
+        ],
+        "text": "Make up to 2 of your Spent creatures Active. Each gets +1 Attack until Dusk."
+      }
+    },
+    {
+      "id": "marching-song",
+      "cardType": "Event",
+      "rarity": "Common",
+      "name": "Marching Song",
+      "art": "assets/cards/marching-song.jpg",
+      "artFull": "assets/cards-v3/marching-song.jpg",
+      "cardX": 820,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "grant",
+          "attack": 1,
+          "health": 1,
+          "until": "dusk",
+          "to": "eachOwn"
+        }
+      ],
+      "text": "Each creature of yours gets +1 Attack and +1 Health until Dusk.",
+      "favour": {
+        "condition": {
+          "class": "Bard"
+        },
+        "conditionText": "a Bard",
+        "ops": [
+          {
+            "op": "grant",
+            "attack": 1,
+            "health": 1,
+            "until": "dusk",
+            "to": "eachOwn"
+          },
+          {
+            "op": "foresee",
+            "amount": 2,
+            "and": true
+          }
+        ],
+        "text": "Each creature of yours gets +1 Attack and +1 Health until Dusk, and you Foresee 2."
+      }
+    },
+    {
+      "id": "landslide",
+      "cardType": "Event",
+      "rarity": "Rare",
+      "name": "Landslide",
+      "art": "assets/cards/landslide.jpg",
+      "artFull": "assets/cards-v3/landslide.jpg",
+      "cardX": 780,
+      "release": 1,
+      "target": "enemyLocation",
+      "ops": [
+        {
+          "op": "landslide",
+          "enemy": 2,
+          "own": 1
+        }
+      ],
+      "text": "2 damage to each enemy creature in a Location, and 1 damage to each of your creatures there.",
+      "favour": {
+        "condition": {
+          "race": "Stoneborn"
+        },
+        "conditionText": "a Stoneborn",
+        "ops": [
+          {
+            "op": "landslide",
+            "enemy": 2,
+            "own": 0
+          }
+        ],
+        "text": "2 damage to each enemy creature in a Location; your creatures there take none."
+      }
+    },
+    {
+      "id": "scrying-pool",
+      "cardType": "Event",
+      "rarity": "Rare",
+      "name": "Scrying Pool",
+      "art": "assets/cards/scrying-pool.jpg",
+      "artFull": "assets/cards-v3/scrying-pool.jpg",
+      "cardX": 768,
+      "release": 1,
+      "target": "none",
+      "ops": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "then": true
+        }
+      ],
+      "text": "Foresee 3, then draw 1 card.",
+      "favour": {
+        "condition": {
+          "class": "Seer"
+        },
+        "conditionText": "a Seer",
+        "ops": [
+          {
+            "op": "foresee",
+            "amount": 5
+          },
+          {
+            "op": "draw",
+            "amount": 1,
+            "then": true
+          }
+        ],
+        "text": "Foresee 5, then draw 1 card."
+      }
+    },
+    {
+      "id": "merchants-ledger",
+      "cardType": "Item",
+      "rarity": "Rare",
+      "name": "Merchant's Ledger",
+      "art": "assets/cards/merchants-ledger.jpg",
+      "artFull": "assets/cards-v3/merchants-ledger.jpg",
+      "cardX": 800,
+      "price": 1,
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "dawnGold",
+          "amount": 1
+        }
+      ],
+      "text": "**At Dawn:** You gain 1 Gold."
+    },
+    {
+      "id": "granite-charm",
+      "cardType": "Item",
+      "rarity": "Common",
+      "name": "Granite Charm",
+      "art": "assets/cards/granite-charm.jpg",
+      "artFull": "assets/cards-v3/granite-charm.jpg",
+      "cardX": 770,
+      "price": 1,
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "guard",
+          "guard": "Shield"
+        },
+        {
+          "op": "health",
+          "amount": 1
+        }
+      ],
+      "text": "Its holder has a Shield. +1 Health."
+    },
+    {
+      "id": "duelists-rapier",
+      "cardType": "Item",
+      "rarity": "Rare",
+      "name": "Duelist's Rapier",
+      "art": "assets/cards/duelists-rapier.jpg",
+      "artFull": "assets/cards-v3/duelists-rapier.jpg",
+      "cardX": 800,
+      "price": 2,
+      "kind": "Held",
+      "ops": [
+        {
+          "op": "attack",
+          "amount": 2
+        },
+        {
+          "op": "health",
+          "amount": 1
+        },
+        {
+          "op": "keyword",
+          "keyword": "riposte",
+          "amount": 1
+        }
+      ],
+      "text": "+2 Attack. +1 Health. Riposte 1."
+    },
+    {
+      "id": "smoke-pellet",
+      "cardType": "Item",
+      "rarity": "Common",
+      "name": "Smoke Pellet",
+      "art": "assets/cards/smoke-pellet.jpg",
+      "artFull": "assets/cards-v3/smoke-pellet.jpg",
+      "cardX": 760,
+      "price": 1,
+      "kind": "Consumed",
+      "target": "own",
+      "ops": [
+        {
+          "op": "grant",
+          "keywords": {
+            "veiled": true
+          },
+          "until": "dusk"
+        },
+        {
+          "op": "move",
+          "where": "beside",
+          "and": "verb"
+        }
+      ],
+      "text": "A creature of yours gets Veiled until Dusk and moves to an empty space beside it."
+    },
+    {
+      "id": "the-silver-market",
+      "cardType": "Location",
+      "rarity": "Rare",
+      "name": "The Silver Market",
+      "art": "assets/cards/the-silver-market.jpg",
+      "artFull": "assets/cards-v3/the-silver-market.jpg",
+      "cardX": 768,
+      "tileX": 768,
+      "tileY": 450,
+      "width": 4,
+      "rounds": 4,
+      "passive": {
+        "ops": [
+          {
+            "op": "holdingAttack",
+            "amount": 1
+          }
+        ]
+      },
+      "text": "Creatures here holding an Item get +1 Attack."
+    },
+    {
+      "id": "the-stormspire",
+      "cardType": "Location",
+      "rarity": "Rare",
+      "name": "The Stormspire",
+      "art": "assets/cards/the-stormspire.jpg",
+      "artFull": "assets/cards-v3/the-stormspire.jpg",
+      "cardX": 780,
+      "tileX": 850,
+      "tileY": 380,
+      "width": 2,
+      "rounds": 4,
+      "passive": {
+        "ops": [
+          {
+            "op": "keyword",
+            "keyword": "soaring"
+          },
+          {
+            "op": "attack",
+            "amount": 1
+          }
+        ]
+      },
+      "text": "Creatures here have Soaring and +1 Attack."
     }
   ],
   "tokens": [

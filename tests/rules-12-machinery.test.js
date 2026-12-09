@@ -4,9 +4,9 @@ import { KEYWORDS, TRIGGERS, MAX_CHAIN, EFFECT_OPS } from '../src/engine/abiliti
 import { keywordAmount, hasKeyword, runEffect, drainTriggers } from '../src/engine/game.js';
 import { PLACEHOLDER_CARDS } from './fixtures/placeholder.js';
 
-test('12: the approved lists hold exactly what Elliott approved (stage N adds Batch 1\'s keywords and triggers; stage B1 the V1 ones in set 1; stage B2 set 2\'s; stage NC3-1 Nimble)', () => {
+test('12: the approved lists hold exactly what Elliott approved (stage N adds Batch 1\'s keywords and triggers; stage B1 the V1 ones in set 1; stage B2 set 2\'s; stage NC3-1 Nimble; stage NC4 the Action trigger)', () => {
   assert.deepEqual(Object.keys(KEYWORDS).sort(), ['ambush', 'armour', 'chill', 'cleave', 'drain', 'frenzy', 'inspire', 'patient', 'regrow', 'riposte', 'soaring', 'tinker', 'undying', 'veiled', 'venom', 'overrun', 'shroud', 'siege', 'nimble'].sort());
-  assert.deepEqual(Object.keys(TRIGGERS).sort(), ['attack', 'conquest', 'dawn', 'defeat', 'dusk', 'rally', 'retain', 'summon', 'triumph', 'wounded']);
+  assert.deepEqual(Object.keys(TRIGGERS).sort(), ['action', 'attack', 'conquest', 'dawn', 'defeat', 'dusk', 'rally', 'retain', 'summon', 'triumph', 'wounded']);
   assert.ok(Object.isFrozen(KEYWORDS) && Object.isFrozen(TRIGGERS));
 });
 

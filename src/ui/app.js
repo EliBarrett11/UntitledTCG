@@ -1105,6 +1105,107 @@ export function startApp(params) {
       them.row[4] = L('cinderwasp-brood', 4, 'nc3d-wasp');
       them.hand = handOf('firebolt', 'grave-pact', 'stonewatch-bulwark', 'healers-salve').map((c, i) => ({ ...c, uid: `nc3d-their-${i}` }));
     }),
+    // Stage NC4 (docs/90, docs/92): the 24 new cards in hand (hands of 10, 10 and 4: the hand is laid out for 10); the eight creatures at a low Level and a
+    // high one; the Bastion Golem with neighbours; Torva after an Action; Rusk's Gold steal; Landslide; the two Locations.
+    'nc4-hand': nc3b(({ me, them, L }) => {
+      me.hand = handOf('copperkettle-merchant', 'cinderstone-druid', 'saltbrush-smuggler', 'runeforge-wizard', 'gloamsprite', 'vastwing', 'thunderhead', 'bastion-golem', 'steel-answer', 'living-stone');
+      me.row[2] = L('bastion-golem', 4, 'nc4-golem');
+      them.row[5] = L('gloamsprite', 4, 'nc4-sprite');
+    }),
+    'nc4-hand2': nc3b(({ me, them, L }) => {
+      me.hand = handOf('runeburst', 'war-chant', 'hexfire', 'a-good-bargain', 'forced-march', 'marching-song', 'landslide', 'scrying-pool', 'the-silver-market', 'the-stormspire');
+      me.row[2] = L('vastwing', 4, 'nc4-vast');
+      them.row[5] = L('thunderhead', 4, 'nc4-thunder');
+    }),
+    'nc4-hand3': nc3b(({ me, them, L }) => {
+      me.hand = handOf('merchants-ledger', 'granite-charm', 'duelists-rapier', 'smoke-pellet');
+      me.row[2] = L('copperkettle-merchant', 4, 'nc4-pip');
+      them.row[5] = L('saltbrush-smuggler', 4, 'nc4-rusk');
+    }),
+    'nc4-low': nc3b(({ me, them, L }) => {
+      me.row[0] = L('copperkettle-merchant', 1, 'nc4-pip');
+      me.row[1] = L('cinderstone-druid', 1, 'nc4-orra');
+      me.row[2] = L('saltbrush-smuggler', 1, 'nc4-rusk');
+      me.row[3] = L('runeforge-wizard', 1, 'nc4-torva');
+      me.row[4] = L('gloamsprite', 2, 'nc4-sprite');
+      me.row[6] = L('thunderhead', 2, 'nc4-thunder');
+      them.row[0] = L('vastwing', 2, 'nc4-vast');
+      them.row[2] = L('bastion-golem', 2, 'nc4-golem');
+      them.row[4] = L('saltbrush-smuggler', 3, 'nc4-rusk2');
+      them.row[5] = L('copperkettle-merchant', 3, 'nc4-pip2');
+    }),
+    'nc4-high': nc3b(({ me, them, L }) => {
+      me.row[0] = L('copperkettle-merchant', 5, 'nc4-pip');
+      me.row[1] = L('cinderstone-druid', 5, 'nc4-orra');
+      me.row[2] = L('saltbrush-smuggler', 5, 'nc4-rusk');
+      me.row[3] = L('runeforge-wizard', 5, 'nc4-torva');
+      me.row[4] = L('gloamsprite', 6, 'nc4-sprite');
+      me.row[6] = L('thunderhead', 6, 'nc4-thunder');
+      them.row[0] = L('vastwing', 6, 'nc4-vast');
+      them.row[2] = L('bastion-golem', 6, 'nc4-golem');
+      them.row[4] = L('cinderstone-druid', 6, 'nc4-orra2');
+      them.row[5] = L('runeforge-wizard', 6, 'nc4-torva2');
+    }),
+    'nc4-golem': nc3b(({ me, them, L }) => {
+      me.row[1] = L('stonewatch-bulwark', 4, 'nc4-hilde', { spent: false, summonedRound: s.round - 1 });
+      me.row[2] = L('bastion-golem', 5, 'nc4-golem', { spent: false, summonedRound: s.round - 1 });
+      me.row[4] = L('ironhide-brawler', 4, 'nc4-gorran', { spent: false, summonedRound: s.round - 1 });
+      me.row[6] = L('thornwood-scout', 4, 'nc4-ilyra');
+      them.row[2] = L('gloomfang-wolf', 3, 'nc4-wolf', { width: 1 });
+      them.row[5] = L('thunderhead', 4, 'nc4-thunder');
+    }),
+    // (Then you play War Chant's Adapt: Torva's runes, +1 Attack for good.)
+    'nc4-torva': () => {
+      R_SCENES['nc4-torva-setup']();
+      const wc = s.players[HUMAN].hand.find((c) => c.id === 'war-chant');
+      const a = legalActions(s, HUMAN).find((x) => x.type === 'action' && x.uid === wc?.uid && x.mode === 'adapt');
+      if (a) { apply(a); if (s.reactWindow) apply({ type: 'decline', who: s.reactWindow.reactor }); }
+    },
+    'nc4-torva-setup': nc3b(({ me, them, L }) => {
+      me.hand = handOf('war-chant', 'runeburst', 'steel-answer');
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+      me.row[3] = L('runeforge-wizard', 5, 'nc4-torva');
+      me.row[5] = L('ironhide-brawler', 4, 'nc4-gorran');
+      them.row[3] = L('stonewatch-bulwark', 4, 'nc4-hilde');
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    // (Then Rusk attacks: the enemy loses 1 Gold and you gain 1.)
+    'nc4-rusk': () => {
+      R_SCENES['nc4-rusk-setup']();
+      const a = legalActions(s, HUMAN).find((x) => x.type === 'attack' && x.from === 2 && x.target?.space === 2);
+      if (a) { apply(a); if (s.reactWindow) apply({ type: 'decline', who: s.reactWindow.reactor }); }
+    },
+    'nc4-rusk-setup': nc3b(({ me, them, L }) => {
+      me.row[2] = L('saltbrush-smuggler', 5, 'nc4-rusk', { spent: false, summonedRound: s.round - 1 });
+      me.row[5] = L('copperkettle-merchant', 4, 'nc4-pip');
+      them.row[2] = L('stonewatch-bulwark', 4, 'nc4-hilde');
+      them.gold = 3;
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    // (Then you play Landslide on the enemy's Location: both sides take their damage at once.)
+    'nc4-landslide': () => {
+      R_SCENES['nc4-landslide-setup']();
+      const ls = s.players[HUMAN].hand.find((c) => c.id === 'landslide');
+      const a = legalActions(s, HUMAN).find((x) => x.type === 'event' && x.uid === ls?.uid && x.target?.who === AI);
+      if (a) { apply(a); if (s.reactWindow) apply({ type: 'decline', who: s.reactWindow.reactor }); }
+    },
+    'nc4-landslide-setup': nc3b(({ me, them, L, loc }) => {
+      loc('the-stormspire', AI, 2, 'nc4-spire');
+      me.hand = handOf('landslide', 'oathsworn-recruit');
+      me.row[2] = L('ironhide-brawler', 4, 'nc4-gorran');
+      them.row[2] = L('thornwood-scout', 3, 'nc4-ilyra', { currentHealth: 2 });
+      them.row[3] = L('gloomfang-wolf', 3, 'nc4-wolf', { width: 1 });
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    'nc4-locations': nc3b(({ me, them, L, loc }) => {
+      loc('the-silver-market', HUMAN, 0, 'nc4-market');
+      loc('the-stormspire', AI, 5, 'nc4-spire');
+      me.row[1] = L('copperkettle-merchant', 4, 'nc4-pip', { held: cardAtRound('merchants-ledger', s.round, 'nc4-ledger') });
+      me.row[2] = L('saltbrush-smuggler', 4, 'nc4-rusk', { held: cardAtRound('duelists-rapier', s.round, 'nc4-rapier') });
+      me.row[3] = L('ironhide-brawler', 4, 'nc4-gorran');
+      them.row[5] = L('thunderhead', 4, 'nc4-thunder');
+      them.row[1] = L('cinderstone-druid', 4, 'nc4-orra', { held: cardAtRound('granite-charm', s.round, 'nc4-charm') });
+    }),
   });
 
   function apply(a) {
@@ -1516,6 +1617,8 @@ export function startApp(params) {
     const p = { cell: {}, creature: {}, choice: true };
     if (ch.kind === 'hone') return p;
     if (ch.kind === 'pickOwn') { for (const o of ch.options) p.creature[`${o.who}:${o.space}`] = `pk:${o.key}`; return p; }
+    // (Stage NC4, Forced March: each Spent creature it may make Active; Done stops.)
+    if (ch.kind === 'readySpent') { for (const o of ch.options) p.creature[`${o.who}:${o.space}`] = `pk:${o.key}`; return p; }
     // (Stage NC3-2: a token's empty space; the Hushwing Elder's Strat to stop is a panel.)
     if (ch.kind === 'token') { for (const o of ch.options) for (const lane of o.lanes ?? [o.lane]) p.cell[`${ch.who}:${lane}`] = `pk:${o.key}`; return p; }
     if (ch.kind === 'cancelStrat') return p;

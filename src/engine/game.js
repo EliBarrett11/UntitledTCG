@@ -149,7 +149,8 @@ export const readySpaces = (s, who) => creaturesOf(s, who).filter(({ card }) => 
 // A card's guards: its own, plus any a Held Item gives it ("Its holder has a Shield").
 const guardFor = (attackKind) => (attackKind === 'Martial' ? 'Shield' : 'Ward');
 // (Stage B3: Nessa's "loses Shield and Ward until Dusk" leaves it no guard; Sanctuary's "a Ward until Dusk" adds one.)
-export const guardsOf = (card) => (isVeiled(card) || card?.guardless ? [] : [card?.guard, card?.tempGuard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
+// (Stage NC4: a guard given for good (Living Stone), until the next Dusk (Orra), or by a Bastion Golem beside it.)
+export const guardsOf = (card) => (isVeiled(card) || card?.guardless ? [] : [card?.guard, card?.tempGuard, card?.permGuard, card?.nextDuskGuard?.guard, card?.auraGuard, ...heldOps(card).filter((o) => o.op === 'guard').map((o) => o.guard)].filter(Boolean));
 export const hasGuard = (card, kind) => guardsOf(card).includes(kind);
 // 12.1 Soaring (stage N): Shields can't guard against its attacks; Wards still can, if it's Arcane.
 // Stage NC3-4 (The Riven Spire, rule 10 of docs/87, reading 186): the kind of its attacks: "Attacks here are Arcane" (locKind,
@@ -592,9 +593,11 @@ export function marketPhase(s) {
 // (Stage NC3-2, Grimble, rule 2 of docs/80: "Your Items cost 1 less Gold (never below 1)": every Item its player buys, from the
 // Market or the hand; two such effects add up, still never below 1.)
 export const itemDiscount = (s, who) => (who ? creaturesOf(s, who).reduce((n, { card }) => n + (card.itemDiscount ?? 0), 0) : 0);
+// (Stage NC4, A Good Bargain's Favour: the next Item its player buys this Round costs 1 less, never below 1, as Grimble's.)
+export const nextItemOff = (s, who) => { const d = who ? s.players[who].nextItemDiscount : null; return d && d.round === s.round ? d.amount : 0; };
 export const priceOf = (s, item, from, who = null) => {
   const base = from === 'market' ? marketPhase(s)?.price ?? item.price : item.price;
-  const off = itemDiscount(s, who);
+  const off = itemDiscount(s, who) + nextItemOff(s, who);
   return off > 0 ? Math.max(1, base - off) : base;
 };
 export const itemTargets = (s, who, item) => spellTargets(s, who, item.kind === 'Held' ? (item.giveToEnemy ? 'enemyNoHeld' : 'ownNoHeld') : item.target ?? 'none', 'item');
@@ -758,6 +761,7 @@ const ACTIONS = {
     runEffect(s, { who, name: card.name, kind: 'react', target: t, pending: w.pending, spec: card.modes.react.target }, card.modes.react.ops);
     p.discard.push(card);
     s.reactWindow = null;
+    queueActionTriggers(s, who);
     drainTriggers(s);
     // (Stage BP1b, rule 3: a Foresee the React started is chosen at once; the attack it answered waits for that choice.)
     if (s.choices?.length) { s.choices[s.choices.length - 1].resume = w.pending; return; }
@@ -802,6 +806,7 @@ const ACTIONS = {
       s.market.soldOut = { by: who, armed: false };
     } else item = removeFromHand(p, uid);
     p.gold -= price;
+    delete p.nextItemDiscount;
     // 12.1 Tinker (stage N): each of the buyer's creatures with Tinker gets +1 Attack and +1 Health for good.
     for (const { card, space } of creaturesOf(s, who)) {
       if (!hasKeyword(card, 'tinker')) continue;
@@ -957,6 +962,8 @@ function resolvePending(s, pending) {
   // (Stage NC3-2: the Adapt itself carries Dispel's "does nothing", on the pending action.)
   if (pending.type === 'action' && pending.cancelled) pending.card.cancelled = true;
   RESOLVE[pending.type](s, pending);
+  // (Stage NC4, rule 1 of docs/90: "each time you play an Action", after the Adapt has resolved, cancelled or not.)
+  if (pending.type === 'action') queueActionTriggers(s, pending.who);
   // (Stage NC3-3, Shatter's React, rule 5 of docs/84: the attacker becomes Frozen once the attack has resolved.)
   if (pending.type === 'attack' && pending.freezeAfter && s.phase !== 'gameOver') {
     const a = s.players[pending.who].row[pending.from];
@@ -1199,6 +1206,16 @@ function pendingCancelled(s, { who, card, strat }) {
 }
 function resolveStratNow(s, x) {
   if (s.phase === 'gameOver') return;
+  resolveStratBody(s, x);
+  // (Stage NC4, rule 1 of docs/90, reading 191: a Strat counts once it has resolved (or done nothing), at its owner's turn.)
+  queueActionTriggers(s, x.owner);
+}
+// Stage NC4 (Torva, rule 1 of docs/90): "Each time you play an Action": every creature of that player with the trigger.
+function queueActionTriggers(s, who) {
+  if (s.phase === 'gameOver') return;
+  for (const { card, space } of creaturesOf(s, who)) if (triggersOfCard(card).some((t) => t.on === 'action')) queueTrigger(s, who, space, card, 'action');
+}
+function resolveStratBody(s, x) {
   if (x.cancelled) { const { cancelled, ...card } = x.card; s.players[x.owner].discard.push(card); pendingCancelled(s, { who: x.owner, strat: x }); return; }
   s.players[x.owner].discard.push(x.card);
   if (gone(s, x.target)) return fizzle(s, x.owner, `${NAME[x.owner]}'s Strat ${x.card.name}`, 'its target is gone');
@@ -1310,6 +1327,34 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
         emit(s, 'spellDispelled', { who: ctx.who, name: ctx.name, target: ctx.pending.type === 'strat' ? ctx.pending.strat.card.name : ctx.pending.card.name, strat: ctx.pending.type === 'strat' });
       }
       if (o.op === 'recoverExhaust') recoverExhaust(s, ctx.who, n, ctx.name);
+      // Stage NC4 (Rusk, rule 2 of docs/90, reading 192): the enemy loses up to N Gold, never below 0.
+      if (o.op === 'goldLoss') {
+        const foe = opponentOf(ctx.who);
+        const lost = Math.min(n, s.players[foe].gold);
+        s.players[foe].gold -= lost;
+        emit(s, 'goldLost', { who: foe, by: ctx.who, amount: lost, name: ctx.name });
+        log(s, `${ctx.name}: ${NAME[foe]} loses ${lost} Gold.`);
+      }
+      // Stage NC4 (A Good Bargain's Favour): the next Item bought this Round costs less.
+      if (o.op === 'nextItemDiscount') {
+        p.nextItemDiscount = { amount: (p.nextItemDiscount?.round === s.round ? p.nextItemDiscount.amount : 0) + n, round: s.round };
+        emit(s, 'itemDiscountSet', { who: ctx.who, amount: n, name: ctx.name });
+        log(s, `${ctx.name}: ${NAME[ctx.who]}'s next Item this Round costs ${n} less Gold.`);
+      }
+      // Stage NC4 (Landslide, rule 6 of docs/90, reading 197): both sides take their damage at once; the defeats resolve
+      // together after it, the enemy's first.
+      if (o.op === 'landslide' && ctx.target?.area) {
+        const foe = opponentOf(ctx.who);
+        const lanes = lanesHere(s, ctx.target.space);
+        const at = (side) => [...new Set(lanes.map((l) => occupantAt(s, side, l)?.space).filter((x) => x != null))];
+        const theirs = at(foe).map((space) => ({ who: foe, space, uid: s.players[foe].row[space].uid, dealt: damageCard(s, foe, space, o.enemy) }));
+        const mine = o.own ? at(ctx.who).map((space) => ({ who: ctx.who, space, uid: s.players[ctx.who].row[space].uid, dealt: damageCard(s, ctx.who, space, o.own) })) : [];
+        emit(s, 'landslide', { who: ctx.who, name: ctx.name, space: ctx.target.space, lanes, enemy: theirs, own: mine, ownSpared: !o.own });
+        if (theirs.length) emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: 'damage', amount: o.enemy, targets: theirs });
+        if (mine.length) emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: 'damage', amount: o.own, targets: mine });
+        log(s, `${ctx.name}: ${o.enemy} damage to each enemy creature there${o.own ? `, ${o.own} to each of ${NAME[ctx.who]}'s` : ''}.`);
+        for (const t of [...theirs, ...mine]) if (s.players[t.who].row[t.space]?.uid === t.uid && s.players[t.who].row[t.space].currentHealth <= 0) defeat(s, t.who, t.space, ctx.who);
+      }
       // Stage NC3-3: Shatter's React (the attacker becomes Frozen once the attack has resolved); Intercepted Letter.
       if (o.op === 'freezeAfter' && ctx.pending?.type === 'attack') { ctx.pending.freezeAfter = ctx.name; emit(s, 'freezeAfterSet', { who: ctx.who, name: ctx.name, attacker: { who: ctx.pending.who, space: ctx.pending.from } }); }
       // Stage NC3-4 (Victors' Feast, rule 9 of docs/87, reading 185): a draw waiting for the next Dusk, after dominance.
@@ -1382,6 +1427,8 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
       continue;
     }
     const targets = effectTargets(s, ctx, o);
+    // (Stage NC4, the Gloamsprite Monarch: "the target and each enemy creature beside it".)
+    if (o.beside && targets.length) { const t = targets[0]; for (const x of besideOf(s, t.who, t.space, s.players[t.who].row[t.space])) targets.push({ who: t.who, space: x.space }); }
     const src = ctx.src && s.players[ctx.src.who].row[ctx.src.space]?.uid === ctx.src.uid ? { ...ctx.src, card: s.players[ctx.src.who].row[ctx.src.space] } : null;
     if (o.op === 'damage') {
       const hits = targets.map((t) => ({ ...t, dealt: damageCard(s, t.who, t.space, n) }));
@@ -1452,7 +1499,7 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
         case 'spend': c.spent = true; break;
         case 'returnHand': returnToHand(s, t.who, t.space); break;
         // Stage NC3-2 (Dispel, rule 7 of docs/80): it loses its abilities, until the next Dusk or for good.
-        case 'silence': silence(c, o.until); emit(s, 'silenced', { who: t.who, space: t.space, uid: c.uid, name: c.name, until: o.until, by: ctx.name }); log(s, `${c.name} loses its abilities ${o.until === 'ever' ? 'for good' : 'until the next Dusk'}.`); break;
+        case 'silence': silence(c, o.until === 'thisDusk' ? 'dusk' : o.until); emit(s, 'silenced', { who: t.who, space: t.space, uid: c.uid, name: c.name, until: o.until, by: ctx.name }); log(s, `${c.name} loses its abilities ${o.until === 'ever' ? 'for good' : o.until === 'thisDusk' ? 'until Dusk' : 'until the next Dusk'}.`); break;
         // Stage NC3-4 (Grave Pact, Updraft, Viper's Kiss): keywords and stats together, until Dusk or for good. A granted
         // Undying is fresh (rule 3 of docs/87, reading 179).
         case 'grant': {
@@ -1468,8 +1515,22 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
           const h = o.health ?? 0;
           c.health += h; c.currentHealth += h;
           if (dusk) { c.tempAttack += a; c.tempHealth += h; }
+          // (Stage NC4: a guard, until Dusk, for good (Living Stone), or until the next Dusk (Orra, rule 7 of docs/90, reading
+          // 196: given at Dusk, it lasts through the coming Round); Orra's +1 Health for good beside it.)
+          if (o.guard) {
+            if (dusk) c.tempGuard = o.guard;
+            else if (o.until === 'nextDusk') c.nextDuskGuard = { guard: o.guard, untilRound: s.phase === 'dusk' ? s.round + 1 : s.round };
+            else c.permGuard = o.guard;
+          }
+          if (o.healthGood) { c.health += o.healthGood; c.currentHealth += o.healthGood; }
           break;
         }
+        // Stage NC4 (Runeburst's Adapt, rule 5 of docs/90, reading 195): its attacks are Arcane for good; a Held Item that sets
+        // the attack kind wins while it's held.
+        case 'arcaneKind':
+          c.permKind = 'Arcane';
+          if (!heldOps(c).some((x) => x.op === 'attackKind')) c.attackKind = 'Arcane';
+          break;
         // Stage NC3-4 (Last Rites, rule 8 of docs/87, reading 184): a trigger of its own, for good ("loses its abilities"
         // removes it).
         case 'gainTrigger': c.triggers = [...triggersOfCard(c), structuredClone(o.trigger)]; break;
@@ -1479,8 +1540,12 @@ export function runEffect(s, ctx, ops, { resume = false } = {}) {
     }
     // (Stage B2: a creature The Weeping Mere kept from healing isn't reported as healed; its healBlocked event says so.)
     if (o.op === 'destroy') continue;
+    // (Stage NC4, Hexfire's Strat: Health lost for good can defeat a creature, after the effect is reported.)
+    const fallen = o.op === 'grant' && (o.health ?? 0) < 0 ? targets.filter((t) => s.players[t.who].row[t.space]?.currentHealth <= 0) : [];
     const shown = o.op === 'heal' || o.op === 'fullHeal' ? targets.filter((t) => !blockedNow.has(`${t.who}:${t.space}`)) : targets;
-    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.op === 'grant' ? { keywords: Object.keys(o.keywords ?? {}), attack: o.attack ?? 0, health: o.health ?? 0, until: o.until } : {}), ...(o.guard ? { guard: o.guard } : {}), ...(o.op === 'stats' ? { attack: o.attack ?? 0, health: o.health ?? 0 } : {}) });
+    emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: o.op === 'tempAttack' && ctx.forGood ? 'attack' : o.op, amount: n, targets: shown, ...(o.keyword ? { keyword: o.keyword } : {}), ...(o.op === 'grant' ? { keywords: Object.keys(o.keywords ?? {}), attack: o.attack ?? 0, health: o.health ?? 0, until: o.until } : {}), ...(o.guard ? { guard: o.guard } : {}), ...(o.op === 'stats' ? { attack: o.attack ?? 0, health: o.health ?? 0 } : {}), ...(o.op === 'grant' && o.until !== 'dusk' && o.until !== 'good' ? { untilNext: true } : {}), ...(o.healthGood ? { healthGood: o.healthGood } : {}), ...(o.beside ? { beside: true } : {}) });
+    for (const t of fallen) if (s.players[t.who].row[t.space]?.currentHealth <= 0) defeat(s, t.who, t.space, ctx.who);
+    if (o.op === 'grant' && o.guard) syncBonuses(s);
   }
 }
 // An On Attack's condition (stage N): its target is Spent; it attacks the enemy Warlord.
@@ -1576,6 +1641,20 @@ function effectTargets(s, ctx, o) {
       const skip = new Set((ctx.chosen ?? []).map((x) => x.uid));
       return lanesHere(s, t.space).filter((l) => s.players[foe].row[l] && !skip.has(s.players[foe].row[l].uid)).map((l) => ({ who: foe, space: l }));
     }
+    // Stage NC4 (docs/90): Pip's (a creature of yours holding an Item: the first from the left, reading 193), Orra's (another
+    // creature of yours in its Location: the first from the left with no Shield, else the first, reading 194; or each), and
+    // the Gloamsprite's (the creature it attacks).
+    case 'ownHolding': { const o2 = creaturesOf(s, ctx.who).find(({ card }) => card.held); return o2 ? [{ who: ctx.who, space: o2.space }] : []; }
+    case 'eachOwnHolding': return creaturesOf(s, ctx.who).filter(({ card }) => card.held).map(({ space }) => ({ who: ctx.who, space }));
+    case 'otherOwnHere': case 'eachOwnOtherHere': {
+      if (!ctx.src || locationKey(s, ctx.src.space) === 'wilds') return [];
+      const key = locationKey(s, ctx.src.space);
+      const list = creaturesOf(s, ctx.who).filter(({ card, space }) => card.uid !== ctx.src.uid && locationKey(s, space) === key);
+      if ((o.to ?? 'chosen') === 'eachOwnOtherHere') return list.map(({ space }) => ({ who: ctx.who, space }));
+      const pick = list.find(({ card }) => !hasGuard(card, 'Shield')) ?? list[0];
+      return pick ? [{ who: ctx.who, space: pick.space }] : [];
+    }
+    case 'attackTarget': { const t = ctx.target; return t && !t.none && !t.warlord && !t.area && s.players[t.who].row[t.space]?.uid === t.uid ? [{ who: t.who, space: t.space }] : []; }
     case 'picked': { const t = ctx.picked; return t && s.players[t.who].row[t.space]?.uid === t.uid ? [{ who: t.who, space: t.space }] : []; }
     case 'attacker': {
       const pd = ctx.pending;
@@ -1591,7 +1670,7 @@ function effectTargets(s, ctx, o) {
 
 // --- Stage NC3-1: moving, pushing, pulling and Hone (docs/77, rulebook 12) -----------------------------------------
 
-const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat', 'takeItem', 'enemyRelease']);
+const CHOICE_OPS = new Set(['move', 'moveOwn', 'push', 'pull', 'hone', 'createToken', 'cancelStrat', 'takeItem', 'enemyRelease', 'readySpent']);
 // Where a creature stands now (it may have moved): its space on its side, or null.
 export const spaceOfUid = (s, who, uid) => { const i = s.players[who].row.findIndex((c) => c?.uid === uid); return i < 0 ? null : i; };
 // "Enemy creatures across from it can't move" (the Strangleroot): the creature rooting this one, or null.
@@ -1697,6 +1776,12 @@ function nextStep(s, ctx, o, st) {
       const options = s.players[foe].hand.filter((c) => !c.reward).map((c) => ({ key: `rel:${c.uid}`, uid: c.uid, ...(o.youChoose ? { card: structuredClone(c) } : {}) }));
       return options.length ? { who: o.youChoose ? ctx.who : foe, kind: o.youChoose ? 'hexChoose' : 'enemyRelease', optional: false, options } : null;
     }
+    // Stage NC4 (Forced March): up to N of your Spent creatures, one at a time; you may stop.
+    case 'readySpent': {
+      if (st.n >= (o.count ?? 1)) return null;
+      const options = creaturesOf(s, ctx.who).filter(({ card }) => card.spent && !st.done.includes(card.uid)).map(({ card, space }) => ({ key: `ready:${space}`, who: ctx.who, uid: card.uid, space }));
+      return options.length ? { who: ctx.who, kind: 'readySpent', optional: true, options } : null;
+    }
     case 'pickOwn': {
       if (st.n >= 1) return null;
       const options = creaturesOf(s, ctx.who).map(({ card, space }) => ({ key: `${ctx.who}:${space}`, who: ctx.who, uid: card.uid, space }));
@@ -1737,6 +1822,20 @@ function applyPick(s, c, opt) {
       ctx.picked = { who: opt.who, space: spaceOfUid(s, opt.who, opt.uid), uid: opt.uid };
       st.n = 1;
       break;
+    case 'readySpent': {
+      st.n += 1; st.done.push(opt.uid);
+      const space = spaceOfUid(s, opt.who, opt.uid);
+      const c = space == null ? null : s.players[opt.who].row[space];
+      if (!c) break;
+      c.spent = false;
+      if (c.frozen) { delete c.frozen; emit(s, 'thaw', { who: opt.who, space, uid: c.uid, by: 'effect' }); }
+      if (o.attack) { const d = Math.max(o.attack, -c.attack); c.attack += d; c.tempAttack += d; }
+      emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: 'activate', amount: 0, targets: [{ who: opt.who, space }] });
+      if (o.attack) emit(s, 'effect', { who: ctx.who, name: ctx.name, kind: ctx.kind, op: 'tempAttack', amount: o.attack, targets: [{ who: opt.who, space }] });
+      log(s, `${ctx.name}: ${c.name} is made Active${o.attack ? ` and gets +${o.attack} Attack until Dusk` : ''}.`);
+      syncFrenzy(s, opt.who, space);
+      break;
+    }
     case 'takeItem': {
       st.n = 1;
       const t = ctx.target;
@@ -1779,6 +1878,7 @@ function applyPick(s, c, opt) {
       // (Rule 6 of docs/80: discarded unresolved, with no React window.)
       s.strats = s.strats.filter((y) => y !== x);
       s.players[x.owner].discard.push(x.card);
+      queueActionTriggers(s, x.owner);
       emit(s, 'stratCancelled', { who: x.owner, uid: x.uid, name: x.card.name, by: ctx.name, byWho: ctx.who });
       log(s, `${ctx.name}: ${NAME[x.owner]}'s Strat ${x.card.name} does nothing.`);
       break;
@@ -1941,7 +2041,7 @@ function removeToken(s, who, space, why) {
 // Rule 7 of docs/80: "loses its abilities": its keywords, triggers and passive text (a form's standing lines and "Prime:"
 // abilities), and what it had gained, until the next Dusk (kept to come back then) or for good. Its stats, Held Item and
 // guard stay; abilities it gains later work.
-const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial'];
+const ABILITY_KEYS = ['keywords', 'primeKeywords', 'trigger', 'triggers', 'chooseBoth', 'inspireHealth', 'drainWarlord', 'drainRenown', 'forGood', 'summonDamage', 'summonDraw', 'alsoDamage', 'recallCount', 'besideToo', 'protectWarlord', 'mightDouble', 'rootsAcross', 'itemDiscount', 'exhaustAttack', 'hushBeside', 'lastBattle', 'permKw', 'releaseAttack', 'releaseDraw', 'feedOnDefeat', 'thrallOnDefeat', 'territorial', 'besideAura'];
 const EMPTY_ABILITIES = { keywords: {}, primeKeywords: [], trigger: null, triggers: [], chooseBoth: false };
 function silence(c, until) {
   if (c.silenced?.until === 'ever') return;
@@ -2024,6 +2124,8 @@ function toPool(s, item) {
 }
 // A creature's attack kind without a Held Item's (the Hoarfrost Wand's), when it loses the Item.
 function restoreAttackKind(c) {
+  // (Stage NC4: Runeburst's Arcane for good comes back once the Item's kind is gone.)
+  if (c.permKind) { c.attackKind = c.permKind; return; }
   try { c.attackKind = c.token ? cardDef(c.id).attackKind : c.campaignCreature ? c.attackKind : cardDef(c.id).attackKind; } catch { /* a test fixture */ }
 }
 // Stage NC3-3 (the Ravener, rule 3 of docs/84, reading 166): whenever another creature in its Location is defeated, on either
@@ -2297,7 +2399,9 @@ export function wantedBonus(s, space, card, who = null) {
   const l = locationAt(s, space);
   const ops = [...(l?.legendaryUid && l.legendaryUid === card?.uid ? [] : passiveOps(l)), ...heldOps(card)];
   // (Stage NC3-2: Heirloom Blade's "In the Last Battle, +3 Attack instead".)
-  const sum = (kind) => ops.filter((o) => o.op === kind).reduce((n, o) => n + (s.lastBattle && o.lastBattle ? o.lastBattle : o.amount), 0);
+  const sum = (kind) => ops.filter((o) => o.op === kind).reduce((n, o) => n + (s.lastBattle && o.lastBattle ? o.lastBattle : o.amount), 0)
+    // (Stage NC4, The Silver Market: "Creatures here holding an Item get +1 Attack".)
+    + (kind === 'attack' && card?.held ? ops.filter((o) => o.op === 'holdingAttack').reduce((n, o) => n + o.amount, 0) : 0);
   const ins = who ? inspiredBy(s, who, space, card) : { attack: 0, health: 0 };
   // (Stage NC3-2, Ketta: +1 Attack for each of your Exhausted points, counted now (rule 3 of docs/80); in the Last Battle, +2.)
   const own = who && card ? (card.exhaustAttack ? s.players[who].exhaust.length : 0) + (s.lastBattle ? card.lastBattle?.attack ?? 0 : 0) : 0;
@@ -2316,8 +2420,46 @@ export function inspiredBy(s, who, space, card) {
   }
   return { attack, health };
 }
+// Stage NC4 (the Bastion Golem, rule 4 of docs/90, reading 195): what a creature gets from its player's Golems beside it, as
+// Inspire counts "beside": +Health and (from the Golem on) Shield, while the Golem is on the field.
+export function auraOf(s, who, space, card) {
+  let health = 0;
+  let guard = null;
+  for (const o of besideOf(s, who, space, card)) {
+    const a = o.card.besideAura;
+    if (!a) continue;
+    health += a.health ?? 0;
+    if (a.guard) guard = a.guard;
+  }
+  return { health, guard };
+}
 export function syncBonuses(s) {
+  syncBonusesOnce(s);
+  // (Reading 195: a creature whose Health falls to 0 as an aura leaves it is defeated, by its own player's effect.)
+  for (let i = 0; i < 8; i++) {
+    const down = allCreatures(s).filter(({ card }) => card.auraDown);
+    if (!down.length || s.phase === 'gameOver') break;
+    for (const { who, space, card } of down) {
+      delete card.auraDown;
+      if (s.players[who].row[space] !== card || card.currentHealth > 0) continue;
+      emit(s, 'auraLost', { who, space, uid: card.uid, name: card.name });
+      log(s, `${card.name} loses the Health a Bastion Golem gave it.`);
+      defeat(s, who, space, who);
+    }
+    syncBonusesOnce(s);
+  }
+}
+function syncBonusesOnce(s) {
   for (const { card, space, who } of allCreatures(s)) {
+    // (Stage NC4: the Bastion Golem's aura: its Health comes and goes with it, a loss taken from the creature's Health left.)
+    const aura = auraOf(s, who, space, card);
+    const ad = aura.health - (card.auraHealth ?? 0);
+    if (ad) {
+      card.health += ad; card.currentHealth += ad;
+      if (aura.health) card.auraHealth = aura.health; else delete card.auraHealth;
+      if (ad < 0 && card.currentHealth <= 0) card.auraDown = true;
+    }
+    if (aura.guard) card.auraGuard = aura.guard; else delete card.auraGuard;
     const kw = Object.fromEntries(passiveOps(locationAt(s, space)?.legendaryUid === card.uid ? null : locationAt(s, space)).filter((o) => o.op === 'keyword').map((o) => [o.keyword, o.amount ?? true]));
     if (Object.keys(kw).length) card.locKw = kw; else delete card.locKw;
     // (Stage NC3-2, rule 4 of docs/80: "In the Last Battle, it has Cleave": while the Last Battle is on.)
@@ -2468,6 +2610,11 @@ function dawn(s, round) {
         syncFrenzy(s, who, space);
         emit(s, 'heartwoodGrows', { who, space, uid: card.uid, name: card.name, item: card.held.name, attack: g.attack ?? 0, health: g.health ?? 0 });
         log(s, `${card.held.name}: ${card.name} gets +${g.attack ?? 0} Attack and +${g.health ?? 0} Health for good.`);
+      }
+      // Stage NC4 (Merchant's Ledger): "At Dawn: You gain 1 Gold", its holder's player, at the healing step.
+      for (const g of heldOps(card).filter((o) => o.op === 'dawnGold')) {
+        emit(s, 'ledgerGold', { who, space, uid: card.uid, item: card.held.name, amount: g.amount });
+        gainGold(s, who, g.amount, card.held.name);
       }
     }
   }
@@ -2689,6 +2836,8 @@ function duskAfterArrivals(s) {
     // (Stage B3: a guard lost or gained until Dusk.)
     delete card.guardless;
     delete card.tempGuard;
+    // (Stage NC4, Orra: "until the next Dusk" ends at the Dusk it names.)
+    if (card.nextDuskGuard && card.nextDuskGuard.untilRound <= s.round) delete card.nextDuskGuard;
   }
   // (Stage NC3-1: Raise the Banners lasts this Dusk; a Renown cut not used this Dusk is lost.)
   for (const who of PLAYERS) { delete s.players[who].banners; delete s.players[who].renownCut; delete s.players[who].renownCutBy; }

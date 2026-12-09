@@ -608,7 +608,8 @@ export function renderCard(c, opts = {}) {
     const line = miniLine(c);
     // (Stage N: a long line, a choose-one On Summon or a long "Prime:" line, is set smaller to fit its box.)
     const len = line.replace(/<[^>]+>/g, '').length;
-    const mpx = !creature ? null : len > 100 ? 13 : len > 70 ? 15 : len > 46 ? 17 : null;
+    // (Stage NC4: a long Event line, Landslide's, War Drums' and Stampede's, over 100 letters, is set a little smaller.)
+    const mpx = !creature ? (len > 100 ? 20 : null) : len > 100 ? 13 : len > 70 ? 15 : len > 46 ? 17 : null;
     const kw = /cv-kw/.test(line) && len > 22 ? `;--kwpx:${Math.max(11, Math.floor(16 * 22 / len))}px` : '';
     if (line) h += `<div class="cv-rules cv-rules-mini${aff ? ' with-aff' : ''}" style="top:${panel + (aff ? 74 : 66)}px;bottom:${creature ? (aff ? 56 : 66) : 22}px${mpx ? `;font-size:${mpx}px` : ''}${kw}">${line}</div>`;
   } else {

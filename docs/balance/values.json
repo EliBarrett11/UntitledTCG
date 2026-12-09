@@ -142,7 +142,15 @@
     "gainTrigger": "the trigger's value, as if it were printed",
     "feastDraw": 3,
     "arcaneAttacks": 2,
-    "dawnGrow": "its Attack and Health, x the Dawn trigger (1.5)"
+    "dawnGrow": "its Attack and Health, x the Dawn trigger (1.5)",
+    "goldLoss": 1.5,
+    "nextItemDiscount": 1.5,
+    "arcaneKind": 2,
+    "silenceBeside": 1,
+    "readySpent": "each creature made Active at the activate rate (1.5), its +Attack until Dusk at tempAttack",
+    "landslide": "its damage at the Location rate; damage to your own creatures counts as a minus at its size",
+    "dawnGold": "its Gold x the Dawn trigger (1.5)",
+    "holdingAttack": 1
   },
   "scopes": {
     "about": "How many creatures an effect reaches, as a multiplier on its per-target value. 'location' is docs/58's 'about 1.5 targets on average'. Damage to each enemy in a Location has its own rate (effects.damage.location), so it isn't multiplied again.",
@@ -167,7 +175,8 @@
     "chooseOneBonus": 0.5,
     "release": 1.5,
     "feed": 0.75,
-    "thrall": 0.75
+    "thrall": 0.75,
+    "action": 1
   },
   "conditions": {
     "prime": 0.5,
@@ -231,10 +240,12 @@
     "about": "Stage NC3-1 (docs/77 section 3): a form's standing lines. Warlord protection 2 within 1 lane, 3 within 2; its Might counted double 2; enemies across from it can't move 0.5.",
     "itemDiscount": 1.5,
     "exhaustAttack": 1,
-    "hushBeside": 1.5
+    "hushBeside": 1.5,
+    "aura": 2
   },
   "nc3Prices": "Stage NC3-1 (docs/77 section 3, needs Elliott's approval): Nimble 1; moving your own creature 1 (each, for 'up to N'); pushing or pulling an enemy creature 1.5 (each); Hone 1.5 per Level per card; counts as summoned at its Prime 2; Might doubled 2 per creature; ties going to you 1; Renown cut 1 per point; Sarrow's bonus against a target alone is an attackBonus (0.5 a point, x 1.25 On Attack).",
   "nc3Prices2": "Stage NC3-2 (docs/80 section 3, needs Elliott's approval): a 1/1 token 2 (its stats), one removed at Dusk half ('each empty space beside it' counts 2 tokens); your Items 1 less Gold 1.5; +1 Attack for each Exhausted point 1; an effect only in the Last Battle x 0.5 (conditions.lastBattle); protecting the creatures beside it from enemy spells 1.5; cancelling a pending Strat on summon 1.5; 'loses its abilities' 2 until Dusk, 4 for good (per creature, scoped); Close Ranks' React 1.5, its Adapt 2, its Strat 6; the Adapt or Strat being played does nothing 3 (as the attack's cancel); removing a Location 2.5; a Location +1 Round 1.25; recovering an Exhausted point 1.",
   "nc3Prices3": "Stage NC3-3 (docs/84 section 3, needs Elliott's approval): an 'each time you Release' line x 1.5 (triggers.release: Ysra's +1 Attack a card counts 1 Attack, her first-Release draw 1 card); 'whenever another creature in its Location is defeated' x 0.75 (triggers.feed, on the stats it gains); defeating a Frozen creature 4, and each Frozen creature in a Location 4 (effects.destroy, not scaled); Shatter's React freezes the attacker after the attack, priced as a freeze (effects.freeze, 1.5); taking an enemy's Item 3; looking at the enemy's hand 1; the Cursed Crown's Renown at half its value (effects.defeatRenown 0.75 a point: 1.5 x 0.5), and its -2 Attack, given to an enemy creature, counts at its size; Tamber's +1/+1 counts as Attack and Health; the Grappling Hook's pull is a pull (1.5) On Attack (x 1.25); 'dominated it: draw 1 at Dawn' 2 per Round x 0.5 (effects.dominatedDraw, per Round, not per creature).",
-  "nc3Prices4": "Stage NC3-4 (docs/87 section 3, needs Elliott's approval): an 'alone in its Location' condition x 0.5 (conditions.alone: the Tor Giant's Territorial, a Dusk line x 1.5 on the stats it gains); the enemy Releasing a card of their choice 2 (effects.enemyRelease), choosing it yourself +1 (effects.enemyReleaseChoose); a trigger given for good at its own value (Last Rites); 'at the next Dusk, draw 1 for each Location you dominate' 3 (effects.feastDraw); 'attacks here are Arcane' 2 per creature per Round, at a Location's x 0.5 (effects.arcaneAttacks); a keyword until Dusk at half its value (conditions.untilDusk: Undying 1, Soaring 0.5, Venom 0.75); 'once each Round' on Vesna's line: no discount. docs/87 doesn't price two lines, read as existing ones: Vesna's 'whenever another creature of yours is defeated, create a Thrall' as an On Defeat (triggers.thrall 0.75) on the Thrall's stats and keywords (a 1/1 token 2, as createToken); the Heartwood Seed's 'At Dawn: +1/+1 for good' as an On Dawn (x 1.5) on the stats."
+  "nc3Prices4": "Stage NC3-4 (docs/87 section 3, needs Elliott's approval): an 'alone in its Location' condition x 0.5 (conditions.alone: the Tor Giant's Territorial, a Dusk line x 1.5 on the stats it gains); the enemy Releasing a card of their choice 2 (effects.enemyRelease), choosing it yourself +1 (effects.enemyReleaseChoose); a trigger given for good at its own value (Last Rites); 'at the next Dusk, draw 1 for each Location you dominate' 3 (effects.feastDraw); 'attacks here are Arcane' 2 per creature per Round, at a Location's x 0.5 (effects.arcaneAttacks); a keyword until Dusk at half its value (conditions.untilDusk: Undying 1, Soaring 0.5, Venom 0.75); 'once each Round' on Vesna's line: no discount. docs/87 doesn't price two lines, read as existing ones: Vesna's 'whenever another creature of yours is defeated, create a Thrall' as an On Defeat (triggers.thrall 0.75) on the Thrall's stats and keywords (a 1/1 token 2, as createToken); the Heartwood Seed's 'At Dawn: +1/+1 for good' as an On Dawn (x 1.5) on the stats.",
+  "nc4Prices": "Stage NC4 (docs/90 section 4, needs Elliott's approval): 'each time you play an Action' a trigger x 1 (triggers.action); the enemy losing Gold 1.5 a Gold (effects.goldLoss); an aura on your creatures beside it x 2 (standing.aura, on its Health and guard); a creature's attacks Arcane for good 2 (effects.arcaneKind); damage to your own creatures a minus at its size (Landslide). docs/90 doesn't price these, read as existing ones: Orra's Shield 'until the next Dusk' as until Dusk (half); the next Item 1 less Gold 1.5 (a Gold); Forced March's Ready as activate (1.5 each, up to 2); the Ledger's Dawn Gold as Gold x the Dawn trigger; The Silver Market's +1 Attack for holders as +1 Attack per creature; the Gloamsprite Monarch's 'and each enemy creature beside it' as one more creature (effects.silenceBeside 1); 'holding an Item' and 'in its Location' targets at the single and Location scopes."
 }

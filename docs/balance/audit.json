@@ -18206,6 +18206,1998 @@
     "shield"
    ],
    "triggers": []
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-peddler",
+   "name": "Copperkettle Peddler",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.25,
+   "budget": 4,
+   "diff": 0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "On dawn",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-peddler",
+   "name": "Copperkettle Peddler",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.25,
+   "budget": 4,
+   "diff": 0.25,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "On dawn",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-merchant",
+   "name": "Copperkettle Merchant",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "value": 6.75,
+   "budget": 6,
+   "diff": 0.75,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "On dawn",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-merchant",
+   "name": "Copperkettle Merchant",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "value": 10.75,
+   "budget": 10,
+   "diff": 0.75,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "On dawn",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-guildmaster",
+   "name": "Copperkettle Guildmaster",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 3,
+   "attack": 1,
+   "health": 3,
+   "value": 8.5,
+   "budget": 8,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 6,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "On dawn",
+     4.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "copperkettle-merchant",
+   "form": "copperkettle-guildmaster",
+   "name": "Copperkettle Guildmaster",
+   "firstName": "Pip",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 3,
+   "value": 9.5,
+   "budget": 10,
+   "diff": -0.5,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "On dawn",
+     4.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-tender",
+   "name": "Cinderstone Tender",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 3.75,
+   "budget": 4,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-tender",
+   "name": "Cinderstone Tender",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 3.75,
+   "budget": 4,
+   "diff": -0.25,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     0.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-druid",
+   "name": "Cinderstone Druid",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "value": 6.25,
+   "budget": 6,
+   "diff": 0.25,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-druid",
+   "name": "Cinderstone Druid",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "value": 8.25,
+   "budget": 8,
+   "diff": 0.25,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     2.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-shaper",
+   "name": "Cinderstone Shaper",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 3,
+   "health": 5,
+   "value": 12.38,
+   "budget": 12,
+   "diff": 0.38,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     3.38
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "cinderstone-druid",
+   "form": "cinderstone-shaper",
+   "name": "Cinderstone Shaper",
+   "firstName": "Orra",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 4,
+   "value": 10.38,
+   "budget": 10,
+   "diff": 0.38,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "On dusk",
+     3.38
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": [
+    "dusk"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-cutpurse",
+   "name": "Saltbrush Cutpurse",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.13,
+   "budget": 4,
+   "diff": 0.13,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On triumph",
+     1.13
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "triumph"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-cutpurse",
+   "name": "Saltbrush Cutpurse",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 1,
+   "value": 4.13,
+   "budget": 4,
+   "diff": 0.13,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     2
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On triumph",
+     1.13
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "triumph"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-smuggler",
+   "name": "Saltbrush Smuggler",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "value": 5.88,
+   "budget": 6,
+   "diff": -0.12,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On attack",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-smuggler",
+   "name": "Saltbrush Smuggler",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "value": 9.88,
+   "budget": 10,
+   "diff": -0.12,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On attack",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-shadow",
+   "name": "Saltbrush Shadow",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 2,
+   "value": 9.75,
+   "budget": 10,
+   "diff": -0.25,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "nimble"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "saltbrush-smuggler",
+   "form": "saltbrush-shadow",
+   "name": "Saltbrush Shadow",
+   "firstName": "Rusk",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 3,
+   "health": 3,
+   "value": 11.75,
+   "budget": 12,
+   "diff": -0.25,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "nimble",
+     1
+    ],
+    [
+     "On attack",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "nimble"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-apprentice",
+   "name": "Runeforge Apprentice",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 1,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-apprentice",
+   "name": "Runeforge Apprentice",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 2,
+   "round": 2,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 2,
+   "value": 4.5,
+   "budget": 4,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     3
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     0.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-wizard",
+   "name": "Runeforge Wizard",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 3,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 3,
+   "value": 6,
+   "budget": 6,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-wizard",
+   "name": "Runeforge Wizard",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 4,
+   "round": 4,
+   "stage": "rising",
+   "cost": 3,
+   "attack": 2,
+   "health": 4,
+   "value": 8,
+   "budget": 8,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-runelord",
+   "name": "Runeforge Runelord",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 5,
+   "round": 5,
+   "stage": "prime",
+   "cost": 4,
+   "attack": 4,
+   "health": 6,
+   "value": 12.25,
+   "budget": 12,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     10
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     1.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Character",
+   "id": "runeforge-wizard",
+   "form": "runeforge-runelord",
+   "name": "Runeforge Runelord",
+   "firstName": "Torva",
+   "series": "Light",
+   "level": 6,
+   "round": 6,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 3,
+   "health": 5,
+   "value": 10.25,
+   "budget": 10,
+   "diff": 0.25,
+   "fits": 4,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "ward",
+     1
+    ],
+    [
+     "On action",
+     1.25
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "ward"
+   ],
+   "triggers": [
+    "action"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite-wisp",
+   "name": "Gloamsprite Wisp",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 2,
+   "value": 7.5,
+   "budget": 7,
+   "diff": 0.5,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On attack",
+     2.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite-wisp",
+   "name": "Gloamsprite Wisp",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 3,
+   "value": 9.5,
+   "budget": 9,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "On attack",
+     2.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite",
+   "name": "Gloamsprite",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "value": 9.5,
+   "budget": 9,
+   "diff": 0.5,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On attack",
+     2.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "soaring"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite",
+   "name": "Gloamsprite",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 4,
+   "value": 13.5,
+   "budget": 13,
+   "diff": 0.5,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     9
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On attack",
+     2.5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "soaring"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite-monarch",
+   "name": "Gloamsprite Monarch",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 3,
+   "health": 3,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On attack",
+     5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "soaring"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "gloamsprite",
+   "form": "gloamsprite-monarch",
+   "name": "Gloamsprite Monarch",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 4,
+   "health": 4,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "veiled",
+     1
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On attack",
+     5
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "veiled",
+    "soaring"
+   ],
+   "triggers": [
+    "attack"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing-calf",
+   "name": "Vastwing Calf",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 3,
+   "health": 3,
+   "value": 7,
+   "budget": 7,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "soaring",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing-calf",
+   "name": "Vastwing Calf",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 4,
+   "health": 4,
+   "value": 9,
+   "budget": 9,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 1,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "soaring",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing",
+   "name": "Vastwing",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 4,
+   "value": 9,
+   "budget": 9,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "regrow",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring",
+    "regrow"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing",
+   "name": "Vastwing",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 6,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     11
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "regrow",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring",
+    "regrow"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing-elder",
+   "name": "Vastwing Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     9
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "regrow",
+     2
+    ],
+    [
+     "overrun",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring",
+    "regrow",
+    "overrun"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "vastwing",
+   "form": "vastwing-elder",
+   "name": "Vastwing Elder",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 5,
+   "health": 6,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 3,
+   "parts": [
+    [
+     "stats",
+     11
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "regrow",
+     2
+    ],
+    [
+     "overrun",
+     1
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring",
+    "regrow",
+    "overrun"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead-gust",
+   "name": "Thunderhead Gust",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 2,
+   "health": 2,
+   "value": 6.88,
+   "budget": 7,
+   "diff": -0.12,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead-gust",
+   "name": "Thunderhead Gust",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 3,
+   "value": 8.88,
+   "budget": 9,
+   "diff": -0.12,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     1.88
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead",
+   "name": "Thunderhead",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "value": 9.75,
+   "budget": 9,
+   "diff": 0.75,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     5
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead",
+   "name": "Thunderhead",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 5,
+   "health": 4,
+   "value": 13.75,
+   "budget": 13,
+   "diff": 0.75,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     9
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     3.75
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead-tempest",
+   "name": "Thunderhead Tempest",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 4,
+   "health": 3,
+   "value": 13.63,
+   "budget": 13,
+   "diff": 0.63,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     7
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     5.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "thunderhead",
+   "form": "thunderhead-tempest",
+   "name": "Thunderhead Tempest",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 5,
+   "health": 4,
+   "value": 15.63,
+   "budget": 15,
+   "diff": 0.63,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     9
+    ],
+    [
+     "soaring",
+     1
+    ],
+    [
+     "On dawn",
+     5.63
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "soaring"
+   ],
+   "triggers": [
+    "dawn"
+   ]
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-golemling",
+   "name": "Bastion Golemling",
+   "firstName": null,
+   "series": "Mid",
+   "level": 2,
+   "round": 1,
+   "stage": "rising",
+   "cost": 1,
+   "attack": 1,
+   "health": 3,
+   "value": 7,
+   "budget": 7,
+   "diff": 0,
+   "fits": 1,
+   "maxCost": 2,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-golemling",
+   "name": "Bastion Golemling",
+   "firstName": null,
+   "series": "Mid",
+   "level": 3,
+   "round": 2,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 2,
+   "health": 4,
+   "value": 9,
+   "budget": 9,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 3,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     2
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-golem",
+   "name": "Bastion Golem",
+   "firstName": null,
+   "series": "Mid",
+   "level": 4,
+   "round": 3,
+   "stage": "rising",
+   "cost": 2,
+   "attack": 1,
+   "health": 3,
+   "value": 9,
+   "budget": 9,
+   "diff": 0,
+   "fits": 2,
+   "maxCost": 4,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     4
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     4
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-golem",
+   "name": "Bastion Golem",
+   "firstName": null,
+   "series": "Mid",
+   "level": 5,
+   "round": 4,
+   "stage": "prime",
+   "cost": 3,
+   "attack": 3,
+   "health": 5,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 3,
+   "maxCost": 5,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     4
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-colossus",
+   "name": "Bastion Colossus",
+   "firstName": null,
+   "series": "Mid",
+   "level": 6,
+   "round": 5,
+   "stage": "waning",
+   "cost": 4,
+   "attack": 2,
+   "health": 4,
+   "value": 13,
+   "budget": 13,
+   "diff": 0,
+   "fits": 4,
+   "maxCost": 6,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     6
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     6
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
+  },
+  {
+   "type": "Monster",
+   "id": "bastion-golem",
+   "form": "bastion-colossus",
+   "name": "Bastion Colossus",
+   "firstName": null,
+   "series": "Mid",
+   "level": 7,
+   "round": 6,
+   "stage": "waning",
+   "cost": 5,
+   "attack": 3,
+   "health": 5,
+   "value": 15,
+   "budget": 15,
+   "diff": 0,
+   "fits": 5,
+   "maxCost": 7,
+   "abilities": 2,
+   "parts": [
+    [
+     "stats",
+     8
+    ],
+    [
+     "shield",
+     1
+    ],
+    [
+     "aura beside",
+     6
+    ]
+   ],
+   "unpriced": [],
+   "partial": false,
+   "keywords": [
+    "shield"
+   ],
+   "triggers": []
   }
  ],
  "others": [
@@ -20395,6 +22387,325 @@
    "type": "Location",
    "id": "the-riven-spire",
    "name": "The Riven Spire",
+   "width": 2,
+   "rounds": 4,
+   "perCreature": 2,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "steel-answer",
+   "name": "Steel Answer",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 2,
+     "budget": 2,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 2,
+     "value": 4.5,
+     "budget": 4,
+     "diff": 0.5,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0.5,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "living-stone",
+   "name": "Living Stone",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "runeburst",
+   "name": "Runeburst",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 2.5,
+     "budget": 1.5,
+     "diff": 1,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 1,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "war-chant",
+   "name": "War Chant",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 2,
+     "diff": -0.5,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0.5,
+   "partial": false
+  },
+  {
+   "type": "Action",
+   "id": "hexfire",
+   "name": "Hexfire",
+   "modes": [
+    {
+     "mode": "react",
+     "cost": 1,
+     "value": 1.5,
+     "budget": 1.5,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "adapt",
+     "cost": 2,
+     "value": 4,
+     "budget": 4,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    },
+    {
+     "mode": "strat",
+     "cost": 3,
+     "value": 6,
+     "budget": 6,
+     "diff": 0,
+     "unpriced": [],
+     "partial": false
+    }
+   ],
+   "spread": 0,
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "a-good-bargain",
+   "name": "A Good Bargain",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3.38,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "forced-march",
+   "name": "Forced March",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 3,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "marching-song",
+   "name": "Marching Song",
+   "release": 1,
+   "value": 3,
+   "budget": 2.5,
+   "diff": 0.5,
+   "favour": 2.63,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "landslide",
+   "name": "Landslide",
+   "release": 1,
+   "value": 1,
+   "budget": 2.5,
+   "diff": -1.5,
+   "favour": 1.5,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Event",
+   "id": "scrying-pool",
+   "name": "Scrying Pool",
+   "release": 1,
+   "value": 2.75,
+   "budget": 2.5,
+   "diff": 0.25,
+   "favour": 2.44,
+   "favourBudget": 1.25,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "merchants-ledger",
+   "name": "Merchant's Ledger",
+   "kind": "Held",
+   "price": 1,
+   "value": 1.8,
+   "budget": 1.5,
+   "diff": 0.3,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "granite-charm",
+   "name": "Granite Charm",
+   "kind": "Held",
+   "price": 1,
+   "value": 1.6,
+   "budget": 1.5,
+   "diff": 0.1,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "duelists-rapier",
+   "name": "Duelist's Rapier",
+   "kind": "Held",
+   "price": 2,
+   "value": 3.2,
+   "budget": 3,
+   "diff": 0.2,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Item",
+   "id": "smoke-pellet",
+   "name": "Smoke Pellet",
+   "kind": "Consumed",
+   "price": 1,
+   "value": 1.5,
+   "budget": 1.5,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-silver-market",
+   "name": "The Silver Market",
+   "width": 4,
+   "rounds": 4,
+   "perCreature": 1,
+   "value": 4,
+   "budget": 4,
+   "diff": 0,
+   "unpriced": [],
+   "partial": false
+  },
+  {
+   "type": "Location",
+   "id": "the-stormspire",
+   "name": "The Stormspire",
    "width": 2,
    "rounds": 4,
    "perCreature": 2,
