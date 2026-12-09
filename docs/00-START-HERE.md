@@ -36,6 +36,7 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 89-stage-nc3-4-prompt.md | Stage NC3-4 prompt: set 4 cards |
 | 90-batch4-cards.md, 91-art-prompts-batch4.md | New Cards Batch 4 (24 cards): cards (approved) and art prompts |
 | 92-stage-nc4-prompt.md | Stage NC4 prompt: batch 4 cards, lean checks |
+| 93-stage-bp2-prompt.md | Stage BP2 prompt: balance health check (statistics, DS1 deck evolution, Character vs Location) |
 | 86-stage-nc3-3-prompt.md | Stage NC3-3 prompt: set 3 cards |
 | 83-stage-cl1-prompt.md | Creature card update: tab backgrounds, held-Item socket, Monster Level coin (stage CL1) |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
