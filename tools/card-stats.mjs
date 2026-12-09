@@ -20,6 +20,10 @@ import { fileURLToPath } from 'node:url';
 import { defineCards, cardDef, isCreature } from '../src/engine/cards.js';
 import { CARDS } from '../src/data/cards.js';
 import { createGame, applyAction, legalActions, actor, PLAYERS } from '../src/engine/game.js';
+import { energyLeft } from '../src/engine/energy.js';
+import { VARIANTS } from './variants.mjs';
+import { runInWorkers } from './parallel.mjs';
+import { isMainThread } from 'node:worker_threads';
 import { chooseAction } from '../src/ai/ai.js';
 import { makeRng } from '../src/engine/random.js';
 import { randomDeck } from './randomdecks.mjs';
@@ -59,15 +63,25 @@ function blankStats() {
   return { decks: 0, drawn: 0, plays: 0, sides: 0, wins: 0, base: 0, renownOwn: 0, renownDefeat: 0, stuckUnplayable: 0, stuckHeld: 0, lifetimes: [], survived: 0, boughtMarket: 0, boughtHand: 0 };
 }
 
-export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = {}) {
+// Stage BP2: the matches from..to-1 of a run (so a run can be split across worker threads), under a rules variant
+// (tools/variants.mjs; none by default). Returns raw counts, merged by finishStats. Besides each card's figures it keeps
+// what docs/93 part C asks for: each side's plays by type and Round, Characters' plays by form and Level, Energy spent per
+// play, Renown by source, and the Energy each side had left over at each Dusk.
+export function runRaw(matches, firstSeed = 1, { log = () => {}, from = 0, to = matches, variant = 'base' } = {}) {
+  const V = VARIANTS[variant];
+  if (!V) throw new Error(`no variant ${variant}`);
+  defineCards(V.cards(CARDS));
   const stats = {};
   const S = (id) => (stats[id] ??= blankStats());
   const seatWins = { p1: 0, p2: 0 };
   let draws = 0;
   let rounds = 0;
-  const sideRecords = [];   // { seat, won, played: Set }
+  const sides = [];   // per match and side: { seat, won, played: [ids], tags: [type@round, Character form/Level], spare, rounds }
   const quests = {};   // Campaign id → { inLog, completed, wonWith } (stage BP1b)
-  for (let i = from; i < matches; i++) {
+  const renownBy = {};   // source group → kind → Renown
+  const energyByType = {};   // type → { plays, energy }
+  const roundsByMatch = [];
+  for (let i = from; i < to; i++) {
     const seed = firstSeed + i;
     // (Each pair of matches shares its two decks, with the seats swapped.)
     const pair = Math.floor(i / 2);
@@ -75,9 +89,11 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
     const A = randomDeck(rng); const B = randomDeck(rng);
     const decks = i % 2 === 0 ? { p1: A, p2: B } : { p1: B, p2: A };
     for (const w of PLAYERS) for (const id of new Set(decks[w])) S(canon(id)).decks += 1;
-    let s = createGame(seed, { decks });
+    let s = createGame(seed, { decks, ...(V.state ? { variant: V.state } : {}) });
     const ai = makeRng(seed * 7919);
     const playedIds = { p1: new Set(), p2: new Set() };
+    const tags = { p1: new Set(), p2: new Set() };
+    const spare = { p1: [], p2: [] };
     const seenInHand = new Set();
     const idOfUid = new Map();
     const summonedAt = new Map();   // uid → { id, round }
@@ -94,10 +110,13 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
       for (const x of legal) { if (x.uid && PLAY_TYPES.has(x.type)) playable[who].add(x.uid); }
       const a = chooseAction(s, who, ai);
       const pl = playedBy(s, a);
+      const handCard = a.uid ? s.players[who].hand.find((c) => c.uid === a.uid) : null;
       // The source card of what this action does (for Renown from defeats).
       let source = pl?.id ?? null;
-      if (a.type === 'attack') source = canon(s.players[who].row[a.from]?.id) ?? null;
+      let sourceType = pl ? cardDef(pl.id).cardType : null;
+      if (a.type === 'attack') { const att = s.players[who].row[a.from]; source = canon(att?.id) ?? null; sourceType = att ? (att.token ? 'Token' : cardDef(canon(att.id))?.cardType ?? 'Creature') : null; }
       const prev = s;
+      const before = energyLeft(s.players[who]);
       s = applyAction(s, a);
       if (pl) {
         const st = S(pl.id);
@@ -105,11 +124,23 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
         if (pl.how === 'market') st.boughtMarket += 1;
         if (pl.how === 'hand') st.boughtHand += 1;
         playedIds[who].add(pl.id);
+        const type = cardDef(pl.id).cardType;
+        const e = (energyByType[type] ??= { plays: 0, energy: 0 });
+        e.plays += 1; e.energy += Math.max(0, before - energyLeft(s.players[who]));
+        tags[who].add(`${type}@${prev.round}`);
+        if (type === 'Character' && handCard && a.type === 'summon') {
+          const def = cardDef(handCard.id);
+          const f = def.forms.findIndex((x) => x.id === handCard.form);
+          tags[who].add(`form${f + 1}`); tags[who].add(`L${handCard.level}`); tags[who].add(`form${f + 1}L${handCard.level}`);
+        }
       }
       for (const e of s.events ?? []) {
         if (e.type === 'renown') {
           if (e.kind === 'defeat') { if (source) S(source).renownDefeat += e.amount; }
           else if (['warlord', 'favour', 'prime'].includes(e.kind)) { const id = idOfSource(e.source); if (id) S(id).renownOwn += e.amount; }
+          const group = e.kind === 'dominance' ? 'Location dominance' : e.kind === 'lastBattle' ? 'Last Battle dominance' : e.kind === 'quest' ? 'Quests' : e.kind === 'favour' ? 'Event' : sourceType ?? 'Dawn and Dusk effects';
+          const g = (renownBy[group] ??= {});
+          g[e.kind] = (g[e.kind] ?? 0) + e.amount;
         } else if (e.type === 'summoned') {
           const c = s.players[e.who].row[e.space];
           if (c) summonedAt.set(e.uid, { id: canon(c.id), round: s.round });
@@ -122,6 +153,7 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
             const id = idOfUid.get(c.uid) ?? canon(c.id);
             if (playable[w].has(c.uid)) S(id).stuckHeld += 1; else S(id).stuckUnplayable += 1;
           }
+          for (const w of PLAYERS) spare[w].push(energyLeft(prev.players[w]));
         }
       }
       noteHands(s);
@@ -130,17 +162,54 @@ export function runStats(matches, firstSeed = 1, { log = () => {}, from = 0 } = 
     }
     for (const sm of summonedAt.values()) S(sm.id).survived += 1;
     rounds += s.round;
+    roundsByMatch.push(s.round);
     if (!s.winner) draws += 1; else seatWins[s.winner] += 1;
-    for (const w of PLAYERS) sideRecords.push({ seat: w, won: s.winner === w, played: playedIds[w] });
+    for (const w of PLAYERS) sides.push({ seat: w, won: s.winner === w, played: [...playedIds[w]], tags: [...tags[w]], spare: spare[w].length ? spare[w].reduce((x, y) => x + y, 0) / spare[w].length : 0 });
     for (const w of PLAYERS) for (const q of s.players[w].quests ?? []) {
       const r = (quests[q.id] ??= { inLog: 0, completed: 0, wonWith: 0 });
       r.inLog += 1; if (q.complete) { r.completed += 1; if (s.winner === w) r.wonWith += 1; }
     }
-    if ((i + 1) % 50 === 0) log(`  ${i + 1} matches played`);
+    if ((i + 1 - from) % 50 === 0) log(`  ${i + 1 - from} matches played`);
+  }
+  return { from, to, rounds, seatWins, draws, stats, quests, sides, renownBy, energyByType, roundsByMatch };
+}
+
+// Merges raw parts (in order) into one run's result, with each card's seat baseline.
+export function finishStats(parts, firstSeed = 1) {
+  parts = [...parts].sort((a, b) => a.from - b.from);
+  const matches = parts.reduce((k, p) => k + (p.to - p.from), 0);
+  const stats = {};
+  const seatWins = { p1: 0, p2: 0 };
+  let draws = 0; let rounds = 0;
+  const quests = {}; const renownBy = {}; const energyByType = {}; const sides = []; const roundsByMatch = [];
+  for (const P of parts) {
+    for (const [id, st] of Object.entries(P.stats)) {
+      const t = (stats[id] ??= blankStats());
+      for (const k of Object.keys(t)) { if (k === 'lifetimes') t.lifetimes.push(...st.lifetimes); else t[k] += st[k]; }
+    }
+    seatWins.p1 += P.seatWins.p1; seatWins.p2 += P.seatWins.p2; draws += P.draws; rounds += P.rounds;
+    for (const [id, q] of Object.entries(P.quests)) { const r = (quests[id] ??= { inLog: 0, completed: 0, wonWith: 0 }); r.inLog += q.inLog; r.completed += q.completed; r.wonWith += q.wonWith; }
+    for (const [g, ks] of Object.entries(P.renownBy)) { const r = (renownBy[g] ??= {}); for (const [k, v] of Object.entries(ks)) r[k] = (r[k] ?? 0) + v; }
+    for (const [t, e] of Object.entries(P.energyByType)) { const r = (energyByType[t] ??= { plays: 0, energy: 0 }); r.plays += e.plays; r.energy += e.energy; }
+    sides.push(...P.sides); roundsByMatch.push(...P.roundsByMatch);
   }
   const seatRate = { p1: seatWins.p1 / matches, p2: seatWins.p2 / matches };
-  for (const r of sideRecords) for (const id of r.played) { const st = S(id); st.sides += 1; st.wins += r.won ? 1 : 0; st.base += seatRate[r.seat]; }
-  return { matches, firstSeed, avgRounds: rounds / matches, seatWins, draws, seatRate, stats, quests };
+  for (const r of sides) for (const id of r.played) { const st = stats[id]; st.sides += 1; st.wins += r.won ? 1 : 0; st.base += seatRate[r.seat]; }
+  return { matches, firstSeed, avgRounds: rounds / matches, seatWins, draws, seatRate, stats, quests, sides, renownBy, energyByType, roundsByMatch };
+}
+
+export function runStats(matches, firstSeed = 1, opts = {}) {
+  return finishStats([runRaw(matches, firstSeed, opts)], firstSeed);
+}
+
+// The same, split across worker threads (each takes a block of matches).
+export async function runStatsParallel(matches, firstSeed = 1, { workers = 4, variant = 'base', log = () => {} } = {}) {
+  const blocks = [];
+  const size = Math.ceil(matches / (workers * 4));
+  for (let f = 0; f < matches; f += size) blocks.push([matches, firstSeed, { from: f, to: Math.min(matches, f + size), variant }]);
+  let done = 0;
+  const parts = await runInWorkers(import.meta.url, 'runRaw', blocks, { workers, onResult: (r) => { done += r.to - r.from; log(`  ${done} of ${matches} matches played`); } });
+  return finishStats(parts, firstSeed);
 }
 
 // --- Keywords and triggers each card carries (any form, any Level, its "Prime:" lines too) ------------------------------
@@ -229,16 +298,31 @@ export function report(R, { rows, abilities }) {
   return out.join('\n');
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
-  const n = Number(process.argv[2] ?? 1000);
-  const first = Number(process.argv[3] ?? 1);
+if (isMainThread && process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  // Usage: node tools/card-stats.mjs [matches=1000] [firstSeed=1] [--workers N] [--variant name] [--out file.json]
+  // (With --variant or --out, it writes only that JSON, raw sides included, and not card-stats.md.)
+  const args = process.argv.slice(2);
+  const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
+  const workers = Number(opt('--workers', 1));
+  const variant = opt('--variant', 'base');
+  const outFile = opt('--out', null);
+  const n = Number(args[0] ?? 1000);
+  const first = Number(args[1] ?? 1);
   const t0 = Date.now();
-  const R = runStats(n, first, { log: (l) => console.log(`${l} (${((Date.now() - t0) / 1000).toFixed(0)} s)`) });
+  const lg = (l) => console.log(`${l} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  const R = workers > 1 ? await runStatsParallel(n, first, { workers, variant, log: lg }) : runStats(n, first, { variant, log: lg });
+  defineCards(CARDS);
   const sum = summarise(R);
   const dir = join(ROOT, 'docs', 'balance');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'card-stats.json'), JSON.stringify({ matches: R.matches, firstSeed: R.firstSeed, avgRounds: R.avgRounds, seatWins: R.seatWins, draws: R.draws, seatRate: R.seatRate, quests: R.quests, cards: sum.rows, abilities: sum.abilities }, null, 1));
-  writeFileSync(join(dir, 'card-stats.md'), report(R, sum) + '\n');
-  console.log(`${n} matches in ${((Date.now() - t0) / 1000).toFixed(0)} s; wrote docs/balance/card-stats.md and docs/balance/card-stats.json.`);
+  const json = { matches: R.matches, firstSeed: R.firstSeed, variant, avgRounds: R.avgRounds, seatWins: R.seatWins, draws: R.draws, seatRate: R.seatRate, quests: R.quests, renownBy: R.renownBy, energyByType: R.energyByType, roundsByMatch: R.roundsByMatch, cards: sum.rows, abilities: sum.abilities };
+  if (outFile) {
+    writeFileSync(outFile, JSON.stringify({ ...json, sides: R.sides }));
+    console.log(`${n} matches (${variant}) in ${((Date.now() - t0) / 1000).toFixed(0)} s; wrote ${outFile}.`);
+  } else {
+    writeFileSync(join(dir, 'card-stats.json'), JSON.stringify(json, null, 1));
+    writeFileSync(join(dir, 'card-stats.md'), report(R, sum) + '\n');
+    console.log(`${n} matches in ${((Date.now() - t0) / 1000).toFixed(0)} s; wrote docs/balance/card-stats.md and docs/balance/card-stats.json.`);
+  }
 }
 void isCreature;

@@ -19,13 +19,16 @@ const NAME = { p1: 'Player 1', p2: 'Player 2' };
 // --- Setup (4) -----------------------------------------------------------------------------------------
 
 // decks: { p1: [card ids], p2: [card ids] }. Both may be the same list (the first basic match).
-export function createGame(seed, { decks }) {
+export function createGame(seed, { decks, variant }) {
   const s = {
     seed, rng: seed >>> 0, round: 0, phase: 'setup', turn: null, initiative: null, passesInARow: 0,
     players: {}, locations: [], strats: [], reactWindow: null, triggers: [],
     market: { pool: [], onSale: null, stock: 0, soldOut: null },
     lastBattle: null, winner: null, result: null, log: [], events: [], actionsThisRound: 0, turnCount: 0,
   };
+  // Stage BP2 (docs/93 part C): a rules variant for the balance tools' simulations only (tools/variants.mjs). The game
+  // never passes one, so the live rules are unchanged; a state without it plays exactly as before.
+  if (variant) s.variant = structuredClone(variant);
   for (const who of PLAYERS) {
     // Step 1: the deck is shuffled into the Draw Pile, Campaign cards included.
     const drawPile = shuffle(s, decks[who].map((id, i) => cardAtRound(id, 1, `${who}-${i}`)));
@@ -502,7 +505,7 @@ export function legalActions(s, who, only = null) {
       }
     }
     if (c.cardType === 'Item' && want('buyItem')) out.push(...buyOptions(s, who, c, { from: 'hand', uid: c.uid }));
-    if (c.cardType === 'Location' && want('placeLocation')) for (const start of locationStarts(s, c)) out.push({ type: 'placeLocation', who, uid: c.uid, start });
+    if (c.cardType === 'Location' && want('placeLocation') && canPay(p, locationCost(s))) for (const start of locationStarts(s, c)) out.push({ type: 'placeLocation', who, uid: c.uid, start });
     if (c.cardType === 'Campaign' && want('campaignOrder') && canPay(p, c.order.cost)) for (const target of specTargets(s, who, c.order.target)) out.push({ type: 'campaignOrder', who, uid: c.uid, target });
     // (Stage U, reading d: a Campaign reward has permanent Retain: it's never Retained by choice.)
     if (want('retain') && !c.retained && !c.reward && canPay(p, RULES.retainCost)) out.push({ type: 'retain', who, uid: c.uid });
@@ -824,6 +827,8 @@ const ACTIONS = {
 
   // 9: no Energy; covers the chosen lane and the lanes to its right, on both sides.
   placeLocation(s, { who, uid, start }) {
+    // (Stage BP2: only a balance-tool variant makes placing cost Energy.)
+    if (locationCost(s)) payCost(s.players[who], locationCost(s), s.round);
     const card = removeFromHand(s.players[who], uid);
     s.locations.push({ uid: `loc-${uid}`, owner: who, card, name: card.name, start, width: card.width, roundsLeft: card.rounds, passive: card.passive, placedRound: s.round });
     emit(s, 'locationPlaced', { who, uid: `loc-${uid}`, name: card.name, start, width: card.width });
@@ -2483,6 +2488,9 @@ function syncBonusesOnce(s) {
   for (const { who, space } of allCreatures(s)) syncFrenzy(s, who, space);
 }
 
+// Stage BP2: placing a Location costs no Energy (9), unless a balance-tool variant says otherwise.
+const locationCost = (s) => s.variant?.locationCost ?? 0;
+
 // --- Renown and winning (1, 2) ------------------------------------------------------------------------------
 
 export function gainRenown(s, who, base, kind, source) {
@@ -2697,7 +2705,7 @@ function duskAfterStrats(s) {
     if (!d) continue;
     dominated[d] += 1;
     emit(s, 'dominance', { who: d, uid: l.uid });
-    gainRenown(s, d, dominanceRenown(l.width), 'dominance', `dominating ${l.name}`);
+    gainRenown(s, d, dominanceRenown(l.width) + (s.variant?.dominanceDelta ?? 0), 'dominance', `dominating ${l.name}`);
     if (s.phase === 'gameOver') return;
   }
   if (s.lastBattle) {
