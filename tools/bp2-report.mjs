@@ -121,9 +121,10 @@ function partC(V, B) {
   const sp = [...A.sides.map((s) => s.spare)].sort((a, b) => a - b);
   const med = sp[Math.floor(sp.length / 2)];
   const lowS = A.sides.filter((s) => s.spare < med); const highS = A.sides.filter((s) => s.spare >= med);
-  const inHalf = (H, t) => { const yes = H.filter((s) => playedType(s, t)); const no = H.filter((s) => !playedType(s, t)); const ry = yes.filter((s) => s.won).length / yes.length; const rn = no.filter((s) => s.won).length / no.length; return { yes: yes.length, ry, rn, gap: ry - rn }; };
+  const inHalf = (H, t) => { const yes = H.filter((s) => playedType(s, t)); const no = H.filter((s) => !playedType(s, t)); const ry = yes.filter((s) => s.won).length / yes.length; const rn = no.filter((s) => s.won).length / no.length; return { yes: yes.length, no: no.length, ry, rn, gap: ry - rn }; };
   o.push(`*Spare Energy*: a side's average Energy left unspent at each Dusk (Base and available Exert). The median side had ${med.toFixed(2)}. Splitting the sides there: sides with less spare Energy won ${pct(lowS.filter((s) => s.won).length / lowS.length)}, sides with more won ${pct(highS.filter((s) => s.won).length / highS.length)}. Within each half, the win rate of sides that played the type against sides that didn't:`, '');
-  o.push(table(['Type', 'Low spare: played (sides)', 'Low spare: didn\'t', 'Low spare: gap', 'High spare: played (sides)', 'High spare: didn\'t', 'High spare: gap'], ['Location', 'Character', 'Monster', 'Campaign'].map((t) => { const l = inHalf(lowS, t); const h = inHalf(highS, t); return [t, `${pct(l.ry)} (${l.yes})`, pct(l.rn), pts(l.gap), `${pct(h.ry)} (${h.yes})`, pct(h.rn), pts(h.gap)]; })), '');
+  o.push(table(['Type', 'Low spare: played (sides)', 'Low spare: didn\'t (sides)', 'Low spare: gap', 'High spare: played (sides)', 'High spare: didn\'t (sides)', 'High spare: gap'], ['Location', 'Character', 'Monster', 'Campaign'].map((t) => { const l = inHalf(lowS, t); const h = inHalf(highS, t); return [t, `${pct(l.ry)} (${l.yes})`, `${pct(l.rn)} (${l.no})`, pts(l.gap), `${pct(h.ry)} (${h.yes})`, `${pct(h.rn)} (${h.no})`, pts(h.gap)]; })), '');
+  o.push('*(A gap resting on fewer than 50 sides that didn\'t play the type means little: nearly every side plays a Character and a Monster.)*', '');
   // 2. Variants.
   o.push('## 2. The variants', '');
   o.push('Each variant ran the same 1,000 seeds and decks. *Type edge*: the mean of card edges (100 plays or more); *side edge* in brackets. *Spread*: the standard deviation of all card edges, and how many are within ±5.', '');

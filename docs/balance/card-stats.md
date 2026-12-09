@@ -1,8 +1,8 @@
-# Card statistics (stage BP1b)
+# Card statistics (stage BP2, the full pool)
 
 > **Read these with care.** They come from the AI playing itself with random decks. The AI's own choices skew them: what it likes to play, what it holds back, how it aims. **They point to where to look; they aren't verdicts.** A figure resting on fewer than 100 plays is marked *low* (low confidence).
 
-Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), random legal decks from the whole pool, each pair of decks played twice with the seats swapped. 8.0 Rounds on average. Seat 1 won 480, seat 2 won 520.
+Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), random legal decks from the whole pool, each pair of decks played twice with the seats swapped. 8.1 Rounds on average. Seat 1 won 505, seat 2 won 495.
 
 **Columns.** *Win rate*: how often the side that played the card won (once per match and side). *Edge*: that, minus the same side's seat win rate over all matches. *Renown/play*: Renown from the card's own attacks and effects (Warlord damage, Favours, a Prime summon), and from defeats of enemies (an attack's go to the attacker, an effect's to the card played). *Stuck*: each time it was in hand at a Dusk, per draw; *unplayable* means no legal action used it that Round, *held* means it was playable but the AI didn't play it. *Life*: Rounds on the field, for those defeated (the number in brackets were still there at the end). Characters and Monsters are named by their first form; their figures cover every form of the series. A Campaign Creature counts for its Campaign.
 
@@ -10,15 +10,15 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Campaign | In a Quest Log | Completed | Completion | Won after completing |
 |---|---|---|---|---|
-| The Drowned Fleet | 484 | 304 | 62.8% | 71.1% |
-| The Bounty Board | 490 | 295 | 60.2% | 74.2% |
-| The Barrow Vigil | 526 | 310 | 58.9% | 54.2% |
-| The Smuggler's Run | 474 | 278 | 58.6% | 55.8% |
-| The Grove Accord | 526 | 266 | 50.6% | 87.2% |
-| The Siege of Greywater | 506 | 249 | 49.2% | 81.9% |
-| The Ember Crown | 522 | 183 | 35.1% | 76.5% |
-| Lady Corwen's Commission | 538 | 133 | 24.7% | 94.0% |
-| The Realms United | 504 | 122 | 24.2% | 59.0% |
+| The Smuggler's Run | 356 | 249 | 69.9% | 52.2% |
+| The Drowned Fleet | 338 | 208 | 61.5% | 74.0% |
+| The Bounty Board | 350 | 209 | 59.7% | 80.9% |
+| The Grove Accord | 396 | 207 | 52.3% | 88.4% |
+| The Siege of Greywater | 390 | 167 | 42.8% | 92.2% |
+| The Barrow Vigil | 380 | 160 | 42.1% | 61.9% |
+| The Ember Crown | 426 | 164 | 38.5% | 89.0% |
+| Lady Corwen's Commission | 374 | 93 | 24.9% | 91.4% |
+| The Realms United | 370 | 83 | 22.4% | 55.4% |
 
 ## Highest and lowest win rates when played, by type (100 plays or more)
 
@@ -28,27 +28,31 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Second Wind | 305 | 57.0% | 50.0% | +6.9 |
-| Sanctuary | 336 | 56.0% | 50.0% | +6.0 |
-| Shield Wall | 485 | 52.7% | 50.1% | +2.7 |
-| Smoke and Mirrors | 494 | 48.5% | 49.9% | -1.4 |
-| Firebolt | 526 | 48.2% | 50.0% | -1.8 |
-| Frost Lance | 736 | 48.1% | 50.0% | -1.8 |
-| Parry | 741 | 47.8% | 50.0% | -2.2 |
-| Blood Pact | 510 | 47.5% | 50.1% | -2.6 |
+| Wild Growth | 104 | 57.4% | 50.0% | +7.5 |
+| Firebolt | 419 | 54.2% | 50.0% | +4.2 |
+| Shield Wall | 326 | 53.7% | 50.0% | +3.7 |
+| Second Wind | 224 | 53.2% | 50.0% | +3.2 |
+| War Chant | 383 | 52.9% | 50.0% | +3.0 |
+| Sanctuary | 184 | 51.6% | 50.0% | +1.6 |
+| Manoeuvre | 320 | 51.4% | 50.0% | +1.5 |
+| Night Raid | 160 | 51.1% | 50.0% | +1.1 |
+| Grave Pact | 292 | 50.9% | 50.0% | +0.8 |
+| Living Stone | 375 | 50.2% | 50.0% | +0.2 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Volley | 352 | 42.0% | 50.0% | -8.0 |
-| Glass Veil | 505 | 42.7% | 50.0% | -7.3 |
-| Night Raid | 186 | 43.7% | 50.0% | -6.3 |
-| Wild Growth | 135 | 44.0% | 50.0% | -6.0 |
-| Chain Lightning | 388 | 44.2% | 50.0% | -5.8 |
-| Hunter's Snare | 644 | 44.9% | 50.0% | -5.1 |
-| Foresight | 321 | 45.9% | 50.0% | -4.1 |
-| Siege Ladders | 799 | 46.0% | 50.0% | -4.1 |
+| Close Ranks | 200 | 28.7% | 50.0% | -21.4 |
+| Dispel | 174 | 33.1% | 50.0% | -16.9 |
+| Muster | 445 | 37.9% | 50.0% | -12.1 |
+| Chain Lightning | 314 | 43.0% | 50.0% | -7.0 |
+| Shoulder Charge | 277 | 43.4% | 50.0% | -6.6 |
+| Parry | 426 | 44.2% | 50.0% | -5.8 |
+| Foresight | 202 | 44.4% | 50.0% | -5.6 |
+| Hunter's Snare | 477 | 44.7% | 50.0% | -5.3 |
+| Glass Veil | 308 | 44.8% | 50.0% | -5.2 |
+| Shatter | 359 | 46.2% | 50.0% | -3.8 |
 
 ### Campaigns
 
@@ -56,19 +60,19 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| The Grove Accord | 319 | 69.5% | 50.1% | +19.4 |
-| The Drowned Fleet | 425 | 63.2% | 50.0% | +13.2 |
-| The Bounty Board | 607 | 58.6% | 50.0% | +8.7 |
-| The Smuggler's Run | 270 | 52.9% | 50.0% | +2.9 |
+| The Grove Accord | 290 | 70.0% | 50.0% | +20.0 |
+| The Drowned Fleet | 343 | 62.6% | 50.0% | +12.6 |
+| The Bounty Board | 473 | 59.7% | 50.0% | +9.7 |
+| The Ember Crown | 603 | 58.7% | 50.0% | +8.7 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| The Barrow Vigil | 565 | 42.7% | 50.0% | -7.3 |
-| Lady Corwen's Commission | 364 | 49.8% | 50.0% | -0.2 |
-| The Siege of Greywater | 627 | 50.5% | 50.0% | +0.5 |
-| The Realms United | 459 | 52.0% | 50.0% | +2.0 |
+| Lady Corwen's Commission | 316 | 41.6% | 50.0% | -8.5 |
+| The Smuggler's Run | 240 | 49.4% | 50.0% | -0.7 |
+| The Barrow Vigil | 417 | 49.7% | 50.0% | -0.3 |
+| The Siege of Greywater | 519 | 50.7% | 50.0% | +0.7 |
 
 ### Characters
 
@@ -76,31 +80,31 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Ruk, the Dustrunner Scout | 315 | 55.0% | 50.0% | +5.0 |
-| Hilde, the Stonewatch Warden | 142 | 53.3% | 49.8% | +3.6 |
-| Faelan, the Thornheart Seedkeeper | 318 | 52.6% | 50.0% | +2.6 |
-| Grizzik, the Cinderfuse Tinkerer | 308 | 51.8% | 49.9% | +2.0 |
-| Corvin, the Ashen Spire Apprentice | 381 | 51.3% | 50.0% | +1.3 |
-| Quill, the Starglass Student | 264 | 50.0% | 50.1% | -0.1 |
-| Fennick, the Hollowfoot Cutpurse | 339 | 49.7% | 50.0% | -0.3 |
-| Caddoc, the Gallant Squire | 412 | 49.5% | 50.1% | -0.6 |
-| Gorza, the Ironhorn Scrapper | 259 | 49.4% | 50.2% | -0.8 |
-| Tilda, the Cinderwick Prodigy | 477 | 49.1% | 49.9% | -0.8 |
+| Durgan, the Hammerchant Drummer | 215 | 52.7% | 50.0% | +2.7 |
+| Caddoc, the Gallant Squire | 249 | 52.5% | 50.0% | +2.5 |
+| Pip, the Copperkettle Peddler | 174 | 52.4% | 50.0% | +2.3 |
+| Grizzik, the Cinderfuse Tinkerer | 256 | 52.3% | 50.0% | +2.2 |
+| Ruk, the Dustrunner Scout | 248 | 51.5% | 50.0% | +1.5 |
+| Pell, the Cogwright Apprentice | 243 | 51.1% | 50.0% | +1.1 |
+| Brakka, the Rimeguard Shieldbearer | 179 | 50.3% | 50.0% | +0.3 |
+| Gorran, the Ironhide Brawler | 201 | 49.7% | 50.0% | -0.3 |
+| Nessa, the Deepdelver Tunneller | 175 | 49.7% | 50.0% | -0.3 |
+| Garrick, the Oathsworn Recruit | 134 | 49.6% | 50.0% | -0.4 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Vix, the Ashbound Firestarter | 322 | 37.6% | 49.9% | -12.3 |
-| Brenna, the Deepforge Acolyte | 223 | 37.9% | 50.1% | -12.2 |
-| Tamsin, the Hearthmoor Novice | 187 | 38.2% | 50.2% | -12.0 |
-| Posy, the Tealeaf Reader | 201 | 39.9% | 50.1% | -10.2 |
-| Ilyra, the Thornwood Scout | 314 | 39.8% | 49.9% | -10.1 |
-| Oriel, the Reedsong Piper | 200 | 40.2% | 50.0% | -9.8 |
-| Snikkit, the Gutterknife Sneak | 363 | 41.9% | 49.9% | -8.0 |
-| Maelis, the Wavecutter Spearfisher | 391 | 42.0% | 50.0% | -8.0 |
-| Nessa, the Deepdelver Tunneller | 222 | 43.3% | 50.0% | -6.7 |
-| Grusha, the Redmaw Bonecaster | 148 | 43.4% | 49.8% | -6.4 |
+| Grimble, the Ashpot Brewer | 110 | 33.3% | 50.0% | -16.7 |
+| Orra, the Cinderstone Tender | 139 | 35.1% | 50.0% | -14.8 |
+| Posy, the Tealeaf Reader | 136 | 35.3% | 50.0% | -14.7 |
+| Skreel, the Brinepact Initiate | 216 | 35.9% | 50.0% | -14.1 |
+| Ghazra, the Warbanner Bodyguard | 105 | 36.5% | 50.0% | -13.5 |
+| Lioren, the Moonreed Lyrist | 140 | 37.4% | 50.0% | -12.6 |
+| Tamber, the Hillhold Sentry | 178 | 38.0% | 50.0% | -12.0 |
+| Tobin, the Hearthbell Acolyte | 208 | 38.3% | 50.0% | -11.7 |
+| Grusha, the Redmaw Bonecaster | 112 | 38.7% | 50.0% | -11.3 |
+| Thalen, the Rimeshot Scout | 252 | 40.3% | 50.0% | -9.7 |
 
 ### Events
 
@@ -108,21 +112,31 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Market Day | 176 | 54.8% | 49.8% | +5.0 |
-| Stampede | 518 | 53.0% | 50.0% | +2.9 |
-| Desperate Gambit | 558 | 50.5% | 50.1% | +0.4 |
-| Knives in the Dark | 383 | 49.7% | 49.9% | -0.2 |
-| War Drums | 510 | 49.5% | 50.0% | -0.6 |
+| Stand Fast | 261 | 64.8% | 50.0% | +14.7 |
+| Spring Tide | 270 | 53.3% | 50.0% | +3.4 |
+| Knives in the Dark | 239 | 52.4% | 50.0% | +2.4 |
+| Landslide | 320 | 51.7% | 50.0% | +1.6 |
+| Harvest Festival | 140 | 51.5% | 50.0% | +1.5 |
+| War Drums | 306 | 51.4% | 50.0% | +1.4 |
+| Call to Arms | 186 | 51.4% | 50.0% | +1.4 |
+| Eruption | 284 | 50.7% | 50.0% | +0.7 |
+| Veteran's Counsel | 131 | 49.2% | 50.0% | -0.7 |
+| Forced March | 201 | 49.0% | 50.0% | -1.0 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Call to Arms | 325 | 44.7% | 49.9% | -5.2 |
-| Eruption | 430 | 45.9% | 50.0% | -4.1 |
-| Rumour of Treasure | 366 | 47.2% | 50.1% | -2.8 |
-| Harvest Festival | 249 | 47.3% | 49.9% | -2.6 |
-| Spring Tide | 355 | 48.2% | 50.0% | -1.8 |
+| Raze | 247 | 36.2% | 50.0% | -13.8 |
+| Whispered Slander | 135 | 39.7% | 50.0% | -10.3 |
+| Bright Omens | 104 | 39.8% | 50.0% | -10.2 |
+| The Long Winter | 273 | 41.4% | 50.0% | -8.7 |
+| Scrying Pool | 111 | 42.5% | 50.0% | -7.6 |
+| Intercepted Letter | 112 | 42.6% | 49.9% | -7.3 |
+| Raise the Banners | 269 | 43.4% | 50.0% | -6.6 |
+| Hex of Forgetting | 245 | 44.2% | 50.0% | -5.8 |
+| Call the Militia | 303 | 44.2% | 50.0% | -5.8 |
+| Last Rites | 128 | 47.1% | 50.1% | -3.0 |
 
 ### Items
 
@@ -130,25 +144,31 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Runed Blade | 890 | 57.2% | 50.0% | +7.2 |
-| Hoarfrost Wand | 594 | 57.2% | 50.1% | +7.1 |
-| Banner of the Crownlands | 648 | 56.6% | 50.0% | +6.6 |
-| Cinderfeather Amulet | 757 | 54.5% | 50.1% | +4.5 |
-| Warhorn of the Vanguard | 1539 | 52.1% | 50.0% | +2.2 |
-| Tower Shield | 927 | 51.3% | 50.0% | +1.3 |
-| Draught of Vigour | 1292 | 49.8% | 50.0% | -0.2 |
+| Hoarfrost Wand | 407 | 61.2% | 50.0% | +11.2 |
+| Heartwood Seed | 231 | 59.8% | 50.0% | +9.8 |
+| Banner of the Crownlands | 509 | 59.2% | 50.0% | +9.2 |
+| Runed Blade | 630 | 58.9% | 50.0% | +8.9 |
+| Cinderfeather Amulet | 445 | 53.4% | 50.0% | +3.3 |
+| Duelist's Rapier | 682 | 53.2% | 50.0% | +3.2 |
+| Wraithbone Charm | 700 | 52.1% | 50.0% | +2.2 |
+| Healer's Salve | 590 | 51.6% | 50.0% | +1.6 |
+| Warhorn of the Vanguard | 878 | 51.2% | 50.0% | +1.2 |
+| Flask of Wildfire | 870 | 50.4% | 50.0% | +0.4 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Scroll of Recall | 594 | 39.6% | 50.0% | -10.3 |
-| Tidebrew Tonic | 1320 | 44.5% | 49.9% | -5.5 |
-| Whetstone | 1652 | 45.2% | 50.0% | -4.7 |
-| Flask of Wildfire | 1372 | 45.9% | 50.0% | -4.1 |
-| Healer's Salve | 1006 | 47.4% | 50.1% | -2.6 |
-| Venomglass Dagger | 1139 | 47.5% | 50.1% | -2.6 |
-| Wraithbone Charm | 1226 | 49.0% | 50.0% | -1.0 |
+| Cursed Crown | 712 | 41.1% | 50.0% | -8.9 |
+| Brewmaster's Stout | 927 | 41.8% | 50.0% | -8.2 |
+| Scroll of Recall | 303 | 42.7% | 50.0% | -7.3 |
+| Fleetfoot Boots | 591 | 43.4% | 50.0% | -6.6 |
+| Tidebrew Tonic | 765 | 43.5% | 50.0% | -6.5 |
+| Drillmaster's Whistle | 361 | 43.6% | 50.0% | -6.4 |
+| Viper's Kiss | 987 | 44.4% | 50.0% | -5.6 |
+| Whetstone | 947 | 45.3% | 50.0% | -4.7 |
+| Grappling Hook | 552 | 45.4% | 50.0% | -4.7 |
+| Heirloom Blade | 624 | 45.6% | 50.0% | -4.5 |
 
 ### Locations
 
@@ -156,21 +176,27 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Mistveil Marshes | 200 | 64.5% | 49.9% | +14.6 |
-| The Thundering Plains | 215 | 60.8% | 50.0% | +10.8 |
-| Stormbreak Crags | 303 | 60.2% | 49.9% | +10.3 |
-| The Hollow Hills | 323 | 59.2% | 50.0% | +9.2 |
-| Emberfall Ruins | 300 | 59.1% | 50.1% | +9.0 |
+| The Hollow Hills | 166 | 62.7% | 50.0% | +12.6 |
+| The Thundering Plains | 133 | 61.9% | 50.0% | +11.9 |
+| Ironroot Pass | 246 | 61.1% | 50.0% | +11.1 |
+| The Drovers' Road | 196 | 60.9% | 50.0% | +10.9 |
+| The Silver Market | 173 | 60.9% | 50.0% | +10.8 |
+| The Rimefields | 212 | 60.5% | 50.0% | +10.6 |
+| Mistveil Marshes | 140 | 58.7% | 50.0% | +8.7 |
+| Stormbreak Crags | 174 | 58.7% | 50.0% | +8.7 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Ironroot Pass | 419 | 54.4% | 50.0% | +4.3 |
-| Gallows Hill | 383 | 57.9% | 50.0% | +7.9 |
-| The Rimefields | 323 | 58.0% | 50.0% | +8.0 |
-| The Glass Dunes | 380 | 58.1% | 50.1% | +8.0 |
-| The Sunlit Shrine | 328 | 58.9% | 50.0% | +8.8 |
+| The Barrow Mounds | 225 | 51.0% | 50.0% | +1.0 |
+| The Sunlit Shrine | 193 | 54.8% | 50.0% | +4.8 |
+| The Riven Spire | 278 | 56.3% | 50.0% | +6.4 |
+| Gallows Hill | 256 | 57.0% | 50.0% | +7.0 |
+| Emberfall Ruins | 226 | 57.4% | 50.0% | +7.4 |
+| The Watchtower | 282 | 57.7% | 50.0% | +7.7 |
+| The Stormspire | 272 | 58.0% | 50.0% | +8.0 |
+| The Glass Dunes | 195 | 58.1% | 50.0% | +8.1 |
 
 ### Monsters
 
@@ -178,31 +204,31 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Cogforged Sentry | 267 | 57.8% | 50.0% | +7.8 |
-| Cairn Risen | 261 | 56.3% | 50.0% | +6.3 |
-| Gloomfang Whelp | 465 | 54.2% | 50.0% | +4.2 |
-| Mirefang Spiderling | 429 | 52.8% | 50.0% | +2.7 |
-| Frosthewn Youngling | 392 | 52.1% | 50.1% | +2.0 |
-| Brassbound Windup | 409 | 51.3% | 49.9% | +1.4 |
-| Fathomless Spawn | 434 | 50.4% | 50.1% | +0.3 |
-| Stonehide Hatchling | 342 | 49.5% | 50.0% | -0.4 |
-| The Ashen Wyrm | 290 | 49.3% | 50.1% | -0.8 |
-| The Deepmaw | 249 | 48.8% | 49.9% | -1.1 |
+| Fathomless Spawn | 272 | 55.5% | 50.0% | +5.5 |
+| Cinderborn Spark | 296 | 54.0% | 50.0% | +4.0 |
+| Gloomfang Whelp | 394 | 53.1% | 50.0% | +3.1 |
+| Brassbound Windup | 290 | 52.9% | 50.0% | +2.9 |
+| Cairnlight Wisp | 302 | 51.9% | 50.0% | +1.9 |
+| Ironclaw Cub | 308 | 51.6% | 50.0% | +1.6 |
+| Cogforged Sentry | 259 | 51.3% | 49.9% | +1.4 |
+| Mirefang Spiderling | 339 | 51.0% | 50.0% | +1.0 |
+| Rimebound Thrall | 268 | 50.0% | 50.0% | -0.0 |
+| Gloamtide Lurker | 328 | 49.8% | 50.0% | -0.2 |
 
 **Lowest:**
 
 | Card | Plays | Win rate | Seat rate | Edge (points) |
 |---|---|---|---|---|
-| Barrow Wisp | 331 | 42.4% | 50.1% | -7.7 |
-| Mossback Sapling | 336 | 43.7% | 50.1% | -6.4 |
-| Cinderborn Spark | 461 | 44.6% | 50.0% | -5.4 |
-| Bramblehog Hoglet | 441 | 45.2% | 50.0% | -4.8 |
-| Cairnlight Wisp | 420 | 46.3% | 49.9% | -3.6 |
-| Rime Sprite | 250 | 46.6% | 50.1% | -3.5 |
-| Skyreach Wyvernling | 466 | 46.6% | 50.0% | -3.3 |
-| Ironclaw Cub | 374 | 46.9% | 49.9% | -3.0 |
-| The Mere-Queen | 283 | 47.5% | 50.0% | -2.6 |
-| Gloamtide Lurker | 543 | 47.4% | 50.0% | -2.6 |
+| Barrow Wisp | 279 | 39.4% | 50.0% | -10.6 |
+| Mossback Sapling | 236 | 41.6% | 50.0% | -8.4 |
+| Cairn Risen | 229 | 43.4% | 50.0% | -6.6 |
+| The Mere-Queen | 183 | 43.4% | 50.0% | -6.6 |
+| Bramblehog Hoglet | 309 | 43.5% | 50.0% | -6.5 |
+| Cinderwasp Brood | 160 | 43.9% | 50.1% | -6.2 |
+| The Ashen Wyrm | 170 | 43.8% | 49.9% | -6.2 |
+| Thunderhead Gust | 206 | 44.3% | 50.0% | -5.7 |
+| Tor Giant Youngling | 266 | 44.9% | 50.0% | -5.0 |
+| Stormcrest Hatchling | 374 | 45.7% | 50.0% | -4.3 |
 
 ## Every card
 
@@ -210,156 +236,232 @@ Written by `tools/card-stats.mjs`: 1000 AI-versus-AI matches (seeds 1–1000), r
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) |
 |---|---|---|---|---|---|---|---|
-| Blood Pact | 562 | 643 | 510 | 47.5% | -2.6 | 0.00 · 0.24 | 0.74 (128 · 350) |
-| Chain Lightning | 570 | 636 | 388 | 44.2% | -5.8 | 0.00 · 1.43 | 0.88 (169 · 391) |
-| Firebolt | 558 | 671 | 526 | 48.2% | -1.8 | 0.00 · 1.30 | 0.74 (154 · 342) |
-| Foresight | 582 | 682 | 321 | 45.9% | -4.1 | 0.00 · 0.01 | 1.02 (142 · 551) |
-| Frost Lance | 606 | 705 | 736 | 48.1% | -1.8 | 0.00 · 0.94 | 0.54 (155 · 224) |
-| Glass Veil | 566 | 673 | 505 | 42.7% | -7.3 | 0.00 · 0.03 | 0.75 (200 · 308) |
-| Hunter's Snare | 638 | 739 | 644 | 44.9% | -5.1 | 0.00 · 0.80 | 0.68 (157 · 342) |
-| Mending Prayer | 614 | 724 | 255 | 46.7% | -3.2 | 0.00 · 0.54 | 1.10 (133 · 663) |
-| Night Raid | 598 | 677 | 186 | 43.7% | -6.3 | 0.00 · 0.02 | 1.06 (48 · 672) |
-| Parry | 614 | 712 | 741 | 47.8% | -2.2 | 0.00 · 0.16 | 0.46 (109 · 217) |
-| Sanctuary | 560 | 641 | 336 | 56.0% | +6.0 | 0.00 · 0.13 | 0.93 (174 · 421) |
-| Second Wind | 596 | 701 | 305 | 57.0% | +6.9 | 0.00 · 0.08 | 0.87 (167 · 443) |
-| Shield Wall | 548 | 634 | 485 | 52.7% | +2.7 | 0.00 · 0.27 | 0.69 (155 · 280) |
-| Siege Ladders | 618 | 725 | 799 | 46.0% | -4.1 | 0.00 · 0.31 | 0.40 (117 · 170) |
-| Smoke and Mirrors | 568 | 682 | 494 | 48.5% | -1.4 | 0.00 · 0.26 | 0.68 (140 · 327) |
-| Volley | 648 | 731 | 352 | 42.0% | -8.0 | 0.00 · 1.62 | 0.98 (158 · 560) |
-| Wild Growth | 596 | 702 | 135 | 44.0% | -6.0 | 0.00 · 0.11 | 1.25 (199 · 676) |
+| Blood Pact | 384 | 384 | 319 | 48.3% | -1.7 | 0.00 · 0.23 | 0.71 (72 · 200) |
+| Chain Lightning | 360 | 359 | 314 | 43.0% | -7.0 | 0.00 · 1.56 | 0.80 (84 · 203) |
+| Close Ranks | 396 | 442 | 200 | 28.7% | -21.4 | 0.00 · 0.64 | 1.12 (42 · 452) |
+| Dispel | 368 | 368 | 174 | 33.1% | -16.9 | 0.00 · 0.05 | 1.05 (86 · 299) |
+| Firebolt | 392 | 425 | 419 | 54.2% | +4.2 | 0.00 · 1.47 | 0.62 (90 · 174) |
+| Foresight | 398 | 438 | 202 | 44.4% | -5.6 | 0.00 · 0.04 | 0.99 (73 · 359) |
+| Frost Lance | 388 | 432 | 478 | 48.5% | -1.5 | 0.00 · 0.93 | 0.53 (101 · 129) |
+| Glass Veil | 350 | 350 | 308 | 44.8% | -5.2 | 0.00 · 0.03 | 0.63 (78 · 141) |
+| Grave Pact | 410 | 408 | 292 | 50.9% | +0.8 | 0.00 · 0.05 | 0.80 (99 · 226) |
+| Hexfire | 382 | 411 | 470 | 48.2% | -1.8 | 0.00 · 0.30 | 0.47 (64 · 130) |
+| Hunter's Snare | 396 | 448 | 477 | 44.7% | -5.3 | 0.00 · 0.73 | 0.53 (74 · 163) |
+| Living Stone | 408 | 454 | 375 | 50.2% | +0.2 | 0.00 · 0.17 | 0.73 (80 · 251) |
+| Manoeuvre | 380 | 428 | 320 | 51.4% | +1.5 | 0.00 · 0.04 | 0.73 (72 · 240) |
+| Mending Prayer | 402 | 462 | 209 | 50.0% | -0.0 | 0.00 · 0.41 | 1.05 (87 · 400) |
+| Muster | 430 | 463 | 445 | 37.9% | -12.1 | 0.00 · 0.44 | 0.59 (5 · 270) |
+| Night Raid | 364 | 402 | 160 | 51.1% | +1.1 | 0.00 · 0.00 | 0.93 (24 · 349) |
+| Parry | 368 | 397 | 426 | 44.2% | -5.8 | 0.00 · 0.17 | 0.36 (58 · 86) |
+| Runeburst | 354 | 396 | 380 | 48.3% | -1.7 | 0.00 · 0.81 | 0.65 (74 · 182) |
+| Sanctuary | 336 | 336 | 184 | 51.6% | +1.6 | 0.00 · 0.10 | 0.94 (100 · 216) |
+| Second Wind | 404 | 444 | 224 | 53.2% | +3.2 | 0.00 · 0.07 | 0.82 (95 · 270) |
+| Shatter | 402 | 401 | 359 | 46.2% | -3.8 | 0.00 · 1.09 | 0.72 (224 · 65) |
+| Shield Wall | 384 | 421 | 326 | 53.7% | +3.7 | 0.00 · 0.20 | 0.61 (93 · 162) |
+| Shoulder Charge | 404 | 445 | 277 | 43.4% | -6.6 | 0.00 · 0.06 | 0.91 (26 · 378) |
+| Siege Ladders | 362 | 400 | 464 | 48.7% | -1.2 | 0.00 · 0.31 | 0.36 (55 · 91) |
+| Smoke and Mirrors | 354 | 398 | 262 | 46.3% | -3.7 | 0.00 · 0.25 | 0.72 (66 · 220) |
+| Steel Answer | 394 | 439 | 354 | 47.3% | -2.7 | 0.00 · 0.27 | 0.54 (69 · 166) |
+| Updraft | 374 | 414 | 272 | 48.5% | -1.5 | 0.00 · 0.25 | 0.88 (50 · 315) |
+| Volley | 386 | 419 | 279 | 47.0% | -3.0 | 0.00 · 1.76 | 0.86 (73 · 289) |
+| War Chant | 438 | 484 | 383 | 52.9% | +3.0 | 0.00 · 0.31 | 0.57 (2 · 274) |
+| Wild Growth | 384 | 428 | 104 | 57.4% | +7.5 | 0.00 · 0.12 | 1.28 (99 · 447) |
 
 ### Campaigns
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) |
 |---|---|---|---|---|---|---|---|
-| Lady Corwen's Commission | 538 | 663 | 364 | 49.8% | -0.2 | 0.83 · 0.09 | 0.69 (105 · 351) |
-| The Barrow Vigil | 526 | 823 | 565 | 42.7% | -7.3 | 1.07 · 0.17 | 0.41 (118 · 220) |
-| The Bounty Board | 490 | 777 | 607 | 58.6% | +8.7 | 2.78 · 1.12 | 0.33 (49 · 209) |
-| The Drowned Fleet | 484 | 698 | 425 | 63.2% | +13.2 | 7.22 · 0.92 | 0.41 (102 · 184) |
-| The Ember Crown | 522 | 703 | 632 | 52.6% | +2.5 | 1.63 · 1.49 | 0.44 (142 · 167) |
-| The Grove Accord | 526 | 763 | 319 | 69.5% | +19.4 | 2.30 · 0.24 | 0.74 (160 · 405) |
-| The Realms United | 504 | 626 | 459 | 52.0% | +2.0 | 0.47 · 0.05 | 0.55 (11 · 332) |
-| The Siege of Greywater | 506 | 745 | 627 | 50.5% | +0.5 | 2.55 · 0.13 | 0.33 (18 · 229) |
-| The Smuggler's Run | 474 | 745 | 270 | 52.9% | +2.9 | 3.20 · 0.48 | 0.74 (14 · 535) |
+| Lady Corwen's Commission | 374 | 463 | 316 | 41.6% | -8.5 | 0.88 · 0.10 | 0.69 (81 · 239) |
+| The Barrow Vigil | 380 | 532 | 417 | 49.7% | -0.3 | 0.98 · 0.11 | 0.40 (95 · 119) |
+| The Bounty Board | 350 | 555 | 473 | 59.7% | +9.7 | 2.44 · 1.34 | 0.30 (38 · 128) |
+| The Drowned Fleet | 338 | 469 | 343 | 62.6% | +12.6 | 7.42 · 1.04 | 0.34 (52 · 107) |
+| The Ember Crown | 426 | 589 | 603 | 58.7% | +8.7 | 1.71 · 1.61 | 0.34 (99 · 103) |
+| The Grove Accord | 396 | 579 | 290 | 70.0% | +20.0 | 2.00 · 0.26 | 0.72 (112 · 303) |
+| The Realms United | 370 | 453 | 424 | 55.7% | +5.8 | 0.33 · 0.03 | 0.45 (8 · 195) |
+| The Siege of Greywater | 390 | 552 | 519 | 50.7% | +0.7 | 2.06 · 0.10 | 0.36 (15 · 181) |
+| The Smuggler's Run | 356 | 603 | 240 | 49.4% | -0.7 | 3.70 · 0.60 | 0.66 (19 · 380) |
 
 ### Characters
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) | Life, Rounds |
 |---|---|---|---|---|---|---|---|---|
-| Aveline, the Dawnlight Novice *(low)* | 532 | 602 | 85 | 45.1% | -4.6 | 1.39 · 0.24 | 1.08 (56 · 593) | 0.96 (10) |
-| Brakka, the Rimeguard Shieldbearer | 600 | 683 | 255 | 44.5% | -5.6 | 1.06 · 0.22 | 1.01 (93 · 597) | 0.66 (43) |
-| Bramwell, the Hedgewarden Slinger | 546 | 632 | 337 | 46.8% | -3.2 | 1.29 · 1.46 | 0.69 (21 · 417) | 0.81 (37) |
-| Brenna, the Deepforge Acolyte | 620 | 737 | 223 | 37.9% | -12.2 | 1.19 · 0.22 | 1.16 (39 · 818) | 0.82 (43) |
-| Caddoc, the Gallant Squire | 610 | 705 | 412 | 49.5% | -0.6 | 3.53 · 0.63 | 0.87 (90 · 520) | 0.80 (90) |
-| Corvin, the Ashen Spire Apprentice | 594 | 692 | 381 | 51.3% | +1.3 | 1.36 · 1.98 | 0.70 (84 · 400) | 0.88 (103) |
-| Durgan, the Hammerchant Drummer | 618 | 726 | 334 | 43.8% | -6.0 | 0.60 · 0.15 | 0.94 (48 · 635) | 0.39 (41) |
-| Elowen, the Duskmere Novice | 586 | 710 | 136 | 47.3% | -2.7 | 0.77 · 0.24 | 1.25 (50 · 839) | 0.76 (37) |
-| Faelan, the Thornheart Seedkeeper | 590 | 679 | 318 | 52.6% | +2.6 | 3.06 · 0.67 | 1.07 (66 · 658) | 0.91 (153) |
-| Fennick, the Hollowfoot Cutpurse | 598 | 687 | 339 | 49.7% | -0.3 | 2.32 · 0.91 | 0.64 (26 · 416) | 0.81 (45) |
-| Garrick, the Oathsworn Recruit | 620 | 694 | 176 | 46.4% | -3.7 | 1.78 · 0.64 | 1.16 (56 · 747) | 1.14 (41) |
-| Gorran, the Ironhide Brawler | 590 | 682 | 266 | 47.4% | -2.6 | 2.83 · 0.80 | 0.85 (215 · 362) | 1.19 (131) |
-| Gorza, the Ironhorn Scrapper | 612 | 696 | 259 | 49.4% | -0.8 | 4.29 · 0.42 | 1.04 (79 · 646) | 0.64 (69) |
-| Grizzik, the Cinderfuse Tinkerer | 562 | 681 | 308 | 51.8% | +2.0 | 2.52 · 1.30 | 0.92 (45 · 579) | 0.54 (111) |
-| Grusha, the Redmaw Bonecaster | 572 | 665 | 148 | 43.4% | -6.4 | 1.50 · 0.53 | 1.14 (47 · 714) | 1.04 (37) |
-| Hester, the Cairnbound Initiate | 610 | 717 | 437 | 45.7% | -4.2 | 1.29 · 1.34 | 0.77 (46 · 507) | 0.67 (79) |
-| Hilde, the Stonewatch Warden | 560 | 629 | 142 | 53.3% | +3.6 | 1.12 · 0.43 | 1.09 (75 · 613) | 0.77 (50) |
-| Ilyra, the Thornwood Scout | 614 | 736 | 314 | 39.8% | -10.1 | 1.34 · 0.25 | 0.90 (29 · 631) | 0.78 (74) |
-| Kestra, the Hoarfrost Apprentice | 576 | 662 | 467 | 46.9% | -3.0 | 1.79 · 0.87 | 0.61 (52 · 355) | 0.95 (127) |
-| Maelis, the Wavecutter Spearfisher | 600 | 691 | 391 | 42.0% | -8.0 | 1.68 · 0.77 | 0.58 (15 · 387) | 1.03 (49) |
-| Maren, the Lanternhall Busker | 662 | 771 | 403 | 46.2% | -3.8 | 1.25 · 0.40 | 0.76 (42 · 546) | 1.08 (99) |
-| Mott, the Lichlamp Gravedigger | 580 | 679 | 264 | 44.4% | -5.6 | 1.73 · 0.22 | 1.16 (61 · 725) | 0.77 (99) |
-| Neris, the Saltwhisper Novice | 550 | 662 | 292 | 47.6% | -2.4 | 1.61 · 0.23 | 0.98 (33 · 614) | 0.63 (69) |
-| Nessa, the Deepdelver Tunneller | 582 | 676 | 222 | 43.3% | -6.7 | 2.84 · 0.82 | 1.11 (73 · 677) | 0.90 (55) |
-| Oriel, the Reedsong Piper | 632 | 729 | 200 | 40.2% | -9.8 | 0.74 · 0.28 | 1.14 (54 · 779) | 0.75 (35) |
-| Pell, the Cogwright Apprentice | 530 | 628 | 288 | 45.1% | -4.9 | 2.61 · 0.68 | 0.75 (20 · 453) | 0.94 (76) |
-| Posy, the Tealeaf Reader | 644 | 756 | 201 | 39.9% | -10.2 | 0.83 · 0.27 | 0.97 (29 · 705) | 0.78 (24) |
-| Quill, the Starglass Student | 582 | 663 | 264 | 50.0% | -0.1 | 0.94 · 1.69 | 0.97 (58 · 584) | 0.72 (51) |
-| Ruk, the Dustrunner Scout | 544 | 648 | 315 | 55.0% | +5.0 | 4.62 · 1.32 | 0.73 (27 · 448) | 0.60 (65) |
-| Snikkit, the Gutterknife Sneak | 632 | 735 | 363 | 41.9% | -8.0 | 0.99 · 0.43 | 0.72 (39 · 492) | 0.98 (52) |
-| Tamsin, the Hearthmoor Novice | 624 | 707 | 187 | 38.2% | -12.0 | 0.70 · 0.28 | 1.12 (54 · 739) | 0.85 (32) |
-| Tilda, the Cinderwick Prodigy | 574 | 650 | 477 | 49.1% | -0.8 | 2.75 · 1.58 | 0.45 (24 · 266) | 0.78 (52) |
-| Tobin, the Hearthbell Acolyte | 600 | 705 | 232 | 45.1% | -4.8 | 0.75 · 0.31 | 1.01 (43 · 668) | 0.98 (24) |
-| Vaelith, the Thornpact Oathtaker | 616 | 705 | 478 | 46.6% | -3.3 | 3.14 · 0.89 | 0.73 (98 · 415) | 0.73 (156) |
-| Vessa, the Nightglass Cutthroat | 578 | 670 | 268 | 45.9% | -4.2 | 1.20 · 0.69 | 0.85 (27 · 544) | 0.85 (39) |
-| Vix, the Ashbound Firestarter | 578 | 660 | 322 | 37.6% | -12.3 | 1.36 · 0.32 | 0.75 (29 · 469) | 0.82 (75) |
+| Aveline, the Dawnlight Novice *(low)* | 422 | 454 | 78 | 46.8% | -3.2 | 1.24 · 0.91 | 1.08 (23 · 466) | 0.93 (18) |
+| Brakka, the Rimeguard Shieldbearer | 352 | 374 | 179 | 50.3% | +0.3 | 0.85 · 0.36 | 0.80 (40 · 261) | 0.72 (32) |
+| Bramwell, the Hedgewarden Slinger | 408 | 465 | 320 | 47.1% | -2.9 | 1.00 · 1.61 | 0.57 (17 · 250) | 0.87 (40) |
+| Brenna, the Deepforge Acolyte | 406 | 440 | 167 | 46.3% | -3.8 | 1.22 · 0.38 | 1.06 (27 · 438) | 1.18 (34) |
+| Bryony, the Bramblewick Gardener | 364 | 410 | 170 | 42.3% | -7.6 | 1.20 · 0.52 | 0.90 (20 · 351) | 1.18 (27) |
+| Caddoc, the Gallant Squire | 358 | 394 | 249 | 52.5% | +2.5 | 3.80 · 0.88 | 0.65 (48 · 209) | 0.81 (59) |
+| Cinderwasp *(low)* | 0 | 0 | 0 | – | – | – · – | – (0 · 0) | – (0) |
+| Corvin, the Ashen Spire Apprentice | 400 | 434 | 295 | 47.5% | -2.5 | 1.59 · 2.11 | 0.57 (50 · 197) | 0.92 (98) |
+| Durgan, the Hammerchant Drummer | 382 | 416 | 215 | 52.7% | +2.7 | 1.47 · 0.33 | 0.84 (33 · 316) | 0.79 (30) |
+| Elowen, the Duskmere Novice | 392 | 421 | 115 | 42.2% | -7.8 | 1.17 · 0.27 | 1.04 (26 · 413) | 0.99 (33) |
+| Faelan, the Thornheart Seedkeeper | 344 | 382 | 229 | 47.6% | -2.4 | 3.39 · 0.78 | 0.97 (44 · 327) | 0.73 (114) |
+| Fennick, the Hollowfoot Cutpurse | 408 | 451 | 261 | 46.1% | -4.0 | 2.08 · 1.11 | 0.60 (10 · 260) | 1.07 (40) |
+| Garrick, the Oathsworn Recruit | 400 | 426 | 134 | 49.6% | -0.4 | 2.17 · 0.93 | 1.00 (28 · 396) | 1.39 (38) |
+| Ghazra, the Warbanner Bodyguard | 384 | 384 | 105 | 36.5% | -13.5 | 0.56 · 0.11 | 0.81 (26 · 284) | 0.50 (8) |
+| Gorran, the Ironhide Brawler | 384 | 429 | 201 | 49.7% | -0.3 | 3.14 · 0.88 | 0.69 (114 · 180) | 1.26 (112) |
+| Gorza, the Ironhorn Scrapper | 372 | 422 | 203 | 43.2% | -6.9 | 4.09 · 0.52 | 0.99 (37 · 380) | 0.57 (53) |
+| Grimble, the Ashpot Brewer | 374 | 406 | 110 | 33.3% | -16.7 | 0.87 · 0.33 | 0.98 (31 · 368) | 0.86 (23) |
+| Grizzik, the Cinderfuse Tinkerer | 398 | 428 | 256 | 52.3% | +2.2 | 3.60 · 1.64 | 0.80 (28 · 316) | 0.78 (99) |
+| Grusha, the Redmaw Bonecaster | 358 | 391 | 112 | 38.7% | -11.3 | 1.29 · 0.24 | 1.06 (21 · 394) | 0.89 (22) |
+| Hester, the Cairnbound Initiate | 408 | 407 | 313 | 43.1% | -6.9 | 1.46 · 1.62 | 0.63 (26 · 229) | 0.77 (69) |
+| Hilde, the Stonewatch Warden | 350 | 386 | 152 | 42.3% | -7.7 | 1.43 · 0.39 | 0.87 (38 · 298) | 0.89 (45) |
+| Ilyra, the Thornwood Scout | 408 | 450 | 237 | 43.7% | -6.3 | 1.67 · 0.29 | 0.80 (12 · 347) | 1.07 (56) |
+| Kestra, the Hoarfrost Apprentice | 348 | 387 | 278 | 48.4% | -1.6 | 2.26 · 1.04 | 0.58 (24 · 199) | 1.16 (76) |
+| Ketta, the Emberforge Hothead | 398 | 398 | 248 | 49.2% | -0.8 | 1.83 · 0.29 | 0.56 (35 · 187) | 0.64 (57) |
+| Lioren, the Moonreed Lyrist | 406 | 406 | 140 | 37.4% | -12.6 | 0.76 · 0.32 | 1.04 (10 · 414) | 1.05 (22) |
+| Maelis, the Wavecutter Spearfisher | 356 | 402 | 279 | 42.5% | -7.5 | 1.51 · 0.93 | 0.46 (4 · 181) | 1.23 (41) |
+| Maren, the Lanternhall Busker | 408 | 449 | 284 | 45.5% | -4.6 | 1.06 · 0.39 | 0.63 (14 · 271) | 1.15 (68) |
+| Militia *(low)* | 0 | 0 | 0 | – | – | – · – | – (0 · 0) | – (0) |
+| Mott, the Lichlamp Gravedigger | 402 | 402 | 176 | 48.3% | -1.7 | 1.71 · 0.16 | 1.00 (24 · 378) | 0.79 (69) |
+| Neris, the Saltwhisper Novice | 382 | 416 | 244 | 41.7% | -8.3 | 1.91 · 0.22 | 0.86 (13 · 343) | 0.74 (53) |
+| Nessa, the Deepdelver Tunneller | 342 | 341 | 175 | 49.7% | -0.3 | 3.00 · 1.14 | 0.86 (36 · 257) | 0.90 (48) |
+| Oriel, the Reedsong Piper | 402 | 448 | 185 | 46.6% | -3.4 | 1.24 · 0.39 | 0.90 (31 · 373) | 0.91 (43) |
+| Orra, the Cinderstone Tender | 348 | 382 | 139 | 35.1% | -14.8 | 0.94 · 0.33 | 0.87 (10 · 324) | 0.85 (26) |
+| Pell, the Cogwright Apprentice | 386 | 429 | 243 | 51.1% | +1.1 | 2.84 · 0.79 | 0.70 (12 · 287) | 0.92 (69) |
+| Pip, the Copperkettle Peddler | 434 | 471 | 174 | 52.4% | +2.3 | 1.06 · 0.47 | 0.99 (16 · 448) | 1.08 (50) |
+| Posy, the Tealeaf Reader | 370 | 393 | 136 | 35.3% | -14.7 | 0.78 · 0.51 | 0.87 (17 · 323) | 1.06 (19) |
+| Quill, the Starglass Student | 408 | 458 | 267 | 47.2% | -2.8 | 1.09 · 1.61 | 0.83 (20 · 360) | 0.80 (47) |
+| Ruk, the Dustrunner Scout | 382 | 428 | 248 | 51.5% | +1.5 | 5.87 · 1.59 | 0.62 (7 · 257) | 0.66 (67) |
+| Rusk, the Saltbrush Cutpurse | 392 | 422 | 143 | 46.4% | -3.6 | 1.98 · 0.70 | 0.91 (19 · 365) | 1.62 (34) |
+| Sapling *(low)* | 0 | 0 | 0 | – | – | – · – | – (0 · 0) | – (0) |
+| Sarrow, the Brushfang Prowler | 382 | 423 | 215 | 42.4% | -7.6 | 1.00 · 0.38 | 0.88 (12 · 361) | 0.79 (44) |
+| Skreel, the Brinepact Initiate | 420 | 465 | 216 | 35.9% | -14.1 | 1.26 · 0.59 | 0.83 (24 · 363) | 1.17 (77) |
+| Snikkit, the Gutterknife Sneak | 418 | 446 | 254 | 45.7% | -4.3 | 1.20 · 0.61 | 0.57 (14 · 238) | 1.22 (46) |
+| Tamber, the Hillhold Sentry | 390 | 426 | 178 | 38.0% | -12.0 | 1.38 · 0.43 | 0.84 (16 · 342) | 1.01 (41) |
+| Tamsin, the Hearthmoor Novice | 362 | 398 | 153 | 48.6% | -1.4 | 0.83 · 0.24 | 0.97 (15 · 373) | 0.96 (25) |
+| Thalen, the Rimeshot Scout | 380 | 415 | 252 | 40.3% | -9.7 | 1.19 · 0.45 | 0.65 (15 · 255) | 0.84 (50) |
+| Thrall *(low)* | 0 | 0 | 0 | – | – | – · – | – (0 · 0) | – (0) |
+| Tilda, the Cinderwick Prodigy | 404 | 442 | 355 | 47.1% | -2.9 | 2.77 · 1.59 | 0.35 (15 · 138) | 0.94 (53) |
+| Tobin, the Hearthbell Acolyte | 434 | 469 | 208 | 38.3% | -11.7 | 0.73 · 0.25 | 0.86 (20 · 381) | 0.88 (30) |
+| Torva, the Runeforge Apprentice | 392 | 392 | 214 | 49.1% | -1.0 | 1.85 · 0.57 | 0.79 (13 · 296) | 1.17 (57) |
+| Vaelith, the Thornpact Oathtaker | 360 | 396 | 290 | 48.9% | -1.1 | 3.75 · 0.88 | 0.62 (49 · 198) | 1.05 (96) |
+| Vesna, the Gravebind Acolyte | 404 | 402 | 167 | 47.6% | -2.4 | 1.50 · 0.37 | 0.98 (12 · 381) | 1.02 (46) |
+| Vessa, the Nightglass Cutthroat | 346 | 346 | 186 | 46.2% | -3.8 | 0.90 · 0.68 | 0.69 (11 · 228) | 1.05 (31) |
+| Vix, the Ashbound Firestarter | 396 | 394 | 238 | 44.9% | -5.1 | 1.12 · 0.51 | 0.64 (6 · 245) | 0.89 (50) |
+| Ysra, the Tidemark Augur | 434 | 433 | 139 | 45.7% | -4.4 | 0.87 · 0.29 | 1.23 (14 · 520) | 0.93 (16) |
 
 ### Events
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) |
 |---|---|---|---|---|---|---|---|
-| Call to Arms | 594 | 665 | 325 | 44.7% | -5.2 | 2.25 · 0.02 | 0.60 (0 · 397) |
-| Desperate Gambit | 604 | 693 | 558 | 50.5% | +0.4 | 3.03 · 0.01 | 0.20 (0 · 140) |
-| Eruption | 564 | 662 | 430 | 45.9% | -4.1 | 0.72 · 1.62 | 0.41 (3 · 269) |
-| Harvest Festival | 620 | 719 | 249 | 47.3% | -2.6 | 1.84 · 0.00 | 0.76 (0 · 547) |
-| Knives in the Dark | 576 | 675 | 383 | 49.7% | -0.2 | 1.65 · 1.19 | 0.52 (17 · 337) |
-| Market Day | 584 | 680 | 176 | 54.8% | +5.0 | 2.02 · 0.00 | 0.87 (0 · 592) |
-| Rumour of Treasure | 600 | 681 | 366 | 47.2% | -2.8 | 2.88 · 0.02 | 0.53 (0 · 360) |
-| Spring Tide | 528 | 621 | 355 | 48.2% | -1.8 | 0.63 · 0.00 | 0.50 (240 · 72) |
-| Stampede | 596 | 666 | 518 | 53.0% | +2.9 | 0.83 · 0.02 | 0.22 (0 · 145) |
-| The Long Winter | 588 | 670 | 532 | 48.3% | -1.8 | 0.64 · 0.13 | 0.18 (6 · 115) |
-| War Drums | 590 | 660 | 510 | 49.5% | -0.6 | 0.92 · 0.00 | 0.21 (0 · 136) |
+| A Good Bargain *(low)* | 416 | 446 | 70 | 43.5% | -6.5 | 0.86 · 0.00 | 0.99 (0 · 442) |
+| Bright Omens | 390 | 422 | 104 | 39.8% | -10.2 | 1.29 · 0.00 | 0.86 (0 · 362) |
+| Call the Militia | 342 | 367 | 303 | 44.2% | -5.8 | 1.01 · 0.00 | 0.08 (0 · 30) |
+| Call to Arms | 380 | 420 | 186 | 51.4% | +1.4 | 2.27 · 0.03 | 0.59 (0 · 248) |
+| Desperate Gambit | 364 | 392 | 280 | 47.9% | -2.1 | 3.08 · 0.04 | 0.29 (0 · 112) |
+| Eruption | 380 | 380 | 284 | 50.7% | +0.7 | 0.75 · 1.79 | 0.27 (2 · 99) |
+| Forced March | 400 | 432 | 201 | 49.0% | -1.0 | 2.13 · 0.00 | 0.59 (0 · 256) |
+| Harvest Festival | 390 | 420 | 140 | 51.5% | +1.5 | 1.69 · 0.02 | 0.78 (0 · 326) |
+| Hex of Forgetting | 410 | 455 | 245 | 44.2% | -5.8 | 0.71 · 0.00 | 0.51 (0 · 230) |
+| Intercepted Letter | 396 | 422 | 112 | 42.6% | -7.3 | 2.29 · 0.00 | 0.88 (0 · 370) |
+| Knives in the Dark | 388 | 422 | 239 | 52.4% | +2.4 | 1.16 · 1.39 | 0.54 (7 · 220) |
+| Landslide | 394 | 430 | 320 | 51.7% | +1.6 | 0.19 · 1.90 | 0.28 (5 · 117) |
+| Last Rites | 390 | 431 | 128 | 47.1% | -3.0 | 2.45 · 0.00 | 0.73 (18 · 296) |
+| Light Fingers | 396 | 438 | 245 | 48.5% | -1.5 | 0.90 · 0.00 | 0.54 (171 · 65) |
+| Marching Song | 368 | 404 | 307 | 48.6% | -1.4 | 0.65 · 0.01 | 0.27 (0 · 109) |
+| Market Day *(low)* | 384 | 442 | 93 | 58.9% | +8.8 | 1.76 · 0.04 | 0.90 (0 · 398) |
+| Raise the Banners | 390 | 428 | 269 | 43.4% | -6.6 | 1.41 · 0.01 | 0.44 (21 · 169) |
+| Raze | 386 | 422 | 247 | 36.2% | -13.8 | 0.35 · 0.01 | 0.47 (92 · 106) |
+| Rumour of Treasure | 400 | 452 | 272 | 47.7% | -2.3 | 2.89 · 0.03 | 0.43 (0 · 196) |
+| Scrying Pool | 348 | 391 | 111 | 42.5% | -7.6 | 2.19 · 0.02 | 0.82 (0 · 322) |
+| Spring Tide | 416 | 415 | 270 | 53.3% | +3.4 | 0.51 · 0.00 | 0.39 (120 · 43) |
+| Stampede | 408 | 445 | 359 | 47.5% | -2.5 | 0.51 · 0.03 | 0.21 (0 · 95) |
+| Stand Fast | 392 | 444 | 261 | 64.8% | +14.7 | 0.44 · 0.08 | 0.45 (87 · 114) |
+| The Long Winter | 340 | 356 | 273 | 41.4% | -8.7 | 0.75 · 0.15 | 0.15 (6 · 49) |
+| Veteran's Counsel | 382 | 428 | 131 | 49.2% | -0.7 | 2.85 · 0.02 | 0.82 (26 · 327) |
+| Victors' Feast *(low)* | 380 | 425 | 82 | 38.3% | -11.7 | 2.29 · 0.00 | 0.95 (0 · 402) |
+| War Drums | 406 | 434 | 306 | 51.4% | +1.4 | 0.62 · 0.00 | 0.31 (0 · 134) |
+| Whispered Slander | 404 | 454 | 135 | 39.7% | -10.3 | 2.54 · 0.01 | 0.83 (0 · 377) |
 
 ### Items
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) | Bought (Market · hand) |
 |---|---|---|---|---|---|---|---|---|
-| Banner of the Crownlands | 570 | 661 | 648 | 56.6% | +6.6 | 0.00 · 0.02 | 0.92 (352 · 254) | 461 · 187 |
-| Cinderfeather Amulet | 568 | 667 | 757 | 54.5% | +4.5 | 0.00 · 0.00 | 0.73 (185 · 299) | 486 · 271 |
-| Draught of Vigour | 592 | 664 | 1292 | 49.8% | -0.2 | 0.00 · 0.01 | 0.86 (38 · 535) | 1106 · 186 |
-| Flask of Wildfire | 560 | 670 | 1372 | 45.9% | -4.1 | 0.00 · 1.37 | 0.69 (162 · 297) | 1069 · 303 |
-| Healer's Salve | 570 | 650 | 1006 | 47.4% | -2.6 | 0.00 · 0.00 | 0.88 (45 · 527) | 823 · 183 |
-| Hoarfrost Wand | 558 | 661 | 594 | 57.2% | +7.1 | 0.00 · 0.02 | 0.82 (462 · 81) | 398 · 196 |
-| Runed Blade | 626 | 719 | 890 | 57.2% | +7.2 | 0.00 · 0.00 | 0.66 (343 · 129) | 566 · 324 |
-| Scroll of Recall | 604 | 703 | 594 | 39.6% | -10.3 | 0.00 · 0.01 | 1.09 (196 · 568) | 528 · 66 |
-| Tidebrew Tonic | 640 | 741 | 1320 | 44.5% | -5.5 | 0.00 · 0.01 | 0.87 (47 · 596) | 1104 · 216 |
-| Tower Shield | 548 | 642 | 927 | 51.3% | +1.3 | 0.00 · 0.01 | 0.76 (206 · 283) | 672 · 255 |
-| Venomglass Dagger | 600 | 702 | 1139 | 47.5% | -2.6 | 0.00 · 0.01 | 0.58 (177 · 231) | 778 · 361 |
-| Warhorn of the Vanguard | 528 | 603 | 1539 | 52.1% | +2.2 | 0.00 · 0.01 | 0.39 (108 · 129) | 1109 · 430 |
-| Whetstone | 586 | 646 | 1652 | 45.2% | -4.7 | 0.00 · 0.02 | 0.32 (37 · 170) | 1219 · 433 |
-| Wraithbone Charm | 528 | 639 | 1226 | 49.0% | -1.0 | 0.00 · 0.01 | 0.51 (179 · 146) | 837 · 389 |
+| Banner of the Crownlands | 352 | 397 | 509 | 59.2% | +9.2 | 0.00 · 0.02 | 0.86 (205 · 137) | 379 · 130 |
+| Brewmaster's Stout | 420 | 476 | 927 | 41.8% | -8.2 | 0.00 · 0.01 | 0.55 (27 · 236) | 668 · 259 |
+| Cinderfeather Amulet | 364 | 364 | 445 | 53.4% | +3.3 | 0.00 · 0.00 | 0.67 (116 · 127) | 269 · 176 |
+| Cursed Crown | 384 | 420 | 712 | 41.1% | -8.9 | 0.00 · 0.01 | 0.56 (117 · 119) | 463 · 249 |
+| Draught of Vigour | 370 | 408 | 705 | 48.4% | -1.6 | 0.00 · 0.00 | 0.86 (28 · 322) | 585 · 120 |
+| Drillmaster's Whistle | 340 | 379 | 361 | 43.6% | -6.4 | 0.00 · 0.00 | 1.09 (101 · 314) | 326 · 35 |
+| Duelist's Rapier | 396 | 419 | 682 | 53.2% | +3.2 | 0.00 · 0.01 | 0.52 (128 · 90) | 442 · 240 |
+| Flask of Wildfire | 406 | 453 | 870 | 50.4% | +0.4 | 0.00 · 1.51 | 0.55 (119 · 132) | 600 · 270 |
+| Fleetfoot Boots | 374 | 407 | 591 | 43.4% | -6.6 | 0.00 · 0.03 | 0.95 (47 · 341) | 495 · 96 |
+| Granite Charm | 378 | 407 | 648 | 48.2% | -1.8 | 0.00 · 0.01 | 0.90 (32 · 335) | 531 · 117 |
+| Grappling Hook | 394 | 433 | 552 | 45.4% | -4.7 | 0.00 · 0.01 | 1.14 (45 · 448) | 490 · 62 |
+| Healer's Salve | 406 | 459 | 590 | 51.6% | +1.6 | 0.00 · 0.01 | 0.92 (33 · 388) | 448 · 142 |
+| Heartwood Seed | 416 | 451 | 231 | 59.8% | +9.8 | 0.00 · 0.01 | 1.14 (154 · 361) | 200 · 31 |
+| Heirloom Blade | 396 | 451 | 624 | 45.6% | -4.5 | 0.00 · 0.02 | 0.59 (37 · 230) | 377 · 247 |
+| Hoarfrost Wand | 400 | 400 | 407 | 61.2% | +11.2 | 0.00 · 0.00 | 0.74 (259 · 39) | 240 · 167 |
+| Merchant's Ledger | 374 | 407 | 408 | 49.3% | -0.7 | 0.00 · 0.06 | 1.08 (35 · 403) | 346 · 62 |
+| Runed Blade | 388 | 418 | 630 | 58.9% | +8.9 | 0.00 · 0.02 | 0.68 (220 · 65) | 406 · 224 |
+| Scroll of Recall | 386 | 386 | 303 | 42.7% | -7.3 | 0.00 · 0.04 | 1.17 (124 · 328) | 260 · 43 |
+| Smoke Pellet | 326 | 365 | 829 | 45.7% | -4.3 | 0.00 · 0.01 | 0.60 (21 · 199) | 652 · 177 |
+| Tidebrew Tonic | 370 | 410 | 765 | 43.5% | -6.5 | 0.00 · 0.01 | 0.87 (25 · 331) | 615 · 150 |
+| Tower Shield | 410 | 445 | 600 | 50.0% | +0.0 | 0.00 · 0.01 | 0.62 (136 · 138) | 387 · 213 |
+| Venomglass Dagger | 392 | 427 | 638 | 50.0% | +0.0 | 0.00 · 0.02 | 0.51 (118 · 98) | 389 · 249 |
+| Viper's Kiss | 394 | 432 | 987 | 44.4% | -5.6 | 0.00 · 0.02 | 0.37 (22 · 137) | 688 · 299 |
+| Warhorn of the Vanguard | 372 | 410 | 878 | 51.2% | +1.2 | 0.00 · 0.03 | 0.44 (114 · 68) | 585 · 293 |
+| Whetstone | 374 | 414 | 947 | 45.3% | -4.7 | 0.00 · 0.02 | 0.30 (21 · 103) | 628 · 319 |
+| Wraithbone Charm | 370 | 401 | 700 | 52.1% | +2.2 | 0.00 · 0.00 | 0.49 (107 · 91) | 436 · 264 |
 
 ### Locations
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) |
 |---|---|---|---|---|---|---|---|
-| Emberfall Ruins | 616 | 698 | 300 | 59.1% | +9.0 | 0.00 · 0.02 | 0.90 (300 · 331) |
-| Gallows Hill | 540 | 608 | 383 | 57.9% | +7.9 | 0.00 · 0.03 | 0.67 (151 · 254) |
-| Ironroot Pass | 588 | 704 | 419 | 54.4% | +4.3 | 0.00 · 0.02 | 0.68 (182 · 298) |
-| Mistveil Marshes | 570 | 673 | 200 | 64.5% | +14.6 | 0.00 · 0.00 | 1.04 (379 · 323) |
-| Stormbreak Crags | 566 | 654 | 303 | 60.2% | +10.3 | 0.00 · 0.03 | 0.84 (348 · 203) |
-| The Glass Dunes | 642 | 753 | 380 | 58.1% | +8.0 | 0.00 · 0.05 | 0.82 (322 · 295) |
-| The Hollow Hills | 628 | 723 | 323 | 59.2% | +9.2 | 0.00 · 0.03 | 0.85 (356 · 257) |
-| The Rimefields | 542 | 625 | 323 | 58.0% | +8.0 | 0.00 · 0.03 | 0.79 (165 · 330) |
-| The Sunlit Shrine | 616 | 723 | 328 | 58.9% | +8.8 | 0.00 · 0.01 | 0.89 (319 · 324) |
-| The Thundering Plains | 536 | 628 | 215 | 60.8% | +10.8 | 0.00 · 0.01 | 1.00 (358 · 268) |
+| Emberfall Ruins | 402 | 452 | 226 | 57.4% | +7.4 | 0.00 · 0.04 | 0.87 (189 · 202) |
+| Gallows Hill | 364 | 408 | 256 | 57.0% | +7.0 | 0.00 · 0.00 | 0.75 (116 · 192) |
+| Ironroot Pass | 390 | 436 | 246 | 61.1% | +11.1 | 0.00 · 0.02 | 0.76 (122 · 209) |
+| Mistveil Marshes | 378 | 411 | 140 | 58.7% | +8.7 | 0.00 · 0.01 | 1.09 (265 · 183) |
+| Stormbreak Crags | 378 | 378 | 174 | 58.7% | +8.7 | 0.00 · 0.02 | 0.87 (211 · 116) |
+| The Barrow Mounds | 360 | 360 | 225 | 51.0% | +1.0 | 0.00 · 0.01 | 0.66 (93 · 146) |
+| The Drovers' Road | 400 | 442 | 196 | 60.9% | +10.9 | 0.00 · 0.04 | 0.94 (266 · 151) |
+| The Glass Dunes | 368 | 401 | 195 | 58.1% | +8.1 | 0.00 · 0.01 | 0.91 (182 · 184) |
+| The Hollow Hills | 396 | 394 | 166 | 62.7% | +12.6 | 0.00 · 0.00 | 0.98 (240 · 145) |
+| The Rimefields | 370 | 400 | 212 | 60.5% | +10.6 | 0.00 · 0.00 | 0.83 (107 · 224) |
+| The Riven Spire | 426 | 475 | 278 | 56.3% | +6.4 | 0.00 · 0.03 | 0.73 (107 · 242) |
+| The Silver Market | 344 | 387 | 173 | 60.9% | +10.8 | 0.00 · 0.02 | 0.92 (222 · 135) |
+| The Stormspire | 370 | 415 | 272 | 58.0% | +8.0 | 0.00 · 0.04 | 0.67 (90 · 188) |
+| The Sunlit Shrine | 376 | 424 | 193 | 54.8% | +4.8 | 0.00 · 0.03 | 0.95 (194 · 208) |
+| The Thundering Plains | 408 | 435 | 133 | 61.9% | +11.9 | 0.00 · 0.02 | 1.10 (304 · 174) |
+| The Watchtower | 392 | 435 | 282 | 57.7% | +7.7 | 0.00 · 0.05 | 0.63 (90 · 184) |
 
 ### Monsters
 
 | Card | In decks | Drawn | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw (unplayable · held) | Life, Rounds |
 |---|---|---|---|---|---|---|---|---|
-| Barrow Wisp | 576 | 644 | 331 | 42.4% | -7.7 | 2.50 · 0.63 | 0.92 (112 · 478) | 1.17 (109) |
-| Boulderback Runt | 584 | 693 | 466 | 47.5% | -2.5 | 3.70 · 1.58 | 0.68 (99 · 374) | 1.55 (179) |
-| Bramblehog Hoglet | 624 | 710 | 441 | 45.2% | -4.8 | 1.75 · 0.75 | 0.58 (67 · 345) | 1.36 (84) |
-| Brassbound Windup | 598 | 692 | 409 | 51.3% | +1.4 | 4.35 · 0.74 | 0.65 (67 · 384) | 0.87 (78) |
-| Cairn Risen | 590 | 687 | 261 | 56.3% | +6.3 | 3.72 · 1.36 | 0.88 (135 · 469) | 1.95 (176) |
-| Cairnlight Wisp | 610 | 705 | 420 | 46.3% | -3.6 | 1.86 · 0.64 | 0.74 (68 · 451) | 1.31 (76) |
-| Cinderborn Spark | 574 | 660 | 461 | 44.6% | -5.4 | 2.77 · 0.65 | 0.66 (93 · 340) | 0.89 (77) |
-| Cogforged Sentry | 556 | 630 | 267 | 57.8% | +7.8 | 6.31 · 1.13 | 1.03 (103 · 546) | 1.07 (137) |
-| Fathomless Spawn | 580 | 680 | 434 | 50.4% | +0.3 | 4.21 · 1.09 | 0.57 (130 · 261) | 1.99 (230) |
-| Frosthewn Youngling | 566 | 644 | 392 | 52.1% | +2.0 | 4.10 · 1.00 | 0.84 (141 · 397) | 1.49 (190) |
-| Gloamtide Lurker | 630 | 758 | 543 | 47.4% | -2.6 | 2.81 · 0.73 | 0.63 (123 · 354) | 1.12 (162) |
-| Gloomfang Whelp | 594 | 698 | 465 | 54.2% | +4.2 | 3.61 · 1.29 | 0.58 (71 · 336) | 1.03 (95) |
-| Ironclaw Cub | 558 | 645 | 374 | 46.9% | -3.0 | 3.41 · 0.80 | 0.79 (104 · 407) | 1.29 (118) |
-| Mirefang Spiderling | 566 | 654 | 429 | 52.8% | +2.7 | 2.73 · 0.83 | 0.54 (63 · 291) | 0.97 (59) |
-| Mossback Sapling | 592 | 676 | 336 | 43.7% | -6.4 | 2.26 · 0.84 | 0.88 (151 · 447) | 0.86 (133) |
-| Rime Sprite | 558 | 650 | 250 | 46.6% | -3.5 | 3.90 · 0.89 | 0.86 (129 · 432) | 1.59 (108) |
-| Rimebound Thrall | 612 | 686 | 400 | 48.2% | -1.7 | 4.64 · 1.08 | 0.65 (118 · 331) | 2.35 (341) |
-| Skyreach Wyvernling | 570 | 633 | 466 | 46.6% | -3.3 | 3.15 · 1.05 | 0.56 (98 · 255) | 0.88 (94) |
-| Stonehide Hatchling | 558 | 640 | 342 | 49.5% | -0.4 | 4.13 · 1.27 | 0.68 (127 · 310) | 1.91 (256) |
-| Stormcrest Hatchling | 610 | 713 | 548 | 47.8% | -2.2 | 3.55 · 1.02 | 0.62 (116 · 323) | 0.83 (120) |
-| The Ashen Wyrm | 608 | 605 | 290 | 49.3% | -0.8 | 6.57 · 0.84 | 0.82 (417 · 81) | 0.64 (143) |
-| The Deepmaw | 558 | 557 | 249 | 48.8% | -1.1 | 4.00 · 0.72 | 0.80 (349 · 95) | 1.18 (179) |
-| The Mere-Queen | 592 | 592 | 283 | 47.5% | -2.6 | 4.34 · 0.39 | 0.83 (391 · 98) | 0.80 (130) |
+| Barrow Wisp | 392 | 429 | 279 | 39.4% | -10.6 | 2.91 · 0.96 | 0.73 (60 · 252) | 1.36 (70) |
+| Bastion Golemling | 386 | 446 | 154 | 47.2% | -2.8 | 1.52 · 0.52 | 1.12 (77 · 424) | 1.47 (32) |
+| Boulderback Runt | 390 | 424 | 331 | 48.8% | -1.2 | 3.73 · 1.60 | 0.53 (66 · 157) | 1.69 (118) |
+| Bramblehog Hoglet | 390 | 437 | 309 | 43.5% | -6.5 | 2.30 · 0.76 | 0.54 (43 · 194) | 1.32 (76) |
+| Brassbound Windup | 390 | 419 | 290 | 52.9% | +2.9 | 4.69 · 0.82 | 0.53 (39 · 184) | 0.75 (66) |
+| Cairn Risen | 386 | 454 | 229 | 43.4% | -6.6 | 3.13 · 1.61 | 0.76 (83 · 264) | 2.23 (145) |
+| Cairnlight Wisp | 404 | 402 | 302 | 51.9% | +1.9 | 1.83 · 0.76 | 0.57 (39 · 191) | 1.47 (50) |
+| Cinderborn Spark | 342 | 382 | 296 | 54.0% | +4.0 | 2.88 · 0.64 | 0.55 (54 · 156) | 0.92 (62) |
+| Cinderwasp Brood | 412 | 450 | 160 | 43.9% | -6.2 | 1.69 · 0.63 | 1.07 (64 · 416) | 1.28 (37) |
+| Cogforged Sentry | 430 | 480 | 259 | 51.3% | +1.4 | 6.75 · 1.22 | 0.96 (94 · 365) | 1.48 (125) |
+| Fathomless Spawn | 368 | 418 | 272 | 55.5% | +5.5 | 5.66 · 1.16 | 0.52 (71 · 147) | 2.19 (158) |
+| Frosthewn Youngling | 390 | 431 | 283 | 47.3% | -2.7 | 3.88 · 1.23 | 0.71 (96 · 211) | 2.01 (124) |
+| Gloamsprite Wisp | 332 | 331 | 177 | 47.7% | -2.3 | 2.81 · 1.04 | 0.82 (46 · 225) | 1.88 (46) |
+| Gloamtide Lurker | 400 | 400 | 328 | 49.8% | -0.2 | 3.00 · 0.91 | 0.49 (61 · 135) | 1.48 (93) |
+| Gloomfang Whelp | 456 | 522 | 394 | 53.1% | +3.1 | 3.69 · 1.45 | 0.39 (35 · 167) | 1.13 (67) |
+| Hushwing Owlet | 410 | 410 | 277 | 48.3% | -1.7 | 2.93 · 0.98 | 0.67 (50 · 225) | 1.71 (67) |
+| Ironclaw Cub | 396 | 431 | 308 | 51.6% | +1.6 | 3.15 · 0.84 | 0.65 (59 · 221) | 1.29 (100) |
+| Mirefang Spiderling | 420 | 458 | 339 | 51.0% | +1.0 | 2.55 · 0.99 | 0.48 (49 · 171) | 0.95 (59) |
+| Mossback Sapling | 392 | 423 | 236 | 41.6% | -8.4 | 2.44 · 1.09 | 0.78 (95 · 236) | 0.84 (92) |
+| Ravener Spawn | 368 | 412 | 286 | 49.0% | -1.0 | 4.16 · 0.79 | 0.72 (59 · 236) | 1.27 (102) |
+| Rime Sprite | 366 | 366 | 174 | 49.4% | -0.6 | 2.98 · 0.98 | 0.80 (71 · 221) | 1.65 (87) |
+| Rimebound Thrall | 408 | 407 | 268 | 50.0% | -0.0 | 4.55 · 1.28 | 0.59 (70 · 170) | 2.61 (227) |
+| Skyreach Wyvernling | 390 | 438 | 350 | 48.9% | -1.1 | 3.51 · 1.18 | 0.50 (59 · 158) | 1.03 (76) |
+| Stonehide Hatchling | 390 | 438 | 283 | 47.3% | -2.6 | 3.91 · 1.49 | 0.58 (84 · 172) | 2.72 (195) |
+| Stormcrest Hatchling | 410 | 455 | 374 | 45.7% | -4.3 | 3.93 · 1.00 | 0.56 (75 · 180) | 1.07 (81) |
+| Strangleroot Sapling | 384 | 424 | 247 | 47.0% | -3.0 | 2.71 · 0.69 | 0.82 (74 · 272) | 1.59 (108) |
+| The Ashen Wyrm | 326 | 326 | 170 | 43.8% | -6.2 | 5.59 · 1.12 | 0.93 (253 · 50) | 0.60 (92) |
+| The Deepmaw | 386 | 385 | 170 | 47.0% | -3.0 | 4.42 · 0.67 | 0.88 (273 · 65) | 1.24 (125) |
+| The Mere-Queen | 402 | 402 | 183 | 43.4% | -6.6 | 4.87 · 0.68 | 0.93 (327 · 48) | 0.72 (87) |
+| Thunderhead Gust | 396 | 414 | 206 | 44.3% | -5.7 | 2.47 · 0.55 | 0.90 (50 · 323) | 1.21 (50) |
+| Tor Giant Youngling | 386 | 420 | 266 | 44.9% | -5.0 | 3.06 · 0.66 | 0.80 (67 · 271) | 1.31 (70) |
+| Vastwing Calf | 362 | 393 | 257 | 45.8% | -4.2 | 2.99 · 0.84 | 0.71 (59 · 219) | 1.52 (72) |
 
 ## Keywords and triggers
 
@@ -367,34 +469,36 @@ Over all the cards that carry each (in any form, at any Level, or on a "Prime:" 
 
 | Keyword or trigger | Cards | Plays | Win rate | Edge | Renown/play (own · defeats) | Stuck/draw | Life, Rounds |
 |---|---|---|---|---|---|---|---|
-| On dawn | 3 | 591 | 55.6% | +5.5 | 1.66 · 0.25 | 0.97 | 0.89 |
-| cleave | 3 | 923 | 53.2% | +3.1 | 3.84 · 1.24 | 0.94 | 1.08 |
-| venom | 1 | 429 | 52.8% | +2.7 | 2.73 · 0.83 | 0.54 | 0.97 |
-| overrun | 5 | 2079 | 51.7% | +1.6 | 4.32 · 1.01 | 0.67 | 0.99 |
-| undying | 2 | 661 | 51.5% | +1.5 | 4.28 · 1.19 | 0.77 | 2.10 |
-| shield | 11 | 3122 | 51.5% | +1.4 | 2.65 · 0.56 | 0.92 | 0.82 |
-| siege | 6 | 2737 | 51.2% | +1.2 | 3.98 · 0.78 | 0.65 | 0.98 |
-| regrow | 5 | 1706 | 51.2% | +1.2 | 2.18 · 0.57 | 0.84 | 1.00 |
-| tinker | 5 | 1531 | 51.1% | +1.1 | 3.99 · 0.85 | 0.88 | 0.81 |
-| On triumph | 8 | 3333 | 50.4% | +0.4 | 3.23 · 0.96 | 0.58 | 1.01 |
-| ambush | 12 | 4810 | 49.9% | -0.1 | 2.81 · 1.06 | 0.66 | 0.86 |
-| On attack | 5 | 2217 | 49.7% | -0.2 | 2.07 · 0.73 | 0.62 | 1.10 |
-| armour | 10 | 3624 | 49.7% | -0.3 | 2.80 · 0.76 | 0.77 | 1.10 |
-| On retain | 1 | 339 | 49.7% | -0.3 | 2.32 · 0.91 | 0.64 | 0.81 |
-| On conquest | 2 | 550 | 49.4% | -0.6 | 2.09 · 0.52 | 1.04 | 0.95 |
-| inspire | 7 | 2486 | 49.0% | -1.0 | 1.85 · 0.45 | 0.80 | 0.75 |
-| veiled | 5 | 1916 | 48.7% | -1.2 | 2.61 · 0.72 | 0.67 | 1.23 |
-| riposte | 5 | 1706 | 48.7% | -1.4 | 2.39 · 0.72 | 0.76 | 1.35 |
-| chill | 3 | 1117 | 47.3% | -2.6 | 3.29 · 0.95 | 0.71 | 1.25 |
-| drain | 5 | 2312 | 47.3% | -2.7 | 2.68 · 0.93 | 0.69 | 1.09 |
-| frenzy | 3 | 1161 | 47.1% | -2.9 | 2.92 · 0.87 | 0.71 | 1.05 |
-| On summon | 42 | 13804 | 47.1% | -2.9 | 2.50 · 0.82 | 0.85 | 0.91 |
-| shroud | 4 | 1168 | 46.9% | -3.1 | 3.24 · 0.63 | 0.77 | 0.93 |
-| ward | 18 | 5392 | 46.7% | -3.3 | 1.60 · 0.66 | 0.91 | 0.89 |
-| soaring | 4 | 1697 | 46.0% | -4.0 | 3.14 · 0.90 | 0.74 | 0.87 |
-| On wounded | 2 | 714 | 45.5% | -4.5 | 2.87 · 0.69 | 0.79 | 1.11 |
-| On rally | 3 | 676 | 44.8% | -5.1 | 0.75 · 0.25 | 1.06 | 0.56 |
-| On dusk | 1 | 148 | 43.4% | -6.4 | 1.50 · 0.53 | 1.14 | 1.04 |
-| On defeat | 2 | 595 | 43.3% | -6.7 | 2.16 · 0.45 | 1.04 | 0.99 |
-| patient | 3 | 673 | 43.3% | -6.8 | 1.53 · 0.55 | 1.04 | 0.81 |
+| On dawn | 5 | 901 | 54.4% | +4.4 | 1.66 · 0.42 | 0.92 | 1.08 |
+| overrun | 6 | 1724 | 52.8% | +2.8 | 4.53 · 1.10 | 0.56 | 1.18 |
+| On triumph | 9 | 2628 | 52.2% | +2.2 | 3.38 · 1.11 | 0.53 | 1.17 |
+| siege | 6 | 2019 | 50.9% | +0.9 | 4.01 · 0.81 | 0.55 | 1.15 |
+| inspire | 7 | 2003 | 50.9% | +0.9 | 1.96 · 0.53 | 0.65 | 0.88 |
+| tinker | 5 | 1251 | 50.6% | +0.6 | 4.44 · 1.01 | 0.80 | 0.87 |
+| veiled | 8 | 2004 | 49.8% | -0.2 | 2.87 · 0.86 | 0.64 | 1.47 |
+| drain | 5 | 1505 | 49.6% | -0.4 | 3.07 · 1.07 | 0.57 | 1.31 |
+| ambush | 12 | 3653 | 49.5% | -0.5 | 2.82 · 1.23 | 0.53 | 0.98 |
+| On attack | 9 | 2637 | 49.2% | -0.8 | 1.90 · 0.76 | 0.63 | 1.24 |
+| On action | 1 | 214 | 49.1% | -1.0 | 1.85 · 0.57 | 0.79 | 1.17 |
+| armour | 10 | 3092 | 49.0% | -1.0 | 2.69 · 0.89 | 0.68 | 1.32 |
+| regrow | 7 | 1812 | 48.2% | -1.8 | 2.51 · 0.65 | 0.76 | 1.14 |
+| frenzy | 5 | 1404 | 48.0% | -2.0 | 2.43 · 0.82 | 0.61 | 1.03 |
+| ward | 22 | 5126 | 47.8% | -2.2 | 1.62 · 0.73 | 0.81 | 1.04 |
+| On rally | 3 | 552 | 47.7% | -2.3 | 1.38 · 0.37 | 0.87 | 0.85 |
+| soaring | 8 | 1995 | 47.7% | -2.3 | 3.07 · 0.90 | 0.74 | 1.18 |
+| shield | 16 | 3345 | 47.3% | -2.7 | 2.56 · 0.63 | 0.84 | 1.01 |
+| On summon | 49 | 11661 | 47.1% | -2.9 | 2.52 · 0.87 | 0.75 | 1.06 |
+| undying | 2 | 497 | 47.1% | -2.9 | 3.90 · 1.43 | 0.68 | 2.36 |
+| cleave | 5 | 1347 | 47.0% | -3.0 | 3.44 · 1.06 | 0.78 | 1.21 |
+| chill | 4 | 972 | 47.0% | -3.0 | 2.74 · 0.94 | 0.65 | 1.23 |
+| shroud | 4 | 830 | 46.8% | -3.2 | 3.34 · 0.83 | 0.76 | 0.95 |
+| riposte | 5 | 1363 | 46.0% | -4.0 | 2.43 · 0.79 | 0.67 | 1.42 |
+| On retain | 2 | 400 | 45.9% | -4.1 | 1.66 · 0.83 | 0.91 | 1.02 |
+| venom | 3 | 609 | 45.7% | -4.3 | 2.02 · 0.77 | 0.84 | 1.02 |
+| nimble | 2 | 358 | 44.0% | -6.0 | 1.39 · 0.51 | 0.90 | 1.12 |
+| On wounded | 4 | 897 | 43.3% | -6.7 | 2.13 · 0.78 | 0.82 | 1.32 |
+| On defeat | 2 | 455 | 43.0% | -7.0 | 2.44 · 0.65 | 0.86 | 1.17 |
+| On conquest | 3 | 615 | 41.6% | -8.5 | 1.91 · 0.50 | 0.88 | 0.88 |
+| patient | 4 | 626 | 41.2% | -8.8 | 1.50 · 0.64 | 0.98 | 0.94 |
+| On dusk | 3 | 421 | 38.9% | -11.0 | 1.14 · 0.38 | 0.95 | 1.00 |
 
