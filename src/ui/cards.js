@@ -12,6 +12,7 @@ import { KEYWORDS, TRIGGERS } from '../engine/abilities.js';
 import { CARDS } from '../data/cards.js';
 import { chosenTargetWords } from '../engine/wording.js';
 import { esc, artOf, creatureLines, printedOf, accentOf, defText, costBadge, energyHtml, CRYSTAL_ICON, nameParts, fullArtOf } from './text.js';
+import { markTerms } from './glossary-ui.js';
 
 // --- Small icons used outside cards (the Gold counter) ---------------------------------------------------
 const P = {
@@ -611,7 +612,7 @@ export function renderCard(c, opts = {}) {
     // (Stage NC4: a long Event line, Landslide's, War Drums' and Stampede's, over 100 letters, is set a little smaller.)
     const mpx = !creature ? (len > 100 ? 20 : null) : len > 100 ? 13 : len > 70 ? 15 : len > 46 ? 17 : null;
     const kw = /cv-kw/.test(line) && len > 22 ? `;--kwpx:${Math.max(11, Math.floor(16 * 22 / len))}px` : '';
-    if (line) h += `<div class="cv-rules cv-rules-mini${aff ? ' with-aff' : ''}" style="top:${panel + (aff ? 74 : 66)}px;bottom:${creature ? (aff ? 56 : 66) : 22}px${mpx ? `;font-size:${mpx}px` : ''}${kw}">${line}</div>`;
+    if (line) h += `<div class="cv-rules cv-rules-mini${aff ? ' with-aff' : ''}" style="top:${panel + (aff ? 74 : 66)}px;bottom:${creature ? (aff ? 56 : 66) : 22}px${mpx ? `;font-size:${mpx}px` : ''}${kw}">${markTerms(line)}</div>`;
   } else {
     const ny = panel + 22;
     // (The first name keeps its own size, however long the title; the title fits its own line.)
@@ -620,7 +621,7 @@ export function renderCard(c, opts = {}) {
     if (np.title) h += `<div class="cv-title nowrap" data-z="text" style="top:${ny + 28}px;font-size:${titleSize(np.title)}px">${esc(np.title)}</div>`;
     const tt = typeText(c).toUpperCase();
     h += `<div class="cv-type nowrap" data-z="text" style="top:${ny + 29 + titleH}px;color:${acc}${tt.length > 28 ? ';letter-spacing:1.6px' : ''}">${esc(tt)}</div>`;
-    h += `<div class="cv-rules${rules.dense ? ' dense' : ''}" style="top:${ny + 48 + titleH}px;bottom:${creature ? 64 : 24}px">${rules.html}</div>`;
+    h += `<div class="cv-rules${rules.dense ? ' dense' : ''}" style="top:${ny + 48 + titleH}px;bottom:${creature ? 64 : 24}px">${markTerms(rules.html)}</div>`;
   }
   // (Stage CL1: a held Item is a socket on the card's right edge, 41% down: the Item's own art in a gilded ring.)
   if (creature && c.held) h += heldSocket(c.held, token ? 'tok' : '', token ? box(W - 38, Math.round(H * 0.41) - 31, 62, 62) : box(W - 30, Math.round(H * 0.41) - 28, 56, 56));
@@ -705,7 +706,7 @@ export function renderWideToken(c, w, h, opts = {}) {
     ${rim}
     ${wideLevel(c, what)}
     <div class="wide-title"><div class="wide-name${nm.lines > 1 ? ' two' : ' nowrap'}" data-z="text" style="font-size:${nm.size}px">${esc(nm.text)}</div>
-    <div class="wide-sub" data-z="text" style="color:${acc}">${esc(c.silenced ? [what, c.traits?.kind, ...kw].filter(Boolean).join(' · ') : sub)}${c.silenced ? ` · ${lostSpan(c)}` : ''}</div></div>
+    <div class="wide-sub" data-z="text" style="color:${acc}">${markTerms(esc(c.silenced ? [what, c.traits?.kind, ...kw].filter(Boolean).join(' · ') : sub))}${c.silenced ? ` · ${lostSpan(c)}` : ''}</div></div>
     <div class="wide-atk k-${ak}">${wideTab(ak, false)}${num('tab-a', v.atk, v.at, kindTitle(KIND_TIPS[ak], v.aTitle), `Attack ${v.atk}, ${c.attackKind}`)}</div>
     <div class="wide-hp k-${gk}">${wideTab(gk, true)}${num('tab-h', v.hp, v.ht, kindTitle(gk === 'none' ? NO_GUARD_TIP : KIND_TIPS[gk], v.hTitle), `Health ${v.hp}`)}</div>
     ${opts.live && undyingReady(c) ? `<div class="cv-undying nowrap" data-z="badge" title="Undying: the first time it would be defeated, it's left at 1 Health instead" style="position:absolute;left:${(w / 2 - 74).toFixed(1)}px;top:62px;width:148px;height:30px">UNDYING</div>` : ''}

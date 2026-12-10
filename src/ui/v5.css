@@ -97,3 +97,24 @@ body.low-motion .might-hex.on { animation: none; }
 .lb-dom .dom-say { text-shadow: 0 1px 2px #000, 0 0 8px #000; }
 /* (Two lines inside the card's art, under its READY tab: neighbours never overlap, and it stays clear of the label.) */
 .prompt.high { top: 386px; }
+
+/* --- Stage RC1: the glossary, one hover away ------------------------------------------------------------------- */
+/* Terms in card text: a faint dotted underline that takes no room; the hovered one in its own colour. */
+.gl-t { text-decoration: underline dotted rgba(214,186,128,.55); text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: help; }
+.gl-t.on { text-decoration: underline solid var(--kw, #f0c86e); text-decoration-thickness: 2px; }
+.gl-panel { z-index: 400; }
+#codex-layer .gl-panel { position: absolute; }
+.gl-token { display: flex; gap: 10px; align-items: center; margin: 6px 0 4px; }
+.gl-art { flex: none; width: 58px; height: 58px; border-radius: 8px; background: #1a120b center / cover no-repeat; border: 1px solid rgba(226,190,120,.6); }
+.gl-stats { font-size: 14.5px; line-height: 1.35; color: #f1e4c8; }
+.gl-stats b { font: 700 16px Cinzel, serif; color: #ffe2a0; }
+/* A board creature's keywords and statuses, over it (under it for the enemy's), each a term to hover. */
+.gl-chips { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 92; display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 4px; width: max-content; max-width: 330px; pointer-events: auto; }
+.gl-chips.below { bottom: auto; top: calc(100% + 6px); }
+.gl-chip { font: 600 14px/1 'EB Garamond', Georgia, serif; padding: 5px 9px 4px; border-radius: 11px; white-space: nowrap; cursor: help;
+  color: #f4e6c8; background: rgba(22,15,9,.94); border: 1px solid var(--kw); box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.gl-chip.on { background: rgba(60,42,22,.96); }
+/* (A hand card's Full preview lets its terms, and only them, take the pointer.) */
+.preview .gl-t { pointer-events: auto; }
+.cell:has(.gl-chips) { z-index: 92; }

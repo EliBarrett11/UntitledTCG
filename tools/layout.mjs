@@ -84,6 +84,12 @@ const SCENES = [
   // hand, a new card's preview, the React window) at 1280×720 too.
   { name: 'nc3b-hand', query: '?seed=10&scene=nc3b-hand&pace=100000', need: '.hand-card', only: [1366, 1280] },
   { name: 'nc3b-hand-hover', query: '?seed=10&scene=nc3b-hand&pace=100000', steps: async (p) => { await hoverTop(p, '.hand-card', 0); }, preview: true, only: [1366, 1280] },
+  // Stage RC1 (docs/94 part 4): the glossary panel: a term in hand, on a full card (the Codex's card page), a board
+  // creature's chips, and a token's entry.
+  { name: 'rc1-gl-hand', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { await hoverText(p, 'On Summon', '.hand-card'); await p.waitForTimeout(450); }, need: '.gl-panel', only: [1366, 1280] },
+  { name: 'rc1-gl-full', query: '?seed=10&scene=mid&pace=100000', steps: async (p) => { const i = await p.evaluate(() => [...document.querySelectorAll('.hand-card')].findIndex((el) => el.querySelector('.gl-t'))); await hoverTop(p, '.hand-card', i); const w = await p.evaluate(() => document.querySelector('#preview .gl-t')?.textContent); await hoverText(p, w, '#preview'); await p.waitForTimeout(450); }, need: '#preview:not([hidden]) .gl-t.on', only: [1366, 1280] },
+  { name: 'rc1-gl-token', query: '?seed=10&scene=nc3b-saplings&pace=100000', steps: async (p) => { await hoverTop(p, '.slot-card[data-uid="tok-c"]', 0); await hoverTop(p, '.slot-card[data-uid="tok-c"] .gl-chip[data-gl="spent"], .slot-card[data-uid="tok-c"] .gl-chip[data-gl="active"]', 0); await p.waitForTimeout(450); }, need: '.gl-panel', only: [1366, 1280] },
+  { name: 'rc1-gl-token-entry', query: '?seed=10&scene=nc3b-saplings&pace=100000', steps: async (p) => { await hoverTop(p, '.slot-card[data-uid="tok-a"]', 0); await hoverTop(p, '.slot-card[data-uid="tok-a"] .gl-chip[data-gl="sapling"]', 0); await p.waitForTimeout(450); }, need: '.gl-panel .gl-token', only: [1366, 1280] },
   { name: 'nc3b-saplings', query: '?seed=10&scene=nc3b-saplings&pace=100000', need: '.slot-card[data-uid^="tok-"]', only: [1366] },
   { name: 'nc3b-token-hover', query: '?seed=10&scene=nc3b-saplings&pace=100000', steps: async (p) => { await hoverTop(p, '.slot-card[data-uid="tok-a"]', 0); }, preview: true, only: [1366] },
   { name: 'nc3b-dispel', query: '?seed=10&scene=nc3b-dispel&pace=100000&timer=off', need: '[data-region="react-moment"][data-kind="strat"]', only: [1366, 1280] },
@@ -369,8 +375,14 @@ function inspect() {
     if (b.l < -1 || b.t < -1 || b.r > 1921 || b.b > 1081) out.push(`${name(el)} is off-screen`);
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) out.push(`text clipped in ${name(el)}: "${el.textContent.trim().slice(0, 50)}"`);
   }
-  const tipEl = document.querySelector('.kw-tip'); const lineEl = document.querySelector('.kw-line');
-  if (tipEl && lineEl) { const a = box(tipEl); const u = box(lineEl); if (a.l < u.r && u.l < a.r && a.t < u.b && u.t - 16 < a.b) out.push('the keyword tip covers its term'); }
+  // (Stage RC1: the glossary panel: clear of its term and of the card being read.)
+  const tipEl = document.querySelector('.kw-tip'); const lineEl = document.querySelector('.gl-t.on, .gl-chip.on');
+  if (tipEl && lineEl) {
+    const a = box(tipEl); const u = box(lineEl);
+    if (a.l < u.r && u.l < a.r && a.t < u.b && u.t < a.b) out.push('the glossary panel covers its term');
+    const readEl = lineEl.closest('.gl-chips') ? lineEl.closest('[data-hover]') : lineEl.closest('.card, .cx-card, [data-hover]');
+    if (readEl) { const c = box(readEl); if (a.l < c.r - 1 && c.l + 1 < a.r && a.t < c.b - 1 && c.t + 1 < a.b) out.push('the glossary panel covers the card being read'); }
+  }
   // Stage G: the Codex (in its own layer, scaled with the stage): inside the window, nothing clipped, its card beside its text.
   const cx = document.querySelector('#codex:not([hidden])');
   if (cx) {

@@ -29,7 +29,7 @@ import { announcement, costPreview, energyDisplay } from './turn.js';
 import { chronicleOf } from './chronicle.js';
 import { createSubtitles } from './subtitle.js';
 import { watchPanels, screenWipe, vsMoment } from './screenfx.js';
-import { termAtOffset, tipHtml } from './tips.js';
+import { glossaryTipHtml, boardChipsHtml } from './glossary-ui.js';
 import { createOnline, lobbyScreen, netOverlay, savedHostMatch, forgetHostMatch } from './online.js';
 import { createLibrary } from './library.js';
 import { createDeckStore, chosenDecks, FIRST_ID } from './deckstore.js';
@@ -2331,6 +2331,14 @@ export function startApp(params) {
   const hover = { el: null, x: -1, y: -1, raf: 0 };
   const cardUnderPointer = () => {
     if (hover.x < 0) return null;
+    // (Stage RC1: a hand card's preview, the Full card above it, can be read with the glossary: while the pointer is
+    // on it, or crossing the gap up to it, the preview stays.)
+    if (hover.el?.dataset.hover === 'hand' && !hover.el.closest('.mull-card')) {
+      const pv = stage.querySelector('#preview:not([hidden])');
+      const r = pv?.getBoundingClientRect();
+      const gap = 34 * (stage.getBoundingClientRect().width / STAGE_W);
+      if (r && hover.x >= r.left && hover.x <= r.right && hover.y >= r.top && hover.y <= r.bottom + gap) return hover.el;
+    }
     const t = document.elementFromPoint(hover.x, hover.y);
     // (V5: the dominance line shows the creatures' Might instead; it opens no preview of its own.)
     return t && stage.contains(t) && !t.closest('.dom-line') ? t.closest('[data-hover]') : null;
@@ -2360,6 +2368,12 @@ export function startApp(params) {
     y = Math.max(M, Math.min(STAGE_H - H - M, y));
     pv.style.left = `${Math.round(x)}px`;
     pv.style.top = `${Math.round(y)}px`;
+    // Stage RC1: a board creature shows its keywords and statuses as chips, each one a glossary term to hover.
+    for (const ch of stage.querySelectorAll('.gl-chips')) ch.remove();
+    if (el.dataset.hover === 'board') {
+      el.insertAdjacentHTML('beforeend', boardChipsHtml(h.card));
+      el.lastElementChild?.classList?.toggle('below', el.dataset.who !== HUMAN);
+    }
     watchHover();
     refreshEnergy();
   }
@@ -2396,73 +2410,87 @@ export function startApp(params) {
     if (key) for (const el of stage.querySelectorAll(`.might-hex[data-mloc="${CSS.escape(key)}"]`)) el.classList.add('on');
   }
 
-  // V5: keyword tips. The term under the pointer is found in the card text it's really over (the caret position at
-  // the pointer), and only where that text is big enough to read; after a short delay its tip shows, and the term
-  // underlines in its colour. The tip goes whenever the hover preview would (stage G's rules): it hides with it.
-  const tip = { key: null, pending: null, timer: 0 };
-  const nodeIds = new WeakMap();
-  let nodeN = 0;
-  function hideTip() {
+  // Stage RC1 (docs/94 part 4): the glossary panel. Card text marks its terms (src/ui/glossary-ui.js); hovering one, in
+  // the match, the Library or the Codex, shows its entry after a short delay, in the V5 keyword tip's look; a board
+  // creature's keyword and status chips do the same. On a touch screen a tap shows it at once and a tap elsewhere
+  // closes it. The panel goes in the layer the term is in (the stage or the Codex's), never over the term, the card
+  // being read or the hover preview, always on screen. (It replaces V5's tips, which read the term under the caret.)
+  const tip = { key: null, pending: null, timer: 0, el: null, touch: false, until: 0 };
+  function hideTip(force = false) {
+    if (tip.touch && !force) return;
     clearTimeout(tip.timer);
-    tip.timer = 0; tip.key = null; tip.pending = null;
-    stage.querySelector('.kw-tip')?.remove();
-    stage.querySelector('.kw-line')?.remove();
+    tip.timer = 0; tip.key = null; tip.pending = null; tip.touch = false;
+    tip.el?.classList.remove('on');
+    tip.el = null;
+    for (const el of document.querySelectorAll('.gl-panel')) el.remove();
   }
+  const glBlocked = () => !!(drag?.active || aimEl || ui?.menu);
   function termUnderPointer() {
-    if (hover.x < 0 || hoverBlocked() || screen !== 'match') return null;
-    let node = null; let off = 0;
-    const pos = document.caretPositionFromPoint?.(hover.x, hover.y);
-    if (pos) { node = pos.offsetNode; off = pos.offset; } else {
-      const r = document.caretRangeFromPoint?.(hover.x, hover.y);
-      if (!r) return null;
-      node = r.startContainer; off = r.startOffset;
-    }
-    if (!node || node.nodeType !== 3) return null;
-    const host = node.parentElement;
-    if (!host || !stage.contains(host) || !host.closest('.card') || host.closest('#preview')) return null;
-    const found = termAtOffset(node.textContent, off);
-    if (!found) return null;
-    const range = document.createRange();
-    range.setStart(node, found.start);
-    range.setEnd(node, found.end);
-    const box = [...range.getClientRects()].find((r) => hover.x >= r.left - 1 && hover.x <= r.right + 1 && hover.y >= r.top - 1 && hover.y <= r.bottom + 1);
+    if (hover.x < 0 || glBlocked()) return null;
+    const el = document.elementFromPoint(hover.x, hover.y)?.closest?.('[data-gl]');
+    if (!el) return null;
+    const box = el.getBoundingClientRect();
     // (Readable: the term at least 6.5 px tall on screen.)
-    if (!box || box.height < 6.5) return null;
-    // (Known by its text and place in it, not its position: a hovered hand card lifts a little.)
-    if (!nodeIds.has(node)) nodeIds.set(node, ++nodeN);
-    return { term: found.term, box, id: `${found.term.key}|${nodeIds.get(node)}|${found.start}` };
+    return box.height >= 6.5 ? el : null;
   }
   function syncTip() {
-    const t = termUnderPointer();
-    if (!t) { if (tip.key || tip.pending) hideTip(); return; }
-    if (t.id === tip.key || t.id === tip.pending) return;
+    if (tip.touch) return;
+    const el = termUnderPointer();
+    if (!el) { if (tip.key || tip.pending) hideTip(); return; }
+    if (el === tip.el || el === tip.pending) return;
     hideTip();
-    tip.pending = t.id;
-    tip.timer = setTimeout(() => { const now = termUnderPointer(); if (now?.id === t.id) showTip(now); else hideTip(); }, 380);
+    tip.pending = el;
+    tip.timer = setTimeout(() => { if (termUnderPointer() === el) showTip(el); else hideTip(); }, 300);
   }
-  function showTip(t) {
-    tip.pending = null;
-    tip.key = t.id;
-    const sr = stage.getBoundingClientRect();
-    const k = sr.width / STAGE_W;
-    const b = { x: (t.box.left - sr.left) / k, y: (t.box.top - sr.top) / k, w: t.box.width / k, h: t.box.height / k };
-    stage.insertAdjacentHTML('beforeend', `<div class="kw-line" style="left:${b.x}px;top:${b.y + b.h - 1}px;width:${b.w}px;--kw:${t.term.color}"></div>${tipHtml(t.term)}`);
-    const el = stage.querySelector('.kw-tip');
-    const W = el.offsetWidth; const H = el.offsetHeight; const M = 8;
-    // Above the term, else below it, else beside it: never over the term or the hover preview, always on screen.
-    const clampX = (x) => Math.max(M, Math.min(STAGE_W - W - M, x));
-    const clampY = (y) => Math.max(M, Math.min(STAGE_H - H - M, y));
-    const cx = b.x + b.w / 2 - W / 2; const cy = b.y + b.h / 2 - H / 2;
-    const spots = [[clampX(cx), b.y - H - 10], [clampX(cx), b.y + b.h + 10], [b.x - W - 14, clampY(cy)], [b.x + b.w + 14, clampY(cy)]];
-    const pv = stage.querySelector('#preview:not([hidden])');
-    const pr = pv ? { x: pv.offsetLeft, y: pv.offsetTop, w: pv.offsetWidth, h: pv.offsetHeight } : null;
+  function showTip(el, touch = false) {
+    hideTip(true);
+    const key = el.dataset.gl;
+    const html = glossaryTipHtml(key, { touch });
+    if (!html) return;
+    const layer = el.closest('#codex-layer') ?? stage;
+    layer.insertAdjacentHTML('beforeend', html);
+    const panel = layer.lastElementChild;
+    tip.key = key; tip.el = el; tip.pending = null; tip.touch = touch;
+    el.classList.add('on');
+    // Everything in client pixels, then into the layer's own (unscaled) pixels.
+    const lr = layer.getBoundingClientRect();
+    const k = lr.width / STAGE_W;
+    const rect = (r) => (r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null);
+    const term = rect(el.getBoundingClientRect());
+    const cardEl = el.closest('.gl-chips') ? el.closest('[data-hover]') : el.closest('.card, .cx-card, [data-hover]');
+    const card = rect(cardEl?.getBoundingClientRect());
+    const pvEl = stage.querySelector('#preview:not([hidden])');
+    const pv = rect(pvEl?.getBoundingClientRect());
+    const W = panel.offsetWidth * k; const H = panel.offsetHeight * k; const M = 8 * k; const G = 10 * k;
+    const clampX = (x) => Math.max(lr.left + M, Math.min(lr.right - W - M, x));
+    const clampY = (y) => Math.max(lr.top + M, Math.min(lr.bottom - H - M, y));
+    const cx = term.x + term.w / 2 - W / 2; const cy = term.y + term.h / 2 - H / 2;
+    const c = card ?? term;
+    const spots = [
+      [clampX(cx), c.y - H - G], [c.x + c.w + G, clampY(cy)], [c.x - W - G, clampY(cy)], [clampX(cx), c.y + c.h + G],
+      [clampX(cx), term.y - H - G], [clampX(cx), term.y + term.h + G],
+    ];
+    if (pv) spots.push([pv.x + pv.w + G, clampY(cy)], [pv.x - W - G, clampY(cy)]);
     const hits = (x, y, r) => r && x < r.x + r.w && r.x < x + W && y < r.y + r.h && r.y < y + H;
-    const term = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
-    const onScreen = (x, y) => x >= M - 0.5 && y >= M - 0.5 && x + W <= STAGE_W - M + 0.5 && y + H <= STAGE_H - M + 0.5;
-    const [x, y] = spots.find(([sx, sy]) => onScreen(sx, sy) && !hits(sx, sy, term) && !hits(sx, sy, pr)) ?? spots.find(([sx, sy]) => onScreen(sx, sy) && !hits(sx, sy, term)) ?? [clampX(cx), clampY(b.y - H - 10)];
-    el.style.left = `${Math.round(x)}px`;
-    el.style.top = `${Math.round(y)}px`;
+    const onScreen = (x, y) => x >= lr.left + M - 0.5 && y >= lr.top + M - 0.5 && x + W <= lr.right - M + 0.5 && y + H <= lr.bottom - M + 0.5;
+    const [x, y] = spots.find(([sx, sy]) => onScreen(sx, sy) && !hits(sx, sy, term) && !hits(sx, sy, card) && !hits(sx, sy, pv))
+      ?? spots.find(([sx, sy]) => onScreen(sx, sy) && !hits(sx, sy, term) && !hits(sx, sy, card))
+      ?? spots.find(([sx, sy]) => onScreen(sx, sy) && !hits(sx, sy, term)) ?? [clampX(cx), clampY(term.y - H - G)];
+    panel.style.left = `${Math.round((x - lr.left) / k)}px`;
+    panel.style.top = `${Math.round((y - lr.top) / k)}px`;
   }
+  // Touch: a tap on a term shows its entry at once (and does nothing else); a tap anywhere else closes it.
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const el = e.target.closest?.('[data-gl]');
+    if (!el) { if (tip.touch) hideTip(true); return; }
+    tip.until = performance.now() + 700;
+    setTimeout(() => showTip(el, true), 0);
+  }, { capture: true });
+  document.addEventListener('click', (e) => {
+    if (performance.now() > tip.until || !e.target.closest?.('[data-gl]')) return;
+    e.preventDefault(); e.stopPropagation();
+  }, { capture: true });
   stage.addEventListener('pointerleave', () => { hover.x = -1; hidePreview(); });
   document.addEventListener('pointerleave', () => { hover.x = -1; hidePreview(); });
   window.addEventListener('blur', () => hidePreview());
@@ -2657,6 +2685,7 @@ export function startApp(params) {
     hover.el = null;
     if (hover.raf) { cancelAnimationFrame(hover.raf); hover.raf = 0; }
     hideTip();
+    for (const ch of stage.querySelectorAll('.gl-chips')) ch.remove();
     refreshEnergy();
   }
   // Stage X1: a card that can't be played refuses: a firm shake that dies away, and a red edge for a moment.
