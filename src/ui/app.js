@@ -7,7 +7,7 @@ import { defineCards, cardAtRound, cardDef, campaignCreatureOf, creatureAtLevel,
 import { CARDS, FIRST_DECK } from '../data/cards.js';
 // (A hand card that isn't a deck card, a Campaign reward, has no definition: never let a lookup throw.)
 const safeDef = (c) => { try { return cardDef(c.id); } catch { return null; } };
-import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf, priceOf } from '../engine/game.js';
+import { createGame, applyAction, legalActions, actor, actionKey, lanesHere, lanesOf, passBlockers, meetsCondition, protections, primeNextRound, onBoard, syncBonuses, summonChoiceTrigger, marketPhase, hasKeyword, creaturesOf, priceOf, bonusParts } from '../engine/game.js';
 import { effectText, triggerLine } from '../engine/wording.js';
 import { splitCost } from '../engine/energy.js';
 import { chooseAction } from '../ai/ai.js';
@@ -30,6 +30,10 @@ import { chronicleOf } from './chronicle.js';
 import { createSubtitles } from './subtitle.js';
 import { watchPanels, screenWipe, vsMoment } from './screenfx.js';
 import { glossaryTipHtml, boardChipsHtml } from './glossary-ui.js';
+import { forecastAttack } from '../engine/forecast.js';
+import { statBreakdown } from '../engine/explain.js';
+import { forecastPanelHtml, forecastBadge, statPanelHtml, whyLines } from './why-ui.js';
+import { roundLogAdd, roundLogFor } from '../engine/sources.js';
 import { createOnline, lobbyScreen, netOverlay, savedHostMatch, forgetHostMatch } from './online.js';
 import { createLibrary } from './library.js';
 import { createDeckStore, chosenDecks, FIRST_ID } from './deckstore.js';
@@ -60,10 +64,13 @@ export function loadSettings(params) {
     pauseAfter: saved.pauseAfter === true,
     // (Stage X3: event text: the subtitle line and the Chronicle, the Chronicle only, or off.)
     eventText: ['both', 'chronicle', 'off'].includes(saved.eventText) ? saved.eventText : 'both',
+    // (Stage WY1: the effect labels, "Bastion Golem: +1 Health", by the creature an effect changes.)
+    effectLabels: saved.effectLabels !== false,
   };
   // Dev aids for the checks: ?speed=slow|normal|fast&lowmotion=0|1 (not saved).
   if (params?.has('speed')) out.speed = params.get('speed');
   if (params?.has('lowmotion')) out.lowMotion = params.get('lowmotion') === '1';
+  if (params?.has('labels')) out.effectLabels = params.get('labels') !== '0';
   return out;
 }
 function saveSettings(v) {
@@ -77,6 +84,11 @@ export function startApp(params) {
   // Dev aid (stage M): ?seat=p2 plays the AI from the second seat, to check the interface from either seat.
   if (params.get('seat') === 'p2') setSeat('p2');
   const stage = document.getElementById('stage');
+  // (Stage WY1: the attack forecast panel shown now, and how the last press came: mouse, pen or touch.)
+  let fc = { key: null, el: null };
+  let lastPointerType = 'mouse';
+  let fcHideTimer = 0;
+  let fcSwapTimer = 0;
   const pace = Math.max(0, Number(params.get('pace') ?? 500));
   const autoplay = params.get('autoplay') === '1';
   let settings = loadSettings(params);
@@ -1160,7 +1172,59 @@ export function startApp(params) {
       const wc = s.players[HUMAN].hand.find((c) => c.id === 'war-chant');
       const a = legalActions(s, HUMAN).find((x) => x.type === 'action' && x.uid === wc?.uid && x.mode === 'adapt');
       if (a) { apply(a); if (s.reactWindow) apply({ type: 'decline', who: s.reactWindow.reactor }); }
+      // (Torva's Foresee: the card stays on top.)
+      if (s.choices?.[0]?.type === 'foresee' && s.choices[0].who === HUMAN) apply({ type: 'foresee', who: HUMAN, top: s.choices[0].uids, bottom: [] });
     },
+    // Stage WY1 (docs/96): the attack forecast (Rusk, with a Venomglass Dagger, at The Riven Spire, against a Basilisk
+    // with Armour and Riposte beside a Bastion Golemling), the effect labels (?go attacks) and This Round.
+    'wy1-attack': () => {
+      R_SCENES['wy1-attack-setup']();
+      // (?go: the attack is made as you would, a moment after, so its beats and labels play.)
+      if (params.get('go')) setTimeout(() => { const a = legalActions(s, HUMAN, 'attack').find((x) => x.from === 2 && x.target?.kind === 'creature' && x.target.space === 2); if (a) act(a); }, 1200);
+    },
+    'wy1-attack-setup': nc3b(({ me, them, L, loc }) => {
+      loc('the-riven-spire', HUMAN, 2, 'wy1-spire');
+      me.row[2] = L('saltbrush-smuggler', 5, 'wy1-rusk', { spent: false, summonedRound: s.round - 1, held: cardAtRound('venomglass-dagger', s.round, 'wy1-dagger') });
+      me.row[5] = L('ironhide-brawler', 5, 'wy1-gorran', { spent: false, summonedRound: s.round - 1 });
+      them.row[2] = L('stonehide-basilisk', 3, 'wy1-basilisk', { spent: false });
+      them.row[4] = L('bastion-golem', 3, 'wy1-golem');
+      them.row[6] = L('gloomfang-wolf', 4, 'wy1-wolf', { width: 1 });
+      them.gold = 3;
+      // (Their hand holds no Actions, so no React comes and the attack plays as forecast; the panel still says they may.)
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    // (A busy beat: a Bastion Golem summoned between two of yours, at The Silver Market: each gets its label.)
+    'wy1-busy': () => {
+      R_SCENES['wy1-busy-setup']();
+      setTimeout(() => { const g = s.players[HUMAN].hand.find((c) => c.id === 'bastion-golem'); const a = legalActions(s, HUMAN, 'summon').find((x) => x.uid === g?.uid && x.space === 3); if (a) act(a); }, 1200);
+    },
+    'wy1-busy-setup': nc3b(({ me, them, L }) => {
+      me.hand = handOf('bastion-golem', 'runeburst');
+      me.baseEnergy = Math.max(me.baseEnergy, 6); me.energy = Math.max(me.energy ?? 0, 6);
+      me.row[2] = L('ironhide-brawler', 5, 'wy1-gorran');
+      me.row[5] = L('thornwood-scout', 4, 'wy1-ilyra');
+      me.row[1] = L('brinepact-warlock', 4, 'wy1-skreel');
+      them.row[3] = L('stonewatch-bulwark', 4, 'wy1-hilde');
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
+    // (Then War Chant's Adapt, +1 Attack until Dusk to each of yours, Torva among them, beside a Bastion Golemling: This Round on her tabs.)
+    'wy1-round': () => {
+      R_SCENES['wy1-round-setup']();
+      const wc = s.players[HUMAN].hand.find((c) => c.id === 'war-chant');
+      const a = legalActions(s, HUMAN).find((x) => x.type === 'action' && x.uid === wc?.uid && x.mode === 'adapt');
+      if (a) { apply(a); if (s.reactWindow) apply({ type: 'decline', who: s.reactWindow.reactor }); }
+      // (Torva's Foresee: the card stays on top.)
+      if (s.choices?.[0]?.type === 'foresee' && s.choices[0].who === HUMAN) apply({ type: 'foresee', who: HUMAN, top: s.choices[0].uids, bottom: [] });
+    },
+    'wy1-round-setup': nc3b(({ me, them, L, loc }) => {
+      loc('the-silver-market', HUMAN, 2, 'wy1-market');
+      me.hand = handOf('war-chant', 'runeburst');
+      me.baseEnergy = Math.max(me.baseEnergy, 4);
+      me.row[3] = L('runeforge-wizard', 5, 'wy1-torva', { held: cardAtRound('duelists-rapier', s.round, 'wy1-rapier') });
+      me.row[4] = L('bastion-golem', 3, 'wy1-golem');
+      them.row[3] = L('stonewatch-bulwark', 4, 'wy1-hilde');
+      them.hand = them.hand.filter((c) => c.cardType !== 'Action');
+    }),
     'nc4-torva-setup': nc3b(({ me, them, L }) => {
       me.hand = handOf('war-chant', 'runeburst', 'steel-answer');
       me.baseEnergy = Math.max(me.baseEnergy, 4);
@@ -1214,9 +1278,11 @@ export function startApp(params) {
     s = applyAction(s, a);
     version += 1;
     const lines = s.log.slice(before).map(displayLine);
-    ui.log.push(...lines);
+    ui.log.push(...lines, ...whyLines(s.events, prev, s));
     if (ui.log.length > 400) ui.log.splice(0, ui.log.length - 400);
-    return { prev, next: s, events: s.events, lines };
+    // (Stage WY1: This Round's log of changes, from the events with their sources.)
+    ui.roundLog = roundLogAdd(ui.roundLog, s.events, prev, s);
+    return { prev, next: s, events: s.events, lines, logged: true };
   }
 
   // Show an action: draw the new state, play its beats (a click skips the current one), then go on.
@@ -1260,10 +1326,11 @@ export function startApp(params) {
     if (r.who === undefined) r.who = HUMAN;
     lastShown = r;
     if (r.who === AI) announce(r); else if (ui.announce) ui.announce = null;
+    if (r.prev && !r.replay && !r.logged) { ui.roundLog = roundLogAdd(ui.roundLog, r.events, r.prev, r.next); r.logged = true; }
     chronicle(r);
     presenting = true;
     ui.locked = true;
-    ui.sel = null; ui.menu = null; ui.prompt = ''; ui.attacker = null; ui.previews = {};
+    ui.sel = null; ui.menu = null; ui.prompt = ''; ui.attacker = null; ui.previews = {}; ui.forecasts = null; hideForecast();
     document.body.dataset.presenting = '1';
     draw();
     const mine = version;
@@ -1316,7 +1383,7 @@ export function startApp(params) {
     s = r.next;
     version += 1;
     if (r.who === HUMAN) waiting = false;
-    ui.log.push(...r.lines);
+    ui.log.push(...r.lines, ...(r.prev ? whyLines(r.events, r.prev, r.next) : []));
     if (ui.log.length > 400) ui.log.splice(0, ui.log.length - 400);
     ui.caption = r.who === HUMAN ? '' : r.events.some((e) => e.type === 'decline') ? `${foe()} lets it happen.` : r.lines.find((l) => !/^Round \d/.test(l)) ?? r.lines[0] ?? '';
     present(r);
@@ -1492,12 +1559,21 @@ export function startApp(params) {
       ui.prompt = `${sel.label}: choose ${n - sel.release.length} more card${n - sel.release.length === 1 ? '' : 's'} to Release · Esc to cancel`;
     } else if (field === 'target') {
       p.cell = {}; p.creature = {};
-      ui.previews = {};
+      ui.previews = {}; ui.forecasts = {};
       const seen = new Set();
       for (const a of sel.cands) {
         const t = a.target;
         const k = `t:${tkey(t)}`;
         // The outcome of choosing this target (damage both ways, defeats, Renown).
+        // (Stage WY1: an attack's preview comes from the forecast, which plays it in the attacker's view of the game: it reads
+        // nothing hidden. Hovering the target, or a first tap on it on a touch screen, shows the forecast panel.)
+        if (!seen.has(k) && a.type === 'attack') {
+          seen.add(k);
+          const f = (() => { try { return forecastAttack(s, HUMAN, a.from, t, a.aux); } catch { return null; } })();
+          ui.forecasts = { ...(ui.forecasts ?? {}), [k]: f };
+          const txt = forecastBadge(f);
+          if (txt) ui.previews[k] = txt;
+        }
         if (!seen.has(k)) { seen.add(k); const txt = badgeFor(s, a, diff(s, outcome(s, a))); if (txt) ui.previews[k] = txt; }
         if (t.kind === 'warlord' || t.warlord) p.warlord = k;
         else if (t.kind === 'creature') p.creature[`${AI}:${t.space}`] = k;
@@ -1583,7 +1659,7 @@ export function startApp(params) {
   }
   function cancel() {
     ui.place = null;
-    ui.sel = null; ui.menu = null; ui.prompt = ''; ui.chosenRelease = null; ui.favourCards = null; ui.attacker = null; ui.previews = {};
+    ui.sel = null; ui.menu = null; ui.prompt = ''; ui.chosenRelease = null; ui.favourCards = null; ui.attacker = null; ui.previews = {}; ui.forecasts = null; hideForecast();
     if (ui.react) ui.react.chosen = null;
     ui.picks = basePicks();
     draw();
@@ -1825,7 +1901,10 @@ export function startApp(params) {
     document.body.dataset.screen = screen;
     hover.el = null;   // (the redraw brings a fresh, hidden preview; a still pointer opens none until it moves)
     tip.key = null; tip.pending = null; clearTimeout(tip.timer);
+    // (Stage WY1: effect labels outlast a redraw: they fade on their own.)
+    const labels = stage.querySelector('#fx-labels');
     stage.innerHTML = render(s, ui);
+    if (labels) stage.appendChild(labels);
     if (ui.showEnd) codex.close(); else codex.refresh();
     if (ui.showEnd) { refocus(keep); document.body.dataset.version = String(version); document.body.dataset.phase = s.phase; document.body.dataset.actor = ''; document.body.dataset.step = 'idle'; return; }
     vfx.attach(s);
@@ -2090,8 +2169,52 @@ export function startApp(params) {
   };
   stage.addEventListener('pointermove', (e) => {
     pointer = toStage(e.clientX, e.clientY);
-    if (aimEl || aimSource()) drawAim(false, pickAt(e.clientX, e.clientY));
+    const at = pickAt(e.clientX, e.clientY);
+    if (aimEl || aimSource()) drawAim(false, at);
+    // (Stage WY1: the attack forecast by the target under the pointer; it stays while the pointer is on the panel.)
+    if (e.pointerType === 'mouse' && ui?.forecasts) {
+      clearTimeout(fcHideTimer);
+      // (On a glossary link, the panel stays. On the panel itself, a target under it still counts, after a longer
+      // pause, so a panel lying over another target never keeps the player from choosing it.)
+      const onLink = e.target.closest?.('.gl-panel, .fc-panel .gl-t');
+      const onPanel = !!e.target.closest?.('.fc-panel');
+      const k = onLink ? null : at?.dataset.pick;
+      // (Passing over another target on the way to the panel doesn't swap it at once: it swaps once the pointer stays.)
+      if (k && ui.forecasts[k] && fc.key && fc.key !== k) { clearTimeout(fcSwapTimer); fcSwapTimer = setTimeout(() => { const now = pickAt(hover.x, hover.y); if (now?.dataset.pick === k && !document.elementFromPoint(hover.x, hover.y)?.closest?.('.gl-panel, .fc-panel .gl-t')) showForecast(now, k); }, onPanel ? 450 : 160); }
+      else if (k && ui.forecasts[k]) { clearTimeout(fcSwapTimer); showForecast(at, k); }
+      // (A short grace, so the pointer can cross the gap onto the panel and its glossary links.)
+      else { clearTimeout(fcSwapTimer); if (!onLink && !onPanel) fcHideTimer = setTimeout(hideForecast, 220); }
+    }
   });
+
+  // Stage WY1 (docs/96 part 1): the attack forecast panel, by its target, never over the target's stats.
+  document.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType || 'mouse'; }, true);
+  function showForecast(el, key) {
+    if (fc.key === key && fc.el?.isConnected) return;
+    hideForecast();
+    const html = forecastPanelHtml(ui.forecasts?.[key]);
+    if (!html) return;
+    stage.insertAdjacentHTML('beforeend', html);
+    const panel = stage.lastElementChild;
+    fc = { key, el: panel };
+    const tgt = el.querySelector?.('.slot-card') ?? el;
+    const r = stageBox(stage, tgt);
+    const W = panel.offsetWidth; const H = panel.offsetHeight; const G = 12; const M = 8;
+    const clampY = (y) => Math.max(M, Math.min(STAGE_H - H - M, y));
+    const clampX = (x) => Math.max(M, Math.min(STAGE_W - W - M, x));
+    const spots = [[r.x + r.w + G, clampY(r.y)], [r.x - W - G, clampY(r.y)], [clampX(r.x + r.w / 2 - W / 2), r.y + r.h + G], [clampX(r.x + r.w / 2 - W / 2), r.y - H - G]];
+    const ok = ([x, y]) => x >= M && y >= M && x + W <= STAGE_W - M && y + H <= STAGE_H - M && !(x < r.x + r.w && r.x < x + W && y < r.y + r.h && r.y < y + H);
+    const [x, y] = spots.find(ok) ?? spots[0];
+    panel.style.left = `${Math.round(x)}px`;
+    panel.style.top = `${Math.round(y)}px`;
+    document.body.dataset.forecast = key;
+  }
+  function hideForecast() {
+    clearTimeout(fcHideTimer); clearTimeout(fcSwapTimer);
+    fc = { key: null, el: null };
+    stage?.querySelectorAll('.fc-panel').forEach((x) => x.remove());
+    delete document.body.dataset.forecast;
+  }
 
   // Stage F: a React moment on the battlefield, over the board while you may React; it lifts smoothly afterwards.
   let momentEl = null;
@@ -2163,11 +2286,15 @@ export function startApp(params) {
     if (sock && !ui.sel && !hoverBlocked()) { hover.x = e.clientX; hover.y = e.clientY; showPreviewFor(sock); return; }
     // (Stage H: a click outside the full log closes it.)
     if (ui.logOpen && !e.target.closest('.full-log, [data-act="log"]')) { ui.logOpen = false; draw(); return; }
+    // (Stage WY1: a click on the forecast or This Round panel, to read it, neither picks nor cancels.)
+    if (e.target.closest('.fc-panel')) return;
     const el = e.target.closest('[data-pick],[data-act]');
     if (!el && ui.sel?.cands?.[0]?.type === 'attack' && e.target.closest(`[data-region="warlord-${AI}"]`) && refuseWarlord(ui.sel.cands[0].from)) return;
     if (!el) { if (ui.sel || ui.menu) cancel(); return; }
     if (el.dataset.pick) {
       const k = el.dataset.pick;
+      // (Stage WY1: on a touch screen, the first tap on an attack's target shows its forecast; a second tap confirms.)
+      if (lastPointerType !== 'mouse' && ui.forecasts?.[k] && fc.key !== k) return showForecast(el, k);
       return pick(k);
     }
     switch (el.dataset.act) {
@@ -2256,7 +2383,7 @@ export function startApp(params) {
       case 'set': {
         const k = el.dataset.k;
         const v = el.dataset.v;
-        settings = { ...settings, [k]: k === 'lowMotion' ? v === '1' : k === 'reactSeconds' ? Number(v) : v };
+        settings = { ...settings, [k]: k === 'lowMotion' || k === 'effectLabels' ? v === '1' : k === 'reactSeconds' ? Number(v) : v };
         ui.settings = settings;
         saveSettings(settings);
         if (k === 'eventText' && v !== 'both') subs.clear();
@@ -2339,6 +2466,14 @@ export function startApp(params) {
       const gap = 34 * (stage.getBoundingClientRect().width / STAGE_W);
       if (r && hover.x >= r.left && hover.x <= r.right && hover.y >= r.top && hover.y <= r.bottom + gap) return hover.el;
     }
+    // (Stage WY1: a board creature's preview stays while the pointer crosses to it, or is on its stat panel, so the
+    // full card's stat tabs can be read too.)
+    if (hover.el?.dataset.hover === 'board' && !hover.el.isConnected) hover.el = stage.querySelector(`[data-hover="board"][data-uid="${hover.el.dataset.uid}"]`) ?? hover.el;
+    if (hover.el?.dataset.hover === 'board' && hover.el.isConnected) {
+      const k = stage.getBoundingClientRect().width / STAGE_W;
+      const inside = (el, pad = 0) => { const r = el?.getBoundingClientRect(); return r && hover.x >= r.left - pad && hover.x <= r.right + pad && hover.y >= r.top - pad && hover.y <= r.bottom + pad; };
+      if (inside(stage.querySelector('#preview:not([hidden])'), 24 * k) || inside(stage.querySelector('.tr-panel'))) return hover.el;
+    }
     const t = document.elementFromPoint(hover.x, hover.y);
     // (V5: the dominance line shows the creatures' Might instead; it opens no preview of its own.)
     return t && stage.contains(t) && !t.closest('.dom-line') ? t.closest('[data-hover]') : null;
@@ -2397,7 +2532,64 @@ export function startApp(params) {
     if (el === hover.el && pv && !pv.hidden) return;
     showPreviewFor(el);
   }
-  document.addEventListener('pointermove', (e) => { hover.x = e.clientX; hover.y = e.clientY; syncHover(); syncTip(); syncMight(); }, { capture: true, passive: true });
+  document.addEventListener('pointermove', (e) => { hover.x = e.clientX; hover.y = e.clientY; syncHover(); syncTip(); syncMight(); if (e.pointerType === 'mouse') syncStat(); }, { capture: true, passive: true });
+
+  // Stage WY1 (docs/96 part 3): a changed stat (its tab green ▲ or red ▼), hovered or tapped, on a board token, a wide
+  // Monster token or the full card in the preview: its breakdown (src/engine/explain.js) and what changed it This Round.
+  let statOpen = null;
+  function statTabAt(x, y) {
+    // (The preview lets the pointer through, so its full card's tabs are found by where they are.)
+    const inPv = x < 0 || hover.el?.dataset.hover !== 'board' ? null : [...stage.querySelectorAll('#preview:not([hidden]) .tab-a, #preview:not([hidden]) .tab-h')]
+      .find((el) => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+    const t = x < 0 ? null : inPv ?? document.elementFromPoint(x, y);
+    const tab = t?.closest?.('.tab-a, .tab-h');
+    if (!tab || !stage.contains(tab) || !tab.querySelector('span.up, span.down')) return null;
+    const host = tab.closest('[data-hover="board"]') ?? (tab.closest('#preview') && hover.el?.dataset.hover === 'board' ? hover.el : null);
+    if (!host?.dataset.uid) return null;
+    return { tab, uid: host.dataset.uid, stat: tab.classList.contains('tab-a') ? 'attack' : 'health', host };
+  }
+  function syncStat() {
+    if (screen !== 'match' || drag?.active) return hideStat();
+    const at = statTabAt(hover.x, hover.y);
+    if (at) return showStat(at);
+    const over = hover.x >= 0 ? document.elementFromPoint(hover.x, hover.y)?.closest?.('.tr-panel') : null;
+    if (!over) hideStat();
+  }
+  function hideStat() {
+    statOpen = null;
+    stage?.querySelectorAll('.tr-panel').forEach((x) => x.remove());
+  }
+  function showStat({ tab, uid, stat }) {
+    if (statOpen?.uid === uid && statOpen?.stat === stat && statOpen.el?.isConnected) return;
+    hideStat();
+    let found = null;
+    for (const who of [HUMAN, AI]) s.players[who].row.forEach((c, space) => { if (c?.uid === uid && !found) found = { who, space, card: c }; });
+    if (!found) return;
+    // (What changed it since Dawn, then the standing bonuses it has now: an aura, a Location, an Item, Inspire.)
+    const entries = roundLogFor(ui.roundLog, uid);
+    for (const p of bonusParts(s, found.who, found.space, found.card)) {
+      const v = stat === 'attack' ? p.attack : p.health;
+      const text = `${p.src.name}: ${v > 0 ? '+' : ''}${v} ${stat === 'attack' ? 'Attack' : 'Health'}`;
+      if (v && !entries.some((x) => x.text === text)) entries.push({ uid, text, until: p.until });
+    }
+    const html = statPanelHtml(statBreakdown(s, found).find((x) => x.stat === stat), entries, found.card.name);
+    stage.insertAdjacentHTML('beforeend', html);
+    const panel = stage.lastElementChild;
+    statOpen = { uid, stat, el: panel };
+    // Beside the tab, clear of the token and the preview.
+    const sb = (el) => (el ? stageBox(stage, el) : null);
+    const tb = sb(tab); const tok = sb(tab.closest('[data-hover], .card')); const pv = sb(stage.querySelector('#preview:not([hidden])'));
+    const W = panel.offsetWidth; const H = panel.offsetHeight; const G = 10; const M = 8;
+    const cy = Math.max(M, Math.min(STAGE_H - H - M, tb.y + tb.h / 2 - H / 2));
+    const cx = Math.max(M, Math.min(STAGE_W - W - M, tb.x + tb.w / 2 - W / 2));
+    const hits = (x, y, r) => r && x < r.x + r.w && r.x < x + W && y < r.y + r.h && r.y < y + H;
+    const spots = [];
+    for (const r of [tok, pv].filter(Boolean)) spots.push([r.x + r.w + G, cy], [r.x - W - G, cy], [cx, r.y - H - G], [cx, r.y + r.h + G]);
+    const ok = ([x, y]) => x >= M && y >= M && x + W <= STAGE_W - M && y + H <= STAGE_H - M && !hits(x, y, tb) && !hits(x, y, tok) && !hits(x, y, pv);
+    const [x, y] = spots.find(ok) ?? spots.find(([x, y]) => x >= M && y >= M && x + W <= STAGE_W - M && y + H <= STAGE_H - M && !hits(x, y, tb)) ?? [cx, cy];
+    panel.style.left = `${Math.round(x)}px`;
+    panel.style.top = `${Math.round(y)}px`;
+  }
 
   // V5: each creature's Might shows (its hexagon) only while the pointer is over that Location's dominance line.
   let mightKey = null;
@@ -2426,8 +2618,10 @@ export function startApp(params) {
   }
   const glBlocked = () => !!(drag?.active || aimEl || ui?.menu);
   function termUnderPointer() {
-    if (hover.x < 0 || glBlocked()) return null;
+    if (hover.x < 0) return null;
     const el = document.elementFromPoint(hover.x, hover.y)?.closest?.('[data-gl]');
+    // (Stage WY1: the forecast and This Round panels' links work while a target is being chosen.)
+    if (glBlocked() && !el?.closest('.fc-panel, .tr-block')) return null;
     if (!el) return null;
     const box = el.getBoundingClientRect();
     // (Readable: the term at least 6.5 px tall on screen.)
@@ -2479,6 +2673,13 @@ export function startApp(params) {
     panel.style.left = `${Math.round((x - lr.left) / k)}px`;
     panel.style.top = `${Math.round((y - lr.top) / k)}px`;
   }
+  // (Stage WY1: on a touch screen, a tap on a changed stat tab shows its panel; a tap elsewhere closes it.)
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const at = statTabAt(e.clientX, e.clientY);
+    if (at) { e.stopPropagation(); e.preventDefault(); showStat(at); return; }
+    if (!e.target.closest?.('.tr-panel')) hideStat();
+  }, true);
   // Touch: a tap on a term shows its entry at once (and does nothing else); a tap anywhere else closes it.
   document.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse') return;
@@ -2857,7 +3058,7 @@ export function startApp(params) {
   // (Stage X3, a dev aid for the clips and checks: the first legal action of yours whose fields match, played as if
   // you had clicked it.)
   const actWhere = (m) => { const a = mine().find((x) => Object.entries(m).every(([k, v]) => x[k] === v)); if (a) act(a); return a ?? null; };
-  if (params.has('dev')) window.__match = { actWhere, legal: () => mine(), act: (a) => act(a), ui: () => ui, subs: () => subs.state(), loader: () => loader.stats(), get seed() { return seed; }, get screen() { return screen; }, state: () => s, fxDemo, presenting: () => presenting, beats: () => presenter.counts, beatLog: () => presenter.beatLog(), boardProblems, vfx: () => vfx.stats(), vfxApi: vfx, resetVfxStats: () => vfx.resetStats(), layering: () => presenter.layering(), tip: () => ({ key: tip.key, pending: tip.pending, now: termUnderPointer()?.id ?? null }) };
+  if (params.has('dev')) window.__match = { actWhere, legal: () => mine(), act: (a) => act(a), ui: () => ui, subs: () => subs.state(), loader: () => loader.stats(), get seed() { return seed; }, get screen() { return screen; }, state: () => s, fxDemo, presenting: () => presenting, beats: () => presenter.counts, beatLog: () => presenter.beatLog(), labelLog: () => presenter.labelLog(), boardProblems, vfx: () => vfx.stats(), vfxApi: vfx, resetVfxStats: () => vfx.resetStats(), layering: () => presenter.layering(), tip: () => ({ key: tip.key, pending: tip.pending, now: termUnderPointer()?.id ?? null }) };
 }
 
 export { esc };

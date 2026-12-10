@@ -640,10 +640,59 @@ export function applyAction(state, action) {
     // (Stage NC3-3, Intercepted Letter, reading 172: the look at the enemy's hand lasts until your next action.)
     if (s.players[action.who].peek) { delete s.players[action.who].peek; emit(s, 'handUnseen', { who: action.who }); }
   }
+  const before = bonusMap(s);
   ACTIONS[action.type](s, action);
   drainTriggers(s);
   syncBonuses(s);
+  bonusEvents(s, before);
   return s;
+}
+
+// Stage WY1 (docs/96 part 2): the standing bonuses a creature on the field has, one per source: its Location's passive,
+// its Held Item, Inspire and the Bastion Golem's aura from beside it. Read-only; the numbers are kept by syncBonuses.
+export function bonusParts(s, who, space, card) {
+  const out = [];
+  const add = (key, src, attack, health, until) => { if (attack || health) out.push({ key, src, attack, health, until }); };
+  const l = locationAt(s, space);
+  if (l && !(l.legendaryUid && l.legendaryUid === card.uid) && !s.lastBattle) {
+    const ops = passiveOps(l);
+    const sum = (k) => ops.filter((o) => o.op === k).reduce((n, o) => n + o.amount, 0);
+    const holding = card.held ? ops.filter((o) => o.op === 'holdingAttack').reduce((n, o) => n + o.amount, 0) : 0;
+    add(`loc:${l.uid}`, { name: l.name, ability: 'Location', uid: l.uid }, sum('attack') + holding, sum('health'), 'while there');
+  }
+  if (card.held) {
+    const ops = heldOps(card);
+    const sum = (k) => ops.filter((o) => o.op === k).reduce((n, o) => n + (s.lastBattle && o.lastBattle ? o.lastBattle : o.amount), 0);
+    add(`item:${card.held.name}`, { name: card.held.name, ability: 'Item' }, sum('attack'), sum('health'), 'while held');
+  }
+  for (const o of besideOf(s, who, space, card)) {
+    const x = keywordAmount(o.card, 'inspire');
+    if (x > 0) add(`ins:${o.card.uid}`, { name: o.card.name, ability: 'Inspire', uid: o.card.uid }, x, o.card.inspireHealth ?? 0, 'while beside');
+    if (o.card.besideAura?.health) add(`aura:${o.card.uid}`, { name: o.card.name, ability: 'aura', uid: o.card.uid }, 0, o.card.besideAura.health, 'while beside');
+  }
+  return out;
+}
+function bonusMap(s) {
+  const m = new Map();
+  for (const { who, space, card } of allCreatures(s)) m.set(card.uid, { who, parts: bonusParts(s, who, space, card) });
+  return m;
+}
+// A 'bonus' event for each standing bonus that came or went with this action (an aura, a Location, an Item, Inspire).
+function bonusEvents(s, before) {
+  for (const { who, space, card } of allCreatures(s)) {
+    const was = before.get(card.uid);
+    if (!was) continue;
+    const now = bonusParts(s, who, space, card);
+    const keys = new Set([...was.parts.map((p) => p.key), ...now.map((p) => p.key)]);
+    for (const key of keys) {
+      const a = was.parts.find((p) => p.key === key);
+      const b = now.find((p) => p.key === key);
+      const attack = (b?.attack ?? 0) - (a?.attack ?? 0);
+      const health = (b?.health ?? 0) - (a?.health ?? 0);
+      if (!attack && !health) continue;
+      emit(s, 'bonus', { src: (b ?? a).src, who, space, uid: card.uid, name: card.name, attack, health, until: (b ?? a).until });
+    }
+  }
 }
 
 const removeFromHand = (p, uid) => {
@@ -661,7 +710,7 @@ const ACTIONS = {
     p.discard.push(...back);
     // (Stage X1: so the cards going back can be shown leaving the hand.)
     if (back.length) emit(s, 'mulliganed', { who, n: back.length, uids: back.map((c) => c.uid) });
-    draw(s, who, back.length);
+    withSrc({ name: 'Mulligan', rule: true }, () => draw(s, who, back.length));
     p.mulliganed = true;
     log(s, `${NAME[who]} ${back.length ? `mulliganed ${back.length} card${back.length === 1 ? '' : 's'}` : 'kept their hand'}.`);
     if (PLAYERS.every((w) => s.players[w].mulliganed)) beginBattle(s);
@@ -705,7 +754,7 @@ const ACTIONS = {
     // (Stage B1: a presentation event, so Inspire's links can be seen as it arrives: no rule reads it.)
     if (keywordAmount(p.row[space], 'inspire') > 0) {
       const by = besideOf(s, who, space, p.row[space]);
-      if (by.length) emit(s, 'inspire', { who, space, uid, amount: keywordAmount(p.row[space], 'inspire'), targets: by.map((o) => ({ who, space: o.space })) });
+      if (by.length) emit(s, 'inspire', { src: { name: p.row[space].name, ability: 'Inspire', uid }, who, space, uid, amount: keywordAmount(p.row[space], 'inspire'), targets: by.map((o) => ({ who, space: o.space })) });
     }
     queueTrigger(s, who, space, p.row[space], 'summon', { target: t, ...(mode != null ? { mode } : {}) });
     // 12.2 Rally (group) (stage N): each other creature of yours whose Rally names a group the summoned creature belongs
@@ -792,7 +841,7 @@ const ACTIONS = {
     log(s, `${NAME[who]} played ${card.name}, Releasing ${released.map((c) => c.name).join(' and ') || 'nothing'}${favour ? ' (Favour)' : ''}.`);
     runEffect(s, { who, name: card.name, kind: 'event', target: t, spec: favour ? card.favour.target ?? card.target : card.target }, favour ? card.favour.ops : card.ops);
     p.released.push(card);
-    if (favour) gainRenown(s, who, RULES.perFavour, 'favour', `${card.name}'s Favour`);
+    if (favour) withSrc({ name: card.name, ability: 'Favour', uid }, () => gainRenown(s, who, RULES.perFavour, 'favour', `${card.name}'s Favour`));
     finishTurn(s, who);
   },
 
@@ -815,7 +864,7 @@ const ACTIONS = {
       if (!hasKeyword(card, 'tinker')) continue;
       card.attack += 1; card.health += 1; card.currentHealth += 1;
       syncFrenzy(s, who, space);
-      emit(s, 'tinker', { who, space, uid: card.uid, name: card.name });
+      emit(s, 'tinker', { src: { name: card.name, ability: 'Tinker', uid: card.uid }, who, space, uid: card.uid, name: card.name });
       log(s, `${card.name} Tinkers: +1 Attack and +1 Health.`);
     }
     progressQuests(s, who, 'itemsBought');
@@ -855,6 +904,10 @@ const ACTIONS = {
   // Stage B3 (Foresee N): the cards seen go back, the top list on top (its first card topmost) and the bottom list under the
   // pile; then the rest of the effect that was waiting ("then draw 1 card") resolves.
   foresee(s, { who, top, bottom }) {
+    const c = s.choices[0];
+    return withSrc(c?.ctx ? effectSrc(c.ctx) : null, () => ACTIONS.foreseeBody(s, { who, top, bottom }));
+  },
+  foreseeBody(s, { who, top, bottom }) {
     const c = s.choices.shift();
     if (!s.choices.length) delete s.choices;
     const p = s.players[who];
@@ -873,6 +926,10 @@ const ACTIONS = {
   // Stage NC3-1: a choice in the middle of an effect: a space to move, push or pull to, a card to Hone, one of your
   // creatures; or 'skip' where it says "up to" or "may". Then the rest of that effect, and what was waiting for it.
   pick(s, { who, key }) {
+    const c = s.choices[0];
+    return withSrc(c?.ctx ? effectSrc(c.ctx) : null, () => ACTIONS.pickBody(s, { who, key }));
+  },
+  pickBody(s, { who, key }) {
     const c = s.choices.shift();
     if (!s.choices.length) delete s.choices;
     if (key === 'skip') c.state.stop = true;
@@ -974,7 +1031,7 @@ function resolvePending(s, pending) {
     const a = s.players[pending.who].row[pending.from];
     if (a?.uid === pending.attackerUid) {
       a.spent = true; a.frozen = true;
-      emit(s, 'frozen', { who: pending.who, space: pending.from, uid: a.uid, by: pending.freezeAfter, after: true });
+      emit(s, 'frozen', { src: { name: pending.freezeAfter, ability: 'React' }, who: pending.who, space: pending.from, uid: a.uid, by: pending.freezeAfter, after: true });
       log(s, `${pending.freezeAfter}: ${a.name} becomes Frozen.`);
     }
   }
@@ -991,7 +1048,12 @@ const fizzle = (s, who, what, why) => {
 
 const RESOLVE = {
   // 8.1: the attacker deals its Attack; a Ready target hits back; the attacker is Spent.
+  // (Stage WY1: what the attack causes carries the attacker as its source.)
   attack(s, pending) {
+    const a0 = s.players[pending.who].row[pending.from];
+    return withSrc({ name: a0?.name ?? 'the attack', ability: 'attack', ...(a0 ? { uid: a0.uid } : {}) }, () => resolveAttack(s, pending));
+  },
+  attackBody(s, pending) {
     const { who, from, attackerUid, targetUid } = pending;
     let { target } = pending;
     const foe = opponentOf(who);
@@ -1043,7 +1105,7 @@ const RESOLVE = {
     emit(s, 'attack', { who, from, target, amount: hit, back: took });
     log(s, `${a.name} hit ${d.name} for ${hit}${trades ? `; ${d.name} was Ready and hit back for ${took}` : ''}.`);
     if (cleaves.length) {
-      emit(s, 'cleave', { who, from, uid: a.uid, target, targets: cleaves.map(({ who: w, space, dealt }) => ({ who: w, space, dealt })) });
+      emit(s, 'cleave', { who, from, uid: a.uid, target, targets: cleaves.map(({ who: w, space, dealt }) => ({ who: w, space, dealt })), src: { name: a.name, ability: 'Cleave', uid: a.uid } });
       log(s, `${a.name}'s Cleave deals 1 to ${cleaves.map((c) => c.card.name).join(' and ')}.`);
     }
     // 12.1 Venom and Chill (stage N), Drain (stage B1): whoever took damage from the other side's creature.
@@ -1061,7 +1123,7 @@ const RESOLVE = {
     const over = dDown && hasKeyword(a, 'overrun') ? Math.max(0, hit - Math.max(0, healthBefore)) : 0;
     if (over > 0) {
       s.players[foe].warlordDamage += over;
-      emit(s, 'overrun', { who, from, uid: a.uid, target, amount: over });
+      emit(s, 'overrun', { who, from, uid: a.uid, target, amount: over, src: { name: a.name, ability: 'Overrun', uid: a.uid } });
       log(s, `${a.name}'s Overrun carries ${over} on into ${NAME[foe]}'s Warlord.`);
       gainRenown(s, who, over * RULES.perWarlordDamage, 'warlord', `${a.name}'s Overrun`);
       progressQuests(s, who, 'warlordDamage', over);
@@ -1074,7 +1136,7 @@ const RESOLVE = {
     const rip = keywordAmount(d, 'riposte');
     if (!dDown && rip > 0 && s.players[who].row[from]?.uid === a.uid) {
       const dealt = damageCard(s, who, from, rip);
-      emit(s, 'riposte', { who: foe, space: target.space, amount: dealt });
+      emit(s, 'riposte', { who: foe, space: target.space, amount: dealt, src: { name: d.name, ability: 'Riposte', uid: d.uid } });
       log(s, `${d.name}'s Riposte deals ${dealt} to ${a.name}.`);
       afterHit(s, { who: foe, space: target.space, card: d }, { who, space: from, card: a }, dealt);
       if (a.currentHealth <= 0) { defeat(s, who, from, foe); if (s.phase === 'gameOver') return; }
@@ -1096,6 +1158,7 @@ const RESOLVE = {
     runEffect(s, { who, name: card.name, kind: 'adapt', target, spec: card.modes.adapt.target }, modeOps(card.modes.adapt, exerted));
   },
 };
+function resolveAttack(s, pending) { return RESOLVE.attackBody(s, pending); }
 // A chosen target is gone if its card has left that space (even if another card now stands there). The Warlord never is.
 const gone = (s, t) => !t.none && !t.area && !t.warlord && !t.released && s.players[t.who].row[t.space]?.uid !== t.uid;
 
@@ -1141,13 +1204,13 @@ function afterHit(s, by, to, dealt) {
   const live = (x) => s.players[x.who].row[x.space]?.uid === x.card.uid;
   if (hasKeyword(by.card, 'venom') && live(to)) {
     to.card.spent = true;
-    emit(s, 'venom', { who: to.who, space: to.space, uid: to.card.uid, by: by.card.uid });
+    emit(s, 'venom', { who: to.who, space: to.space, uid: to.card.uid, by: by.card.uid, src: { name: by.card.name, ability: 'Venom', uid: by.card.uid } });
     log(s, `${by.card.name}'s Venom makes ${to.card.name} Spent.`);
   }
   if (hasKeyword(to.card, 'chill') && live(by)) {
     by.card.spent = true;
     by.card.frozen = true;
-    emit(s, 'chill', { who: by.who, space: by.space, uid: by.card.uid, by: to.card.uid });
+    emit(s, 'chill', { who: by.who, space: by.space, uid: by.card.uid, by: to.card.uid, src: { name: to.card.name, ability: 'Chill', uid: to.card.uid } });
     log(s, `${to.card.name}'s Chill freezes ${by.card.name}: it stays Spent through the next Dawn.`);
   }
   // 12.1 Drain (stage B1): damage it deals to a creature heals it by the same amount, at the same moment, so it can keep
@@ -1160,7 +1223,7 @@ function afterHit(s, by, to, dealt) {
     syncFrenzy(s, by.who, by.space);
     const wl = c.drainWarlord ? Math.min(dealt, s.players[by.who].warlordDamage) : 0;
     if (wl) s.players[by.who].warlordDamage -= wl;
-    emit(s, 'drain', { who: by.who, space: by.space, uid: c.uid, from: { who: to.who, space: to.space, uid: to.card.uid }, healed: c.currentHealth - before, warlord: wl });
+    emit(s, 'drain', { who: by.who, space: by.space, uid: c.uid, from: { who: to.who, space: to.space, uid: to.card.uid }, healed: c.currentHealth - before, warlord: wl, src: { name: c.name, ability: 'Drain', uid: c.uid } });
     // (Stage BP1b, Hester's Prime, docs/61: each time Drain heals it, you gain that much Renown.)
     if (c.drainRenown && c.currentHealth > before) gainRenown(s, by.who, c.currentHealth - before, 'drain', `${c.name}'s Drain`);
     log(s, `${c.name}'s Drain heals it ${c.currentHealth - before}${wl ? ` and its Warlord ${wl}` : ''}.`);
@@ -1205,7 +1268,7 @@ function pendingCancelled(s, { who, card, strat }) {
   if (!c.cancelled) return false;
   delete c.cancelled;
   const name = strat ? strat.card.name : card.name;
-  emit(s, 'spellCancelled', { who, name, uid: strat?.uid ?? card.uid, strat: !!strat, by: c.cancelledBy ?? 'Dispel' });
+  emit(s, 'spellCancelled', { src: { name: c.cancelledBy ?? 'Dispel', ability: 'React' }, who, name, uid: strat?.uid ?? card.uid, strat: !!strat, by: c.cancelledBy ?? 'Dispel' });
   log(s, `${NAME[who]}'s ${strat ? 'Strat ' : ''}${name} does nothing.`);
   return true;
 }
@@ -1237,7 +1300,10 @@ const modeOps = (m, exerted) => (exerted && m.exerted ? m.exerted.ops : m.ops);
 
 // Runs a list of plain ops for a player. ctx: { who, name, kind, target (the chosen card or none),
 // src (the card whose trigger it is: { who, space, uid }), pending (the action a React answers), trig }.
-export function runEffect(s, ctx, ops, { resume = false } = {}) {
+export function runEffect(s, ctx, ops, opts = {}) {
+  return withSrc(effectSrc(ctx), () => runEffectBody(s, ctx, ops, opts));
+}
+function runEffectBody(s, ctx, ops, { resume = false } = {}) {
   // (Stage N: the chosen card's creatures are found once per effect, so "Make each of your Spent creatures in a
   // Location Active. +1 Attack until Dusk to them." gives the Attack to the ones made Active. Stage NC3-1: an effect
   // resumed after a choice keeps them: "Push each enemy creature in a Location 1 lane. 1 damage to each of them.")
@@ -1968,7 +2034,7 @@ function damageCard(s, side, space, n) {
   if (!c || n <= 0) return 0;
   const armour = keywordAmount(c, 'armour');
   const dealt = Math.max(0, n - armour);
-  if (armour && dealt < n) emit(s, 'armour', { who: side, space, prevented: n - dealt });
+  if (armour && dealt < n) emit(s, 'armour', { who: side, space, prevented: n - dealt, src: { name: c.name, ability: 'Armour', uid: c.uid } });
   c.currentHealth -= dealt;
   syncFrenzy(s, side, space);
   // 12.2 On Wounded (stage B1): noted now, queued once the damage has settled (drainTriggers), if it survived.
@@ -2031,7 +2097,7 @@ function createToken(s, who, lane, o, by) {
   const card = onBoard(s, base);
   if (o.dusk) card.duskRemove = true;
   s.players[who].row[lane] = card;
-  emit(s, 'tokenCreated', { who, space: lane, uid: card.uid, token: o.token, name: card.name, by, dusk: !!o.dusk });
+  emit(s, 'tokenCreated', { ...(SRC ? {} : { src: { name: by } }), who, space: lane, uid: card.uid, token: o.token, name: card.name, by, dusk: !!o.dusk });
   log(s, `${by} creates a ${card.name} in ${NAME[who]}'s lane ${lane + 1}${o.dusk ? ' (removed at Dusk)' : ''}.`);
   syncBonuses(s);
 }
@@ -2088,7 +2154,7 @@ function defeat(s, who, space, by) {
     card.undyingUsed = true;
     card.currentHealth = 1;
     syncFrenzy(s, who, space);
-    emit(s, 'undying', { who, space, uid: card.uid, name: card.name });
+    emit(s, 'undying', { who, space, uid: card.uid, name: card.name, src: { name: card.name, ability: 'Undying', uid: card.uid } });
     log(s, `${NAME[who]}'s ${card.name} is Undying: it stands again at 1 Health.`);
     return false;
   }
@@ -2112,7 +2178,7 @@ function defeat(s, who, space, by) {
   // (Stage NC3-3, the Cursed Crown, reading 171: its giver gains its Renown, whoever defeated the creature.)
   const crown = (held?.ops ?? []).find((o) => o.op === 'defeatRenown');
   if (crown && held.givenBy) {
-    emit(s, 'crownFalls', { who: held.givenBy, of: who, space, uid: card.uid, name: held.name, amount: crown.amount });
+    emit(s, 'crownFalls', { src: { name: held.name, ability: 'Item' }, who: held.givenBy, of: who, space, uid: card.uid, name: held.name, amount: crown.amount });
     gainRenown(s, held.givenBy, crown.amount, 'crown', `${held.name} (${card.name} defeated)`);
     if (s.phase === 'gameOver') return true;
   }
@@ -2168,8 +2234,8 @@ function raiseThrall(s, t) {
   // (No room: nothing, and the Round's one is still there.)
   if (!laneFree(s, t.who, lane)) return;
   v.thrallRound = s.round;
-  emit(s, 'thrallRises', { who: t.who, space: t.space, uid: v.uid, name: v.name, lane, fell: t.ctx.fell, undying: !!stats.undying });
-  createToken(s, t.who, lane, { token: 'thrall', attack: stats.attack, health: stats.health, ...(stats.undying ? { keywords: { undying: true } } : {}) }, v.name);
+  emit(s, 'thrallRises', { src: { name: v.name, ability: 'a Thrall rises', uid: v.uid }, who: t.who, space: t.space, uid: v.uid, name: v.name, lane, fell: t.ctx.fell, undying: !!stats.undying });
+  withSrc({ name: v.name, ability: 'a Thrall rises', uid: v.uid }, () => createToken(s, t.who, lane, { token: 'thrall', attack: stats.attack, health: stats.health, ...(stats.undying ? { keywords: { undying: true } } : {}) }, v.name));
 }
 
 // Stage NC3-3 (Ysra, rule 1 of docs/84, readings 163–164): each card its player Releases gives each of their creatures with
@@ -2325,7 +2391,7 @@ export function stockMarket(s, why, not = null) {
   s.market.onSale = pick;
   s.market.stock = pick.stock;
   s.market.full = pick.stock;
-  emit(s, 'marketStocked', { uid: pick.uid, name: pick.name, stock: pick.stock, why });
+  emit(s, 'marketStocked', { src: { name: 'the Market', rule: true }, uid: pick.uid, name: pick.name, stock: pick.stock, why });
   if (why !== 'start') log(s, `The Market now sells ${pick.name} (${pick.price} Gold) for ${pick.stock} turns.`);
 }
 // Each Battle Phase turn uses 1 Stock. Sold out: nothing counts down until the buyer has finished
@@ -2345,7 +2411,7 @@ function marketTurn(s, who) {
   m.pool.push(c);
   m.onSale = null;
   // (Stage X2: a presentation event, so the Item can be seen leaving: no rule reads it.)
-  emit(s, 'marketStockOut', { uid: c.uid, name: c.name });
+  emit(s, 'marketStockOut', { src: { name: 'the Market', rule: true }, uid: c.uid, name: c.name });
   log(s, `${c.name} leaves the Market (its Stock ran out).`);
   stockMarket(s, 'stock', c.id);
 }
@@ -2360,7 +2426,7 @@ function progressQuests(s, who, kind, n = 1) {
   for (const q of s.players[who].quests) {
     if (q.complete || q.quest.kind !== kind || s.phase === 'gameOver') continue;
     q.progress += n;
-    emit(s, 'questProgress', { who, uid: q.uid, progress: q.progress, need: q.quest.need });
+    emit(s, 'questProgress', { src: { name: q.name, ability: 'Quest', uid: q.uid }, who, uid: q.uid, progress: q.progress, need: q.quest.need });
     if (q.progress >= q.quest.need) completeQuest(s, who, q);
   }
 }
@@ -2372,7 +2438,7 @@ function progressRealms(s, who, realm) {
     if (q.realms.includes(realm)) continue;
     q.realms.push(realm);
     q.progress = q.realms.length;
-    emit(s, 'questProgress', { who, uid: q.uid, progress: q.progress, need: q.quest.need, realm });
+    emit(s, 'questProgress', { src: { name: q.name, ability: 'Quest', uid: q.uid }, who, uid: q.uid, progress: q.progress, need: q.quest.need, realm });
     if (q.progress >= q.quest.need) completeQuest(s, who, q);
   }
 }
@@ -2380,18 +2446,18 @@ function completeQuest(s, who, q) {
   const p = s.players[who];
   q.complete = true;
   q.completedRound = s.round;
-  emit(s, 'questComplete', { who, uid: q.uid, name: q.name });
+  emit(s, 'questComplete', { src: { name: q.name, ability: 'Quest', uid: q.uid }, who, uid: q.uid, name: q.name });
   log(s, `${NAME[who]}'s Quest for ${q.name} is complete!`);
   // 1. The Campaign card is taken at once from wherever it is and leaves the deck for good.
   for (const pile of ['drawPile', 'hand', 'discard']) {
-    if (p[pile].some((c) => c.uid === q.cardUid)) { p[pile] = p[pile].filter((c) => c.uid !== q.cardUid); emit(s, 'campaignTaken', { who, uid: q.cardUid, from: pile }); }
+    if (p[pile].some((c) => c.uid === q.cardUid)) { p[pile] = p[pile].filter((c) => c.uid !== q.cardUid); emit(s, 'campaignTaken', { src: { name: q.name, ability: 'Campaign', uid: q.uid }, who, uid: q.cardUid, from: pile }); }
   }
   // 2. (Stage U, rule 6, decided by Elliott, 29 November 2026.) Its Campaign Creature card is put straight into its
   // player's hand: it costs nothing to play (the Summon action, whenever they choose), has permanent Retain (it stays
   // through every Dusk and never reduces the Dawn draw), can't leave the hand any other way, and both players see it.
   const lc = { ...campaignCreatureOf(cardDef(q.id), `lc-${q.uid}`), reward: true, campaignId: q.id };
   p.hand.push(lc);
-  emit(s, 'campaignReward', { who, uid: lc.uid, name: lc.name, campaign: q.name, quest: q.uid });
+  emit(s, 'campaignReward', { src: { name: q.name, ability: 'Campaign', uid: q.uid }, who, uid: lc.uid, name: lc.name, campaign: q.name, quest: q.uid });
   log(s, `${lc.name} joins ${who === 'p1' ? 'Player 1' : 'Player 2'}'s hand, to be summoned for free.`);
   // 3. +2 Renown.
   gainRenown(s, who, RULES.perQuest, 'quest', `${q.name}'s Quest`);
@@ -2447,9 +2513,11 @@ export function syncBonuses(s) {
     for (const { who, space, card } of down) {
       delete card.auraDown;
       if (s.players[who].row[space] !== card || card.currentHealth > 0) continue;
-      emit(s, 'auraLost', { who, space, uid: card.uid, name: card.name });
-      log(s, `${card.name} loses the Health a Bastion Golem gave it.`);
-      defeat(s, who, space, who);
+      withSrc({ name: 'Bastion Golem', ability: 'aura ends' }, () => {
+        emit(s, 'auraLost', { who, space, uid: card.uid, name: card.name });
+        log(s, `${card.name} loses the Health a Bastion Golem gave it.`);
+        defeat(s, who, space, who);
+      });
     }
     syncBonusesOnce(s);
   }
@@ -2571,7 +2639,8 @@ function beginBattle(s) {
 }
 
 // 5.1: Dawn, in the rulebook's order.
-function dawn(s, round) {
+function dawn(s, round) { return withSrc({ name: 'Dawn', rule: true }, () => dawnBody(s, round)); }
+function dawnBody(s, round) {
   s.round = round;
   s.phase = 'dawn';
   s.actionsThisRound = 0;
@@ -2608,7 +2677,7 @@ function dawn(s, round) {
         const before = card.currentHealth;
         card.currentHealth = Math.min(card.health, card.currentHealth + r);
         syncFrenzy(s, who, space);
-        emit(s, 'regrow', { who, space, uid: card.uid, amount: card.currentHealth - before });
+        emit(s, 'regrow', { who, space, uid: card.uid, amount: card.currentHealth - before, src: { name: card.name, ability: 'Regrow', uid: card.uid } });
         log(s, `${card.name} Regrows ${card.currentHealth - before}.`);
       }
       // Stage NC3-4 (Heartwood Seed, reading 188): "At Dawn: its holder gets +1 Attack and +1 Health for good", after Regrow.
@@ -2683,7 +2752,8 @@ function draw(s, who, n, by = {}) {
 }
 
 // 5.3: Dusk, in the rulebook's order.
-function dusk(s) {
+function dusk(s) { return withSrc({ name: 'Dusk', rule: true }, () => duskBody(s)); }
+function duskBody(s) {
   s.phase = 'dusk';
   s.turn = null;
   emit(s, 'dusk', { round: s.round });
@@ -2691,7 +2761,8 @@ function dusk(s) {
   if (!resolveStrats(s, null, 'dusk')) return;   // 1 (a React window pauses Dusk)
   duskAfterStrats(s);
 }
-function duskAfterStrats(s) {
+function duskAfterStrats(s) { return withSrc({ name: 'Dusk', rule: true }, () => duskAfterStratsBody(s)); }
+function duskAfterStratsBody(s) {
   if (s.phase === 'gameOver') return;
   // 1b (stage N): On Dusk triggers and Location Dusk passives (The Drowned Reach), before dominance.
   duskEffects(s);
@@ -2903,8 +2974,25 @@ export function meetsCondition(card, cond) {
   return true;
 }
 
+// Stage WY1 (docs/96 part 2): where an event comes from. While an effect, an attack, a keyword or the Dawn and Dusk steps
+// run, SRC names their source ({ name, ability }: the card, Location or Item, and the ability or keyword; or a phase of
+// the Round), and every event emitted then carries it as `src` unless it names its own. It's never stored in the state
+// and no rule reads it: the interface shows it (labels, the This Round list) and src/engine/sources.js reads it.
+let SRC = null;
+function withSrc(src, fn) {
+  const prev = SRC;
+  SRC = src;
+  try { return fn(); } finally { SRC = prev; }
+}
+const ABILITY_WORDS = { summon: 'On Summon', defeat: 'On Defeat', retain: 'On Retain', rally: 'Rally', attack: 'On Attack', defend: 'when attacked', dawn: 'On Dawn', dusk: 'On Dusk', triumph: 'Triumph', wounded: 'On Wounded', conquest: 'Conquest', action: 'each time you play an Action' };
+const KIND_WORDS = { adapt: 'Adapt', react: 'React', strat: 'Strat', event: 'Event', release: 'Event', item: 'Item', passive: 'Location', location: 'Location', order: 'Campaign Order' };
+function effectSrc(ctx) {
+  const ability = ctx.kind === 'trigger' ? ABILITY_WORDS[ctx.point] ?? null : KIND_WORDS[ctx.kind] ?? null;
+  return { name: ctx.name, ...(ability ? { ability } : {}), ...(ctx.src?.uid ? { uid: ctx.src.uid } : {}) };
+}
 function emit(s, type, data = {}) {
   const e = { type, ...data };
+  if (!e.src && SRC) e.src = SRC;
   s.events.push(e);
   return e;
 }

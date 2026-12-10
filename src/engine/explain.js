@@ -90,7 +90,8 @@ export function statBreakdown(s, found) {
     if (onBoard) {
       const loc = s.lastBattle ? null : locationAt(s, space);
       // (Stage R: a Legendary's own Location's passive doesn't apply to it.)
-      const fromLoc = loc?.legendaryUid === card.uid ? 0 : sumOps(passiveOps(loc), stat);
+      // (Stage WY1: The Silver Market's "creatures here holding an Item get +1 Attack" counts as the Location's too.)
+      const fromLoc = loc?.legendaryUid === card.uid ? 0 : sumOps(passiveOps(loc), stat) + (stat === 'attack' && card.held ? sumOps(passiveOps(loc), 'holdingAttack') : 0);
       const fromItem = sumOps(card.held?.ops ?? [], stat);
       const temp = stat === 'attack' ? card.tempAttack ?? 0 : card.tempHealth ?? 0;
       const bonus = stat === 'attack' ? card.bonusAttack ?? 0 : card.bonusHealth ?? 0;
@@ -103,7 +104,12 @@ export function statBreakdown(s, found) {
       // (The board keeps the Location and Item bonuses as one number; if it ever differs from their sum, show the rest.)
       if (bonus !== fromLoc + fromItem + fromInspire) parts.push({ label: stat === 'attack' ? "Attack can't go below 0" : 'Location and Item bonuses (kept at least 1 Health)', value: bonus - fromLoc - fromItem - fromInspire, signed: true, term: 'location' });
       if (temp) parts.push({ label: 'effects until Dusk', value: temp, term: 'untilDusk', signed: true });
-      const kept = max - base[stat] - bonus - temp;
+      // (Stage WY1: a Bastion Golem's aura, from beside it, while it stays.)
+      const aura = stat === 'health' ? card.auraHealth ?? 0 : 0;
+      if (aura) parts.push({ label: 'a Bastion Golem beside it', value: aura, term: 'beside', signed: true });
+      const frenzy = stat === 'attack' ? card.frenzyAttack ?? 0 : 0;
+      if (frenzy) parts.push({ label: 'Frenzy, while damaged', value: frenzy, term: 'frenzy', signed: true });
+      const kept = max - base[stat] - bonus - temp - aura - frenzy;
       if (kept) parts.push({ label: 'effects for good', value: kept, signed: true });
       total = max;
       if (stat === 'health') {

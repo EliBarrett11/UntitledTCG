@@ -14,6 +14,8 @@ import { runEffect, fadeRecent } from './vfx/runner.js';
 import { fly, flightFrames, flightMs } from './motion.js';
 import { effectText } from '../engine/wording.js';
 import { interruptOf } from './interrupt.js';
+import { labelsFor } from './why-ui.js';
+import { termStyle } from './glossary-ui.js';
 import { gameParams } from './devparams.js';
 import { attackKindOf } from '../engine/game.js';
 import { BEAT_EFFECTS, attackEffectFor, attackVars, effectFor, healFlags, heldEffectFor, cardByName, eventFlags, reactFlags, cinematicFor, CINEMATICS, arrivalEffectFor, placedEffectFor, signatureFor, MOMENT_OF_KIND } from './vfx/library.js';
@@ -2220,7 +2222,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
           for (const step of steps) await Promise.all(step.map((b) => Promise.resolve().then(() => pick(b)(ctx)).catch((err) => console.warn('beat failed', b.kind, err))));
         }));
       };
-      out.push({ kind: members[0][0].kind, caption: mergedCaption(key, members), run: playAll((b) => b.run), gl: playAll((b) => b.gl ?? b.run), gold: false, group: members.length, ev: members[0][0].ev });
+      out.push({ kind: members[0][0].kind, caption: mergedCaption(key, members), run: playAll((b) => b.run), gl: playAll((b) => b.gl ?? b.run), gold: false, group: members.length, ev: members[0][0].ev, evs: members.flat().map((b) => b.ev).filter(Boolean) });
       i = j;
     }
     return out;
@@ -2647,10 +2649,76 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
   }
 
   // Plays the beats for one action; resolves when all have played (or been skipped).
+  // --- Stage WY1 (docs/96 part 2): effect labels ------------------------------------------------------------
+  // Each beat shows the labels of its own events ("Bastion Golem: +1 Health", "Venom: Spent") by the creatures they
+  // change, about 1.5 s at Normal (longer at Slow); an event with no beat of its own (an aura arriving) shows with the
+  // beat just before it. A creature shows at most three at once; a new beat's labels replace the old ones there.
+  const LABEL_MS = 1500;
+  const PLAYED = new Set(['summoned', 'adapt', 'react', 'event', 'itemUsed', 'campaignOrder', 'locationPlaced', 'stratResolved']);
+  function labelPlan(beats, events) {
+    const played = events.find((e) => PLAYED.has(e.type))?.name ?? null;
+    const idx = new Map(events.map((e, i) => [e, i]));
+    const plan = beats.map(() => []);
+    const lastAt = beats.map((b) => Math.max(-1, ...(b.evs ?? [b.ev]).map((e) => idx.get(e) ?? -1)));
+    const covered = new Set(beats.flatMap((b) => b.evs ?? [b.ev]));
+    events.forEach((e, i) => {
+      const labs = labelsFor([e], played);
+      if (!labs.length) return;
+      let k = beats.findIndex((b) => (b.evs ?? [b.ev]).includes(e));
+      if (k < 0 || !covered.has(e)) { k = -1; for (let j = 0; j < beats.length; j++) if (lastAt[j] <= i && lastAt[j] >= 0) k = j; if (k < 0) k = 0; }
+      for (const l of labs) if (!plan[k].some((x) => x.text === l.text && x.who === l.who && x.space === l.space)) plan[k].push(l);
+    });
+    return plan;
+  }
+  function showLabels(labels) {
+    const layer = q('#fx-labels') ?? (() => { const el = document.createElement('div'); el.id = 'fx-labels'; el.setAttribute('aria-hidden', 'true'); stage.appendChild(el); return el; })();
+    const by = new Map();
+    for (const l of labels) { const k = `${l.who}:${l.space}`; if (!by.has(k)) by.set(k, []); by.get(k).push(l); }
+    const speed = { slow: 1.5, normal: 1, fast: 0.6 }[settings().speed] ?? 1;
+    const ms = Math.round(LABEL_MS * speed);
+    const low = settings().lowMotion;
+    for (const [k, list] of by) {
+      const [who, space] = k.split(':');
+      layer.querySelectorAll(`[data-label-at="${k}"]`).forEach((x) => x.remove());
+      const el = cell(who, Number(space));
+      if (!el) continue;
+      const r = box(el.querySelector('.slot-card') ?? el);
+      const shown = list.slice(0, 3);
+      if (list.length > 3) shown[2] = { text: `+${list.length - 2} more`, term: null };
+      shown.forEach((l, i) => {
+        const d = document.createElement('div');
+        d.className = 'fx-label';
+        d.dataset.labelAt = k;
+        if (l.term) d.style.setProperty('--kw', termStyle(l.term).color);
+        const [name, ...rest] = l.text.split(': ');
+        d.innerHTML = rest.length ? `<b>${esc(name)}:</b> ${esc(rest.join(': '))}` : esc(l.text);
+        layer.appendChild(d);
+        const w = d.offsetWidth; const h = d.offsetHeight;
+        // Over the token's top edge (enemy side: under its bottom edge, toward the middle of the board), stacked away.
+        const top = who === AI ? r.y + r.h - 6 + i * (h + 3) : r.y - 12 - (i + 1) * (h + 3);   // (clear of a SPENT tag)
+        d.style.left = `${Math.round(Math.max(6, Math.min(1920 - w - 6, r.cx - w / 2)))}px`;
+        d.style.top = `${Math.round(Math.max(6, Math.min(1080 - h - 6, top)))}px`;
+        const frames = low ? [{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }]
+          : [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none', offset: 0.1 }, { opacity: 1, transform: 'none', offset: 0.85 }, { opacity: 0, transform: 'translateY(-4px)' }];
+        const a = d.animate(frames, { duration: ms, delay: i * (low ? 0 : 60), fill: 'both' });
+        const entry = { text: l.text, at: k, ms, low, t: Math.round(performance.now()), life: null };
+        // (Dev aid: ?labelhold keeps the labels up at full strength, for the layout check.)
+        if (labelHold) { a.pause(); a.currentTime = ms * 0.5; }
+        a.finished.then(() => { entry.life = Math.round(performance.now() - entry.t); d.remove(); }, () => d.remove());
+        labelLog.push(entry);
+        if (labelLog.length > 300) labelLog.shift();
+      });
+    }
+  }
+  const labelLog = [];
+  const labelHold = typeof location !== 'undefined' && gameParams(location.search).has('labelhold');
+
   async function play(prev, next, events) {
     const beats = beatsFor(prev, next, events);
     if (beats.length) prepare(prev, next, events);
-    for (const b of beats) {
+    const labelsAt = settings().effectLabels !== false ? labelPlan(beats, events ?? []) : beats.map(() => []);
+    for (const [bi, b] of beats.entries()) {
+      if (labelsAt[bi]?.length) { try { showLabels(labelsAt[bi]); } catch (err) { console.warn('labels failed', err); } }
       const ctx = beatCtx(!!b.cine || ['legendary', 'lastBattle'].includes(b.kind));
       // A cinematic: skipped (a click) or in low motion, its later beats only land their results.
       if (vfx?.on && b.cine) {
@@ -2684,6 +2752,7 @@ export function createPresenter(stage, { settings, onBeat, vfx = null }) {
     get busy() { return !!current; },
     get counts() { return { started, done }; },
     beatLog: () => beatLog.slice(),
+    labelLog: () => labelLog.slice(),
     // Stage X2: a small painted moment outside the beats (Energy and Exert spent as a card is paid for): it runs on its
     // own, holding nothing up.
     flourish: (id, env = {}) => (vfx?.on && !settings().lowMotion ? runEffect(beatCtx(), vfx, id, { anchors: { centre: { cx: 960, cy: 540, x: 860, y: 440, w: 200, h: 200 }, ...(env.anchors ?? {}) }, lists: env.lists ?? {} }).catch(() => {}) : null),

@@ -435,6 +435,8 @@ export function settingsPanel(ui) {
     <div class="label">EVENT TEXT</div>
     <div class="set-row">${opt('eventText', 'both', 'Both', (st.eventText ?? 'both') === 'both')}${opt('eventText', 'chronicle', 'Chronicle', st.eventText === 'chronicle')}${opt('eventText', 'off', 'Off', st.eventText === 'off')}</div>
     <div class="muted small">Both: a line under the board says what just happened, its cards outlined, and the Chronicle keeps the history.</div>
+    <div class="label">EFFECT LABELS</div>
+    <div class="set-row">${opt('effectLabels', '1', 'On', st.effectLabels !== false)}${opt('effectLabels', '0', 'Off', st.effectLabels === false)}</div>
     <button type="button" class="btn" data-act="settings" data-nav>Close</button>
     ${ui.online ? '<button type="button" class="btn leave" data-act="net-leave" data-nav>Leave match</button>' : ''}
   </div>`;

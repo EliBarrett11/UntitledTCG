@@ -61,11 +61,12 @@ test('React previews: what the attack does with the React and without it', () =>
 test('settings: defaults when storage is missing or holds nonsense', async () => {
   const { loadSettings } = await import('../src/ui/app.js');
   // (V5 adds "pause after each action", off unless saved as true.)
-  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: false, reactSeconds: 5, pauseAfter: false, eventText: 'both' });
+  // (WY1 adds "effect labels", on unless saved as false.)
+  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: false, reactSeconds: 5, pauseAfter: false, eventText: 'both', effectLabels: true });
   globalThis.localStorage = { getItem: () => '{"speed":"warp","reactSeconds":12,"lowMotion":true,"pauseAfter":true}', setItem() {} };
-  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: true, reactSeconds: 12, pauseAfter: true, eventText: 'both' });
+  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: true, reactSeconds: 12, pauseAfter: true, eventText: 'both', effectLabels: true });
   globalThis.localStorage = { getItem: () => { throw new Error('blocked'); } };
-  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: false, reactSeconds: 5, pauseAfter: false, eventText: 'both' });
+  assert.deepEqual(loadSettings(null), { speed: 'normal', lowMotion: false, reactSeconds: 5, pauseAfter: false, eventText: 'both', effectLabels: true });
   delete globalThis.localStorage;
 });
 
