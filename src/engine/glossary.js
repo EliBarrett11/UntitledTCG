@@ -201,7 +201,6 @@ export const GLOSSARY = Object.freeze({
   conquest: { term: 'Conquest', section: '12.2', names: ['Conquest'], quotes: ['resolves at Dusk when its owner dominates its Location, after dominance is scored.'], see: ['dominance'] },
   // Stage NC3-4 (docs/87; readings 176 and 182, awaiting Elliott's approval).
   territorial: { term: 'Territorial', section: 'Appendix A', names: ['Territorial'], quotes: ['is checked at Dusk, after dominance (after Conquest), for each Tor Giant on the battlefield.'], see: ['dominance'] },
-  thrall: { term: 'Thrall', section: 'Appendix A', names: ['Thrall', 'Thralls'], quotes: ['The Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near).'] },
   exerted: { term: '"Exerted:" lines', section: '6, 12.2', names: ['Exerted:', 'Exerted'], quotes: [
     'before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).',
     'when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.'], see: ['exert'] },
@@ -240,7 +239,7 @@ export const GLOSSARY = Object.freeze({
   hone: { term: 'Hone N', section: '12.4', names: ['Hone'], quotes: [
     "choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime."], see: ['level', 'prime'] },
   // Stage NC3-2 (rulebook 7.4 and 12.4).
-  token: { term: 'Token', section: '7.4', names: ['token', 'tokens', 'Sapling', 'Militia'], quotes: [
+  token: { term: 'Token', section: '7.4', names: ['token', 'tokens'], quotes: [
     "It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.",
     "It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.",
     "When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it."], see: ['summon'] },
@@ -260,6 +259,40 @@ export const GLOSSARY = Object.freeze({
   holdingItem: { term: 'Holding an Item', section: '10', names: ['holding an Item'], quotes: ['means a creature with a Held Item.'] },
   loseGold: { term: 'The enemy loses Gold', section: '10', names: ['loses 1 Gold'], quotes: ['they lose up to that much; Gold never goes below 0.'] },
   gainEnergy: { term: 'Gain Energy this Round', section: 'Appendix B (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
+  // Stage RC1 (docs/94 part 4): every token (with its stats and art, from docs/cards.json's tokens), every position
+  // and timing word card text uses, and the trait groups, the six newest named on their own.
+  sapling: { term: 'Sapling', section: '7.4', token: 'sapling', names: ['Sapling', 'Saplings'], quotes: [
+    'the Sapling (1/1, Slow, Martial, Verdant) and the Militia (1/1, Steady, Martial, Human Fighter).'], see: ['token'] },
+  militia: { term: 'Militia', section: '7.4', token: 'militia', names: ['Militia'], quotes: [
+    'the Sapling (1/1, Slow, Martial, Verdant) and the Militia (1/1, Steady, Martial, Human Fighter).'], see: ['token'] },
+  thrall: { term: 'Thrall', section: '7.4, Appendix A', token: 'thrall', names: ['Thrall', 'Thralls'], quotes: [
+    'The Thrall (stage NC3-4, Vesna\'s) is a Slow, Martial Undead whose stats follow the form of the Vesna that made it (reading 178).',
+    'The Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near).'], see: ['token'] },
+  cinderwasp: { term: 'Cinderwasp', section: '7.4', token: 'cinderwasp', names: ['Cinderwasp', 'Cinderwasps'], quotes: [
+    'The Cinderwasp (stage NC3-4, the Cinderwasp Brood\'s) is a 1/1, Swift, Martial Swarm with Venom (reading 181).'], see: ['token', 'venom', 'swarm'] },
+  beside: { term: 'Beside', section: '3.1', names: ['beside'], quotes: [
+    '"Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends (Inspire, 12.1). It looks only at the creature\'s own side unless a card says otherwise, and it ignores Location borders (reading 68).'] },
+  across: { term: 'Across from it', section: '3.1', names: ['across from'], quotes: [
+    '"Across from it" means the enemy space in the same lane. For a 2-lane creature, either of its lanes; a 2-lane enemy across counts once (reading 55).'] },
+  inLocation: { term: 'In its Location', section: '3.1', names: ['in its Location', 'in a Location'], quotes: [
+    '"In its Location": the placed Location the creature stands in. In the Wilds, a creature is in a Location of its own lane only; in the Last Battle, "its Location" is the whole battlefield (reading 3).'], see: ['location', 'wilds'] },
+  untilNextDusk: { term: 'Until the next Dusk', section: '5.4', names: ['until the next Dusk'], quotes: [
+    'Orra\'s Shield "until the next Dusk" stays through the coming Round and ends at the following Dusk, as Dispel\'s does.'], see: ['untilDusk', 'dusk'] },
+  monsterKind: { term: 'Monster kinds', section: '7', names: ['Beast', 'Beasts', 'Dragon', 'Dragons', 'Elemental', 'Elementals', 'Giant', 'Giants', 'Horror', 'Horrors', 'Spirit', 'Spirits', 'Undead'], quotes: [
+    'Monster kinds so far: Beast, Construct, Dragon, Elemental, Fey, Giant, Horror, Leviathan, Spirit, Swarm, Undead and Verdant.',
+    'Traits carry no rules of their own until a keyword, trigger or effect refers to them.'], see: ['affiliation'] },
+  characterClass: { term: 'Classes', section: '7', names: ['Artificer', 'Artificers', 'Bard', 'Bards', 'Cleric', 'Clerics', 'Druid', 'Druids', 'Fighter', 'Fighters', 'Ranger', 'Rangers', 'Rogue', 'Rogues', 'Seer', 'Seers', 'Warlock', 'Warlocks', 'Wizard', 'Wizards'], quotes: [
+    'Classes so far: Artificer, Bard, Cleric, Druid, Fighter, Necromancer (stage NC3-4, approved by Elliott, 6 December 2026; docs/87: a spellcaster who raises the dead), Ranger, Rogue, Seer, Warlock and Wizard; and Merchant (stage NC4; docs/90: a trader whose Gold works for them, Pip the first).',
+    'Traits carry no rules of their own until a keyword, trigger or effect refers to them.'], see: ['affiliation'] },
+  ancestry: { term: 'Ancestries', section: '7', names: ['Dwarf', 'Dwarves', 'Elf', 'Elves', 'Gnome', 'Gnomes', 'Goblin', 'Goblins', 'Halfling', 'Halflings', 'Human', 'Humans', 'Orc', 'Orcs', 'Tideborn', 'Wildkin'], quotes: [
+    'Ancestries (Races) so far: Dwarf, Elf, Gnome, Goblin, Halfling, Human, Orc, Tideborn and Wildkin (stage NC3-1, approved by Elliott, 6 December 2026: beast-folk); and Stoneborn (stage NC4; docs/90: people of living stone, Orra the first).',
+    'Traits carry no rules of their own until a keyword, trigger or effect refers to them.'], see: ['affiliation'] },
+  merchant: { term: 'Merchant', section: '7', names: ['Merchant', 'Merchants'], quotes: ['Merchant (stage NC4; docs/90: a trader whose Gold works for them, Pip the first).'], see: ['characterClass', 'gold'] },
+  necromancer: { term: 'Necromancer', section: '7', names: ['Necromancer', 'Necromancers'], quotes: ['Necromancer (stage NC3-4, approved by Elliott, 6 December 2026; docs/87: a spellcaster who raises the dead)'], see: ['characterClass', 'thrall'] },
+  stoneborn: { term: 'Stoneborn', section: '7', names: ['Stoneborn'], quotes: ['Stoneborn (stage NC4; docs/90: people of living stone, Orra the first).'], see: ['ancestry'] },
+  fey: { term: 'Fey', section: '7', names: ['Fey'], quotes: ['Fey (stage NC4; docs/90): a trickster spirit of the wild places (the Gloamsprite).'], see: ['monsterKind'] },
+  leviathan: { term: 'Leviathan', section: '7', names: ['Leviathan', 'Leviathans'], quotes: ['Leviathan (stage NC4; docs/90): a creature of vast size (the Vastwing, a sky leviathan of The Thornwood, not a sea-beast).'], see: ['monsterKind'] },
+  swarm: { term: 'Swarm', section: '7', names: ['Swarm', 'Swarms'], quotes: ['Swarm (stage NC3-4, approved by Elliott, 6 December 2026; docs/87): a mass of small creatures (the Cinderwasp and its tokens).'], see: ['monsterKind', 'cinderwasp'] },
 });
 
 // Terms the Codex would link but the rulebook gives no settled rule to quote (listed in the stage G report).
