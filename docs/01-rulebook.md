@@ -336,7 +336,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 
 - **Trigger:** at Dawn of Round 10, or at the first Dawn where either player has 70 or more Renown, whichever comes first.
 - **The transition:**
-  - All placed Locations are removed, to their owners' Discard Piles. A Legendary's Location is removed too (it leaves the match); the Legendary stays 3 lanes wide.
+  - All placed Locations are removed, to their owners' Discard Piles. A Legendary's Location is removed too (it leaves the match); the Legendary stays 2 lanes wide (7.2).
   - The Last Battle covers all 8 lanes, and cards stay where they are.
   - Location passives no longer apply, and no Location can be placed for the rest of the match.
   - The Last Battle lasts until the match ends.
