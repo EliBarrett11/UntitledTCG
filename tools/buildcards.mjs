@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { KEYWORDS, TRIGGERS, EFFECT_OPS, EFFECT_TARGETS, TARGET_SPECS } from '../src/engine/abilities.js';
 import { creatureLines, effectText, heldText, passiveText, questText, modeText } from '../src/engine/wording.js';
 import { SERIES_RANGE, CAMPAIGN_LENGTHS, RARITIES, ITEM_RARITIES, RULES } from '../src/engine/rules.js';
+import { writeRegister } from './mechanics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'docs', 'cards.json');
@@ -269,5 +270,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     writeFileSync(OUT, js);
     writeFileSync(ART_OUT, art);
     console.log(`Wrote src/data/cards.js (${data.cards.length} cards) and src/data/art.js (${artList(data).length} images).`);
+    // Stage RC1: the mechanics register (docs/mechanics.md) stays current with every build of the cards.
+    const reg = writeRegister();
+    console.log(`Wrote docs/mechanics.md (${reg.total} mechanics, ${reg.single} used by one card).`);
   }
 }

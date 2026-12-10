@@ -26,7 +26,7 @@ export const cardDef = (id) => {
   if (!d) throw new Error(`Unknown card ${id}`);
   return d;
 };
-// Stage NC3-2 (docs/80, rulebook 12.4): tokens, the creatures cards create. Never in a deck, a hand or the Library; no
+// Stage NC3-2 (docs/80, rulebook 7.4): tokens, the creatures cards create. Never in a deck, a hand or the Library; no
 // Level, Realm, cost or rarity. A token on the battlefield, as a card instance (it arrives like a summoned creature).
 const TOKEN_DEFS = new Map(TOKENS.map((t) => [t.id, Object.freeze(structuredClone(t))]));
 export const tokenDef = (id) => TOKEN_DEFS.get(id) ?? null;

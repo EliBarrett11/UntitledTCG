@@ -98,7 +98,7 @@ export const GLOSSARY = Object.freeze({
     'It fizzles if its target is gone, even if another card now stands in that space. The cost stays paid.'] },
   react: { term: 'React', section: '8.2', names: ['React'], quotes: [
     'React: played outside your turn, in a React window.', 'You React with one card or let it happen.', 'At most one React per action.'] },
-  untilDusk: { term: 'Until Dusk', section: '8.2', names: ['until Dusk'], quotes: ['"Until Dusk" effects end at that Round\'s Dusk.'] },
+  untilDusk: { term: 'Until Dusk', section: '5.4, 8.2', names: ['until Dusk'], quotes: ['"Until Dusk" effects end at that Round\'s Dusk.'] },
   event: { term: 'Event', section: '8.3', names: ['Event'], quotes: ["Playing an Event costs no Energy. There's no limit per Round."], see: ['release', 'favour'] },
   release: { term: 'Release', section: '8.3', names: ['Release'], quotes: ['Release N: choose exactly N other cards from your hand and put them in the Released Pile. Then the Event resolves and is Released too.'] },
   favour: { term: 'Favour', section: '8.3', names: ['Favour'], quotes: ["Favour: if any Released card meets the Event's Favour condition, you get the stronger effect and +3 Renown."] },
@@ -180,7 +180,7 @@ export const GLOSSARY = Object.freeze({
     'every Character and Monster belongs to one Realm, the region of the world it comes from. Characters have Ancestry, Class and Realm; Monsters have Kind and Realm.'], see: ['affiliation'] },
   campaignLength: { term: 'Campaign length', section: '8.4', names: ['Side-Quest', 'mid-length'], quotes: [
     "Its Campaign Creature's Level follows its length: Level 4 for a Side-Quest, Level 6 for a mid-length Campaign, Level 8 for a long one. Campaign Creatures always arrive at their Prime."], see: ['campaignCreature'] },
-  returnToHand: { term: 'Return to hand', section: '12', names: ["owner's hand"], quotes: [
+  returnToHand: { term: 'Return to hand', section: '12.4', names: ["owner's hand"], quotes: [
     "Return to hand: the card goes back to its owner's hand at this Round's Level; damage and anything it gained are lost; its Held Item goes to the Market's pool."] },
   // Stage B1 (New Cards Batch 2, set 1: the V1 keywords and triggers, approved by Elliott, 30 November 2026).
   veiled: { term: 'Veiled', section: '12.1', names: ['Veiled'], quotes: ["It can't be attacked until it has attacked or used an ability."], see: ['shield', 'ward'] },
@@ -194,14 +194,14 @@ export const GLOSSARY = Object.freeze({
     'The creatures beside it on your side have +X Attack. "Beside" means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends.'] },
   cleave: { term: 'Cleave', section: '12.1', names: ['Cleave'], quotes: [
     "When it attacks a creature, it also deals 1 damage to each enemy creature beside that one (on the target's side, as for Inspire)."], see: ['inspire'] },
-  forGood: { term: 'For good', section: '12.1', names: ['for good'], quotes: [
+  forGood: { term: 'For good', section: '5.4', names: ['for good'], quotes: [
     'a keyword given "for good" (Neris\'s Prime, Wild Growth, Tidebrew Tonic) is a lasting keyword. A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.'] },
   triumph: { term: 'Triumph', section: '12.2', names: ['Triumph'], quotes: ["resolves just after this creature's attack defeats a creature."] },
   onWounded: { term: 'On Wounded', section: '12.2', names: ['On Wounded'], quotes: ['resolves each time it takes damage and survives.'] },
   conquest: { term: 'Conquest', section: '12.2', names: ['Conquest'], quotes: ['resolves at Dusk when its owner dominates its Location, after dominance is scored.'], see: ['dominance'] },
   // Stage NC3-4 (docs/87; readings 176 and 182, awaiting Elliott's approval).
-  territorial: { term: 'Territorial', section: 'reading 182', names: ['Territorial'], quotes: ['is checked at Dusk, after dominance (after Conquest), for each Tor Giant on the battlefield.'], see: ['dominance'] },
-  thrall: { term: 'Thrall', section: 'reading 176', names: ['Thrall', 'Thralls'], quotes: ['The Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near).'] },
+  territorial: { term: 'Territorial', section: 'Appendix A', names: ['Territorial'], quotes: ['is checked at Dusk, after dominance (after Conquest), for each Tor Giant on the battlefield.'], see: ['dominance'] },
+  thrall: { term: 'Thrall', section: 'Appendix A', names: ['Thrall', 'Thralls'], quotes: ['The Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near).'] },
   exerted: { term: '"Exerted:" lines', section: '6, 12.2', names: ['Exerted:', 'Exerted'], quotes: [
     'before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).',
     'when you play a card with an "Exerted:" line, you may choose to pay 1 of its cost with Exert even if Base Energy would cover it. The Exert then goes to Exhaust as usual. Paying for a shortfall with Exert also counts as Exerted.'], see: ['exert'] },
@@ -218,48 +218,48 @@ export const GLOSSARY = Object.freeze({
   construct: { term: 'Construct', section: '7', names: ['Construct', 'Constructs'], quotes: [
     'Construct (stage B2; the Cogforged, the first): built war engines rather than living things. Like every kind, it carries no rules of its own until a card names it.'], see: ['affiliation'] },
   // Stage B3 (New Cards Batch 2, sets 3 and 4: approved by Elliott, 30 November 2026).
-  foresee: { term: 'Foresee N', section: '12', names: ['Foresee', 'Foresees'], quotes: [
+  foresee: { term: 'Foresee N', section: '12.4', names: ['Foresee', 'Foresees'], quotes: [
     'Foresee N: look at the top N cards of your Draw Pile, then put any of them on the bottom in any order and the rest back on top in any order. If the Draw Pile has fewer than N cards, look at what\'s there.'] },
-  returnReleased: { term: 'Return from the Released Pile', section: '12', names: ['from your Released Pile'], quotes: [
+  returnReleased: { term: 'Return from the Released Pile', section: '12.4', names: ['from your Released Pile'], quotes: [
     '"return a creature card from your Released Pile to your hand" puts it in your hand at this Round\'s Level, like any card in hand. Its owner chooses which. With none there, nothing happens.'] },
-  loseGuard: { term: 'Loses Shield and Ward', section: '12', names: ['loses Shield and Ward'], quotes: ['Loses Shield and Ward until Dusk: the creature has no guard until Dusk.'], see: ['shield', 'ward'] },
-  noDamage: { term: 'Takes no damage from this attack', section: '12', names: ['takes no damage from this attack'], quotes: [
+  loseGuard: { term: 'Loses Shield and Ward', section: '12.4', names: ['loses Shield and Ward'], quotes: ['Loses Shield and Ward until Dusk: the creature has no guard until Dusk.'], see: ['shield', 'ward'] },
+  noDamage: { term: 'Takes no damage from this attack', section: '12.4', names: ['takes no damage from this attack'], quotes: [
     "the attack happens, and the attacker still takes any damage it would (hitting back, Riposte), but your creature takes none."] },
-  healFully: { term: 'Heal fully', section: '12', names: ['Fully heal', 'fully heal'], quotes: ["Heal fully: heal up to the creature's full Health."] },
+  healFully: { term: 'Heal fully', section: '12.4', names: ['Fully heal', 'fully heal'], quotes: ["Heal fully: heal up to the creature's full Health."] },
   realmsQuest: { term: 'Realms (a Quest)', section: '8.4', names: ['different Realms'], quotes: [
     '"Summon creatures from N different Realms": each Realm counts once, whichever creature brought it. Campaign Creatures count.'], see: ['realm', 'quest'] },
   // Stage NC3-1 (docs/77, approved by Elliott, 6 December 2026): position and Levels.
   nimble: { term: 'Nimble', section: '12.1', names: ['Nimble'], quotes: ["After its attack resolves, if it's still on the battlefield, its player may move it to an empty space beside it."] },
-  move: { term: 'Moving a creature', section: '12', names: ['Move', 'move'], quotes: [
+  move: { term: 'Moving a creature', section: '8.5', names: ['Move', 'move'], quotes: [
     "it moves to an empty space on its own side. A Monster needs 2 adjacent empty spaces. It keeps its damage, its Active or Spent state, its Items and every effect on it; nothing triggers On Summon; it counts as being in whatever Location its new space is in."] },
-  push: { term: 'Push 1 lane', section: '12', names: ['Push', 'push'], quotes: [
+  push: { term: 'Push 1 lane', section: '8.5', names: ['Push', 'push'], quotes: [
     "the creature moves 1 lane left or right on its own side, into an empty space; the pushing player chooses the side. If neither space is empty, it doesn't move. Pushing doesn't stop an attack already declared."], see: ['move'] },
-  pull: { term: 'Pull', section: '12', names: ['Pull', 'pull'], quotes: [
+  pull: { term: 'Pull', section: '8.5', names: ['Pull', 'pull'], quotes: [
     "the enemy creature moves, on its own side, to the empty space across from this creature (for a Monster, either of its 2 lanes). If there's none, nothing happens."], see: ['move'] },
   cantMove: { term: "Can't move", section: '12', names: ["can't move"], quotes: ['no effect can move these creatures, their own player\'s included ("Enemy creatures across from it can\'t move").'] },
-  hone: { term: 'Hone N', section: '12', names: ['Hone'], quotes: [
+  hone: { term: 'Hone N', section: '12.4', names: ['Hone'], quotes: [
     "choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime."], see: ['level', 'prime'] },
-  // Stage NC3-2 (rulebook 12.4).
-  token: { term: 'Token', section: '12.4', names: ['token', 'tokens', 'Sapling', 'Militia'], quotes: [
+  // Stage NC3-2 (rulebook 7.4 and 12.4).
+  token: { term: 'Token', section: '7.4', names: ['token', 'tokens', 'Sapling', 'Militia'], quotes: [
     "It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.",
     "It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.",
     "When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it."], see: ['summon'] },
   losesAbilities: { term: 'Loses its abilities', section: '12.4', names: ['loses its abilities'], quotes: [
     "it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work."] },
-  countsAsPrime: { term: 'Counts as summoned at its Prime', section: '12', names: ['counts as summoned at its Prime'], quotes: [
+  countsAsPrime: { term: 'Counts as summoned at its Prime', section: '12.4', names: ['counts as summoned at its Prime'], quotes: [
     'it gives the Prime summon\'s +1 Renown and turns on its "Prime:" lines. Its stats stay those of its Level.'], see: ['prime'] },
-  mightDouble: { term: 'Might counts double', section: '12', names: ['Might counts double'], quotes: ['its Might is doubled for dominance only.'], see: ['might', 'dominance'] },
+  mightDouble: { term: 'Might counts double', section: '12.4', names: ['Might counts double'], quotes: ['its Might is doubled for dominance only.'], see: ['might', 'dominance'] },
   protectWarlord: { term: "Can't attack your Warlord", section: '12', names: ["can't attack your Warlord"], quotes: [
     "enemy creatures in its own lane and up to N lanes either side, while it's on the battlefield (Active or Spent)."], see: ['warlord'] },
-  renownCut: { term: 'Less Renown from dominance', section: '12', names: ['less Renown from dominance'], quotes: [
+  renownCut: { term: 'Less Renown from dominance', section: '12.4', names: ['less Renown from dominance'], quotes: [
     "that Dusk's dominance Renown is reduced, never below 0. The cut applies after the Last Battle's increase."], see: ['dominance'] },
   verdant: { term: 'Verdant', section: '7', names: ['Verdant'], quotes: ['living plants; it replaces Treant (the Mossback Ancient and Oakheart are Verdant).'], see: ['affiliation'] },
-  // Stage NC4 (rulebook 12.6).
-  onAction: { term: 'Each time you play an Action', section: '12.6', names: ['Each time you play an Action'], quotes: [
+  // Stage NC4 (rulebook 10 and 12.2).
+  onAction: { term: 'Each time you play an Action', section: '12.2', names: ['Each time you play an Action'], quotes: [
     'playing any mode of an Action counts, a React included. It triggers once per Action, after the Action resolves. A cancelled Action (Dispel) still counts as played.'] },
-  holdingItem: { term: 'Holding an Item', section: '12.6', names: ['holding an Item'], quotes: ['means a creature with a Held Item.'] },
-  loseGold: { term: 'The enemy loses Gold', section: '12.6', names: ['loses 1 Gold'], quotes: ['they lose up to that much; Gold never goes below 0.'] },
-  gainEnergy: { term: 'Gain Energy this Round', section: '13 (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
+  holdingItem: { term: 'Holding an Item', section: '10', names: ['holding an Item'], quotes: ['means a creature with a Held Item.'] },
+  loseGold: { term: 'The enemy loses Gold', section: '10', names: ['loses 1 Gold'], quotes: ['they lose up to that much; Gold never goes below 0.'] },
+  gainEnergy: { term: 'Gain Energy this Round', section: 'Appendix B (reading 10)', names: ['Energy this Round'], quotes: ['"Gain N Energy this Round" adds Base Energy, which is lost at the end of the Round.'] },
 });
 
 // Terms the Codex would link but the rulebook gives no settled rule to quote (listed in the stage G report).

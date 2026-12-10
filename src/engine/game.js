@@ -2018,7 +2018,7 @@ function tokenSpaces(s, ctx, o) {
   const me = s.players[ctx.src.who].row[at];
   return [at - 1, at + (me.width ?? 1)].filter((l) => laneFree(s, ctx.src.who, l));
 }
-// Rulebook 12.4: a token is put into an empty space on its creator's side. It arrives like a summoned creature (Spent), but
+// Rulebook 7.4: a token is put into an empty space on its creator's side. It arrives like a summoned creature (Spent), but
 // it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.
 function createToken(s, who, lane, o, by) {
   if (!laneFree(s, who, lane)) return;

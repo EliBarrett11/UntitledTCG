@@ -4,6 +4,16 @@ These are the complete rules of a match. They're the old game's proven rules, re
 
 Keywords, triggers and card effects aren't listed here. They start from nothing and are added as they're designed (section 12).
 
+**The mechanics budget** (Elliott, 10 December 2026): each future card batch introduces **at most one or two new mechanics**. A new mechanic is a keyword, a trigger, a kind of effect (an engine op), a token type, a targeting or position rule, or a new category of card behaviour that the game doesn't have yet. New numbers, or new combinations of existing mechanics, don't count. The register of every mechanic in the game is `docs/mechanics.md` (written by `tools/mechanics.mjs`).
+
+**How this rulebook is laid out** (stage RC1, 10 December 2026): sections 1–12 hold the general rules, each where a player would look for it. A rule whose reading or source rule isn't approved yet carries a short marker naming it. Rules for one card only are in **Appendix A**, by card name. The history of readings and approvals, and the open questions, are in **Appendix B**, which starts with a table from the old section numbers to the new ones.
+
+**Contents**
+1. Winning · 2. Renown · 3. The battlefield (3.1 Positions) · 4. Decks and setup · 5. The Round (5.1 Dawn, 5.2 The Battle Phase, 5.3 Dusk, 5.4 Timing words) · 6. Energy · 7. Characters and Monsters (7.1 Prime, 7.2 Legendaries, 7.3 Monsters, 7.4 Tokens) · 8. Battle Phase actions (8.1 Attacking, 8.2 Action cards, 8.3 Events, 8.4 Campaigns, 8.5 Moving, push and pull) · 9. Locations · 10. Items, Gold and the Market · 11. The Last Battle · 12. Keywords, triggers and effects (12.1 Keywords, 12.2 Triggers, 12.3 Triggers at the same moment, 12.4 Effects)
+· Appendix A. Card rulings · Appendix B. The readings log and open questions
+
+
+
 ---
 
 ## 1. Winning
@@ -35,6 +45,14 @@ During the Last Battle, all Renown earned is increased by half, rounded up (1 �
 - **The Wilds:** lanes not covered by a placed Location.
 - **Each player's Warlord** sits off the battlefield. It has no Health and takes no space. It can be attacked, and each point of damage to it gives the attacker's player 1 Renown.
 - **The Released Pile:** where defeated Characters and Monsters go, and cards Released by Events. It's never reshuffled.
+
+### 3.1 Positions (stage RC1: gathered from section 12 and approved readings)
+
+- **"Beside"** means the next space on either side; for a 2-lane creature, the spaces beyond each of its ends (Inspire, 12.1). It looks only at the creature's own side unless a card says otherwise, and it ignores Location borders (reading 68).
+- **"Across from it"** means the enemy space in the same lane. For a 2-lane creature, either of its lanes; a 2-lane enemy across counts once (reading 55).
+- **"In its Location":** the placed Location the creature stands in. In the Wilds, a creature is in a Location of its own lane only; in the Last Battle, "its Location" is the whole battlefield (reading 3).
+- **Auras "beside it"** (the Bastion Golem) follow the Hushwing's "beside": only your own creatures, and only while the Golem is on the field. The +Health leaves with it. A creature whose Health falls to 0 when the aura leaves is defeated. *[docs/90 rule 4, awaiting approval]*
+
 
 ## 4. Decks and setup
 
@@ -81,6 +99,14 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 5. "Until Dusk" effects end.
 6. Each player discards their hand, except Retained cards and Campaign rewards (8.4). Unbought Items in hand are discarded too, unless they were Retained: a Retained Item stays in hand like any Retained card.
 
+### 5.4 Timing words (stage RC1: gathered from sections 8.2, 12.1, 12.5 and 12.6)
+
+- **"Until Dusk" effects** end at that Round's Dusk.
+- **"For good"** (approved by Elliott, 30 November 2026): a keyword given "for good" (Neris's Prime, Wild Growth, Tidebrew Tonic) is a lasting keyword. A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.
+- **Orra's Shield "until the next Dusk"** stays through the coming Round and ends at the following Dusk, as Dispel's does. *[docs/90 rule 7, awaiting approval]*
+- **"The first time each Round"** resets at Dawn. *[docs/84 rule 2, awaiting approval]*
+
+
 ## 6. Energy
 
 - **Base Energy** is the Round number, up to 10. Passing adds 1 (section 5.2), which can go past 10. Unspent Base Energy is lost at the end of the Round.
@@ -98,6 +124,9 @@ Each Round has three phases: **Dawn**, the **Battle Phase** and **Dusk**.
 
   A position is free again once its point has recovered. Points never move up a position.
 - **An action can't be taken** if Base Energy plus available Exert is less than its cost.
+- **"+1 Attack for each of your Exhausted points"** counts your points in Exhaust right now, so it changes as they recover. *[docs/80 rule 3, awaiting approval]*
+- **Recovering an Exhausted point:** it's the point at the latest Recovery Position. *[docs/80 rule 10, awaiting approval]*
+
 
 ## 7. Characters and Monsters
 
@@ -169,6 +198,16 @@ This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw, The Mere-
 - **Stats:** a Monster's printed stats are its stats. **There is no Monster stat bonus** (removed in Balance Patch 1, Elliott, 1 December 2026): Monsters' strength comes from their larger budget (+3 VP, `docs/58`), which is already in their numbers. Oakheart is included.
 - **Locations and Monsters:** a Location can't be placed covering only one lane of a 2-lane Monster, on either side (Elliott, 29 November 2026): it covers both its lanes or neither. The placement preview refuses it with the reason.
 
+### 7.4 Tokens (stage NC3-2; docs/80 rule 1, awaiting approval)
+
+- **Tokens.** "Create a 1/1 Sapling" (or Militia) puts a **token** creature into an empty space on its creator's side. Tokens are listed in `docs/cards.json` under `tokens`: the **Sapling** (1/1, Slow, Martial, Verdant) and the **Militia** (1/1, Steady, Martial, Human Fighter).
+  - It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.
+  - It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.
+  - It fights, scores Might and can be targeted like any creature.
+  - When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it.
+  - "Each empty space beside it" means up to 2 spaces: the next space on either side.
+
+
 ## 8. Battle Phase actions
 
 1. **Summon** a Character or Monster (section 7).
@@ -193,6 +232,8 @@ This applies to **Legendary cards** only (The Ashen Wyrm, The Deepmaw, The Mere-
   - A guard also protects its Warlord, but only against attackers of the matching kind standing in the guard's own Location.
   - Action cards ignore guards.
 - **Damage to the Warlord:** 1 Renown per point to the attacker's player.
+- **"Defeat"** (Shatter): the creature is defeated and goes to the Released Pile as usual (a token leaves the match); On Defeat and Undying apply, and the defeat pays Renown and Gold as any defeat does (8.1). *[docs/84 rule 4, awaiting approval]*
+
 
 ### 8.2 Action cards: React, Adapt and Strat
 Each Action card has up to three **modes**, each with its own cost and effect.
@@ -210,12 +251,13 @@ Each Action card has up to three **modes**, each with its own cost and effect.
   You can't React to summons, Events, Items, Locations, Campaign Orders, Retain, Pass or another React. A window opens only if you can pay for a React that has a target. You React with one card or let it happen. A React that names "the attacker", "your creature being attacked" or "the attack" can only be played against an attack; other Reacts can be played in any React window.
 - **Timing:** the React resolves fully first. Then the committed action resolves against the new state, or fizzles, with its cost still paid, if its attacker or target is gone or the target is now guarded. A fizzled attack still makes the attacker Spent. At most one React per action.
 - **On screen:** a countdown runs (5 seconds by default; 8, 12 or 20 in a setting). When it runs out, the action happens. The timer belongs to the interface only, not the engine.
-- **"Until Dusk" effects** end at that Round's Dusk.
 
 ### 8.3 Events: Release and Favour
 - Playing an Event costs no Energy. There's no limit per Round.
 - **Release N:** choose exactly N other cards from your hand and put them in the Released Pile. Then the Event resolves and is Released too.
 - **Favour:** if any Released card meets the Event's Favour condition, you get the stronger effect and +3 Renown.
+- **"Each time you Release a card"** (Ysra) covers any card you Release, for any reason, and triggers once per card. (Today the only way to Release a card from your hand is an Event's Release: see reading 163.) *[docs/84 rule 1, awaiting approval]*
+
 
 ### 8.4 Campaign cards, Quests and Campaign Creatures
 - Campaign cards are shuffled into the deck. Each one's **Quest** is tracked from the start of the match, whether the card has been drawn or not.
@@ -241,10 +283,18 @@ Each Action card has up to three **modes**, each with its own cost and effect.
 - **Place Locations** (approved by Elliott, 30 November 2026; The Drowned Fleet): "Place N Locations" counts each Location its owner places. A Legendary's own Location doesn't count (it isn't placed).
 - **Campaign lengths** (approved by Elliott, 23 November 2026): every Campaign is a **Side-Quest** (meant for the early game), **mid-length** (the mid-game) or **long** (the late game, like Lady Corwen's Commission). Its Campaign Creature's Level follows its length: **Level 4** for a Side-Quest, **Level 6** for a mid-length Campaign, **Level 8** for a long one. Campaign Creatures always arrive at their Prime.
 
+### 8.5 Moving, push and pull (New Cards Batch 3, set 1, approved by Elliott, 6 December 2026; docs/77)
+
+- **Moving a creature:** it moves to an empty space **on its own side**. A Monster needs 2 adjacent empty spaces. It keeps its damage, its Active or Spent state, its Items and every effect on it; nothing triggers On Summon; it counts as being in whatever Location its new space is in.
+- **Push 1 lane:** the creature moves 1 lane left or right on its own side, into an empty space; the pushing player chooses the side. If neither space is empty, it doesn't move. Pushing doesn't stop an attack already declared.
+- **Pull to across from it:** the enemy creature moves, on its own side, to the empty space across from this creature (for a Monster, either of its 2 lanes). If there's none, nothing happens.
+- **Can't move:** no effect can move these creatures, their own player's included ("Enemy creatures across from it can't move").
+
 ## 9. Locations
 
 - **Placing one** is an action that costs no Energy. It covers the lanes you choose (2, 3 or 4 side by side, set per card) on both sides: you choose where, with the placement preview (stage U). It can be placed over lanes where cards already stand, but never over only one lane of a 2-lane Monster (7.3). Either player may place one, limited only by free lanes. A Legendary's Location (7.2) arrives with its Legendary and is never placed.
 - **Duration:** a Location stays for a set number of Rounds, counting down at Dusk after scoring. When it expires, it goes to its owner's Discard Pile, its lanes become the Wilds again, and cards stay where they are.
+- **Removing a Location** (Raze): its lanes become the Wilds at once. Creatures stay where they are. *[docs/80 rule 9, awaiting approval]*
 - **Passive:** each Location has one rule that applies to both players' cards in it, immediately and while they stay. Losing a Health bonus never defeats a card: at least 1 Health is left. A passive never takes a creature's Health below 1. A passive that acts at Dawn or at Dusk ("At Dawn, heal 2 to each creature here"; "At Dusk, each creature here takes 1 damage") acts at Dawn healing (5.1) or at Dusk before dominance (5.3).
 - **Might:** a creature's Might is its current Attack plus its current Health. Damage, buffs, Prime, Items and Location passives all count, because Might uses current stats. (Decided at Elliott's request, 17 November 2026.)
 - **Dominance:** at Dusk, for each Location, the player with more total Might there gains Renown by the Location's width. Ties and empty Locations give nothing. The Wilds are never scored. (Decided by Elliott, 23 November 2026; it was 3 for any Location.)
@@ -263,6 +313,9 @@ Each Action card has up to three **modes**, each with its own cost and effect.
   - **An Item that changes attack kind** (approved by Elliott, 30 November 2026; Hoarfrost Wand): while it's held, its holder's attacks are Arcane.
 - **Consumed Items:** resolve, then leave play.
 - Used and lost Items go to the Market's pool (deck copies included, so the pool can hold duplicates).
+- **"Your Items cost 1 less Gold"** applies to every Item you buy, from the Market or from your hand, never below 1 Gold. Two such effects add up, still never below 1. *[docs/80 rule 2, awaiting approval]*
+- **"The enemy loses Gold":** they lose up to that much; Gold never goes below 0. "And you gain 1" happens even if they had none. *[docs/90 rule 2, awaiting approval]*
+- **"Holding an Item"** means a creature with a Held Item. *[docs/90 rule 3, awaiting approval]*
 - **The Market:** one shared pool, starting with **one copy of every Item in the game**, whatever the decks hold (decided by Elliott, 30 November 2026; it was each Item in either deck), and **one Item on sale**, always shown with its **Stock**:
   - **Every Item has an equal chance** to come up, however many copies of it the pool holds. (Decided by Elliott, 29 November 2026.)
   - **Rarity sets how long it stays:** an Item's rarity (section 4) is separate from its price. Its **Stock** is the number of turns it stays on sale: Common 8, Rare 5, Epic 3. (Approved by Elliott, 6 December 2026; it was Common 8, Uncommon 6, Rare 4, Epic 3.)
@@ -288,6 +341,7 @@ Each Action card has up to three **modes**, each with its own cost and effect.
   - The Last Battle lasts until the match ends.
 - **Passive:** all Renown earned is increased by half, rounded up.
 - **Dominance:** at each Dusk, the player with more total Might across the battlefield gains 5 Renown (8 with the passive). Ties give nothing. It counts as dominating a Location for any Quest that asks for that.
+- **"In the Last Battle"** applies while the Last Battle is on. *[docs/80 rule 4, awaiting approval]*
 - **Guards:** every lane is one Location, so a guard protects its whole side.
 
 ## 12. Keywords, triggers and effects
@@ -301,7 +355,6 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 
 **"Creature"** in card text means a Character or Monster.
 
-**Return to hand:** the card goes back to its owner's hand at this Round's Level; damage and anything it gained are lost; its Held Item goes to the Market's pool. A Campaign Creature can't be returned (it isn't a deck card). A Legendary returned to hand leaves play, so its Location is removed.
 
 ### 12.1 Keywords (approved by Elliott, 13 November 2026)
 
@@ -327,9 +380,10 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **Siege X** | It deals +X damage when it attacks the enemy Warlord. Siege adds to an attack on the Warlord, not to Overrun's leftover damage. (Approved by Elliott, 30 November 2026.) |
 | **Nimble** | After its attack resolves, if it's still on the battlefield, its player may move it to an empty space beside it. (Approved by Elliott, 6 December 2026, docs/77.) |
 
-**Drain can heal your Warlord** (Hester's Prime, approved by Elliott, 30 November 2026): "heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.
+- **Undying from a Location:** "the first time" counts per creature. A creature that already used its Undying elsewhere doesn't get it again. *[docs/80 rule 11, awaiting approval]*
 
-**"For good"** (approved by Elliott, 30 November 2026): a keyword given "for good" (Neris's Prime, Wild Growth, Tidebrew Tonic) is a lasting keyword. A lasting Regrow stacks with a printed one: Regrow 1 and Regrow 1 make Regrow 2.
+
+
 
 ### 12.2 Triggers (approved by Elliott, 13 November 2026)
 
@@ -346,11 +400,21 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 | **On Wounded** | resolves each time it takes damage and survives. (Approved by Elliott, 30 November 2026.) |
 | **Conquest** | resolves at Dusk when its owner dominates its Location, after dominance is scored. (Approved by Elliott, 30 November 2026.) |
 
+- **"Each time you play an Action"** (Torva): playing any mode of an Action counts, a React included. It triggers once per Action, after the Action resolves. A cancelled Action (Dispel) still counts as played. *[docs/90 rule 1, awaiting approval]*
+
 **"Prime:"** before a trigger means it works only if the creature was summoned at its Prime Level (7.1). A "Prime:" keyword ("Prime: Ambush") is the same: the creature has it only if it was summoned at its Prime Level.
 
 **"Exerted:"** (approved by Elliott, 30 November 2026) before a line means it works only if Exert was spent to play that card (section 6). On an Action it works for that play of the card (Blood Pact).
 
 **Choose one** (approved by Elliott, 23 November 2026): an On Summon with modes. The player picks the mode as part of the Summon action. **"Prime: Choose both."** At Prime, a choose-one card does every mode.
+
+### 12.3 When triggers happen at the same moment (stage N)
+
+Where two triggers or passives happen at the same moment (for example Grusha's On Dusk and The Drowned Reach), they resolve in a fixed order: the player with initiative first, then the other player; each player's in lane order, left to right. A creature counts by the lane it stands in, a Location by its first lane, and a Location's passive is its owner's. Each resolves fully, with what it causes, before the next.
+
+### 12.4 Effects (stage RC1: gathered from sections 12, 12.2 and 12.4–12.6)
+
+**Return to hand:** the card goes back to its owner's hand at this Round's Level; damage and anything it gained are lost; its Held Item goes to the Market's pool. A Campaign Creature can't be returned (it isn't a deck card). A Legendary returned to hand leaves play, so its Location is removed.
 
 **Effects added with Batch 2, sets 3 and 4** (approved by Elliott, 30 November 2026):
 - **Foresee N:** look at the top N cards of your Draw Pile, then put any of them on the bottom in any order and the rest back on top in any order. If the Draw Pile has fewer than N cards, look at what's there.
@@ -359,64 +423,76 @@ Each keyword, trigger and effect is designed with Elliott and added here with it
 - **Takes no damage from this attack** (Sanctuary's React): the attack happens, and the attacker still takes any damage it would (hitting back, Riposte), but your creature takes none.
 - **Heal fully:** heal up to the creature's full Health.
 
-**Position and Levels** (New Cards Batch 3, set 1, approved by Elliott, 6 December 2026; docs/77):
-- **Moving a creature:** it moves to an empty space **on its own side**. A Monster needs 2 adjacent empty spaces. It keeps its damage, its Active or Spent state, its Items and every effect on it; nothing triggers On Summon; it counts as being in whatever Location its new space is in.
-- **Push 1 lane:** the creature moves 1 lane left or right on its own side, into an empty space; the pushing player chooses the side. If neither space is empty, it doesn't move. Pushing doesn't stop an attack already declared.
-- **Pull to across from it:** the enemy creature moves, on its own side, to the empty space across from this creature (for a Monster, either of its 2 lanes). If there's none, nothing happens.
-- **Can't move:** no effect can move these creatures, their own player's included ("Enemy creatures across from it can't move").
+**Levels, Might and Renown** (New Cards Batch 3, set 1, approved by Elliott, 6 December 2026; docs/77):
 - **Hone N:** choose a card in your hand. This Round its Level is N higher or lower, your choice, within its series' Levels. Its form, cost and stage (Rising, Prime or Waning) follow the new Level. Hone can bring a card to its Prime early, or hold a Waning card back at its Prime.
 - **"Counts as summoned at its Prime":** it gives the Prime summon's +1 Renown and turns on its "Prime:" lines. Its stats stay those of its Level.
 - **"Its Might counts double at Dusk":** its Might is doubled for dominance only.
 - **"Enemy creatures within N lanes of it can't attack your Warlord":** enemy creatures in its own lane and up to N lanes either side, while it's on the battlefield (Active or Spent).
 - **"Gains N less Renown from dominance at the next Dusk":** that Dusk's dominance Renown is reduced, never below 0. The cut applies after the Last Battle's increase.
 
-### 12.3 When triggers happen at the same moment (stage N)
+**From New Cards Batches 3 and 4** (awaiting approval):
+- **"Loses its abilities":** it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work. *[docs/80 rule 7, awaiting approval]*
+- **Seeing the enemy's hand** (Intercepted Letter): it's shown to you until your next action. On screen, the cards turn face up for you briefly. *[docs/84 rule 8, awaiting approval]*
+- **"Its attacks are Arcane"** (Runeburst) changes that creature's attack kind for good. An Item that sets the attack kind wins while it's held. *[docs/90 rule 5, awaiting approval]*
 
-Where two triggers or passives happen at the same moment (for example Grusha's On Dusk and The Drowned Reach), they resolve in a fixed order: the player with initiative first, then the other player; each player's in lane order, left to right. A creature counts by the lane it stands in, a Location by its first lane, and a Location's passive is its owner's. Each resolves fully, with what it causes, before the next.
+## Appendix A. Card rulings
 
-### 12.4 Tokens and other rules from New Cards Batch 3, set 2 (stage NC3-2; rules 1–11 of docs/80, need Elliott's approval)
+Rules that apply to one card only, by card name (stage RC1: moved here from sections 12.1 and 12.4–12.6; the readings log keeps their history). The approved ones say so; the rest are awaiting approval.
 
-- **Tokens.** "Create a 1/1 Sapling" (or Militia) puts a **token** creature into an empty space on its creator's side. Tokens are listed in `docs/cards.json` under `tokens`: the **Sapling** (1/1, Slow, Martial, Verdant) and the **Militia** (1/1, Steady, Martial, Human Fighter).
-  - It arrives like a summoned creature (see reading 147), but it isn't summoned: no On Summon, Rally, Prime Renown or Quest count.
-  - It has no Level, Realm, cost or rarity, and it's never in a deck or a hand.
-  - It fights, scores Might and can be targeted like any creature.
-  - When it's defeated, or removed at Dusk, it leaves the match. It never goes to the Released Pile and can't be returned to hand: an effect that would do either removes it.
-  - "Each empty space beside it" means up to 2 spaces: the next space on either side.
-- **"Your Items cost 1 less Gold"** applies to every Item you buy, from the Market or from your hand, never below 1 Gold. Two such effects add up, still never below 1.
-- **"+1 Attack for each of your Exhausted points"** counts your points in Exhaust right now, so it changes as they recover.
-- **"In the Last Battle"** applies while the Last Battle is on.
-- **"Enemy Actions and Events can't target the creatures beside it"** (the Hushwing) works like Shroud for those creatures, against enemy Actions and Events only. Items still can.
-- **"An enemy Strat waiting to resolve does nothing"** (the Hushwing Elder's On Summon): its player chooses one of the enemy's sealed Strats. It's discarded unresolved, with no React window.
-- **"Loses its abilities":** it loses its keywords, triggers and passive text, but keeps its stats, Items and guard (Shield or Ward). Abilities it gains later still work.
-- **Close Ranks' React:** the attack goes to the chosen creature as if it had been attacked, and guards and Reacts apply as normal. With no creature of yours in the attacker's Location, it can't be played.
-- **Removing a Location** (Raze): its lanes become the Wilds at once. Creatures stay where they are.
-- **Recovering an Exhausted point:** it's the point at the latest Recovery Position.
-- **Undying from a Location:** "the first time" counts per creature. A creature that already used its Undying elsewhere doesn't get it again.
+- **The Bastion Golem:** its aura follows "beside" (3.1).
+- **Close Ranks' React:** the attack goes to the chosen creature as if it had been attacked, and guards and Reacts apply as normal. With no creature of yours in the attacker's Location, it can't be played. *[docs/80 rule 8, awaiting approval]*
+- **The Cursed Crown** is an Item you buy and give to an **enemy** creature that has no Shroud and holds no Item. It's lost when that creature is defeated, and you gain its Renown then. *[docs/84 rule 7, awaiting approval]*
+- **The Grappling Hook's pull** works as a pull does (docs/77, rule 4): its target moves on its own side to the empty space across from the holder; with none, nothing happens. An attack on the Warlord pulls nothing. *[docs/84 rule 10, awaiting approval]*
+- **Hester:** **Drain can heal your Warlord** (Hester's Prime, approved by Elliott, 30 November 2026): "heals your Warlord by the same amount" means it removes that much damage from your Warlord, never below 0 damage taken.
+- **Hushwing:** **"Enemy Actions and Events can't target the creatures beside it"** (the Hushwing) works like Shroud for those creatures, against enemy Actions and Events only. Items still can. *[docs/80 rule 5, awaiting approval]*
+- **Hushwing Elder:** **"An enemy Strat waiting to resolve does nothing"** (the Hushwing Elder's On Summon): its player chooses one of the enemy's sealed Strats. It's discarded unresolved, with no React window. *[docs/80 rule 6, awaiting approval]*
+- **Landslide** damages both sides at once. Defeats resolve together. *[docs/90 rule 6, awaiting approval]*
+- **Light Fingers:** the Item moves with its bonuses to one of your creatures. It can't take an Item whose holder has Shroud. If you have no creature on the battlefield, it can't be played. *[docs/84 rule 6, awaiting approval]*
+- **Pip:** Pip's Dawn picks a creature of yours holding one; with none, only the Gold happens. *[docs/90 rule 3, awaiting approval]*
+- **The Ravener:** **"Whenever another creature in its Location is defeated"** (the Ravener) counts creatures on both sides, tokens included, but not itself. It counts nothing while the Ravener is in the Wilds. *[docs/84 rule 3, awaiting approval]*
+- **The Riven Spire** (rule 10 of docs/87, reading 186): every attack made from a lane of the Spire is Arcane, whatever the attacker's kind or Held Item says, against creatures and the Warlord alike; the target's guard is checked as for an Arcane attack (Wards guard, Shields don't). *[reading 186, awaiting approval]*
+- **Shatter's React:** the attacker becomes Frozen once the attack has resolved, even if it survived. *[docs/84 rule 5, awaiting approval]*
+- **The Tor Giant:** **Territorial** (the Tor Giant; rule 6 of docs/87, reading 182) is checked at Dusk, after dominance (after Conquest), for each Tor Giant on the battlefield. *[reading 182, awaiting approval]*
+- **Vesna's Thralls** (rule 1 of docs/87, reading 176): the Thrall takes the space the defeated creature stood in; for a 2-lane Monster, the lane nearer Vesna (the left one if both are as near). *[reading 176, awaiting approval]*
+- **The Watchtower:** "the player who dominated it" means at the last Dusk. If nobody dominated it, or it was placed this Round, nobody draws. *[docs/84 rule 9, awaiting approval]*
 
-### 12.5 Rules from New Cards Batch 3, set 3 (stage NC3-3; rules 1–10 of docs/84, need Elliott's approval)
+## Appendix B. The readings log and open questions
 
-- **"Each time you Release a card"** (Ysra) covers any card you Release, for any reason, and triggers once per card. (Today the only way to Release a card from your hand is an Event's Release: see reading 163.)
-- **"The first time each Round"** resets at Dawn.
-- **"Whenever another creature in its Location is defeated"** (the Ravener) counts creatures on both sides, tokens included, but not itself. It counts nothing while the Ravener is in the Wilds.
-- **"Defeat"** (Shatter): the creature is defeated and goes to the Released Pile as usual (a token leaves the match); On Defeat and Undying apply, and the defeat pays Renown and Gold as any defeat does (8.1).
-- **Shatter's React:** the attacker becomes Frozen once the attack has resolved, even if it survived.
-- **Light Fingers:** the Item moves with its bonuses to one of your creatures. It can't take an Item whose holder has Shroud. If you have no creature on the battlefield, it can't be played.
-- **The Cursed Crown** is an Item you buy and give to an **enemy** creature that has no Shroud and holds no Item. It's lost when that creature is defeated, and you gain its Renown then.
-- **Seeing the enemy's hand** (Intercepted Letter): it's shown to you until your next action. On screen, the cards turn face up for you briefly.
-- **The Watchtower:** "the player who dominated it" means at the last Dusk. If nobody dominated it, or it was placed this Round, nobody draws.
-- **The Grappling Hook's pull** works as a pull does (docs/77, rule 4): its target moves on its own side to the empty space across from the holder; with none, nothing happens. An attack on the Warlord pulls nothing.
+(Section 13 before stage RC1. The rules above are the rules in force; this log keeps every reading and approval, so nothing is lost.)
 
-### 12.6 Rules from New Cards Batch 4 (stage NC4; rules 1–7 of docs/90, need Elliott's approval)
+**Old section numbers** (before stage RC1, 10 December 2026) and where their rules are now:
 
-- **"Each time you play an Action"** (Torva): playing any mode of an Action counts, a React included. It triggers once per Action, after the Action resolves. A cancelled Action (Dispel) still counts as played.
-- **"The enemy loses Gold":** they lose up to that much; Gold never goes below 0. "And you gain 1" happens even if they had none.
-- **"Holding an Item"** means a creature with a Held Item. Pip's Dawn picks a creature of yours holding one; with none, only the Gold happens.
-- **Auras "beside it"** (the Bastion Golem) follow the Hushwing's "beside": only your own creatures, and only while the Golem is on the field. The +Health leaves with it. A creature whose Health falls to 0 when the aura leaves is defeated.
-- **"Its attacks are Arcane"** (Runeburst) changes that creature's attack kind for good. An Item that sets the attack kind wins while it's held.
-- **Landslide** damages both sides at once. Defeats resolve together.
-- **Orra's Shield "until the next Dusk"** stays through the coming Round and ends at the following Dusk, as Dispel's does.
+| Old | New |
+|---|---|
+| 1–11, 7.1–7.3, 8.1–8.4 | unchanged, except: 8.2's "Until Dusk" line → 5.4; 12.4–12.6 lines added to 3.1, 5.4, 6, 7.4, 8.1, 8.3, 9, 10 and 11 as below |
+| 12 (Return to hand) | 12.4 |
+| 12.1 ("For good") | 5.4 |
+| 12.1 (Drain heals your Warlord, Hester) | Appendix A |
+| 12.2 (Batch 2 effects: Foresee and the rest) | 12.4 |
+| 12.2 (Position and Levels: moving, push, pull, can't move) | 8.5 |
+| 12.2 (Position and Levels: Hone, counts as Prime, Might double, Warlord protection, Renown cut) | 12.4 |
+| 12.3 | 12.3 |
+| 12.4 tokens | 7.4 |
+| 12.4 Items cost less | 10 |
+| 12.4 Exhausted points, recovering a point | 6 |
+| 12.4 "In the Last Battle" | 11 |
+| 12.4 Hushwing, Hushwing Elder, Close Ranks | Appendix A |
+| 12.4 "Loses its abilities" | 12.4 |
+| 12.4 Removing a Location | 9 |
+| 12.4 Undying from a Location | 12.1 |
+| 12.5 "Each time you Release a card" | 8.3 |
+| 12.5 "The first time each Round" | 5.4 |
+| 12.5 "Defeat" | 8.1 |
+| 12.5 Ravener, Shatter, Light Fingers, Cursed Crown, Watchtower, Grappling Hook | Appendix A |
+| 12.5 Seeing the enemy's hand | 12.4 |
+| 12.6 "Each time you play an Action" | 12.2 |
+| 12.6 Gold loss, "Holding an Item" | 10 (Pip's part: Appendix A) |
+| 12.6 Auras "beside it" | 3.1 |
+| 12.6 "Its attacks are Arcane" | 12.4 |
+| 12.6 Landslide | Appendix A |
+| 12.6 "Until the next Dusk" | 5.4 |
+| 13 (readings and open questions) | Appendix B |
 
-## 13. Readings and open questions
 
 (S1's readings were approved by Elliott on 13 November 2026 and are now in the rules above.)
 
@@ -445,7 +521,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 20. **Counting abilities for the curve:** Armour X and Riposte X count 1 whatever X is, and a "Prime:" ability is free at every Level (as docs/12's numbers show: Cinderwick Prodigy is 2 / 2 at Level 2 with its "Prime:" line).
 21. **The Legendaries are off the curve:** The Ashen Wyrm (6 / 6 with its On Summon) and Aldric (6 / 6 with Shield and Armour 1) take docs/12's numbers as given; the curve test covers the series only.
 
-### Readings from stage R: needing Elliott's approval
+### Readings from stage R: approved by Elliott, 23 November 2026
 
 *Readings 22–28 (stage R) approved by Elliott, 23 November 2026.*
 
@@ -457,7 +533,7 @@ Where two triggers or passives happen at the same moment (for example Grusha's O
 27. **Out of creatures:** a Legendary still counts as one creature left.
 28. **The Ashen Wyrm's On Summon** now hits its Location (2 lanes since stage U). In the Last Battle (no Location) it hits the whole battlefield, as "its Location" there is the whole battlefield (reading 3).
 
-### Readings from stage N: needing Elliott's approval
+### Readings from stage N: approved by Elliott, 23 November 2026 (except 49)
 
 *Readings 29–50 (stage N) approved by Elliott, 23 November 2026, except 49, replaced by Knives in the Dark (docs/35). Open question 3 (Chill) is answered: Chill is revised (docs/35).*
 

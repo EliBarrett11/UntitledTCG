@@ -2,6 +2,18 @@
 
 The standards every new card is designed against. This is built up from the card design discussion; it governs New Cards Batch 1 (about 30 new cards, bringing the pool to about 60).
 
+## The mechanics budget (Elliott, 10 December 2026)
+
+**Each future card batch introduces at most one or two new mechanics.** A new mechanic is any of these that the game doesn't have yet:
+- a keyword;
+- a trigger;
+- a kind of effect (an engine op);
+- a token type;
+- a targeting or position rule;
+- a new category of card behaviour.
+
+New numbers, or new combinations of existing mechanics, don't count. The register of every mechanic the cards use, with the first card and how many use it, is `docs/mechanics.md`. `tools/mechanics.mjs` writes it, and `node tools/buildcards.mjs` runs it with every build of the cards. Compare it before and after a batch to count the batch's new mechanics.
+
 ## Goals
 1. **Cards are effective and fun to play in their own right.** Each card should be worth playing on its own merits, not only as a piece of a combo.
 2. **No designed decks and no ready-made decks.** Cards aren't designed with a particular deck or style in mind. Players discover deck styles themselves, as they emerge naturally from the growing card pool.
