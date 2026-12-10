@@ -38,6 +38,7 @@ This pack holds everything a fresh Claude needs to rebuild Elliott's card game i
 | 92-stage-nc4-prompt.md | Stage NC4 prompt: batch 4 cards, lean checks |
 | 93-stage-bp2-prompt.md | Stage BP2 prompt: balance health check (statistics, DS1 deck evolution, Character vs Location) |
 | 94-stage-rc1-prompt.md | Stage RC1 prompt: readings digest, rulebook consolidation, mechanics budget and register, complete glossary |
+| 96-stage-wy1-prompt.md | Stage WY1 prompt: "why" clarity (attack outcome preview, source labels, This-Round stat breakdown) |
 | 86-stage-nc3-3-prompt.md | Stage NC3-3 prompt: set 3 cards |
 | 83-stage-cl1-prompt.md | Creature card update: tab backgrounds, held-Item socket, Monster Level coin (stage CL1) |
 | vfx-template/ | The approved quality bar: a working Firebolt (open `vfx-template/index.html` on the local server) |
